@@ -77,6 +77,7 @@ async function runBaseline(task) {
     },
   };
   const res = await fetch(`${MULTOS}/chat/completions`, {
+    signal: AbortSignal.timeout(300000),
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
