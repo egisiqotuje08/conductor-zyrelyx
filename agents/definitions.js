@@ -1,0 +1,165 @@
+'use strict';
+
+const AGENTS = {
+  planner: {
+    tier: 'strong',
+    critical: true,
+    description: 'Creates a dependency-aware plan of research and writing steps.',
+    schema: {
+      type: 'object',
+      required: ['steps'],
+      properties: {
+        steps: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['id', 'agent', 'title', 'dependsOn'],
+            properties: {
+              id: { type: 'string' },
+              agent: {
+                type: 'string',
+                enum: ['researcher', 'analyst', 'critic', 'writer', 'formatter'],
+              },
+              title: { type: 'string' },
+              dependsOn: {
+                type: 'array',
+                items: { type: 'string' },
+              },
+              input: { type: 'object' },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  researcher: {
+    tier: 'fast',
+    tools: ['fetch_url'],
+    description: 'Extracts relevant findings grounded in fetched source text.',
+    schema: {
+      type: 'object',
+      required: ['findings'],
+      properties: {
+        findings: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['claim', 'sourceUrl', 'evidence'],
+            properties: {
+              claim: { type: 'string' },
+              sourceUrl: { type: 'string' },
+              evidence: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  analyst: {
+    tier: 'strong',
+    description: 'Synthesizes research into key points, tensions, and gaps.',
+    schema: {
+      type: 'object',
+      required: ['keyPoints', 'tensions', 'gaps'],
+      properties: {
+        keyPoints: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['point', 'support'],
+            properties: {
+              point: { type: 'string' },
+              support: {
+                type: 'array',
+                items: { type: 'string' },
+              },
+            },
+          },
+        },
+        tensions: {
+          type: 'array',
+          items: { type: 'string' },
+        },
+        gaps: {
+          type: 'array',
+          items: { type: 'string' },
+        },
+      },
+    },
+  },
+
+  critic: {
+    tier: 'strong',
+    description: 'Evaluates claims for support and identifies weak or unsupported points.',
+    schema: {
+      type: 'object',
+      required: ['verdicts'],
+      properties: {
+        verdicts: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['point', 'status', 'reason'],
+            properties: {
+              point: { type: 'string' },
+              status: {
+                type: 'string',
+                enum: ['supported', 'weak', 'unsupported'],
+              },
+              reason: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  writer: {
+    tier: 'strong',
+    critical: true,
+    description: 'Writes a sourced briefing from the research and analysis.',
+    schema: {
+      type: 'object',
+      required: ['title', 'summary', 'sections', 'openQuestions'],
+      properties: {
+        title: { type: 'string' },
+        summary: { type: 'string' },
+        sections: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['heading', 'body', 'citations'],
+            properties: {
+              heading: { type: 'string' },
+              body: { type: 'string' },
+              citations: {
+                type: 'array',
+                items: { type: 'string' },
+              },
+            },
+          },
+        },
+        openQuestions: {
+          type: 'array',
+          items: { type: 'string' },
+        },
+      },
+    },
+  },
+
+  formatter: {
+    tier: 'fast',
+    description: 'Formats the completed briefing as Markdown.',
+    schema: {
+      type: 'object',
+      required: ['markdown'],
+      properties: {
+        markdown: { type: 'string' },
+      },
+    },
+  },
+};
+
+module.exports = { AGENTS };

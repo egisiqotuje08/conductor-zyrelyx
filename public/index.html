@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Conductor — Multi-agent workspace</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="wordmark" href="/" aria-label="Conductor home">Conductor</a>
+      <div class="header-status" aria-label="Server status">
+        <span id="health-dot" class="health-dot" aria-hidden="true"></span>
+        <span id="health-status" role="status" aria-live="polite">Checking server…</span>
+      </div>
+      <span id="demo-mode-badge" class="badge" hidden>Demo mode</span>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Run setup and history">
+        <section class="panel setup-panel" aria-labelledby="setup-heading">
+          <h1 id="setup-heading">New run</h1>
+
+          <form id="run-form">
+            <div class="field">
+              <label for="workflow">Workflow</label>
+              <select id="workflow" name="workflow">
+                <option value="briefing">Verified Briefing</option>
+                <option value="url_digest">URL Digest</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="goal">Goal</label>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="5"
+                placeholder="What should the agents investigate or produce?"
+                aria-describedby="goal-help"
+                required
+              ></textarea>
+              <p class="field-help" id="goal-help">Describe the question or outcome you want.</p>
+            </div>
+
+            <div class="field">
+              <label for="sources">Source URLs</label>
+              <textarea
+                id="sources"
+                name="sources"
+                rows="5"
+                placeholder="https://example.com/article&#10;https://example.org/report"
+                aria-describedby="sources-help"
+              ></textarea>
+              <p class="field-help" id="sources-help">Enter one public URL per line.</p>
+            </div>
+
+            <div class="field checkbox-field">
+              <input id="auto-approve" name="autoApprove" type="checkbox">
+              <label for="auto-approve">Auto-approve plan</label>
+            </div>
+            <p class="field-help">When disabled, review the plan before agents continue.</p>
+
+            <details class="provider-settings">
+              <summary>Model settings <span class="optional-label">Optional</span></summary>
+              <p class="field-help">Use your own OpenAI-compatible API settings for this run.</p>
+
+              <div class="field">
+                <label for="api-key">API key</label>
+                <input
+                  id="api-key"
+                  name="apiKey"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="Enter API key"
+                >
+              </div>
+
+              <div class="field">
+                <label for="base-url">Base URL</label>
+                <input
+                  id="base-url"
+                  name="baseUrl"
+                  type="url"
+                  placeholder="https://api.example.com/v1"
+                >
+              </div>
+
+              <div class="field">
+                <label for="model-fast">Fast model</label>
+                <input id="model-fast" name="modelFast" type="text" placeholder="Model name">
+              </div>
+
+              <div class="field">
+                <label for="model-strong">Strong model</label>
+                <input id="model-strong" name="modelStrong" type="text" placeholder="Model name">
+              </div>
+            </details>
+
+            <button id="run-button" class="button button-primary" type="submit">Start run</button>
+            <p id="run-status" class="run-status" role="status" aria-live="polite">Ready to start a run.</p>
+          </form>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="history-heading">
+          <div class="section-heading">
+            <h2 id="history-heading">Run history</h2>
+          </div>
+          <ul id="run-history" class="run-history" aria-label="Previous runs">
+            <li class="empty-state">Your runs will appear here.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main id="main-content" class="workspace" aria-label="Run workspace">
+        <section class="panel dag-panel" aria-labelledby="dag-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="dag-heading">Workflow graph</h2>
+              <p class="section-description">Agent steps and their dependencies.</p>
+            </div>
+          </div>
+
+          <div class="dag-container">
+            <svg
+              id="dag-svg"
+              class="dag-svg"
+              viewBox="0 0 800 260"
+              role="img"
+              aria-labelledby="dag-title dag-description"
+            >
+              <title id="dag-title">Workflow graph</title>
+              <desc id="dag-description">The workflow graph will appear when a run starts.</desc>
+              <g id="dag-edges" aria-hidden="true"></g>
+              <g id="dag-nodes"></g>
+            </svg>
+            <p id="dag-empty-state" class="empty-state">Start a run to see its workflow graph.</p>
+          </div>
+
+          <ul class="dag-legend" aria-label="Step status legend">
+            <li><span class="status-swatch status-pending" aria-hidden="true"></span>Pending</li>
+            <li><span class="status-swatch status-running" aria-hidden="true"></span>Running</li>
+            <li><span class="status-swatch status-completed" aria-hidden="true"></span>Completed</li>
+            <li><span class="status-swatch status-failed" aria-hidden="true"></span>Failed</li>
+            <li><span class="status-swatch status-waiting" aria-hidden="true"></span>Waiting for approval</li>
+          </ul>
+        </section>
+
+        <section id="checkpoint-panel" class="panel checkpoint-panel" aria-labelledby="checkpoint-heading" hidden>
+          <h2 id="checkpoint-heading">Review plan</h2>
+          <p id="checkpoint-message">Edit the plan if needed, then approve it to continue.</p>
+          <div class="field">
+            <label for="plan-editor">Plan JSON</label>
+            <textarea
+              id="plan-editor"
+              name="plan"
+              rows="12"
+              spellcheck="false"
+              aria-describedby="checkpoint-message"
+            ></textarea>
+          </div>
+          <button id="approve-button" class="button button-primary" type="button">Approve plan</button>
+        </section>
+
+        <section class="panel trace-panel" aria-labelledby="trace-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="trace-heading">Trace timeline</h2>
+              <p class="section-description">Live events from the current run.</p>
+            </div>
+            <div class="field compact-field">
+              <label for="trace-filter">Filter events</label>
+              <select id="trace-filter" name="traceFilter">
+                <option value="all">All events</option>
+                <option value="run_started">Run started</option>
+                <option value="plan_created">Plan created</option>
+                <option value="checkpoint_waiting">Checkpoint</option>
+                <option value="step_started">Step started</option>
+                <option value="tool_called">Tool called</option>
+                <option value="tool_result">Tool result</option>
+                <option value="step_retry">Step retry</option>
+                <option value="step_completed">Step completed</option>
+                <option value="step_failed">Step failed</option>
+                <option value="run_completed">Run completed</option>
+                <option value="run_failed">Run failed</option>
+              </select>
+            </div>
+          </div>
+          <ol id="trace-list" class="trace-list" aria-label="Run events" aria-live="polite" aria-relevant="additions">
+            <li class="empty-state">Events will appear here when a run starts.</li>
+          </ol>
+        </section>
+
+        <section class="panel outputs-panel" aria-labelledby="outputs-heading">
+          <h2 id="outputs-heading">Agent outputs</h2>
+          <div id="agent-outputs" class="agent-outputs" aria-live="polite">
+            <p class="empty-state">Agent results will appear here as steps complete.</p>
+          </div>
+        </section>
+
+        <section class="panel briefing-panel" aria-labelledby="briefing-heading">
+          <h2 id="briefing-heading">Final briefing</h2>
+          <div id="briefing-content" class="briefing-content" aria-live="polite">
+            <p class="empty-state">The completed briefing will appear here.</p>
+          </div>
+          <div id="critic-flags" class="critic-flags" aria-label="Critic review">
+          </div>
+        </section>
+
+        <section class="panel cost-panel" aria-labelledby="cost-heading">
+          <h2 id="cost-heading">Usage and cost</h2>
+          <dl id="cost-meter" class="cost-meter">
+            <div>
+              <dt>Prompt tokens</dt>
+              <dd id="prompt-tokens">0</dd>
+            </div>
+            <div>
+              <dt>Completion tokens</dt>
+              <dd id="completion-tokens">0</dd>
+            </div>
+            <div>
+              <dt>Estimated cost</dt>
+              <dd id="cost-usd">$0.0000</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
