@@ -14,6 +14,7 @@ const TASKS = [
   { id: 'vercel', vendor: 'Vercel', urls: ['https://vercel.com/pricing', 'https://vercel.com/security', 'https://www.vercel-status.com/'] },
 ];
 
+fs.mkdirSync(path.join(import.meta.dirname, 'snapshots'), { recursive: true });
 const out = [];
 for (const task of TASKS) {
   const pages = [];
