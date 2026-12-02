@@ -100,7 +100,8 @@ async function runBaseline(task) {
   };
 }
 
-for (const task of tasks) {
+const onlyTasks = process.env.BASELINE_TASKS ? process.env.BASELINE_TASKS.split(',') : null;
+for (const task of tasks.filter((t) => !onlyTasks || onlyTasks.includes(t.id))) {
   for (let rep = 1; rep <= reps; rep += 1) {
     const file = path.join(rawDir, `${task.id}-baseline-r${rep}.json`);
     if (fs.existsSync(file)) {
