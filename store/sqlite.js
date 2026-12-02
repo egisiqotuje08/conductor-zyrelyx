@@ -85,10 +85,10 @@ function extractLegacyEntries(parsed) {
 
 // Implementasi RunStore berbasis SQLite (node:sqlite DatabaseSync)
 class SqliteRunStore {
-  constructor(dir) {
+  constructor(dir = path.join(__dirname, '..', 'data')) {
     assertValidDir(dir);
 
-    this.dir = dir;
+    this.dir = path.resolve(dir);
     this.dbPath = path.join(dir, DB_FILENAME);
     this.legacyJsonPath = path.join(dir, LEGACY_JSON_FILENAME);
     this._closed = false;
