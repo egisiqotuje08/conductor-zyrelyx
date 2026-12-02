@@ -3,8 +3,8 @@
 const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
-const MAX_CONCURRENCY = 3;
-const DEFAULT_STEP_TIMEOUT_MS = 300_000;
+const MAX_CONCURRENCY = 4;
+const DEFAULT_STEP_TIMEOUT_MS = 150_000;
 const DEFAULT_CHECKPOINT_POLL_MS = 500;
 const DEFAULT_CHECKPOINT_TIMEOUT_MS = 30 * 60 * 1000;
 
@@ -110,6 +110,16 @@ class Scheduler {
       const levels = this._buildLevels(planSteps);
 
       this._initializePlanStates(run);
+      // Resume semantics: a step left 'running' by a crashed process is
+      // reset to pending and re-executed; completed steps keep outputs.
+      for (const step of planSteps) {
+        const state = this._stepState(run, step.id);
+        if (state.status === 'running') {
+          state.status = 'pending';
+          state.error = 'Interrupted by process restart; resuming.';
+          state.finishedAt = null;
+        }
+      }
       run.status = 'running';
       await this._persist(run, {
         status: 'running',
@@ -290,8 +300,15 @@ class Scheduler {
   }
 
   async _executeSteps(run, steps) {
-    for (let offset = 0; offset < steps.length; offset += MAX_CONCURRENCY) {
-      const batch = steps.slice(offset, offset + MAX_CONCURRENCY);
+    // Crash-resume: steps already completed with a persisted output are
+    // never re-executed (exactly-once effect for finished steps).
+    const pending = steps.filter((step) => {
+      const state = this._stepState(run, step.id);
+      return !(state.status === 'completed' && state.output != null);
+    });
+
+    for (let offset = 0; offset < pending.length; offset += MAX_CONCURRENCY) {
+      const batch = pending.slice(offset, offset + MAX_CONCURRENCY);
 
       for (const step of batch) {
         this._markStepRunning(run, step);
@@ -305,7 +322,8 @@ class Scheduler {
 
       await this._persist(run, {
         steps: run.steps,
-        usage: run.usage
+        usage: run.usage,
+        corpus: run.corpus || {}
       });
 
       const criticalFailure = outcomes.find(

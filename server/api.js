@@ -191,10 +191,12 @@ function validateCreateBody(body) {
   const workflowKey = body.workflow.trim().toLowerCase().replace(/[\s-]+/g, '_');
   const workflowAliases = {
     verified_briefing: 'briefing',
+    vendor: 'vendor_diligence',
+    due_diligence: 'vendor_diligence',
   };
   const workflow = workflowAliases[workflowKey] || workflowKey;
-  if (!['briefing', 'url_digest'].includes(workflow)) {
-    throw new ApiError(400, 'invalid_request', 'workflow must be briefing or url_digest.');
+  if (!['briefing', 'url_digest', 'vendor_diligence'].includes(workflow)) {
+    throw new ApiError(400, 'invalid_request', 'workflow must be briefing, url_digest, or vendor_diligence.');
   }
 
   if (typeof body.goal !== 'string' || !body.goal.trim()) {
@@ -833,6 +835,20 @@ function createApi({ store, events, scheduler, routerFactory } = {}) {
         return;
       }
 
+      if (pathname === '/api/benchmark') {
+        if (method !== 'GET') return methodNotAllowed(res, 'GET');
+        try {
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const file = path.join(__dirname, '..', 'bench', 'results.json');
+          const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+          sendJson(res, 200, data);
+        } catch {
+          sendJson(res, 200, { available: false, message: 'Benchmark results not published yet.' });
+        }
+        return;
+      }
+
       if (pathname === '/api/models') {
         if (method !== 'GET') return methodNotAllowed(res, 'GET');
         const config = buildRouterConfig();
@@ -906,4 +922,4 @@ function createApi({ store, events, scheduler, routerFactory } = {}) {
   };
 }
 
-module.exports = { createApi };
+module.exports = { createApi, buildRouterConfig };

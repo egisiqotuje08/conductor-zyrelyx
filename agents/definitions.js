@@ -34,7 +34,7 @@ const AGENTS = {
   },
 
   researcher: {
-    tier: 'strong',
+    tier: 'fast',
     tools: ['fetch_url'],
     description: 'Extracts relevant findings grounded in fetched source text.',
     schema: {
@@ -92,7 +92,7 @@ const AGENTS = {
 
   critic: {
     tier: 'strong',
-    description: 'Evaluates claims for support and identifies weak or unsupported points.',
+    description: 'Blind-checks each claim against its cited evidence span only (CLBE-SF) and labels entailment with explicit semantics.',
     schema: {
       type: 'object',
       required: ['verdicts'],
@@ -106,9 +106,19 @@ const AGENTS = {
               point: { type: 'string' },
               status: {
                 type: 'string',
-                enum: ['supported', 'weak', 'unsupported'],
+                enum: [
+                  'supported_by_cited_evidence',
+                  'partially_supported',
+                  'unsupported',
+                  'contradicted',
+                ],
               },
               reason: { type: 'string' },
+              entailmentScore: { type: 'number' },
+              evidenceSpans: {
+                type: 'array',
+                items: { type: 'string' },
+              },
             },
           },
         },

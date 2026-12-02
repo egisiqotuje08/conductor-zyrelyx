@@ -5,6 +5,7 @@ const prompts = require('../agents/prompts');
 const fetchUrlModule = require('../tools/fetch_url');
 const structured = require('../llm/structured');
 const routerModule = require('../llm/router');
+const entailment = require('./entailment');
 
 const AGENTS = definitions.AGENTS || definitions;
 const buildPrompt = prompts.buildPrompt || prompts;
@@ -226,6 +227,92 @@ function normalizeForSpanCheck(text) {
   return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+// Keep fetched page texts on the run so later stages (critic falsification
+// hop, evidence inspector) can audit claims against the full corpus.
+function recordCorpus(run, toolResults) {
+  if (!run.corpus || typeof run.corpus !== 'object' || Array.isArray(run.corpus)) {
+    run.corpus = {};
+  }
+  for (const result of Array.isArray(toolResults) ? toolResults : []) {
+    if (!result || typeof result.text !== 'string' || !result.text) continue;
+    const text = result.text.slice(0, 30000);
+    for (const key of [result.url, result.finalUrl]) {
+      if (typeof key === 'string' && key) run.corpus[key] = text;
+    }
+  }
+}
+
+function corpusTexts(run) {
+  if (!run.corpus || typeof run.corpus !== 'object') return [];
+  return [...new Set(Object.values(run.corpus).filter((t) => typeof t === 'string' && t))];
+}
+
+function collectFindings(run) {
+  const findings = [];
+  const steps = run && run.steps && typeof run.steps === 'object' ? run.steps : {};
+  for (const state of Object.values(steps)) {
+    const output = state && typeof state === 'object' ? state.output : null;
+    if (output && Array.isArray(output.findings)) findings.push(...output.findings);
+  }
+  return findings;
+}
+
+// CLBE-SF audit of critic verdicts: each verdict is re-checked blind
+// (claim + cited evidence only) plus a deterministic falsification hop over
+// the fetched corpus. The combined status replaces the critic's raw status.
+async function auditCriticVerdicts(dependencies, run, data) {
+  if (!data || !Array.isArray(data.verdicts) || !data.verdicts.length) return;
+  const findings = collectFindings(run);
+  const texts = corpusTexts(run);
+  const llm = dependencies.llm;
+  const blindEnabled = llm && typeof llm.completeStructured === 'function' && llm.mock !== true;
+
+  const verifyBlind = blindEnabled
+    ? async (claim, evidence) => {
+        const prompt = entailment.blindEntailmentPrompt(claim, evidence);
+        const response = await llm.completeStructured({
+          tier: 'fast',
+          system: prompt.system,
+          user: prompt.user,
+          schema: entailment.BLIND_SCHEMA,
+          tools: [],
+          agent: 'critic',
+          context: { goal: '', workflow: run.workflow, sources: [], step: null, inputs: {}, toolResults: [] },
+          run,
+        });
+        const blind = response && hasOwn(response, 'data') ? response.data : response;
+        return blind && typeof blind.label === 'string' ? blind : null;
+      }
+    : null;
+
+  for (const verdict of data.verdicts) {
+    if (!verdict || typeof verdict.point !== 'string') continue;
+    const evidenceSpans = Array.isArray(verdict.evidenceSpans) && verdict.evidenceSpans.length
+      ? verdict.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
+      : findings
+          .filter((f) => f && typeof f.evidence === 'string')
+          .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
+          .map((f) => f.evidence)
+          .slice(0, 3);
+    const evidence = evidenceSpans.join('\n');
+    const audit = await entailment.auditClaim({
+      claim: verdict.point,
+      evidence,
+      pageText: texts.join('\n'),
+      corpusTexts: texts,
+      verifyBlind: evidence ? verifyBlind : null,
+    });
+    verdict.status = audit.status;
+    verdict.entailmentScore = audit.entailmentScore;
+    verdict.spanMatch = audit.spanMatch;
+    verdict.blindLabel = audit.blindLabel;
+    verdict.falsifications = audit.falsifications;
+    verdict.evidenceSpans = evidenceSpans;
+    const auditNote = audit.reasons.length ? ` [CLBE-SF: ${audit.reasons.join(' ')}]` : '';
+    verdict.reason = `${verdict.reason || ''}${auditNote}`.trim();
+  }
+}
+
 // Deterministic claim-level citation check: a finding is span-verified only
 // when its quoted evidence appears verbatim (modulo case/whitespace) in the
 // fetched page text for its source URL.
@@ -418,7 +505,19 @@ async function executeStepWithDependencies(dependencies, run, step) {
       }
 
       if (agentName === 'researcher' && data && Array.isArray(data.findings)) {
+        recordCorpus(run, toolResults);
         annotateEvidenceSpans(data.findings, toolResults);
+        for (const finding of data.findings) {
+          if (!finding || typeof finding !== 'object') continue;
+          const pageText = (run.corpus && run.corpus[finding.sourceUrl]) || '';
+          const det = entailment.deterministicScore(finding.claim, finding.evidence, pageText);
+          finding.entailmentScore = Number(det.score.toFixed(3));
+          finding.numericOk = det.numericOk;
+        }
+      }
+
+      if (agentName === 'critic' && data && Array.isArray(data.verdicts)) {
+        await auditCriticVerdicts(dependencies, run, data);
       }
 
       state.status = 'completed';

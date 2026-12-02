@@ -577,8 +577,9 @@ function buildCritic(context) {
 
       return {
         point: point.point,
-        status: supported ? 'supported' : 'weak',
+        status: supported ? 'supported_by_cited_evidence' : 'partially_supported',
         reason,
+        evidenceSpans: evidence.map((item) => item.evidence || item.claim).filter(Boolean),
       };
     }),
   };
@@ -592,7 +593,12 @@ function titleFromGoal(context) {
 }
 
 function collectVerdicts(inputs) {
-  const allowed = new Set(['supported', 'weak', 'unsupported']);
+  const allowed = new Set([
+    'supported_by_cited_evidence',
+    'partially_supported',
+    'unsupported',
+    'contradicted',
+  ]);
   const verdicts = [];
   const seen = new Set();
 
@@ -664,7 +670,7 @@ function buildWriter(context) {
 
   const openQuestions = [...gaps];
   for (const verdict of verdicts) {
-    if (verdict.status !== 'supported') {
+    if (verdict.status !== 'supported_by_cited_evidence') {
       openQuestions.push(`Verify this claim: ${verdict.point}`);
     }
   }
@@ -726,7 +732,7 @@ function buildFormatter(context) {
     for (const question of openQuestions) lines.push(`- ${question}`);
   }
 
-  const flags = collectVerdicts(ctx.inputs).filter((verdict) => verdict.status !== 'supported');
+  const flags = collectVerdicts(ctx.inputs).filter((verdict) => verdict.status !== 'supported_by_cited_evidence');
   if (flags.length) {
     lines.push('', '## Critic flags');
     for (const flag of flags) {

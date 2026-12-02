@@ -1759,9 +1759,16 @@
       if (!Array.isArray(list)) return;
       for (const item of list) {
         if (!isObject(item) || typeof item.point !== 'string') continue;
-        const status = ['supported', 'weak', 'unsupported'].includes(item.status)
-          ? item.status
-          : 'weak';
+        const legacy = { supported: 'supported_by_cited_evidence', weak: 'partially_supported' };
+        const normalized = legacy[item.status] || item.status;
+        const status = [
+          'supported_by_cited_evidence',
+          'partially_supported',
+          'unsupported',
+          'contradicted',
+        ].includes(normalized)
+          ? normalized
+          : 'unsupported';
         const point = item.point.trim();
         const reason = typeof item.reason === 'string' ? item.reason.trim() : '';
         if (!point) continue;
@@ -1769,7 +1776,18 @@
         const key = `${status}|${point.toLowerCase()}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        verdicts.push({ point, status, reason });
+        verdicts.push({
+          point,
+          status,
+          reason,
+          entailmentScore: typeof item.entailmentScore === 'number' ? item.entailmentScore : null,
+          spanMatch: typeof item.spanMatch === 'boolean' ? item.spanMatch : null,
+          blindLabel: typeof item.blindLabel === 'string' ? item.blindLabel : null,
+          evidenceSpans: Array.isArray(item.evidenceSpans)
+            ? item.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
+            : [],
+          falsifications: Array.isArray(item.falsifications) ? item.falsifications : [],
+        });
       }
     };
 
@@ -1945,20 +1963,25 @@
     const section = document.createElement('div');
     section.className = 'briefing-section';
 
-    const counts = { supported: 0, weak: 0, unsupported: 0 };
+    const counts = {
+      supported_by_cited_evidence: 0,
+      partially_supported: 0,
+      unsupported: 0,
+      contradicted: 0,
+    };
     for (const verdict of verdicts) {
       if (counts[verdict.status] !== undefined) counts[verdict.status] += 1;
     }
 
     const heading = document.createElement('h3');
     heading.textContent =
-      `Critic review of analyst key points (${counts.supported} supported · ${counts.weak} weak · ${counts.unsupported} unsupported)`;
+      `Evidence audit (CLBE-SF) — ${counts.supported_by_cited_evidence} supported by cited evidence · ${counts.partially_supported} partially supported · ${counts.unsupported} unsupported · ${counts.contradicted} contradicted`;
     section.appendChild(heading);
 
     const semantics = document.createElement('p');
     semantics.className = 'muted';
     semantics.textContent =
-      'Verdicts judge each analyst key point against the researcher findings. "Supported" means the cited verbatim evidence backs the point — it is not an independent fact-check of the source itself. Researcher findings marked "span-verified" were machine-checked: the quoted evidence appears verbatim in the fetched page text.';
+      'Each claim is blind-checked against its cited evidence span only (the verifier never sees the writer framing), then a falsification hop searches the fetched corpus for contradicting spans. Supported by cited evidence means the cited span literally entails the claim — it is not an independent fact-check of the source itself. Expand a claim to inspect its evidence.';
     section.appendChild(semantics);
 
     const list = document.createElement('ul');
@@ -1983,12 +2006,19 @@
 
       const badge = document.createElement('span');
       badge.className = `critic-flag ${verdict.status}`;
-      badge.textContent = verdict.status;
+      badge.textContent = verdict.status.replace(/_/g, ' ');
 
       const pointEl = document.createElement('span');
       pointEl.textContent = verdict.point;
 
       header.append(badge, pointEl);
+      if (typeof verdict.entailmentScore === 'number') {
+        const scoreEl = document.createElement('span');
+        scoreEl.className = 'muted';
+        scoreEl.style.fontSize = '12px';
+        scoreEl.textContent = `entailment ${verdict.entailmentScore.toFixed(2)}`;
+        header.appendChild(scoreEl);
+      }
       item.appendChild(header);
 
       if (verdict.reason) {
@@ -1998,6 +2028,38 @@
         reasonEl.style.fontSize = '12px';
         reasonEl.textContent = verdict.reason;
         item.appendChild(reasonEl);
+      }
+
+      const spans = Array.isArray(verdict.evidenceSpans) ? verdict.evidenceSpans : [];
+      const falsifications = Array.isArray(verdict.falsifications) ? verdict.falsifications : [];
+      if (spans.length || falsifications.length) {
+        const details = document.createElement('details');
+        details.className = 'evidence-inspector';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Inspect evidence (CLBE-SF)';
+        details.appendChild(summary);
+        const meta = document.createElement('p');
+        meta.className = 'muted';
+        meta.style.fontSize = '12px';
+        const bits = [];
+        if (verdict.spanMatch === true) bits.push('span: verbatim match in fetched page');
+        if (verdict.spanMatch === false) bits.push('span: NOT found verbatim');
+        if (verdict.blindLabel) bits.push(`blind verifier: ${verdict.blindLabel}`);
+        meta.textContent = bits.join(' · ');
+        if (bits.length) details.appendChild(meta);
+        for (const span of spans) {
+          const quote = document.createElement('blockquote');
+          quote.className = 'evidence-span';
+          quote.textContent = span;
+          details.appendChild(quote);
+        }
+        for (const hit of falsifications) {
+          const warn = document.createElement('p');
+          warn.className = 'falsification-hit';
+          warn.textContent = `Contradicting span (${hit.reason || 'conflict'}): ${hit.sentence || ''}`;
+          details.appendChild(warn);
+        }
+        item.appendChild(details);
       }
 
       list.appendChild(item);
@@ -2035,9 +2097,9 @@
     const exampleButton = document.getElementById('example-button');
     if (exampleButton) {
       exampleButton.addEventListener('click', () => {
-        if (refs.goal) refs.goal.value = 'Produce a verified briefing on how multi-agent AI systems coordinate work and handle failures';
-        if (refs.sources) refs.sources.value = 'https://en.wikipedia.org/wiki/Multi-agent_system\nhttps://en.wikipedia.org/wiki/Agent-based_model';
-        if (refs.workflow) refs.workflow.value = 'briefing';
+        if (refs.goal) refs.goal.value = 'Audit Cloudflare as a vendor: extract pricing, SLA, security and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.';
+        if (refs.sources) refs.sources.value = 'https://www.cloudflare.com/plans/\nhttps://www.cloudflare.com/trust-hub/\nhttps://www.cloudflarestatus.com/';
+        if (refs.workflow) refs.workflow.value = 'vendor_diligence';
         if (refs.goal) refs.goal.focus();
       });
     }
@@ -2073,9 +2135,67 @@
     });
   }
 
+
+  async function loadBenchmark() {
+    const host = document.getElementById('benchmark-content');
+    if (!host) return;
+    try {
+      const response = await fetch('/api/benchmark');
+      const data = await response.json();
+      host.replaceChildren();
+      if (!data || data.available === false || !data.summary) {
+        const p = document.createElement('p');
+        p.className = 'empty-state';
+        p.textContent = 'Benchmark results are published with the submission (bench/results.json in the repo).';
+        host.appendChild(p);
+        return;
+      }
+      const intro = document.createElement('p');
+      intro.className = 'muted';
+      intro.textContent = data.method || '';
+      host.appendChild(intro);
+      const table = document.createElement('table');
+      table.className = 'benchmark-table';
+      const head = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      for (const label of ['Metric', 'Conductor (CLBE-SF)', 'Single-prompt baseline']) {
+        const th = document.createElement('th');
+        th.textContent = label;
+        headRow.appendChild(th);
+      }
+      head.appendChild(headRow);
+      table.appendChild(head);
+      const body = document.createElement('tbody');
+      for (const row of data.summary.rows || []) {
+        const tr = document.createElement('tr');
+        for (const value of [row.metric, row.conductor, row.baseline]) {
+          const td = document.createElement('td');
+          td.textContent = String(value ?? '');
+          tr.appendChild(td);
+        }
+        body.appendChild(tr);
+      }
+      table.appendChild(body);
+      host.appendChild(table);
+      if (data.summary.note) {
+        const note = document.createElement('p');
+        note.className = 'muted';
+        note.textContent = data.summary.note;
+        host.appendChild(note);
+      }
+    } catch {
+      host.replaceChildren();
+      const p = document.createElement('p');
+      p.className = 'empty-state';
+      p.textContent = 'Benchmark results unavailable.';
+      host.appendChild(p);
+    }
+  }
+
   async function init() {
     bindEvents();
     renderAll();
+    loadBenchmark();
 
     await Promise.all([
       refreshHealth(),

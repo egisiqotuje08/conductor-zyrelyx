@@ -41,11 +41,12 @@ function resolveApiHandler(mod) {
 
   if (typeof mod.createApi === 'function') {
     try {
-      const { RunStore } = require('../store/runs');
+      const { SqliteRunStore } = require('../store/sqlite');
       const { EventBus } = require('../engine/events');
       const { Scheduler } = require('../engine/scheduler');
       const runnerModule = require('../engine/runner');
-      const store = new RunStore();
+      const { Router } = require('../llm/router');
+      const store = new SqliteRunStore();
       const events = new EventBus({ store });
       const runner = {
         executeStep: (run, step) =>
@@ -57,7 +58,31 @@ function resolveApiHandler(mod) {
       };
       const scheduler = new Scheduler({ store, events, runner });
       const handler = mod.createApi({ store, events, scheduler });
-      if (typeof handler === 'function') return handler;
+      if (typeof handler === 'function') {
+        // Crash-resume: runs left non-terminal by a previous process are
+        // resumed; completed steps keep their persisted outputs.
+        setImmediate(async () => {
+          try {
+            const interrupted = await store.claimInterrupted();
+            for (const run of interrupted) {
+              const router = new Router(
+                require('./api').buildRouterConfig
+                  ? require('./api').buildRouterConfig({})
+                  : { mock: true }
+              );
+              Object.defineProperty(run, 'router', {
+                configurable: true, enumerable: false, writable: true, value: router,
+              });
+              console.log(`[Conductor] Resuming interrupted run ${run.id} (status was ${run.status})`);
+              scheduler.run(run).catch((error) =>
+                console.error(`[Conductor] Resume of run ${run.id} failed:`, error.message));
+            }
+          } catch (error) {
+            console.error('[Conductor] Boot resume scan failed:', error.message);
+          }
+        });
+        return handler;
+      }
     } catch (error) {
       console.error('[Conductor] Could not initialize API handler:', error.message);
     }

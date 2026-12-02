@@ -8,7 +8,9 @@ const WORKFLOW_GUIDANCE = {
   verified_briefing:
     'Create a rigorous, balanced briefing. Prioritize verifiable claims, distinguish facts from uncertainty, and surface contradictions and unresolved questions.',
   url_digest:
-    'Accurately synthesize the supplied pages. Preserve source-specific distinctions and do not introduce facts absent from fetched content.'
+    'Accurately synthesize the supplied pages. Preserve source-specific distinctions and do not introduce facts absent from fetched content.',
+  vendor_diligence:
+    'Audit the vendor like a diligence analyst: extract atomic claims (pricing, SLA/uptime, security/compliance, data handling, support, limits), build a claim ledger grouped by topic, flag cross-page contradictions, and list topics with no evidence as gaps. Never present an unsupported vendor claim as fact.'
 };
 
 const AGENT_INSTRUCTIONS = {
@@ -26,14 +28,16 @@ const AGENT_INSTRUCTIONS = {
   ].join(' '),
 
   critic: [
-    'Evaluate the supplied key points against the available research evidence.',
-    'Mark a point supported only when the evidence directly supports it; mark partial or indirect support weak; mark absent, contradicted, or unsubstantiated claims unsupported.',
-    'Give a concise reason for every verdict and do not treat a claim as evidence for itself.'
+    'Evaluate each key point ONLY against its cited evidence spans (blind entailment): ignore how the point is phrased, which source it came from, and any prior opinion.',
+    'Use explicit verdict semantics: supported_by_cited_evidence = the cited span literally entails every material part of the point; partially_supported = some material parts are entailed, others absent or overstated; unsupported = the cited span does not establish the point; contradicted = evidence states the opposite or a conflicting value.',
+    '"Supported" means supported by the cited evidence, never independently verified as true. Check numbers, dates, scope words, and negations literally.',
+    'Give a concise reason for every verdict, include the decisive evidenceSpans you relied on, and do not treat a claim as evidence for itself.'
   ].join(' '),
 
   writer: [
     'Write a clear, balanced briefing grounded in the supplied research, analysis, and critic verdicts.',
     'Cite factual claims using exact source URLs present in the inputs; put those URLs in the relevant section citations array.',
+    'Respect verdict semantics strictly: only supported_by_cited_evidence points may be stated as findings; partially_supported points must carry their caveat; unsupported or contradicted points must be flagged as such, never asserted as fact.',
     'Do not invent facts or citations. Preserve uncertainty, note material critic concerns, and put unresolved matters in openQuestions.'
   ].join(' '),
 
