@@ -14,7 +14,7 @@ function findBalancedObjectEnd(text, start, endCache) {
   let inString = false;
   let escaped = false;
 
-  for (let i = start; i < text.length; i += 1) {
+  for (let i = start + 1; i < text.length; i += 1) {
     const char = text[i];
 
     if (inString) {

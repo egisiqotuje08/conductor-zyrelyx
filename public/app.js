@@ -3,6 +3,51 @@
 
   const API_ROOT = '/api';
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const HEALTH_POLL_MS = 30_000;
+
+  const WORKFLOW_LABELS = Object.freeze({
+    briefing: 'Verified Briefing',
+    url_digest: 'URL Digest',
+  });
+
+  const DEFAULT_FILTER_OPTIONS = Object.freeze([
+    { value: 'all', label: 'All events' },
+    { value: 'run_started', label: 'Run started' },
+    { value: 'plan_created', label: 'Plan created' },
+    { value: 'checkpoint_waiting', label: 'Checkpoint' },
+    { value: 'checkpoint_resolved', label: 'Checkpoint resolved' },
+    { value: 'step_started', label: 'Step started' },
+    { value: 'tool_called', label: 'Tool called' },
+    { value: 'tool_result', label: 'Tool result' },
+    { value: 'step_retry', label: 'Step retry' },
+    { value: 'step_completed', label: 'Step completed' },
+    { value: 'step_failed', label: 'Step failed' },
+    { value: 'run_completed', label: 'Run completed' },
+    { value: 'run_failed', label: 'Run failed' },
+  ]);
+
+  const DAG_STATUS_COLORS = Object.freeze({
+    pending: { stroke: '#64748b', fill: '#172338', text: '#94a3b8' },
+    running: { stroke: '#60a5fa', fill: 'rgba(37, 99, 235, 0.22)', text: '#93c5fd' },
+    completed: { stroke: '#34d399', fill: 'rgba(16, 185, 129, 0.16)', text: '#6ee7b7' },
+    failed: { stroke: '#fb7185', fill: 'rgba(244, 63, 94, 0.16)', text: '#fda4af' },
+    waiting: { stroke: '#fbbf24', fill: 'rgba(245, 158, 11, 0.16)', text: '#fcd34d' },
+  });
+
+  const SSE_NAMED_EVENTS = Object.freeze([
+    'run_started',
+    'plan_created',
+    'checkpoint_waiting',
+    'checkpoint_resolved',
+    'step_started',
+    'tool_called',
+    'tool_result',
+    'step_retry',
+    'step_completed',
+    'step_failed',
+    'run_completed',
+    'run_failed',
+  ]);
 
   const state = {
     runId: null,
@@ -15,66 +60,186 @@
     models: null,
     checkpointDirty: false,
     checkpointWaiting: false,
-    checkpointBaseline: '',
+    checkpointRunId: null,
+    checkpointBaselineSteps: '',
     openOutputs: new Set(),
-    refreshTimer: null
+    refreshTimer: null,
+    healthTimer: null,
+    statusMessage: null,
+    statusKind: 'info',
   };
-
-  function find(...selectors) {
-    for (const selector of selectors) {
-      const element = document.querySelector(selector);
-      if (element) return element;
-    }
-    return null;
-  }
 
   const refs = {
-    form: find('#runForm', '#run-form', '[data-run-form]'),
-    workflow: find('#workflow', '#workflowSelect', '#workflow-select', '[name="workflow"]', '[data-role="workflow"]'),
-    goal: find('#goal', '#goalInput', '#goal-input', '#goal-textarea', '[name="goal"]', '[data-role="goal"]'),
-    sources: find('#sources', '#sourcesInput', '#sources-input', '#sources-textarea', '[name="sources"]', '[data-role="sources"]'),
-    autoApprove: find('#autoApprove', '#auto-approve', '[name="autoApprove"]', '[data-role="auto-approve"]'),
-    apiKey: find('#apiKey', '#api-key', '[name="apiKey"]'),
-    baseUrl: find('#baseUrl', '#base-url', '[name="baseUrl"]'),
-    modelFast: find('#modelFast', '#model-fast', '[name="modelFast"]'),
-    modelStrong: find('#modelStrong', '#model-strong', '[name="modelStrong"]'),
-    runButton: find('#runButton', '#run-button', '#runBtn', '#run-btn', '#startRun', '#start-run', '[data-action="start-run"]'),
-    healthDot: find('#healthDot', '#health-dot', '.health-dot', '[data-health-dot]'),
-    healthText: find('#healthText', '#health-text', '[data-health-text]'),
-    demoBadge: find('#demoMode', '#demo-mode', '#demoBadge', '#demo-badge', '[data-demo-mode]'),
-    status: find('#runStatus', '#run-status', '#statusBadge', '#status-badge', '[data-run-status]'),
-    runId: find('#runId', '#run-id', '[data-run-id-display]'),
-    connection: find('#connectionStatus', '#connection-status', '[data-connection-status]'),
-    notice: find('#appNotice', '#app-notice', '#errorMessage', '#error-message', '[data-app-notice]'),
-    history: find('#runHistory', '#run-history', '#historyList', '#history-list', '[data-run-history]'),
-    dag: find('#dagSvg', '#dag-svg', '#dag', '#workflowDag', '#workflow-dag', '[data-dag]'),
-    checkpointPanel: find('#checkpointPanel', '#checkpoint-panel', '[data-checkpoint-panel]'),
-    checkpointEditor: find('#checkpointSteps', '#checkpoint-steps', '#checkpointPlan', '#checkpoint-plan', '[name="steps"]', '[data-checkpoint-steps]'),
-    checkpointApprove: find('#checkpointApprove', '#checkpoint-approve', '#approveCheckpoint', '#approve-checkpoint', '#approveButton', '[data-action="checkpoint-approve"]'),
-    checkpointEdit: find('#checkpointEdit', '#checkpoint-edit', '#editCheckpoint', '#edit-checkpoint', '#editButton', '[data-action="checkpoint-edit"]'),
-    trace: find('#traceTimeline', '#trace-timeline', '#traceList', '#trace-list', '#trace', '[data-trace]'),
-    traceFilter: find('#traceFilter', '#trace-filter', '[data-trace-filter]'),
-    outputs: find('#agentOutputs', '#agent-outputs', '#outputsContainer', '#outputs-container', '[data-agent-outputs]'),
-    briefing: find('#finalBriefing', '#final-briefing', '#briefing', '#finalOutput', '#final-output', '[data-final-briefing]'),
-    cost: find('#costMeter', '#cost-meter', '#costSummary', '#cost-summary', '[data-cost-meter]'),
-    promptTokens: find('#promptTokens', '#prompt-tokens', '[data-cost-prompt]'),
-    completionTokens: find('#completionTokens', '#completion-tokens', '[data-cost-completion]'),
-    totalTokens: find('#totalTokens', '#total-tokens', '[data-cost-total]'),
-    costUsd: find('#costUsd', '#cost-usd', '[data-cost-usd]')
+    healthDot: document.getElementById('health-dot'),
+    healthStatus: document.getElementById('health-status'),
+    demoBadge: document.getElementById('demo-mode-badge'),
+    form: document.getElementById('run-form'),
+    workflow: document.getElementById('workflow'),
+    goal: document.getElementById('goal'),
+    sources: document.getElementById('sources'),
+    autoApprove: document.getElementById('auto-approve'),
+    apiKey: document.getElementById('api-key'),
+    baseUrl: document.getElementById('base-url'),
+    modelFast: document.getElementById('model-fast'),
+    modelStrong: document.getElementById('model-strong'),
+    runButton: document.getElementById('run-button'),
+    runStatus: document.getElementById('run-status'),
+    runHistory: document.getElementById('run-history'),
+    dagSvg: document.getElementById('dag-svg'),
+    dagTitle: document.getElementById('dag-title'),
+    dagDescription: document.getElementById('dag-description'),
+    dagEdges: document.getElementById('dag-edges'),
+    dagNodes: document.getElementById('dag-nodes'),
+    dagEmpty: document.getElementById('dag-empty-state'),
+    checkpointPanel: document.getElementById('checkpoint-panel'),
+    checkpointMessage: document.getElementById('checkpoint-message'),
+    planEditor: document.getElementById('plan-editor'),
+    approveButton: document.getElementById('approve-button'),
+    traceFilter: document.getElementById('trace-filter'),
+    traceList: document.getElementById('trace-list'),
+    agentOutputs: document.getElementById('agent-outputs'),
+    briefingContent: document.getElementById('briefing-content'),
+    criticFlags: document.getElementById('critic-flags'),
+    costMeter: document.getElementById('cost-meter'),
+    promptTokens: document.getElementById('prompt-tokens'),
+    completionTokens: document.getElementById('completion-tokens'),
+    costUsd: document.getElementById('cost-usd'),
   };
 
-  function setNotice(message, kind = 'error') {
-    if (!refs.notice) {
-      if (message && kind === 'error') console.error(message);
-      return;
-    }
-    refs.notice.textContent = message || '';
-    refs.notice.hidden = !message;
-    refs.notice.dataset.kind = kind;
-    refs.notice.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  function isObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
   }
 
-  async function request(path, options = {}) {
+  function safeHttpUrl(value) {
+    if (typeof value !== 'string') return null;
+    try {
+      const parsed = new URL(value.trim());
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function stableStringify(value) {
+    if (value === null || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+    const keys = Object.keys(value)
+      .filter((key) => key !== '_sseId')
+      .sort();
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+  }
+
+  function formatTime(value) {
+    if (!value) return '';
+    const date = typeof value === 'number'
+      ? new Date(value < 1e12 ? value * 1000 : value)
+      : new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+  }
+
+  function formatShortDateTime(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  function formatTokenCount(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num < 0) return '0';
+    return Math.round(num).toLocaleString();
+  }
+
+  function formatUsd(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num < 0) return '$0.0000';
+    return `$${num.toFixed(4)}`;
+  }
+
+  function normaliseStatus(status) {
+    const raw = String(status || 'pending').toLowerCase().replaceAll('-', '_');
+    if (['awaiting_checkpoint', 'waiting_checkpoint', 'checkpoint_waiting', 'waiting'].includes(raw)) {
+      return 'waiting';
+    }
+    if (['complete', 'completed', 'success', 'succeeded'].includes(raw)) return 'completed';
+    if (['error', 'failed', 'failure'].includes(raw)) return 'failed';
+    if (['active', 'in_progress', 'started', 'running'].includes(raw)) return 'running';
+    if (['cancelled', 'canceled'].includes(raw)) return 'cancelled';
+    if (['idle', 'loading', 'pending'].includes(raw)) return raw;
+    return raw;
+  }
+
+  function friendlyStatus(status) {
+    const normalised = normaliseStatus(status);
+    const labels = {
+      idle: 'Ready',
+      loading: 'Loading…',
+      pending: 'Pending',
+      running: 'Running',
+      completed: 'Completed',
+      failed: 'Failed',
+      waiting: 'Waiting for approval',
+      cancelled: 'Cancelled',
+    };
+    return labels[normalised] || String(status || 'Ready').replaceAll('_', ' ');
+  }
+
+  function isTerminalStatus(status) {
+    return ['completed', 'failed', 'cancelled'].includes(normaliseStatus(status));
+  }
+
+  function setRunStatusMessage(message, kind = 'info') {
+    state.statusMessage = message || null;
+    state.statusKind = kind;
+    renderRunStatus();
+  }
+
+  function renderRunStatus() {
+    if (!refs.runStatus) return;
+
+    if (state.statusMessage) {
+      refs.runStatus.textContent = state.statusMessage;
+      refs.runStatus.classList.toggle('error-message', state.statusKind === 'error');
+      refs.runStatus.dataset.status = state.statusKind;
+      return;
+    }
+
+    refs.runStatus.classList.remove('error-message');
+
+    if (!state.runId) {
+      refs.runStatus.textContent = 'Ready to start a run.';
+      refs.runStatus.dataset.status = 'idle';
+      return;
+    }
+
+    const status = state.run ? state.run.status : 'loading';
+    const normalised = normaliseStatus(status);
+    const shortId = String(state.runId).slice(0, 8);
+    const liveSuffix = state.eventSource
+      ? (state.sseConnected ? ' · Live' : ' · Connecting…')
+      : '';
+
+    let text = `Run ${shortId} · ${friendlyStatus(status)}${liveSuffix}`;
+    if (normalised === 'failed' && state.run?.error) {
+      text = `Run ${shortId} failed: ${state.run.error}`;
+      refs.runStatus.classList.add('error-message');
+    }
+
+    refs.runStatus.textContent = text;
+    refs.runStatus.dataset.status = normalised;
+  }
+
+  async function apiRequest(path, options = {}) {
     const headers = { ...(options.headers || {}) };
     if (options.body && !headers['Content-Type']) {
       headers['Content-Type'] = 'application/json';
@@ -83,286 +248,160 @@
     const response = await fetch(`${API_ROOT}${path}`, {
       ...options,
       headers,
-      credentials: 'same-origin'
+      credentials: 'same-origin',
     });
 
     const raw = await response.text();
-    let body = null;
-
+    let payload = null;
     if (raw) {
       try {
-        body = JSON.parse(raw);
+        payload = JSON.parse(raw);
       } catch {
-        body = { message: raw };
+        payload = { message: raw };
       }
     }
 
     if (!response.ok) {
-      const message = body && (body.error || body.message || body.detail);
-      const error = new Error(message || `Request failed (${response.status})`);
+      const detail = payload && (payload.message || payload.error || payload.detail);
+      const error = new Error(detail || `Request failed (${response.status})`);
       error.status = response.status;
+      error.code = payload && payload.error;
       throw error;
     }
 
-    return body;
+    return payload;
   }
 
-  function setHealth(healthy, message) {
+  function setHealthUi(healthy, message) {
     if (refs.healthDot) {
-      refs.healthDot.dataset.state = healthy ? 'healthy' : 'unhealthy';
-      refs.healthDot.title = message || (healthy ? 'Server is healthy' : 'Server unavailable');
-      refs.healthDot.setAttribute('aria-label', refs.healthDot.title);
-      refs.healthDot.classList.toggle('is-healthy', healthy);
-      refs.healthDot.classList.toggle('is-unhealthy', !healthy);
+      refs.healthDot.classList.toggle('offline', !healthy);
+      refs.healthDot.dataset.state = healthy ? 'online' : 'offline';
+      refs.healthDot.title = message;
+      if (refs.healthDot.parentElement) {
+        refs.healthDot.parentElement.dataset.health = healthy ? 'online' : 'offline';
+      }
     }
-    if (refs.healthText) {
-      refs.healthText.textContent = message || (healthy ? 'Online' : 'Offline');
-      refs.healthText.dataset.state = healthy ? 'healthy' : 'unhealthy';
+    if (refs.healthStatus) {
+      refs.healthStatus.textContent = message;
+      refs.healthStatus.dataset.state = healthy ? 'online' : 'offline';
     }
   }
 
   async function refreshHealth() {
     try {
-      const data = await request('/health');
+      const data = await apiRequest('/health');
       const status = String(data?.status || '').toLowerCase();
-      const healthy = data?.ok === true
-        || data?.healthy === true
-        || ['ok', 'healthy', 'up'].includes(status);
-      setHealth(healthy, data?.message || (healthy ? 'Server is healthy' : 'Server is not healthy'));
-    } catch (error) {
-      setHealth(false, error.message || 'Server unavailable');
+      const healthy = data?.ok === true || ['ok', 'healthy', 'up'].includes(status);
+      setHealthUi(healthy, healthy ? 'Server online' : 'Server unhealthy');
+    } catch {
+      setHealthUi(false, 'Server offline');
     }
   }
 
   async function refreshModels() {
     try {
-      const data = await request('/models');
-      state.models = data || {};
-      const demoMode = Boolean(
-        data?.demoMode
-        ?? data?.demo
-        ?? data?.mock
-        ?? false
-      );
+      const data = await apiRequest('/models');
+      state.models = isObject(data) ? data : null;
+      const demoMode = Boolean(data?.demoMode ?? data?.mock ?? false);
 
       if (refs.demoBadge) {
         refs.demoBadge.hidden = !demoMode;
-        refs.demoBadge.textContent = demoMode ? 'DEMO MODE' : '';
-        refs.demoBadge.dataset.mode = demoMode ? 'demo' : 'api';
+        refs.demoBadge.textContent = 'Demo mode';
+        const fastModel = data?.tiers?.fast?.model;
+        const strongModel = data?.tiers?.strong?.model;
+        const tierInfo = [
+          fastModel ? `fast: ${fastModel}` : null,
+          strongModel ? `strong: ${strongModel}` : null,
+        ]
+          .filter(Boolean)
+          .join(', ');
         refs.demoBadge.title = demoMode
-          ? 'Runs use the deterministic local demo engine'
-          : 'Runs use the configured language model';
+          ? `Deterministic local demo engine active${tierInfo ? ` (defaults: ${tierInfo})` : ''}`
+          : `Configured models (${tierInfo})`;
       }
 
-      const tiers = data?.tiers || data?.models;
-      if (tiers && refs.demoBadge) {
-        refs.demoBadge.title += `; configured tiers: ${Object.keys(tiers).join(', ')}`;
+      if (refs.modelFast && data?.tiers?.fast?.model) {
+        refs.modelFast.placeholder = data.tiers.fast.model;
+      }
+      if (refs.modelStrong && data?.tiers?.strong?.model) {
+        refs.modelStrong.placeholder = data.tiers.strong.model;
       }
     } catch {
       state.models = null;
     }
   }
 
-  function unwrapRun(data) {
-    if (!data || typeof data !== 'object') return null;
-    return data.run && typeof data.run === 'object' ? data.run : data;
-  }
-
   function getPlanSteps(plan = state.run?.plan) {
     if (Array.isArray(plan)) return plan;
-    if (plan && Array.isArray(plan.steps)) return plan.steps;
+    if (isObject(plan) && Array.isArray(plan.steps)) return plan.steps;
     return [];
-  }
-
-  function normaliseStatus(status) {
-    const value = String(status || 'pending').toLowerCase().replaceAll('-', '_');
-    if (['awaiting_checkpoint', 'waiting_checkpoint', 'checkpoint_waiting', 'waiting'].includes(value)) return 'waiting';
-    if (['complete', 'completed', 'success', 'succeeded'].includes(value)) return 'completed';
-    if (['error', 'failed', 'failure'].includes(value)) return 'failed';
-    if (['active', 'in_progress', 'started'].includes(value)) return 'running';
-    return value;
-  }
-
-  function friendlyStatus(status) {
-    const value = normaliseStatus(status);
-    const labels = {
-      idle: 'Ready',
-      loading: 'Loading',
-      pending: 'Pending',
-      running: 'Running',
-      completed: 'Completed',
-      failed: 'Failed',
-      waiting: 'Awaiting approval',
-      cancelled: 'Cancelled'
-    };
-    return labels[value] || String(status || 'Ready').replaceAll('_', ' ');
-  }
-
-  function isTerminal(status) {
-    return ['completed', 'failed', 'cancelled'].includes(normaliseStatus(status));
-  }
-
-  function renderRunStatus() {
-    const status = state.run?.status || (state.runId ? 'loading' : 'idle');
-    const normalised = normaliseStatus(status);
-
-    if (refs.status) {
-      refs.status.textContent = friendlyStatus(status);
-      refs.status.dataset.status = normalised;
-      refs.status.classList.toggle('is-running', normalised === 'running');
-      refs.status.classList.toggle('is-completed', normalised === 'completed');
-      refs.status.classList.toggle('is-failed', normalised === 'failed');
-      refs.status.classList.toggle('is-waiting', normalised === 'waiting');
-    }
-
-    if (refs.runId) {
-      refs.runId.textContent = state.runId ? `Run ${state.runId}` : '';
-      refs.runId.hidden = !state.runId;
-    }
-
-    if (refs.connection) {
-      refs.connection.textContent = state.eventSource
-        ? (state.sseConnected ? 'Live' : 'Reconnecting…')
-        : '';
-      refs.connection.dataset.connected = state.sseConnected ? 'true' : 'false';
-    }
-  }
-
-  function eventStepId(event) {
-    if (event.stepId != null) return String(event.stepId);
-    if (typeof event.step === 'string') return event.step;
-    if (event.step && event.step.id != null) return String(event.step.id);
-    if (event.step_id != null) return String(event.step_id);
-    return null;
   }
 
   function ensureRunSteps() {
     if (!state.run) return {};
     if (Array.isArray(state.run.steps)) {
-      const converted = {};
-      for (const record of state.run.steps) {
-        if (record && record.id != null) converted[String(record.id)] = record;
+      const mapped = {};
+      for (const item of state.run.steps) {
+        if (isObject(item) && item.id != null) mapped[String(item.id)] = item;
       }
-      state.run.steps = converted;
+      state.run.steps = mapped;
     }
-    if (!state.run.steps || typeof state.run.steps !== 'object') state.run.steps = {};
+    if (!isObject(state.run.steps)) state.run.steps = {};
     return state.run.steps;
   }
 
-  function mergeEventUsage(event) {
-    if (!state.run || !event.usage || typeof event.usage !== 'object') return;
-    const current = state.run.usage && typeof state.run.usage === 'object'
-      ? state.run.usage
-      : {};
-    const merged = { ...current };
-
-    for (const key of ['promptTokens', 'completionTokens', 'costUsd']) {
-      const incoming = Number(event.usage[key]);
-      const previous = Number(current[key]);
-      if (Number.isFinite(incoming) && (!Number.isFinite(previous) || incoming > previous)) {
-        merged[key] = incoming;
-      }
+  function getStepRecord(stepId) {
+    const steps = state.run?.steps;
+    if (Array.isArray(steps)) {
+      return steps.find((item) => String(item?.id) === String(stepId)) || {};
     }
-
-    state.run.usage = merged;
+    return isObject(steps) && isObject(steps[stepId]) ? steps[stepId] : {};
   }
 
-  function applyEvent(event) {
-    if (!state.run) return;
-
-    const type = String(event.type || '').toLowerCase();
-    const stepId = eventStepId(event);
-    const status = String(event.status || '').toLowerCase();
-
-    if (type === 'run_started' || type === 'workflow_started') {
-      state.run.status = 'running';
-    } else if (type === 'checkpoint_waiting') {
-      state.run.status = 'awaiting_checkpoint';
-      state.checkpointWaiting = true;
-    } else if (type === 'checkpoint_resolved') {
-      state.checkpointWaiting = false;
-      if (status) state.run.status = status;
-      else if (normaliseStatus(state.run.status) === 'waiting') state.run.status = 'running';
-    } else if (type === 'run_completed' || type === 'run_finished') {
-      state.run.status = 'completed';
-      state.checkpointWaiting = false;
-      if (event.result !== undefined) state.run.result = event.result;
-    } else if (type === 'run_failed') {
-      state.run.status = 'failed';
-      state.checkpointWaiting = false;
-      if (event.error !== undefined) state.run.error = event.error;
-    } else if (type === 'run_status' || type === 'run_updated') {
-      if (status) state.run.status = status;
+  function getStepStatus(stepId) {
+    const record = getStepRecord(stepId);
+    const status = normaliseStatus(record.status || 'pending');
+    if (
+      status === 'pending' &&
+      (state.checkpointWaiting || normaliseStatus(state.run?.status) === 'waiting')
+    ) {
+      return 'waiting';
     }
-
-    if (event.plan && typeof event.plan === 'object') {
-      state.run.plan = event.plan;
-    }
-
-    if (stepId) {
-      const records = ensureRunSteps();
-      const record = records[stepId] && typeof records[stepId] === 'object'
-        ? records[stepId]
-        : { id: stepId };
-      records[stepId] = record;
-
-      if (type === 'step_started') {
-        record.status = 'running';
-        record.startedAt = event.ts || record.startedAt;
-        if (event.attempts != null) record.attempts = event.attempts;
-        else if (event.attempt != null) record.attempts = event.attempt;
-      } else if (type === 'step_retry') {
-        record.status = 'running';
-        if (event.attempts != null) record.attempts = event.attempts;
-        else if (event.attempt != null) record.attempts = event.attempt;
-        if (event.error !== undefined) record.error = event.error;
-      } else if (type === 'step_completed') {
-        record.status = 'completed';
-        record.finishedAt = event.ts || record.finishedAt;
-        if (event.output !== undefined) record.output = event.output;
-        else if (event.result !== undefined) record.output = event.result;
-        if (event.error !== undefined) delete record.error;
-
-        const agent = String(event.agent || event.step?.agent || '').toLowerCase();
-        const output = record.output;
-        if ((agent === 'planner' || stepId === 'plan') && output?.steps) {
-          state.run.plan = output;
-        }
-      } else if (type === 'step_failed') {
-        record.status = 'failed';
-        record.finishedAt = event.ts || record.finishedAt;
-        if (event.error !== undefined) record.error = event.error;
-      }
-    }
-
-    mergeEventUsage(event);
+    return status;
   }
 
-  function stableStringify(value) {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value);
-    if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
-    const keys = Object.keys(value).filter(key => key !== '_sseId').sort();
-    return `{${keys.map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+  function eventStepId(event) {
+    if (!isObject(event)) return null;
+    if (event.stepId != null) return String(event.stepId);
+    if (typeof event.step === 'string') return event.step;
+    if (isObject(event.step) && event.step.id != null) return String(event.step.id);
+    if (event.step_id != null) return String(event.step_id);
+    return null;
+  }
+
+  function eventUrl(event) {
+    if (!isObject(event)) return '';
+    if (typeof event.url === 'string' && event.url) return event.url;
+    if (isObject(event.input) && typeof event.input.url === 'string') return event.input.url;
+    if (isObject(event.result) && typeof event.result.finalUrl === 'string') {
+      return event.result.finalUrl;
+    }
+    if (isObject(event.result) && typeof event.result.url === 'string') return event.result.url;
+    return '';
   }
 
   function normaliseEvent(raw, fallbackType, sseId) {
-    let event = raw;
-
+    let parsed = raw;
     if (typeof raw === 'string') {
       try {
-        event = JSON.parse(raw);
+        parsed = JSON.parse(raw);
       } catch {
-        event = { message: raw };
+        parsed = { message: raw };
       }
     }
 
-    if (!event || typeof event !== 'object' || Array.isArray(event)) {
-      event = { message: String(event ?? '') };
-    } else {
-      event = { ...event };
-    }
-
-    if (event.data && typeof event.data === 'object' && !Array.isArray(event.data)) {
+    let event = isObject(parsed) ? { ...parsed } : { message: String(parsed ?? '') };
+    if (isObject(event.data)) {
       event = { ...event.data, ...event };
       delete event.data;
     }
@@ -377,50 +416,145 @@
   }
 
   function eventKey(event) {
-    const stepId = eventStepId(event) || '';
-    const ts = event.ts || '';
     if (event.id != null) return `id:${event.id}`;
+    const ts = event.ts || '';
     if (ts) {
       return [
         event.runId || '',
         event.type || '',
         ts,
-        stepId,
+        eventStepId(event) || '',
+        event.agent || '',
         event.tool || '',
-        event.url || ''
+        eventUrl(event),
+        event.attempt ?? event.attempts ?? '',
+        event.action || '',
       ].join('|');
     }
     return stableStringify(event);
   }
 
-  function queueRunRefresh(runId) {
+  function applyEventToState(event) {
+    if (!state.run) return;
+
+    const type = String(event.type || '').toLowerCase();
+    const stepId = eventStepId(event);
+
+    if (type === 'run_started') {
+      state.run.status = 'running';
+    } else if (type === 'plan_created') {
+      if (isObject(event.plan)) state.run.plan = event.plan;
+      else if (Array.isArray(event.steps)) state.run.plan = { steps: event.steps };
+    } else if (type === 'checkpoint_waiting') {
+      state.run.status = 'awaiting_checkpoint';
+      state.run.checkpointResolved = false;
+      state.checkpointWaiting = true;
+      if (isObject(event.plan)) state.run.plan = event.plan;
+    } else if (type === 'checkpoint_resolved') {
+      state.run.checkpointResolved = true;
+      state.checkpointWaiting = false;
+      if (normaliseStatus(state.run.status) === 'waiting') {
+        state.run.status = 'running';
+      }
+    } else if (type === 'run_completed') {
+      state.run.status = 'completed';
+      state.checkpointWaiting = false;
+      if (event.result !== undefined) state.run.result = event.result;
+      if (isObject(event.usage)) {
+        state.run.usage = {
+          promptTokens: Number(event.usage.promptTokens) || 0,
+          completionTokens: Number(event.usage.completionTokens) || 0,
+          costUsd: Number(event.usage.costUsd) || 0,
+        };
+      }
+    } else if (type === 'run_failed') {
+      state.run.status = 'failed';
+      state.checkpointWaiting = false;
+      if (event.error !== undefined) {
+        state.run.error = typeof event.error === 'string'
+          ? event.error
+          : (event.error?.message || JSON.stringify(event.error));
+      }
+    }
+
+    if (isObject(event.plan)) {
+      state.run.plan = event.plan;
+    }
+
+    if (stepId) {
+      const steps = ensureRunSteps();
+      const record = isObject(steps[stepId]) ? steps[stepId] : { id: stepId };
+      steps[stepId] = record;
+
+      if (event.agent) record.agent = event.agent;
+      if (event.title) record.title = event.title;
+
+      if (type === 'step_started') {
+        record.status = 'running';
+        record.startedAt = event.ts || record.startedAt;
+        if (event.attempt != null) record.attempts = event.attempt;
+      } else if (type === 'step_retry') {
+        record.status = 'running';
+        if (event.attempt != null) record.attempts = event.attempt;
+        if (event.error !== undefined) record.error = event.error;
+      } else if (type === 'step_completed') {
+        record.status = 'completed';
+        record.finishedAt = event.ts || record.finishedAt;
+        if (event.output !== undefined) record.output = event.output;
+        if (event.attempts != null) record.attempts = event.attempts;
+        record.error = null;
+
+        const agent = String(event.agent || record.agent || '').toLowerCase();
+        if ((agent === 'planner' || stepId === 'plan') && isObject(record.output) && Array.isArray(record.output.steps)) {
+          state.run.plan = record.output;
+        }
+      } else if (type === 'step_failed') {
+        record.status = 'failed';
+        record.finishedAt = event.ts || record.finishedAt;
+        if (event.attempts != null) record.attempts = event.attempts;
+        if (event.error !== undefined) record.error = event.error;
+      }
+    }
+  }
+
+  function queueRunRefresh(runId, delayMs = 200) {
     if (state.refreshTimer) clearTimeout(state.refreshTimer);
     state.refreshTimer = setTimeout(() => {
       state.refreshTimer = null;
-      if (runId === state.runId) refreshCurrentRun(runId, true);
-    }, 250);
+      if (runId === state.runId) {
+        refreshCurrentRun(runId, true);
+      }
+    }, delayMs);
   }
 
   function ingestEvent(raw, fallbackType, options = {}) {
     const event = normaliseEvent(raw, fallbackType, options.sseId);
-
     if (event.runId && state.runId && String(event.runId) !== String(state.runId)) return;
-    if (!event.runId && state.runId) event.runId = state.runId;
 
     const key = eventKey(event);
     if (state.seenEvents.has(key)) return;
     state.seenEvents.add(key);
     state.events.push(event);
 
-    if (options.apply !== false) applyEvent(event);
-    if (options.render !== false) renderCurrent();
+    if (options.apply !== false) applyEventToState(event);
+    if (options.render !== false) renderAll();
 
-    const type = String(event.type || '').toLowerCase();
-    if (['step_completed', 'step_failed', 'checkpoint_waiting', 'checkpoint_resolved', 'run_completed', 'run_finished', 'run_failed'].includes(type)) {
-      queueRunRefresh(state.runId);
-    }
-    if (['run_completed', 'run_finished', 'run_failed'].includes(type)) {
-      loadHistory(true);
+    if (options.live) {
+      const type = String(event.type || '').toLowerCase();
+      if ([
+        'step_completed',
+        'step_failed',
+        'checkpoint_waiting',
+        'checkpoint_resolved',
+        'run_completed',
+        'run_failed',
+      ].includes(type)) {
+        queueRunRefresh(state.runId, 180);
+      }
+      if (type === 'run_completed' || type === 'run_failed') {
+        loadHistory();
+        closeEventStream();
+      }
     }
   }
 
@@ -432,33 +566,9 @@
     state.sseConnected = false;
   }
 
-  const SSE_EVENT_TYPES = [
-    'run_started',
-    'run_completed',
-    'run_finished',
-    'run_failed',
-    'run_status',
-    'run_updated',
-    'workflow_started',
-    'checkpoint_waiting',
-    'checkpoint_resolved',
-    'plan_created',
-    'step_started',
-    'step_completed',
-    'step_failed',
-    'step_retry',
-    'tool_called',
-    'tool_result',
-    'update'
-  ];
-
   function connectEventStream(runId) {
     closeEventStream();
-
-    if (typeof EventSource === 'undefined') {
-      if (refs.connection) refs.connection.textContent = 'Live updates unavailable';
-      return;
-    }
+    if (typeof EventSource === 'undefined') return;
 
     const source = new EventSource(`${API_ROOT}/runs/${encodeURIComponent(runId)}/events`);
     state.eventSource = source;
@@ -475,119 +585,126 @@
       renderRunStatus();
     };
 
-    const handleMessage = (message, fallbackType) => {
+    const handleSseMessage = (message, fallbackType) => {
       if (state.runId !== runId || state.eventSource !== source) return;
       ingestEvent(message.data, fallbackType, {
         sseId: message.lastEventId,
-        render: true
+        apply: true,
+        render: true,
+        live: true,
       });
     };
 
-    source.onmessage = message => handleMessage(message, null);
-
-    for (const type of SSE_EVENT_TYPES) {
-      source.addEventListener(type, message => handleMessage(message, type));
+    source.onmessage = (message) => handleSseMessage(message, null);
+    for (const type of SSE_NAMED_EVENTS) {
+      source.addEventListener(type, (message) => handleSseMessage(message, type));
     }
+    source.addEventListener('server_error', (message) => {
+      if (state.runId !== runId || state.eventSource !== source) return;
+      let errText = 'Event stream closed with a server error.';
+      try {
+        const parsed = JSON.parse(message.data);
+        if (parsed && parsed.message) errText = parsed.message;
+      } catch {
+        // Keep default message.
+      }
+      setRunStatusMessage(errText, 'error');
+      closeEventStream();
+    });
 
     renderRunStatus();
   }
 
-  function resetForRun(runId) {
+  function resetCurrentRun(runId) {
+    if (state.refreshTimer) {
+      clearTimeout(state.refreshTimer);
+      state.refreshTimer = null;
+    }
     closeEventStream();
-    state.runId = String(runId);
+
+    state.runId = runId ? String(runId) : null;
     state.run = null;
     state.events = [];
     state.seenEvents.clear();
     state.checkpointDirty = false;
     state.checkpointWaiting = false;
-    state.checkpointBaseline = '';
+    state.checkpointRunId = null;
+    state.checkpointBaselineSteps = '';
     state.openOutputs.clear();
-
-    if (refs.trace) refs.trace.replaceChildren();
-    if (refs.outputs) refs.outputs.replaceChildren();
-    if (refs.briefing) refs.briefing.replaceChildren();
+    state.statusMessage = null;
+    state.statusKind = 'info';
   }
 
-  async function loadRun(runId, connect = true) {
-    resetForRun(runId);
-    renderCurrent();
+  async function loadRun(runId, allowStream = true) {
+    const id = String(runId);
+    resetCurrentRun(id);
+    renderAll();
 
     try {
-      const data = await request(`/runs/${encodeURIComponent(runId)}`);
-      if (state.runId !== String(runId)) return;
-      const run = unwrapRun(data);
+      const run = await apiRequest(`/runs/${encodeURIComponent(id)}`);
+      if (state.runId !== id) return;
+      if (!isObject(run)) throw new Error('Server returned an invalid run record.');
 
-      if (!run || typeof run !== 'object') {
-        throw new Error('The server returned an invalid run.');
-      }
-
-      state.run = { ...run, id: run.id || String(runId) };
-      const persistedEvents = Array.isArray(run.events)
-        ? run.events
-        : Array.isArray(run.eventHistory)
-          ? run.eventHistory
-          : [];
-
+      state.run = { ...run, id: run.id || id };
+      const persistedEvents = Array.isArray(run.events) ? run.events : [];
       for (const event of persistedEvents) {
-        ingestEvent(event, null, { apply: true, render: false });
+        ingestEvent(event, null, { apply: false, render: false, live: false });
       }
 
-      if (normaliseStatus(state.run.status) === 'waiting') {
-        state.checkpointWaiting = true;
-      }
+      const waiting =
+        normaliseStatus(state.run.status) === 'waiting' && !state.run.checkpointResolved;
+      state.checkpointWaiting = waiting;
 
-      renderCurrent();
-      if (connect) connectEventStream(String(runId));
-      loadHistory(true);
+      renderAll();
+      renderHistory();
+
+      if (allowStream && !isTerminalStatus(state.run.status)) {
+        connectEventStream(id);
+      }
     } catch (error) {
-      setNotice(`Could not load run: ${error.message}`);
-      renderCurrent();
+      setRunStatusMessage(`Could not load run: ${error.message}`, 'error');
+      renderAll();
     }
   }
 
   async function refreshCurrentRun(runId = state.runId, quiet = false) {
     if (!runId) return;
+    const id = String(runId);
 
     try {
-      const data = await request(`/runs/${encodeURIComponent(runId)}`);
-      if (state.runId !== String(runId)) return;
-      const fresh = unwrapRun(data);
+      const fresh = await apiRequest(`/runs/${encodeURIComponent(id)}`);
+      if (state.runId !== id || !isObject(fresh)) return;
 
-      if (fresh && typeof fresh === 'object') {
-        const oldEvents = state.events;
-        state.run = { ...fresh, id: fresh.id || String(runId) };
-
-        const persistedEvents = Array.isArray(fresh.events)
-          ? fresh.events
-          : Array.isArray(fresh.eventHistory)
-            ? fresh.eventHistory
-            : [];
-
-        for (const event of persistedEvents) {
-          ingestEvent(event, null, { apply: false, render: false });
-        }
-
-        state.run.events = oldEvents;
-        const status = normaliseStatus(state.run.status);
-        if (status === 'waiting') state.checkpointWaiting = true;
-        else if (status !== 'waiting') state.checkpointWaiting = false;
-
-        renderCurrent();
-        loadHistory(true);
+      state.run = { ...fresh, id: fresh.id || id };
+      const persistedEvents = Array.isArray(fresh.events) ? fresh.events : [];
+      for (const event of persistedEvents) {
+        ingestEvent(event, null, { apply: false, render: false, live: false });
       }
+
+      state.checkpointWaiting =
+        normaliseStatus(state.run.status) === 'waiting' && !state.run.checkpointResolved;
+
+      if (isTerminalStatus(state.run.status)) {
+        closeEventStream();
+      }
+
+      renderAll();
+      loadHistory();
     } catch (error) {
-      if (!quiet) setNotice(`Could not refresh run: ${error.message}`);
+      if (!quiet) {
+        setRunStatusMessage(`Could not refresh run: ${error.message}`, 'error');
+      }
     }
   }
 
-  function sourceLines() {
+  function parseSourceLines() {
     return String(refs.sources?.value || '')
       .split(/\r?\n/)
-      .map(line => line.trim())
+      .map((line) => line.trim())
       .filter(Boolean);
   }
 
-  function runPayload() {
+  function buildCreateRunPayload() {
     const goal = String(refs.goal?.value || '').trim();
     if (!goal) throw new Error('Enter a goal before starting a run.');
 
@@ -595,19 +712,18 @@
     const payload = {
       workflow,
       goal,
-      sources: sourceLines(),
-      autoApprove: Boolean(refs.autoApprove?.checked)
+      sources: parseSourceLines(),
+      autoApprove: Boolean(refs.autoApprove?.checked),
     };
 
     const optionalFields = [
       ['apiKey', refs.apiKey],
       ['baseUrl', refs.baseUrl],
       ['modelFast', refs.modelFast],
-      ['modelStrong', refs.modelStrong]
+      ['modelStrong', refs.modelStrong],
     ];
-
-    for (const [key, element] of optionalFields) {
-      const value = String(element?.value || '').trim();
+    for (const [key, input] of optionalFields) {
+      const value = String(input?.value || '').trim();
       if (value) payload[key] = value;
     }
 
@@ -619,292 +735,269 @@
 
     let payload;
     try {
-      payload = runPayload();
+      payload = buildCreateRunPayload();
     } catch (error) {
-      setNotice(error.message);
+      setRunStatusMessage(error.message, 'error');
       return;
     }
 
-    setNotice('');
     const button = refs.runButton;
-    const originalLabel = button?.textContent;
+    const originalLabel = button ? button.textContent : 'Start run';
     if (button) {
       button.disabled = true;
       button.setAttribute('aria-busy', 'true');
       button.textContent = 'Starting…';
     }
+    setRunStatusMessage('Starting run…', 'info');
 
     try {
-      const response = await request('/runs', {
+      const result = await apiRequest('/runs', {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
-
-      const runId = response?.runId || response?.id || response?.run?.id;
-      if (!runId) throw new Error('The server did not return a run ID.');
+      const runId = result?.runId || result?.id;
+      if (!runId) throw new Error('Server did not return a run ID.');
 
       await loadRun(String(runId), true);
-      loadHistory(true);
+      await loadHistory();
     } catch (error) {
-      setNotice(`Could not start run: ${error.message}`);
+      setRunStatusMessage(`Could not start run: ${error.message}`, 'error');
     } finally {
       if (button) {
         button.disabled = false;
         button.removeAttribute('aria-busy');
-        if (originalLabel != null) button.textContent = originalLabel;
+        button.textContent = originalLabel;
       }
     }
   }
 
-  function traceFilterValue() {
-    return String(refs.traceFilter?.value || '').trim();
-  }
-
-  function renderTraceFilter() {
-    const filter = refs.traceFilter;
-    if (!filter || filter.tagName !== 'SELECT') return;
-
-    const current = filter.value || 'all';
-    const types = [...new Set(state.events.map(event => String(event.type || 'message')))].sort();
-    const options = [
-      { value: 'all', label: 'All events' },
-      ...types.map(type => ({ value: type, label: type.replaceAll('_', ' ') }))
-    ];
-
-    filter.replaceChildren();
-    for (const item of options) {
-      const option = document.createElement('option');
-      option.value = item.value;
-      option.textContent = item.label;
-      filter.appendChild(option);
+  async function loadHistory() {
+    try {
+      const runs = await apiRequest('/runs');
+      state.history = Array.isArray(runs)
+        ? [...runs].sort((a, b) => {
+            const timeA = Date.parse(a?.createdAt || '') || 0;
+            const timeB = Date.parse(b?.createdAt || '') || 0;
+            return timeB - timeA;
+          })
+        : [];
+      renderHistory();
+    } catch {
+      // Keep existing history visible if a background refresh fails.
     }
-
-    filter.value = options.some(option => option.value === current) ? current : 'all';
   }
 
-  function traceMatches(event, filterValue) {
-    if (!filterValue || filterValue === 'all' || filterValue === '*') return true;
-    if (refs.traceFilter?.tagName === 'SELECT') return String(event.type || '') === filterValue;
+  function renderHistory() {
+    if (!refs.runHistory) return;
+    refs.runHistory.replaceChildren();
 
-    const searchable = `${event.type || ''} ${event.stepId || ''} ${event.message || ''} ${event.url || ''}`.toLowerCase();
-    return searchable.includes(filterValue.toLowerCase());
-  }
-
-  function eventSummary(event) {
-    const parts = [];
-    const stepId = eventStepId(event);
-    const title = event.stepTitle || event.title || event.step?.title;
-
-    if (title) parts.push(String(title));
-    else if (stepId) parts.push(`Step ${stepId}`);
-    if (event.agent) parts.push(String(event.agent));
-    if (event.tool) parts.push(String(event.tool));
-    if (event.url) parts.push(String(event.url));
-    if (event.message) parts.push(String(event.message));
-    if (event.error) {
-      const error = typeof event.error === 'string' ? event.error : JSON.stringify(event.error);
-      parts.push(error);
-    }
-
-    if (!parts.length) {
-      const excluded = new Set([
-        'type', 'ts', 'timestamp', 'runId', 'id', 'stepId', 'step_id',
-        'step', 'agent', 'output', 'result', 'usage', '_sseId'
-      ]);
-      const details = {};
-      for (const [key, value] of Object.entries(event)) {
-        if (!excluded.has(key) && value !== undefined) details[key] = value;
-      }
-      if (Object.keys(details).length) parts.push(stableStringify(details));
-    }
-
-    const summary = parts.join(' · ') || 'Event received';
-    return summary.length > 320 ? `${summary.slice(0, 317)}…` : summary;
-  }
-
-  function formatTime(value) {
-    if (!value) return '';
-    const date = typeof value === 'number'
-      ? new Date(value < 1e12 ? value * 1000 : value)
-      : new Date(value);
-    if (Number.isNaN(date.getTime())) return String(value);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  }
-
-  function renderTrace() {
-    if (!refs.trace) return;
-
-    renderTraceFilter();
-    refs.trace.replaceChildren();
-
-    const filter = traceFilterValue();
-    const shown = state.events.filter(event => traceMatches(event, filter));
-
-    if (!shown.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state trace-empty';
-      empty.textContent = state.events.length ? 'No events match this filter.' : 'No events yet.';
-      refs.trace.appendChild(empty);
+    if (!state.history.length) {
+      const empty = document.createElement('li');
+      empty.className = 'empty-state';
+      empty.textContent = 'Your runs will appear here.';
+      refs.runHistory.appendChild(empty);
       return;
     }
 
-    const isList = ['OL', 'UL'].includes(refs.trace.tagName);
-    for (const event of shown) {
-      const item = document.createElement(isList ? 'li' : 'article');
-      item.className = 'trace-event';
-      item.dataset.type = String(event.type || 'message');
+    for (const run of state.history) {
+      if (!isObject(run) || !run.id) continue;
 
-      const header = document.createElement('div');
-      header.className = 'trace-event-header';
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'history-item';
+      if (String(run.id) === String(state.runId)) {
+        button.classList.add('active');
+        button.setAttribute('aria-current', 'true');
+      }
 
-      const time = document.createElement('time');
-      time.className = 'trace-event-time';
-      time.textContent = formatTime(event.ts || event.timestamp);
-      if (event.ts || event.timestamp) time.dateTime = String(event.ts || event.timestamp);
+      const info = document.createElement('span');
+      info.className = 'history-item-info';
 
-      const type = document.createElement('span');
-      type.className = 'trace-event-type';
-      type.textContent = String(event.type || 'message').replaceAll('_', ' ');
+      const goalText = String(run.goal || 'Untitled run').trim();
+      const title = document.createElement('span');
+      title.className = 'history-item-goal';
+      title.textContent = goalText.length > 56 ? `${goalText.slice(0, 55)}…` : goalText;
 
-      header.append(time, type);
-      item.appendChild(header);
+      const meta = document.createElement('span');
+      meta.className = 'history-item-meta';
+      const wfLabel = WORKFLOW_LABELS[run.workflow] || run.workflow || 'briefing';
+      const created = formatShortDateTime(run.createdAt);
+      meta.textContent = created ? `${wfLabel} · ${created}` : wfLabel;
+      meta.style.display = 'block';
+      meta.style.fontSize = '11px';
+      meta.style.opacity = '0.72';
 
-      const summary = document.createElement('div');
-      summary.className = 'trace-event-summary';
-      summary.textContent = eventSummary(event);
-      item.appendChild(summary);
+      info.append(title, meta);
 
-      refs.trace.appendChild(item);
+      const status = normaliseStatus(run.status);
+      const badge = document.createElement('span');
+      badge.className = `status ${status}`;
+      badge.textContent = friendlyStatus(status);
+
+      button.append(info, badge);
+      button.title = `Replay run ${run.id}`;
+      button.addEventListener('click', () => {
+        loadRun(String(run.id), true);
+      });
+
+      li.appendChild(button);
+      refs.runHistory.appendChild(li);
     }
   }
 
-  function svgNode(tag, attributes = {}) {
+  function svgEl(tag, attrs = {}) {
     const node = document.createElementNS(SVG_NS, tag);
-    for (const [key, value] of Object.entries(attributes)) {
+    for (const [key, value] of Object.entries(attrs)) {
       node.setAttribute(key, String(value));
     }
     return node;
   }
 
-  function wrapLabel(value, maxLength, maxLines) {
-    const words = String(value || '').split(/\s+/).filter(Boolean);
+  function ensureSvgArrowMarker(svg) {
+    let defs = svg.querySelector('defs');
+    if (!defs) {
+      defs = svgEl('defs');
+      svg.insertBefore(defs, svg.firstChild);
+    }
+    if (defs.querySelector('#dag-arrow-default')) return;
+
+    const specs = [
+      { id: 'dag-arrow-default', color: '#64748b' },
+      { id: 'dag-arrow-completed', color: '#34d399' },
+      { id: 'dag-arrow-failed', color: '#fb7185' },
+    ];
+    for (const spec of specs) {
+      const marker = svgEl('marker', {
+        id: spec.id,
+        viewBox: '0 0 10 10',
+        refX: 9,
+        refY: 5,
+        markerWidth: 7,
+        markerHeight: 7,
+        orient: 'auto-start-reverse',
+      });
+      marker.appendChild(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: spec.color }));
+      defs.appendChild(marker);
+    }
+  }
+
+  function wrapSvgLabel(text, maxChars = 22, maxLines = 2) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return ['Untitled step'];
+
     const lines = [];
     let current = '';
 
     for (const word of words) {
-      const next = current ? `${current} ${word}` : word;
-      if (next.length > maxLength && current) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (candidate.length > maxChars && current) {
         lines.push(current);
         current = word;
         if (lines.length === maxLines - 1) break;
       } else {
-        current = next;
+        current = candidate;
       }
     }
 
-    if (current && lines.length < maxLines) lines.push(current);
-    const consumed = lines.join(' ').length;
-    if (consumed < String(value || '').length && lines.length) {
-      const last = lines.length - 1;
-      lines[last] = `${lines[last].replace(/[.…]+$/, '')}…`;
+    if (current && lines.length < maxLines) {
+      lines.push(current);
     }
 
-    return lines.length ? lines : ['Untitled step'];
+    const joined = words.join(' ');
+    const used = lines.join(' ');
+    if (used.length < joined.length && lines.length > 0) {
+      const last = lines.length - 1;
+      const clipped = lines[last].slice(0, Math.max(1, maxChars - 1)).replace(/[.…\s]+$/, '');
+      lines[last] = `${clipped}…`;
+    } else if (lines[0] && lines[0].length > maxChars) {
+      lines[0] = `${lines[0].slice(0, maxChars - 1)}…`;
+    }
+
+    return lines;
   }
 
-  function calculateDagLevels(steps) {
-    const ids = steps.map((step, index) => String(step?.id ?? `step-${index + 1}`));
-    const known = new Set(ids);
-    const levelById = new Map();
-    const remaining = new Set(ids);
+  function computeDagLevels(steps) {
+    const ids = [];
     const stepById = new Map();
 
     steps.forEach((step, index) => {
-      const id = ids[index];
-      if (!stepById.has(id)) stepById.set(id, step || {});
+      const id = String(step?.id ?? `step-${index + 1}`);
+      if (!stepById.has(id)) {
+        ids.push(id);
+        stepById.set(id, step || {});
+      }
     });
 
-    while (remaining.size) {
+    const known = new Set(ids);
+    const remaining = new Set(ids);
+    const levelById = new Map();
+
+    while (remaining.size > 0) {
       let progressed = false;
 
       for (const id of ids) {
         if (!remaining.has(id)) continue;
-        const step = stepById.get(id) || {};
+        const step = stepById.get(id);
         const deps = Array.isArray(step.dependsOn) ? step.dependsOn.map(String) : [];
-        const unresolved = deps.some(dep => known.has(dep) && remaining.has(dep));
-        if (unresolved) continue;
+        const hasPendingDep = deps.some((dep) => known.has(dep) && remaining.has(dep));
+        if (hasPendingDep) continue;
 
-        const parentLevels = deps
-          .filter(dep => known.has(dep) && levelById.has(dep))
-          .map(dep => levelById.get(dep));
-        levelById.set(id, parentLevels.length ? Math.max(...parentLevels) + 1 : 0);
+        const depLevels = deps
+          .filter((dep) => known.has(dep) && levelById.has(dep))
+          .map((dep) => levelById.get(dep));
+        levelById.set(id, depLevels.length ? Math.max(...depLevels) + 1 : 0);
         remaining.delete(id);
         progressed = true;
       }
 
       if (!progressed) {
-        const nextLevel = levelById.size ? Math.max(...levelById.values()) + 1 : 0;
-        for (const id of remaining) levelById.set(id, nextLevel);
+        const fallbackLevel = levelById.size ? Math.max(...levelById.values()) + 1 : 0;
+        for (const id of remaining) levelById.set(id, fallbackLevel);
         remaining.clear();
       }
     }
 
-    return { ids, levelById, stepById };
+    return { ids, stepById, levelById };
   }
 
-  function stepRecord(id) {
-    const steps = state.run?.steps;
-    if (Array.isArray(steps)) return steps.find(step => String(step?.id) === id) || {};
-    return steps && typeof steps === 'object' ? (steps[id] || {}) : {};
-  }
-
-  function stepStatus(id) {
-    const record = stepRecord(id);
-    const status = normaliseStatus(record.status);
-    if (status === 'pending' && (state.checkpointWaiting || normaliseStatus(state.run?.status) === 'waiting')) {
-      return 'waiting';
+  function focusAgentOutput(stepId) {
+    if (!refs.agentOutputs) return;
+    state.openOutputs.add(stepId);
+    const card = refs.agentOutputs.querySelector(`details[data-output-id="${CSS.escape(stepId)}"]`);
+    if (card) {
+      card.open = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    return status;
   }
 
   function renderDag() {
-    if (!refs.dag) return;
-
-    let svg = refs.dag;
-    if (svg.tagName.toLowerCase() !== 'svg') {
-      svg = refs.dag.querySelector('svg');
-      if (!svg) {
-        svg = document.createElementNS(SVG_NS, 'svg');
-        svg.classList.add('dag-svg');
-        refs.dag.replaceChildren(svg);
-      }
-    }
-
-    svg.replaceChildren();
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Workflow dependency graph');
-    svg.style.display = 'block';
-    svg.style.maxWidth = '100%';
+    if (!refs.dagSvg || !refs.dagEdges || !refs.dagNodes) return;
 
     const steps = getPlanSteps();
+    refs.dagEdges.replaceChildren();
+    refs.dagNodes.replaceChildren();
+
     if (!steps.length) {
-      svg.setAttribute('viewBox', '0 0 520 100');
-      svg.setAttribute('width', '520');
-      svg.setAttribute('height', '100');
-      const message = svgNode('text', {
-        x: 24,
-        y: 56,
-        fill: '#94a3b8',
-        'font-size': 14
-      });
-      message.textContent = state.runId ? 'The plan will appear when the planner finishes.' : 'Start a run to view its workflow graph.';
-      svg.appendChild(message);
+      refs.dagSvg.hidden = true;
+      if (refs.dagEmpty) {
+        refs.dagEmpty.hidden = false;
+        refs.dagEmpty.textContent = state.runId
+          ? 'Planner is building the workflow graph…'
+          : 'Start a run to see its workflow graph.';
+      }
+      if (refs.dagDescription) {
+        refs.dagDescription.textContent = 'The workflow graph will appear when a run starts.';
+      }
       return;
     }
 
-    const { ids, levelById, stepById } = calculateDagLevels(steps);
-    const levels = new Map();
+    refs.dagSvg.hidden = false;
+    if (refs.dagEmpty) refs.dagEmpty.hidden = true;
+    ensureSvgArrowMarker(refs.dagSvg);
 
+    const { ids, stepById, levelById } = computeDagLevels(steps);
+    const levels = new Map();
     for (const id of ids) {
       const level = levelById.get(id) || 0;
       if (!levels.has(level)) levels.set(level, []);
@@ -912,190 +1005,531 @@
     }
 
     const levelNumbers = [...levels.keys()].sort((a, b) => a - b);
-    const maxCount = Math.max(...levelNumbers.map(level => levels.get(level).length));
-    const nodeWidth = 190;
-    const nodeHeight = 72;
-    const gapX = 90;
-    const gapY = 36;
-    const padding = 28;
-    const width = padding * 2 + levelNumbers.length * nodeWidth + Math.max(0, levelNumbers.length - 1) * gapX;
-    const height = padding * 2 + maxCount * nodeHeight + Math.max(0, maxCount - 1) * gapY;
+    const maxRows = Math.max(...levelNumbers.map((level) => levels.get(level).length));
 
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.setAttribute('width', String(width));
-    svg.setAttribute('height', String(height));
-    svg.style.width = `${width}px`;
+    const nodeW = 188;
+    const nodeH = 74;
+    const gapX = 76;
+    const gapY = 30;
+    const padX = 28;
+    const padY = 34;
 
-    const markerId = `dag-arrow-${Math.random().toString(36).slice(2, 9)}`;
-    const defs = svgNode('defs');
-    const marker = svgNode('marker', {
-      id: markerId,
-      viewBox: '0 0 10 10',
-      refX: 9,
-      refY: 5,
-      markerWidth: 7,
-      markerHeight: 7,
-      orient: 'auto-start-reverse'
-    });
-    marker.appendChild(svgNode('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#64748b' }));
-    defs.appendChild(marker);
-    svg.appendChild(defs);
+    const width = Math.max(
+      640,
+      padX * 2 + levelNumbers.length * nodeW + Math.max(0, levelNumbers.length - 1) * gapX
+    );
+    const height = Math.max(
+      190,
+      padY * 2 + maxRows * nodeH + Math.max(0, maxRows - 1) * gapY
+    );
+
+    refs.dagSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    refs.dagSvg.style.minWidth = `${Math.min(width, 960)}px`;
+
+    if (refs.dagDescription) {
+      refs.dagDescription.textContent =
+        `Workflow graph with ${ids.length} step${ids.length === 1 ? '' : 's'} across ${levelNumbers.length} level${levelNumbers.length === 1 ? '' : 's'}.`;
+    }
 
     const positions = new Map();
-    levelNumbers.forEach((level, columnIndex) => {
+    const contentHeight = maxRows * nodeH + Math.max(0, maxRows - 1) * gapY;
+    const startTop = (height - contentHeight) / 2;
+
+    levelNumbers.forEach((level, colIndex) => {
       const column = levels.get(level);
-      const offset = (maxCount - column.length) * (nodeHeight + gapY) / 2;
+      const colHeight = column.length * nodeH + Math.max(0, column.length - 1) * gapY;
+      const colOffset = (contentHeight - colHeight) / 2;
+
       column.forEach((id, rowIndex) => {
         positions.set(id, {
-          x: padding + columnIndex * (nodeWidth + gapX),
-          y: padding + offset + rowIndex * (nodeHeight + gapY)
+          x: padX + colIndex * (nodeW + gapX),
+          y: startTop + colOffset + rowIndex * (nodeH + gapY),
+          level,
         });
       });
     });
 
+    // Draw dependency edges first.
     for (const id of ids) {
-      const step = stepById.get(id) || {};
-      const deps = Array.isArray(step.dependsOn) ? step.dependsOn.map(String) : [];
+      const step = stepById.get(id);
       const target = positions.get(id);
+      const deps = Array.isArray(step.dependsOn) ? step.dependsOn.map(String) : [];
       if (!target) continue;
 
       for (const dep of deps) {
         const source = positions.get(dep);
         if (!source) continue;
-        const startX = source.x + nodeWidth;
-        const startY = source.y + nodeHeight / 2;
-        const endX = target.x;
-        const endY = target.y + nodeHeight / 2;
-        const curve = Math.max(28, (endX - startX) / 2);
-        svg.appendChild(svgNode('path', {
-          d: `M ${startX} ${startY} C ${startX + curve} ${startY}, ${endX - curve} ${endY}, ${endX} ${endY}`,
+
+        const depStatus = getStepStatus(dep);
+        const edgeStroke = depStatus === 'completed'
+          ? '#34d399'
+          : depStatus === 'failed'
+            ? '#fb7185'
+            : '#64748b';
+        const markerId = depStatus === 'completed'
+          ? 'dag-arrow-completed'
+          : depStatus === 'failed'
+            ? 'dag-arrow-failed'
+            : 'dag-arrow-default';
+
+        const startX = source.x + nodeW;
+        const startY = source.y + nodeH / 2;
+        const endX = target.x - 2;
+        const endY = target.y + nodeH / 2;
+
+        let pathD;
+        const levelSpan = target.level - source.level;
+        if (levelSpan > 1 && Math.abs(startY - endY) < nodeH * 0.6) {
+          // Arc skip-level edges smoothly above intermediate nodes.
+          const arcY = Math.max(12, Math.min(startY, endY) - nodeH * 0.78);
+          const ctrlX1 = startX + (endX - startX) * 0.28;
+          const ctrlX2 = startX + (endX - startX) * 0.72;
+          pathD = `M ${startX} ${startY} C ${ctrlX1} ${arcY}, ${ctrlX2} ${arcY}, ${endX} ${endY}`;
+        } else {
+          const curve = Math.max(26, (endX - startX) * 0.45);
+          pathD = `M ${startX} ${startY} C ${startX + curve} ${startY}, ${endX - curve} ${endY}, ${endX} ${endY}`;
+        }
+
+        const path = svgEl('path', {
+          d: pathD,
+          class: `dag-edge edge-${depStatus}`,
           fill: 'none',
-          stroke: '#64748b',
-          'stroke-width': 2,
+          stroke: edgeStroke,
+          'stroke-width': depStatus === 'completed' ? 2 : 1.5,
           'marker-end': `url(#${markerId})`,
-          class: 'dag-edge'
-        }));
+        });
+        path.style.stroke = edgeStroke;
+        refs.dagEdges.appendChild(path);
       }
     }
 
-    const colors = {
-      pending: '#64748b',
-      running: '#3b82f6',
-      completed: '#22c55e',
-      failed: '#ef4444',
-      waiting: '#f59e0b'
-    };
-
+    // Draw step nodes by level.
     for (const id of ids) {
-      const step = stepById.get(id) || {};
-      const position = positions.get(id);
-      if (!position) continue;
+      const step = stepById.get(id);
+      const pos = positions.get(id);
+      if (!pos) continue;
 
-      const status = stepStatus(id);
-      const color = colors[status] || colors.pending;
-      const group = svgNode('g', {
-        class: `dag-node dag-node-${status}`,
-        transform: `translate(${position.x} ${position.y})`,
+      const status = getStepStatus(id);
+      const palette = DAG_STATUS_COLORS[status] || DAG_STATUS_COLORS.pending;
+      const record = getStepRecord(id);
+      const agent = step.agent || record.agent || 'agent';
+      const titleText = step.title || id;
+
+      const group = svgEl('g', {
+        class: `dag-node ${status} status-${status}`,
+        'data-status': status,
         'data-step-id': id,
-        'aria-label': `${step.title || id}, ${step.agent || 'agent'}, ${status}`
+        transform: `translate(${pos.x} ${pos.y})`,
+        tabindex: 0,
+        role: 'button',
+        'aria-label': `${titleText}, ${agent}, ${friendlyStatus(status)}`,
       });
+      group.style.cursor = 'pointer';
 
-      const title = svgNode('title');
-      title.textContent = `${step.title || id} · ${step.agent || 'agent'} · ${friendlyStatus(status)}`;
-      group.appendChild(title);
+      const tooltip = svgEl('title');
+      tooltip.textContent = `${titleText} (${id}) · ${agent} · ${friendlyStatus(status)}`;
+      group.appendChild(tooltip);
 
-      group.appendChild(svgNode('rect', {
+      const rect = svgEl('rect', {
         x: 0,
         y: 0,
-        width: nodeWidth,
-        height: nodeHeight,
+        width: nodeW,
+        height: nodeH,
         rx: 10,
-        fill: '#111827',
-        stroke: color,
-        'stroke-width': status === 'running' ? 3 : 2
+        fill: palette.fill,
+        stroke: palette.stroke,
+        'stroke-width': status === 'running' ? 2.5 : 1.75,
+      });
+      group.appendChild(rect);
+
+      // Status indicator dot
+      group.appendChild(svgEl('circle', {
+        cx: 15,
+        cy: 16,
+        r: 4,
+        fill: palette.stroke,
       }));
 
-      const titleLines = wrapLabel(step.title || id, 24, 2);
-      const label = svgNode('text', {
-        x: 12,
-        y: titleLines.length > 1 ? 23 : 29,
-        fill: '#f8fafc',
-        'font-size': 13,
-        'font-weight': 600
+      // Agent + ID top bar
+      const metaTop = svgEl('text', {
+        x: 26,
+        y: 19,
+        fill: palette.text,
+        'font-size': 10,
+        'font-weight': 700,
       });
-      titleLines.forEach((line, index) => {
-        const tspan = svgNode('tspan', {
+      metaTop.textContent = `${agent.toUpperCase()} · ${id}`;
+      group.appendChild(metaTop);
+
+      // Step title lines
+      const lines = wrapSvgLabel(titleText, 23, 2);
+      const titleEl = svgEl('text', {
+        x: 12,
+        y: lines.length > 1 ? 37 : 43,
+        fill: '#f1f5f9',
+        'font-size': 12,
+        'font-weight': 600,
+      });
+      lines.forEach((line, index) => {
+        const tspan = svgEl('tspan', {
           x: 12,
-          dy: index === 0 ? 0 : 16
+          dy: index === 0 ? 0 : 14,
         });
         tspan.textContent = line;
-        label.appendChild(tspan);
+        titleEl.appendChild(tspan);
       });
-      group.appendChild(label);
+      group.appendChild(titleEl);
 
-      const meta = svgNode('text', {
+      // Footer status text
+      const attempts = Number(record.attempts);
+      const attemptLabel = Number.isFinite(attempts) && attempts > 1 ? ` · try ${attempts}` : '';
+      const footer = svgEl('text', {
         x: 12,
-        y: 59,
-        fill: color,
-        'font-size': 11
+        y: 66,
+        fill: palette.text,
+        'font-size': 10,
       });
-      meta.textContent = `${step.agent || 'agent'} · ${friendlyStatus(status)}`;
-      group.appendChild(meta);
-      svg.appendChild(group);
+      footer.textContent = `${friendlyStatus(status)}${attemptLabel}`;
+      group.appendChild(footer);
+
+      group.addEventListener('click', () => focusAgentOutput(id));
+      group.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          focusAgentOutput(id);
+        }
+      });
+
+      refs.dagNodes.appendChild(group);
     }
   }
 
-  function getOutputRecords() {
-    const runSteps = state.run?.steps;
-    if (!runSteps) return [];
+  function renderCheckpoint() {
+    if (!refs.checkpointPanel || !refs.planEditor || !refs.approveButton) return;
 
-    const planById = new Map(
-      getPlanSteps().map((step, index) => [
-        String(step?.id ?? `step-${index + 1}`),
-        step || {}
-      ])
+    const awaiting = Boolean(
+      state.run &&
+      (state.checkpointWaiting || normaliseStatus(state.run.status) === 'waiting') &&
+      !state.run.checkpointResolved
     );
 
-    const records = Array.isArray(runSteps)
-      ? runSteps.map((record, index) => [String(record?.id ?? `step-${index + 1}`), record || {}])
-      : Object.entries(runSteps);
+    if (!awaiting) {
+      refs.checkpointPanel.hidden = true;
+      state.checkpointDirty = false;
+      state.checkpointRunId = null;
+      return;
+    }
 
-    return records.map(([id, record]) => ({
-      id: String(id),
-      record: record || {},
-      plan: planById.get(String(id)) || {}
-    }));
+    refs.checkpointPanel.hidden = false;
+
+    const steps = getPlanSteps();
+    const baseline = JSON.stringify({ steps }, null, 2);
+    const canonicalBaseline = stableStringify(steps);
+
+    if (state.checkpointRunId !== state.runId || !state.checkpointDirty) {
+      refs.planEditor.value = baseline;
+      state.checkpointRunId = state.runId;
+      state.checkpointBaselineSteps = canonicalBaseline;
+      state.checkpointDirty = false;
+      if (refs.checkpointMessage) {
+        refs.checkpointMessage.textContent = 'Edit the plan if needed, then approve it to continue.';
+        refs.checkpointMessage.classList.remove('error-message');
+      }
+    }
   }
 
-  function prettyOutput(value) {
-    if (typeof value === 'string') return value;
+  async function submitCheckpoint() {
+    if (!state.runId || !refs.planEditor || !refs.approveButton || refs.approveButton.disabled) {
+      return;
+    }
+
+    let parsed;
     try {
-      return JSON.stringify(value, null, 2);
-    } catch {
-      return String(value);
+      parsed = JSON.parse(refs.planEditor.value);
+    } catch (error) {
+      if (refs.checkpointMessage) {
+        refs.checkpointMessage.textContent = `Plan JSON is invalid: ${error.message}`;
+        refs.checkpointMessage.classList.add('error-message');
+      }
+      return;
+    }
+
+    const editedSteps = Array.isArray(parsed)
+      ? parsed
+      : isObject(parsed) && Array.isArray(parsed.steps)
+        ? parsed.steps
+        : null;
+
+    if (!editedSteps || editedSteps.length === 0) {
+      if (refs.checkpointMessage) {
+        refs.checkpointMessage.textContent = 'Plan JSON must contain a non-empty "steps" array.';
+        refs.checkpointMessage.classList.add('error-message');
+      }
+      return;
+    }
+
+    const modified = stableStringify(editedSteps) !== state.checkpointBaselineSteps;
+    const payload = modified
+      ? { action: 'edit', steps: editedSteps }
+      : { action: 'approve' };
+
+    const button = refs.approveButton;
+    const originalLabel = button.textContent;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.textContent = modified ? 'Saving & approving…' : 'Approving…';
+
+    try {
+      const updatedRun = await apiRequest(`/runs/${encodeURIComponent(state.runId)}/checkpoint`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+
+      state.checkpointDirty = false;
+      state.checkpointWaiting = false;
+      if (isObject(updatedRun)) {
+        state.run = { ...state.run, ...updatedRun };
+      } else if (state.run) {
+        state.run.checkpointResolved = true;
+        if (modified) state.run.plan = { ...(state.run.plan || {}), steps: editedSteps };
+      }
+
+      if (refs.checkpointMessage) {
+        refs.checkpointMessage.textContent = 'Plan approved. Continuing execution…';
+        refs.checkpointMessage.classList.remove('error-message');
+      }
+      setRunStatusMessage(null);
+      renderAll();
+      queueRunRefresh(state.runId, 250);
+    } catch (error) {
+      if (refs.checkpointMessage) {
+        refs.checkpointMessage.textContent = `Could not approve plan: ${error.message}`;
+        refs.checkpointMessage.classList.add('error-message');
+      }
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.textContent = originalLabel;
     }
   }
 
-  function renderOutputs() {
-    if (!refs.outputs) return;
+  function syncTraceFilterOptions() {
+    const select = refs.traceFilter;
+    if (!select || select.tagName !== 'SELECT') return;
 
-    for (const details of refs.outputs.querySelectorAll('details[data-output-id]')) {
-      if (details.open) state.openOutputs.add(details.dataset.outputId);
-      else state.openOutputs.delete(details.dataset.outputId);
+    const current = select.value || 'all';
+    const knownValues = new Set(DEFAULT_FILTER_OPTIONS.map((opt) => opt.value));
+    const options = [...DEFAULT_FILTER_OPTIONS];
+
+    for (const event of state.events) {
+      const type = String(event.type || '').trim();
+      if (type && !knownValues.has(type)) {
+        knownValues.add(type);
+        options.push({ value: type, label: type.replaceAll('_', ' ') });
+      }
     }
 
-    refs.outputs.replaceChildren();
-    const records = getOutputRecords().filter(({ record }) => (
-      record.output !== undefined
-      || record.error !== undefined
-      || normaliseStatus(record.status) === 'failed'
-    ));
+    const existingValues = Array.from(select.options, (opt) => opt.value);
+    const same =
+      existingValues.length === options.length &&
+      options.every((opt, index) => existingValues[index] === opt.value);
+
+    if (!same) {
+      select.replaceChildren();
+      for (const opt of options) {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt.value;
+        optionEl.textContent = opt.label;
+        select.appendChild(optionEl);
+      }
+      select.value = options.some((opt) => opt.value === current) ? current : 'all';
+    }
+  }
+
+  function traceEventStatusClass(type) {
+    const normalized = String(type || '').toLowerCase();
+    if (['step_completed', 'run_completed', 'checkpoint_resolved'].includes(normalized)) {
+      return 'completed';
+    }
+    if (['step_failed', 'run_failed'].includes(normalized)) {
+      return 'failed';
+    }
+    if (['step_started', 'run_started', 'tool_called', 'step_retry'].includes(normalized)) {
+      return 'running';
+    }
+    return '';
+  }
+
+  function formatEventSummary(event) {
+    const parts = [];
+    const stepId = eventStepId(event);
+
+    if (event.title) parts.push(String(event.title));
+    else if (stepId) parts.push(`Step ${stepId}`);
+    if (event.agent) parts.push(String(event.agent));
+    if (event.tool) parts.push(`tool: ${event.tool}`);
+
+    const url = eventUrl(event);
+    if (url) parts.push(url);
+
+    if (isObject(event.result)) {
+      const meta = [];
+      if (event.result.status != null) meta.push(`HTTP ${event.result.status}`);
+      if (event.result.title) meta.push(String(event.result.title));
+      if (event.result.textLength != null) meta.push(`${event.result.textLength} chars`);
+      if (meta.length) parts.push(meta.join(', '));
+    }
+
+    if (event.type === 'step_retry') {
+      if (event.nextAttempt != null) parts.push(`retrying (#${event.nextAttempt})`);
+      if (event.delayMs != null) parts.push(`wait ${event.delayMs}ms`);
+    }
+
+    if (event.type === 'checkpoint_resolved' && event.action) {
+      parts.push(`action: ${event.action}`);
+    }
+
+    if (event.modelUsed) parts.push(`model: ${event.modelUsed}`);
+    if (event.repaired) parts.push('repaired JSON');
+
+    if (event.message) parts.push(String(event.message));
+
+    if (event.error) {
+      const errText = typeof event.error === 'string'
+        ? event.error
+        : (event.error.message || JSON.stringify(event.error));
+      parts.push(`error: ${errText}`);
+    }
+
+    const summary = parts.join(' · ') || 'Event recorded';
+    return summary.length > 340 ? `${summary.slice(0, 337)}…` : summary;
+  }
+
+  function renderTrace() {
+    if (!refs.traceList) return;
+
+    syncTraceFilterOptions();
+    refs.traceList.replaceChildren();
+
+    const filter = String(refs.traceFilter?.value || 'all').trim();
+    const visible = state.events.filter((event) => {
+      if (!filter || filter === 'all') return true;
+      return String(event.type || '') === filter;
+    });
+
+    if (!visible.length) {
+      const empty = document.createElement('li');
+      empty.className = 'empty-state';
+      empty.textContent = state.events.length
+        ? 'No events match this filter.'
+        : 'Events will appear here when a run starts.';
+      refs.traceList.appendChild(empty);
+      return;
+    }
+
+    for (const event of visible) {
+      const type = String(event.type || 'message');
+      const statusClass = traceEventStatusClass(type);
+
+      const li = document.createElement('li');
+      li.className = statusClass ? `trace-event ${statusClass}` : 'trace-event';
+      li.dataset.type = type;
+
+      const marker = document.createElement('span');
+      marker.className = 'event-marker';
+      marker.setAttribute('aria-hidden', 'true');
+
+      const content = document.createElement('div');
+      content.className = 'event-content';
+
+      const meta = document.createElement('div');
+      meta.className = 'event-meta';
+
+      const typeBadge = document.createElement('span');
+      typeBadge.className = 'event-type';
+      typeBadge.textContent = type;
+
+      const timeEl = document.createElement('time');
+      timeEl.textContent = formatTime(event.ts || event.timestamp);
+      if (event.ts || event.timestamp) {
+        timeEl.dateTime = String(event.ts || event.timestamp);
+      }
+
+      meta.append(typeBadge, timeEl);
+
+      const message = document.createElement('div');
+      message.className = 'event-message';
+      message.textContent = formatEventSummary(event);
+
+      content.append(meta, message);
+      li.append(marker, content);
+      refs.traceList.appendChild(li);
+    }
+  }
+
+  function collectOrderedOutputRecords() {
+    const rawSteps = state.run?.steps;
+    if (!rawSteps) return [];
+
+    const stepMap = new Map();
+    if (Array.isArray(rawSteps)) {
+      rawSteps.forEach((record, index) => {
+        if (isObject(record)) stepMap.set(String(record.id ?? `step-${index + 1}`), record);
+      });
+    } else if (isObject(rawSteps)) {
+      for (const [id, record] of Object.entries(rawSteps)) {
+        if (isObject(record)) stepMap.set(String(id), record);
+      }
+    }
+
+    const planSteps = getPlanSteps();
+    const planById = new Map();
+    const orderedIds = [];
+
+    if (stepMap.has('plan')) orderedIds.push('plan');
+
+    for (const step of planSteps) {
+      if (!isObject(step) || step.id == null) continue;
+      const id = String(step.id);
+      planById.set(id, step);
+      if (stepMap.has(id) && !orderedIds.includes(id)) orderedIds.push(id);
+    }
+
+    for (const id of stepMap.keys()) {
+      if (!orderedIds.includes(id)) orderedIds.push(id);
+    }
+
+    return orderedIds
+      .map((id) => ({
+        id,
+        record: stepMap.get(id) || {},
+        plan: planById.get(id) || {},
+      }))
+      .filter(({ record }) => (
+        record.output !== undefined && record.output !== null
+          || Boolean(record.error)
+          || normaliseStatus(record.status) === 'failed'
+      ));
+  }
+
+  function renderAgentOutputs() {
+    if (!refs.agentOutputs) return;
+
+    for (const details of refs.agentOutputs.querySelectorAll('details[data-output-id]')) {
+      const id = details.dataset.outputId;
+      if (!id) continue;
+      if (details.open) state.openOutputs.add(id);
+      else state.openOutputs.delete(id);
+    }
+
+    refs.agentOutputs.replaceChildren();
+    const records = collectOrderedOutputRecords();
 
     if (!records.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state output-empty';
-      empty.textContent = 'Agent outputs will appear here as steps complete.';
-      refs.outputs.appendChild(empty);
+      const empty = document.createElement('p');
+      empty.className = 'empty-state';
+      empty.textContent = 'Agent results will appear here as steps complete.';
+      refs.agentOutputs.appendChild(empty);
       return;
     }
 
@@ -1109,52 +1543,51 @@
         else state.openOutputs.delete(id);
       });
 
+      const agent = plan.agent || record.agent || (id === 'plan' ? 'planner' : 'agent');
+      const title = plan.title || record.title || (id === 'plan' ? 'Create execution plan' : id);
+      const status = normaliseStatus(record.status || 'completed');
+      const attempts = Number(record.attempts);
+      const attemptText = Number.isFinite(attempts) && attempts > 1 ? ` · ${attempts} attempts` : '';
+
       const summary = document.createElement('summary');
-      const title = plan.title || id;
-      const agent = plan.agent || record.agent || 'agent';
-      const status = friendlyStatus(record.status || 'pending');
-      summary.textContent = `${agent} · ${title} · ${status}`;
+      summary.textContent = `${agent} · ${title} (${id}) · ${friendlyStatus(status)}${attemptText}`;
       details.appendChild(summary);
 
-      const value = record.output !== undefined
+      const payload = record.output !== undefined && record.output !== null
         ? record.output
-        : record.error !== undefined
-          ? { error: record.error }
-          : { error: 'Step failed' };
+        : { error: record.error || 'Step failed' };
 
       const pre = document.createElement('pre');
-      pre.className = 'agent-output-json';
-      pre.textContent = prettyOutput(value);
+      pre.className = 'json-output';
+      try {
+        pre.textContent = typeof payload === 'string'
+          ? payload
+          : JSON.stringify(payload, null, 2);
+      } catch {
+        pre.textContent = String(payload);
+      }
       details.appendChild(pre);
-      refs.outputs.appendChild(details);
+
+      refs.agentOutputs.appendChild(details);
     }
   }
 
-  function safeHttpUrl(value) {
-    try {
-      const url = new URL(String(value).trim());
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function appendInline(parent, value) {
-    const text = String(value ?? '');
+  function appendInlineMarkdown(parent, text) {
+    const source = String(text ?? '');
     const pattern = /(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/g;
     let lastIndex = 0;
     let match;
 
-    while ((match = pattern.exec(text)) !== null) {
+    while ((match = pattern.exec(source)) !== null) {
       if (match.index > lastIndex) {
-        parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        parent.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
       }
 
       if (match[2] && match[3]) {
-        const url = safeHttpUrl(match[3]);
-        if (url) {
+        const href = safeHttpUrl(match[3]);
+        if (href) {
           const link = document.createElement('a');
-          link.href = url;
+          link.href = href;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           link.textContent = match[2];
@@ -1171,30 +1604,30 @@
         code.textContent = match[5];
         parent.appendChild(code);
       } else if (match[6]) {
-        const emphasis = document.createElement('em');
-        emphasis.textContent = match[6];
-        parent.appendChild(emphasis);
+        const em = document.createElement('em');
+        em.textContent = match[6];
+        parent.appendChild(em);
       }
 
       lastIndex = pattern.lastIndex;
     }
 
-    if (lastIndex < text.length) {
-      parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    if (lastIndex < source.length) {
+      parent.appendChild(document.createTextNode(source.slice(lastIndex)));
     }
   }
 
-  function appendMarkdown(parent, markdown) {
+  function renderSafeMarkdown(parent, markdown) {
     const lines = String(markdown || '').split(/\r?\n/);
     let paragraph = [];
     let list = null;
-    let inCode = false;
-    let codeLines = [];
+    let inFence = false;
+    let fenceLines = [];
 
     const flushParagraph = () => {
       if (!paragraph.length) return;
       const p = document.createElement('p');
-      appendInline(p, paragraph.join(' '));
+      appendInlineMarkdown(p, paragraph.join(' '));
       parent.appendChild(p);
       paragraph = [];
     };
@@ -1205,15 +1638,420 @@
       list = null;
     };
 
-    const flushCode = () => {
-      if (!codeLines.length) return;
+    const flushFence = () => {
       const pre = document.createElement('pre');
       const code = document.createElement('code');
-      code.textContent = codeLines.join('\n');
+      code.textContent = fenceLines.join('\n');
       pre.appendChild(code);
       parent.appendChild(pre);
-      codeLines = [];
+      fenceLines = [];
     };
 
     for (const line of lines) {
-      if (/^\s*
+      if (/^\s*```/.test(line)) {
+        flushParagraph();
+        flushList();
+        if (inFence) {
+          flushFence();
+          inFence = false;
+        } else {
+          inFence = true;
+        }
+        continue;
+      }
+
+      if (inFence) {
+        fenceLines.push(line);
+        continue;
+      }
+
+      const trimmed = line.trim();
+      if (!trimmed) {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+
+      const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (headingMatch) {
+        flushParagraph();
+        flushList();
+        const level = Math.min(4, headingMatch[1].length + 2);
+        const heading = document.createElement(`h${level}`);
+        if (headingMatch[1].length === 1) heading.className = 'briefing-title';
+        appendInlineMarkdown(heading, headingMatch[2]);
+        parent.appendChild(heading);
+        continue;
+      }
+
+      const listMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+      if (listMatch) {
+        flushParagraph();
+        if (!list) list = document.createElement('ul');
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, listMatch[1]);
+        list.appendChild(li);
+        continue;
+      }
+
+      flushList();
+      paragraph.push(trimmed);
+    }
+
+    if (inFence) flushFence();
+    flushParagraph();
+    flushList();
+  }
+
+  function findBriefingData() {
+    if (isObject(state.run?.result) && Object.keys(state.run.result).length > 0) {
+      return state.run.result;
+    }
+
+    const steps = state.run?.steps;
+    if (!isObject(steps)) return null;
+
+    const planSteps = getPlanSteps();
+    const findAgentOutput = (agentName) => {
+      for (let i = planSteps.length - 1; i >= 0; i -= 1) {
+        const step = planSteps[i];
+        if (step?.agent !== agentName) continue;
+        const record = steps[step.id];
+        if (isObject(record?.output)) return record.output;
+      }
+      return null;
+    };
+
+    const writer = findAgentOutput('writer');
+    const formatter = findAgentOutput('formatter');
+    if (writer || formatter) {
+      return { ...(writer || {}), ...(formatter || {}) };
+    }
+    return null;
+  }
+
+  function findCriticVerdicts() {
+    const verdicts = [];
+    const seen = new Set();
+
+    const addVerdicts = (list) => {
+      if (!Array.isArray(list)) return;
+      for (const item of list) {
+        if (!isObject(item) || typeof item.point !== 'string') continue;
+        const status = ['supported', 'weak', 'unsupported'].includes(item.status)
+          ? item.status
+          : 'weak';
+        const point = item.point.trim();
+        const reason = typeof item.reason === 'string' ? item.reason.trim() : '';
+        if (!point) continue;
+
+        const key = `${status}|${point.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        verdicts.push({ point, status, reason });
+      }
+    };
+
+    if (isObject(state.run?.result)) {
+      addVerdicts(state.run.result.verdicts);
+    }
+
+    const steps = state.run?.steps;
+    if (isObject(steps)) {
+      const planSteps = getPlanSteps();
+      for (const step of planSteps) {
+        if (step?.agent === 'critic' && isObject(steps[step.id]?.output)) {
+          addVerdicts(steps[step.id].output.verdicts);
+        }
+      }
+      for (const record of Object.values(steps)) {
+        if (isObject(record?.output) && Array.isArray(record.output.verdicts)) {
+          addVerdicts(record.output.verdicts);
+        }
+      }
+    }
+
+    return verdicts;
+  }
+
+  function renderCitationsList(citations) {
+    const validCitations = Array.isArray(citations)
+      ? citations.map((item) => String(item || '').trim()).filter(Boolean)
+      : [];
+    if (!validCitations.length) return null;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'citations';
+
+    for (const citation of validCitations) {
+      const href = safeHttpUrl(citation);
+      if (href) {
+        const link = document.createElement('a');
+        link.className = 'citation';
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = citation;
+        link.title = citation;
+        wrapper.appendChild(link);
+      } else {
+        const chip = document.createElement('span');
+        chip.className = 'citation';
+        chip.textContent = citation;
+        chip.title = citation;
+        wrapper.appendChild(chip);
+      }
+    }
+
+    return wrapper;
+  }
+
+  function renderBriefing() {
+    if (!refs.briefingContent) return;
+    refs.briefingContent.replaceChildren();
+
+    const briefing = findBriefingData();
+    if (!briefing) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-state';
+      empty.textContent = state.runId
+        ? 'The completed briefing will appear here once the writer finishes.'
+        : 'The completed briefing will appear here.';
+      refs.briefingContent.appendChild(empty);
+      return;
+    }
+
+    const hasStructured = Boolean(
+      briefing.title || briefing.summary || (Array.isArray(briefing.sections) && briefing.sections.length)
+    );
+
+    if (hasStructured) {
+      if (briefing.title) {
+        const title = document.createElement('h3');
+        title.className = 'briefing-title';
+        title.textContent = String(briefing.title);
+        refs.briefingContent.appendChild(title);
+      }
+
+      if (briefing.summary) {
+        const summary = document.createElement('p');
+        appendInlineMarkdown(summary, String(briefing.summary));
+        refs.briefingContent.appendChild(summary);
+      }
+
+      if (Array.isArray(briefing.sections)) {
+        for (const section of briefing.sections) {
+          if (!isObject(section)) continue;
+          const block = document.createElement('article');
+          block.className = 'briefing-section';
+
+          if (section.heading) {
+            const h4 = document.createElement('h4');
+            h4.textContent = String(section.heading);
+            block.appendChild(h4);
+          }
+
+          if (section.body) {
+            const paragraphs = String(section.body).split(/\n\s*\n/);
+            for (const part of paragraphs) {
+              const trimmed = part.trim();
+              if (!trimmed) continue;
+              const p = document.createElement('p');
+              appendInlineMarkdown(p, trimmed);
+              block.appendChild(p);
+            }
+          }
+
+          const citationsEl = renderCitationsList(section.citations);
+          if (citationsEl) block.appendChild(citationsEl);
+
+          refs.briefingContent.appendChild(block);
+        }
+      }
+
+      if (Array.isArray(briefing.openQuestions) && briefing.openQuestions.length > 0) {
+        const questionsBlock = document.createElement('div');
+        questionsBlock.className = 'briefing-section';
+
+        const h4 = document.createElement('h4');
+        h4.textContent = 'Open questions';
+        questionsBlock.appendChild(h4);
+
+        const list = document.createElement('ul');
+        for (const question of briefing.openQuestions) {
+          const text = String(question || '').trim();
+          if (!text) continue;
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, text);
+          list.appendChild(li);
+        }
+        questionsBlock.appendChild(list);
+        refs.briefingContent.appendChild(questionsBlock);
+      }
+
+      if (typeof briefing.markdown === 'string' && briefing.markdown.trim()) {
+        const rawDetails = document.createElement('details');
+        rawDetails.className = 'agent-output';
+        const rawSummary = document.createElement('summary');
+        rawSummary.textContent = 'Formatted Markdown';
+        const pre = document.createElement('pre');
+        pre.className = 'json-output';
+        pre.textContent = briefing.markdown.trim();
+        rawDetails.append(rawSummary, pre);
+        refs.briefingContent.appendChild(rawDetails);
+      }
+      return;
+    }
+
+    if (typeof briefing.markdown === 'string' && briefing.markdown.trim()) {
+      renderSafeMarkdown(refs.briefingContent, briefing.markdown);
+      return;
+    }
+
+    const fallbackPre = document.createElement('pre');
+    fallbackPre.className = 'json-output';
+    fallbackPre.textContent = JSON.stringify(briefing, null, 2);
+    refs.briefingContent.appendChild(fallbackPre);
+  }
+
+  function renderCriticFlags() {
+    if (!refs.criticFlags) return;
+    refs.criticFlags.replaceChildren();
+
+    const verdicts = findCriticVerdicts();
+    if (!verdicts.length) return;
+
+    const section = document.createElement('div');
+    section.className = 'briefing-section';
+
+    const counts = { supported: 0, weak: 0, unsupported: 0 };
+    for (const verdict of verdicts) {
+      if (counts[verdict.status] !== undefined) counts[verdict.status] += 1;
+    }
+
+    const heading = document.createElement('h3');
+    heading.textContent =
+      `Critic review (${counts.supported} supported · ${counts.weak} weak · ${counts.unsupported} unsupported)`;
+    section.appendChild(heading);
+
+    const list = document.createElement('ul');
+    list.style.listStyle = 'none';
+    list.style.padding = '0';
+    list.style.margin = '0';
+    list.style.display = 'flex';
+    list.style.flexDirection = 'column';
+    list.style.gap = '10px';
+
+    for (const verdict of verdicts) {
+      const item = document.createElement('li');
+      item.style.display = 'flex';
+      item.style.flexDirection = 'column';
+      item.style.gap = '4px';
+
+      const header = document.createElement('div');
+      header.style.display = 'flex';
+      header.style.alignItems = 'center';
+      header.style.gap = '8px';
+      header.style.flexWrap = 'wrap';
+
+      const badge = document.createElement('span');
+      badge.className = `critic-flag ${verdict.status}`;
+      badge.textContent = verdict.status;
+
+      const pointEl = document.createElement('span');
+      pointEl.textContent = verdict.point;
+
+      header.append(badge, pointEl);
+      item.appendChild(header);
+
+      if (verdict.reason) {
+        const reasonEl = document.createElement('p');
+        reasonEl.className = 'muted';
+        reasonEl.style.margin = '0';
+        reasonEl.style.fontSize = '12px';
+        reasonEl.textContent = verdict.reason;
+        item.appendChild(reasonEl);
+      }
+
+      list.appendChild(item);
+    }
+
+    section.appendChild(list);
+    refs.criticFlags.appendChild(section);
+  }
+
+  function renderCostMeter() {
+    const usage = isObject(state.run?.usage) ? state.run.usage : {};
+    if (refs.promptTokens) {
+      refs.promptTokens.textContent = formatTokenCount(usage.promptTokens);
+    }
+    if (refs.completionTokens) {
+      refs.completionTokens.textContent = formatTokenCount(usage.completionTokens);
+    }
+    if (refs.costUsd) {
+      refs.costUsd.textContent = formatUsd(usage.costUsd);
+    }
+  }
+
+  function renderAll() {
+    renderRunStatus();
+    renderDag();
+    renderCheckpoint();
+    renderTrace();
+    renderAgentOutputs();
+    renderBriefing();
+    renderCriticFlags();
+    renderCostMeter();
+  }
+
+  function bindEvents() {
+    if (refs.form) {
+      refs.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        startRun();
+      });
+    }
+
+    if (refs.approveButton) {
+      refs.approveButton.addEventListener('click', () => {
+        submitCheckpoint();
+      });
+    }
+
+    if (refs.planEditor) {
+      refs.planEditor.addEventListener('input', () => {
+        state.checkpointDirty = true;
+      });
+    }
+
+    if (refs.traceFilter) {
+      refs.traceFilter.addEventListener('change', () => {
+        renderTrace();
+      });
+    }
+
+    window.addEventListener('beforeunload', () => {
+      closeEventStream();
+      if (state.healthTimer) clearInterval(state.healthTimer);
+    });
+  }
+
+  async function init() {
+    bindEvents();
+    renderAll();
+
+    await Promise.all([
+      refreshHealth(),
+      refreshModels(),
+      loadHistory(),
+    ]);
+
+    state.healthTimer = setInterval(refreshHealth, HEALTH_POLL_MS);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();

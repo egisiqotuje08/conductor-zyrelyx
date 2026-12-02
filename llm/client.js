@@ -1,7 +1,7 @@
 'use strict';
 
 const RETRY_DELAYS = [500, 1500, 4000];
-const DEFAULT_TIMEOUT_MS = 60000;
+const DEFAULT_TIMEOUT_MS = 75000;
 const MAX_TIMEOUT_MS = 2147483647;
 
 function makeError(message, {

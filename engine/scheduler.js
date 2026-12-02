@@ -4,7 +4,7 @@ const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
 const MAX_CONCURRENCY = 3;
-const DEFAULT_STEP_TIMEOUT_MS = 120_000;
+const DEFAULT_STEP_TIMEOUT_MS = 300_000;
 const DEFAULT_CHECKPOINT_POLL_MS = 500;
 const DEFAULT_CHECKPOINT_TIMEOUT_MS = 30 * 60 * 1000;
 

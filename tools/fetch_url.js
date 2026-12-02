@@ -275,7 +275,12 @@ async function startRequest(url, deadline) {
     const response = await globalThis.fetch(url.href, {
       method: 'GET',
       redirect: 'manual',
-      signal: controller.signal
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Conductor/1.0 (multi-agent research console; +https://github.com/egisiqotuje08/conductor-zyrelyx)',
+        Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5',
+        'Accept-Language': 'en'
+      }
     });
 
     return {
