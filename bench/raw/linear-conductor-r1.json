@@ -1,8 +1,8 @@
 {
-  "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
-  "wallMs": 220933,
+  "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+  "wallMs": 1923006,
   "run": {
-    "id": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+    "id": "ff4595b0-7635-406c-af86-57cfcde7e97e",
     "workflow": "vendor_diligence",
     "goal": "Audit Linear as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
     "sources": [
@@ -11,50 +11,50 @@
     ],
     "autoApprove": true,
     "status": "completed",
-    "createdAt": "2026-12-02T14:04:47.724Z",
+    "createdAt": "2026-12-02T21:54:09.626Z",
     "plan": {
       "steps": [
         {
           "id": "r1",
           "agent": "researcher",
-          "title": "Research Linear pricing page",
+          "title": "Research Linear pricing claims",
           "dependsOn": [],
           "input": {
             "sourceUrl": "https://linear.app/pricing",
-            "task": "Extract atomic, verifiable claims about plans, prices, billing terms, feature limits, and any SLA, support, security, or data-handling details stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+            "task": "Extract atomic, explicitly stated pricing claims, including plan names, prices, billing terms, feature limits, and any SLA, support, security, or data-handling statements. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
           }
         },
         {
           "id": "r2",
           "agent": "researcher",
-          "title": "Research Linear security page",
+          "title": "Research Linear security and data-handling claims",
           "dependsOn": [],
           "input": {
             "sourceUrl": "https://linear.app/security",
-            "task": "Extract atomic, verifiable claims about security, compliance, privacy, data handling, availability or SLA, and support stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+            "task": "Extract atomic, explicitly stated claims about security, compliance, privacy, data handling, availability or SLA, and support. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
           }
         },
         {
           "id": "a1",
           "agent": "analyst",
-          "title": "Build vendor claim ledger and identify gaps",
+          "title": "Build vendor claim ledger and identify evidence gaps",
           "dependsOn": [
             "r1",
             "r2"
           ],
           "input": {
-            "task": "Organize sourced claims into a diligence ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Include evidence and qualifications for each claim, flag cross-page contradictions, and list topics with no evidence. Never state unsupported vendor claims as fact."
+            "task": "Using only the researchers' findings, build a topic-grouped claim ledger for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute each claim to its source, flag cross-page contradictions or ambiguities, and list topics with no evidence. Do not present unsupported claims as facts."
           }
         },
         {
           "id": "c1",
           "agent": "critic",
-          "title": "Review evidence and diligence conclusions",
+          "title": "Review evidence quality and audit conclusions",
           "dependsOn": [
             "a1"
           ],
           "input": {
-            "task": "Check the claim ledger for unsupported assertions, overstatement, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections and cautions grounded only in the research."
+            "task": "Check the claim ledger for unsupported assertions, missing source attribution, overstatement, overlooked contradictions, and evidence gaps. Require uncertainty to be explicit and conclusions to stay within the supplied page evidence."
           }
         },
         {
@@ -65,18 +65,18 @@
             "c1"
           ],
           "input": {
-            "task": "Write a concise diligence briefing using the reviewed claim ledger. Clearly distinguish sourced claims from gaps and caveats; do not present unsupported claims as facts."
+            "task": "Write a concise diligence briefing based on the reviewed ledger. Organize findings by topic, distinguish verified page claims from gaps and ambiguities, flag contradictions, and avoid treating vendor statements as independently verified facts."
           }
         },
         {
           "id": "f1",
           "agent": "formatter",
-          "title": "Format final diligence briefing",
+          "title": "Format the diligence briefing",
           "dependsOn": [
             "w1"
           ],
           "input": {
-            "task": "Format the briefing for readability with clear sections for findings by topic, contradictions, evidence gaps, and overall diligence cautions. Preserve qualifications and sourcing."
+            "task": "Format the briefing for clear review, using descriptive headings and a readable claim-ledger structure. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
           }
         }
       ]
@@ -86,51 +86,51 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:04:47.768Z",
-        "finishedAt": "2026-12-02T14:04:54.531Z",
+        "startedAt": "2026-12-02T21:54:09.636Z",
+        "finishedAt": "2026-12-02T21:54:19.828Z",
         "output": {
           "steps": [
             {
               "id": "r1",
               "agent": "researcher",
-              "title": "Research Linear pricing page",
+              "title": "Research Linear pricing claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://linear.app/pricing",
-                "task": "Extract atomic, verifiable claims about plans, prices, billing terms, feature limits, and any SLA, support, security, or data-handling details stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+                "task": "Extract atomic, explicitly stated pricing claims, including plan names, prices, billing terms, feature limits, and any SLA, support, security, or data-handling statements. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
               }
             },
             {
               "id": "r2",
               "agent": "researcher",
-              "title": "Research Linear security page",
+              "title": "Research Linear security and data-handling claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://linear.app/security",
-                "task": "Extract atomic, verifiable claims about security, compliance, privacy, data handling, availability or SLA, and support stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+                "task": "Extract atomic, explicitly stated claims about security, compliance, privacy, data handling, availability or SLA, and support. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
               }
             },
             {
               "id": "a1",
               "agent": "analyst",
-              "title": "Build vendor claim ledger and identify gaps",
+              "title": "Build vendor claim ledger and identify evidence gaps",
               "dependsOn": [
                 "r1",
                 "r2"
               ],
               "input": {
-                "task": "Organize sourced claims into a diligence ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Include evidence and qualifications for each claim, flag cross-page contradictions, and list topics with no evidence. Never state unsupported vendor claims as fact."
+                "task": "Using only the researchers' findings, build a topic-grouped claim ledger for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute each claim to its source, flag cross-page contradictions or ambiguities, and list topics with no evidence. Do not present unsupported claims as facts."
               }
             },
             {
               "id": "c1",
               "agent": "critic",
-              "title": "Review evidence and diligence conclusions",
+              "title": "Review evidence quality and audit conclusions",
               "dependsOn": [
                 "a1"
               ],
               "input": {
-                "task": "Check the claim ledger for unsupported assertions, overstatement, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections and cautions grounded only in the research."
+                "task": "Check the claim ledger for unsupported assertions, missing source attribution, overstatement, overlooked contradictions, and evidence gaps. Require uncertainty to be explicit and conclusions to stay within the supplied page evidence."
               }
             },
             {
@@ -141,18 +141,18 @@
                 "c1"
               ],
               "input": {
-                "task": "Write a concise diligence briefing using the reviewed claim ledger. Clearly distinguish sourced claims from gaps and caveats; do not present unsupported claims as facts."
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Organize findings by topic, distinguish verified page claims from gaps and ambiguities, flag contradictions, and avoid treating vendor statements as independently verified facts."
               }
             },
             {
               "id": "f1",
               "agent": "formatter",
-              "title": "Format final diligence briefing",
+              "title": "Format the diligence briefing",
               "dependsOn": [
                 "w1"
               ],
               "input": {
-                "task": "Format the briefing for readability with clear sections for findings by topic, contradictions, evidence gaps, and overall diligence cautions. Preserve qualifications and sourcing."
+                "task": "Format the briefing for clear review, using descriptive headings and a readable claim-ledger structure. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
               }
             }
           ]
@@ -162,48 +162,56 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:04:54.652Z",
-        "finishedAt": "2026-12-02T14:05:11.892Z",
+        "startedAt": "2026-12-02T21:54:19.840Z",
+        "finishedAt": "2026-12-02T21:54:53.061Z",
         "output": {
           "findings": [
             {
-              "claim": "The Free plan costs $0, is free for everyone, allows unlimited members, and includes 2 teams and 250 issues.",
+              "claim": "The Free plan costs $0 and includes unlimited members, two teams, and 250 issues.",
               "sourceUrl": "https://linear.app/pricing",
               "evidence": "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
               "evidenceVerified": true,
-              "entailmentScore": 0.636,
+              "entailmentScore": 0.6,
               "numericOk": true
             },
             {
-              "claim": "The Basic plan costs $10 per user per month when billed yearly and includes 5 teams, unlimited issues and file uploads, and admin roles.",
+              "claim": "Basic costs $10 per user per month, billed yearly, and adds five teams, unlimited issues, unlimited file uploads, and admin roles to Free features.",
               "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Basic $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
-              "evidenceVerified": false,
-              "entailmentScore": 0.4,
+              "evidence": "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
               "numericOk": true
             },
             {
-              "claim": "The Business plan costs $16 per user per month when billed yearly and includes unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integrations.",
+              "claim": "Business costs $16 per user per month, billed yearly, and adds unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integration features to Basic features.",
               "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Business $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
-              "evidenceVerified": false,
-              "entailmentScore": 0.4,
+              "evidence": "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.81,
               "numericOk": true
             },
             {
-              "claim": "Enterprise pricing is custom and annual billing is required.",
+              "claim": "Enterprise is custom-priced and available with annual billing only.",
               "sourceUrl": "https://linear.app/pricing",
               "evidence": "Enterprise Custom Annual billing only",
               "evidenceVerified": true,
-              "entailmentScore": 0.667,
+              "entailmentScore": 0.714,
               "numericOk": true
             },
             {
-              "claim": "The Enterprise plan lists invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, migration and onboarding support, priority support, and account management.",
+              "claim": "The Enterprise listing includes enterprise-grade security, migration and onboarding support, priority support, and account management.",
               "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management",
+              "evidence": "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales",
               "evidenceVerified": true,
-              "entailmentScore": 0.895,
+              "entailmentScore": 0.818,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison table lists 10MB file uploads for Free and unlimited file uploads for the other plans; it lists 250 issues for Free and unlimited issues for the other plans, and team limits of 2, 5, unlimited, and unlimited, respectively.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Features Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
               "numericOk": true
             }
           ]
@@ -213,8 +221,8 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:04:54.669Z",
-        "finishedAt": "2026-12-02T14:05:19.048Z",
+        "startedAt": "2026-12-02T21:54:19.842Z",
+        "finishedAt": "2026-12-02T21:54:42.988Z",
         "output": {
           "findings": [
             {
@@ -226,14 +234,6 @@
               "numericOk": true
             },
             {
-              "claim": "Linear’s page describes HIPAA compliance as safeguards for PHI and says to request a BAA.",
-              "sourceUrl": "https://linear.app/security",
-              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →",
-              "evidenceVerified": true,
-              "entailmentScore": 0.3,
-              "numericOk": true
-            },
-            {
               "claim": "Linear says it has achieved ISO/IEC 27001:2022 certification for its information security management system.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Linear has achieved ISO/IEC 27001:2022 certification for its information security management system.",
@@ -242,7 +242,15 @@
               "numericOk": true
             },
             {
-              "claim": "Linear says it is committed to compliance with GDPR.",
+              "claim": "Linear says it has measures to safeguard PHI and provides a BAA on request.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear states that it is committed to GDPR compliance.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
               "evidenceVerified": true,
@@ -250,204 +258,164 @@
               "numericOk": true
             },
             {
-              "claim": "Linear says it forces HTTPS on all connections, uses TLS 1.2 for data in transit, and secures data at rest with AES 256-bit encryption.",
+              "claim": "Linear says it forces HTTPS, encrypts data in transit with TLS 1.2, and secures data at rest with AES 256-bit encryption.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption.",
               "evidenceVerified": true,
-              "entailmentScore": 0.813,
+              "entailmentScore": 0.857,
               "numericOk": true
             },
             {
-              "claim": "Linear says a workspace can be configured at creation to store data in the European Union or the United States.",
+              "claim": "Linear says customers can choose to store workspace data in the EU or US when creating a workspace.",
               "sourceUrl": "https://linear.app/security",
-              "evidence": "Choose to store your data in the European Union or the United States when creating a Linear workspace.",
+              "evidence": "Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace.",
               "evidenceVerified": true,
-              "entailmentScore": 0.667,
+              "entailmentScore": 0.545,
               "numericOk": true
             }
           ]
         }
       },
       "a1": {
-        "status": "completed",
+        "status": "running",
         "error": null,
-        "attempts": 1,
-        "startedAt": "2026-12-02T14:05:19.105Z",
-        "finishedAt": "2026-12-02T14:07:02.312Z",
-        "output": {
-          "keyPoints": [
-            {
-              "point": "The pricing page lists Free at $0, available to everyone, with unlimited members, 2 teams, and 250 issues.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "The extracted pricing text lists Basic at $10 per user/month billed yearly, with 5 teams, unlimited issues and file uploads, and admin roles; it lists Business at $16 per user/month billed yearly, with unlimited teams, private teams and guests, and the stated intelligence, insights, Asks, and Zendesk/Intercom integrations. Both findings are marked unverified with entailment scores of 0.4, so treat the prices and entitlements as provisional pending confirmation.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "Enterprise is listed as custom-priced and annual-billing-only, with invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "The pricing page also lists Enterprise migration and onboarding support, priority support, and account management; the supplied findings do not give quantified service commitments for these features.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "Linear’s security page says it undergoes regular SOC 2 Type II audits, has achieved ISO/IEC 27001:2022 certification, and is committed to GDPR compliance; these are vendor statements in the supplied evidence.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security-page text describes safeguards for PHI and invites users to request a BAA. The supplied text does not establish blanket HIPAA compliance or provide BAA terms.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security page claims HTTPS on all connections, TLS 1.2 for data in transit, and AES-256 encryption for data at rest.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security page says a workspace can be configured at creation to store data in the EU or US; the supplied claim does not define which data copies or processing activities that choice covers.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            }
-          ],
-          "tensions": [
-            "No direct contradiction between the pricing and security claims is evident in the supplied findings; the pages primarily address different topics.",
-            "A categorical interpretation of “HIPAA compliant” would be stronger than the supplied text, which describes PHI safeguards and asks users to request a BAA.",
-            "Basic and Business prices and feature claims are extracted from pricing text but marked unverified, unlike the Free and Enterprise findings; confidence in the plan details is uneven.",
-            "Enterprise “priority support” is a listed feature, but the supplied findings give no response-time or uptime commitment that would make it an SLA."
-          ],
-          "gaps": [
-            "The supplied research contains no uptime target, availability measurement or period, SLA remedies or service credits, or status-history evidence.",
-            "Data-handling evidence is limited to encryption and EU/US workspace selection; the supplied findings do not address retention, deletion, export, backups, subprocessors, AI/model use, breach notification, or the scope of regional storage and processing.",
-            "The supplied findings include no underlying SOC 2 report, ISO certificate and scope, GDPR DPA or transfer terms, or BAA form and conditions to assess the scope and contractual status of the claims.",
-            "Support evidence lacks response targets, coverage hours, escalation processes, and details on which plan tiers receive which support."
-          ]
-        }
+        "attempts": 2,
+        "startedAt": "2026-12-02T22:07:36.554Z",
+        "finishedAt": null
       },
       "c1": {
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:07:02.328Z",
-        "finishedAt": "2026-12-02T14:07:36.834Z",
+        "startedAt": "2026-12-02T22:22:36.571Z",
+        "finishedAt": "2026-12-02T22:23:54.452Z",
         "output": {
           "verdicts": [
             {
-              "point": "The pricing page lists Free at $0, available to everyone, with unlimited members, 2 teams, and 250 issues.",
-              "status": "partially_supported",
-              "reason": "Only a pricing-page URL is cited; no evidence text span is supplied to establish the price or entitlements. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Free at $0, free for everyone, with unlimited members, 2 teams, and 250 issues. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
-              "entailmentScore": 0.5,
+              "point": "The Free plan costs $0 and includes unlimited members, two teams, and 250 issues.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price or included features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Free costs $0 and includes unlimited members, 2 teams, and 250 issues. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
                 "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
-                "Basic $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
               ],
               "spanMatch": false,
               "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The extracted pricing text lists Basic at $10 per user/month billed yearly, with 5 teams, unlimited issues and file uploads, and admin roles; it lists Business at $16 per user/month billed yearly, with unlimited teams, private teams and guests, and the stated intelligence, insights, Asks, and Zendesk/Intercom integrations. Both findings are marked unverified with entailment scores of 0.4, so treat the prices and entitlements as provisional pending confirmation.",
-              "status": "contradicted",
-              "reason": "The cited URL is not accompanied by a pricing-text span. The details about the plan features, verification status, and entailment scores cannot be checked from the citation provided. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
-              "entailmentScore": 0.05,
+              "point": "Basic costs $10 per user per month, billed yearly, and adds five teams, unlimited issues, unlimited file uploads, and admin roles to Free features.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price, billing cadence, or listed features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Basic costs $10 per user per month, is billed yearly, and includes all Free features plus 5 teams, unlimited issues, unlimited file uploads, and admin roles. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
-                "Business $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
               ],
               "spanMatch": false,
-              "blindLabel": "partially_entailed",
-              "falsifications": [
-                {
-                  "sentence": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 p",
-                  "coverage": 0.6,
-                  "reason": "conflicting number"
-                }
-              ]
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "point": "Enterprise is listed as custom-priced and annual-billing-only, with invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling.",
-              "status": "partially_supported",
-              "reason": "Only a pricing-page URL is cited; no evidence text span establishes these Enterprise terms or features. [CLBE-SF: Blind entailment: The evidence lists invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling. It does not establish that Enterprise is custom-priced or annual-billing-only.]",
-              "entailmentScore": 0.648,
+              "point": "Business costs $16 per user per month, billed yearly, and adds unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integration features to Basic features.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price, billing cadence, or listed features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Business costs $16 per user per month, is billed yearly, and includes all Basic features plus unlimited teams, private teams and guests, the listed intelligence and insights features, Linear Asks, and Zendesk and Intercom integrations. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
-                "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations"
               ],
-              "spanMatch": true,
-              "blindLabel": "partially_entailed",
+              "spanMatch": false,
+              "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The pricing page also lists Enterprise migration and onboarding support, priority support, and account management; the supplied findings do not give quantified service commitments for these features.",
-              "status": "partially_supported",
-              "reason": "No pricing-page text span is supplied to establish the listed features or the absence of quantified commitments. [CLBE-SF: Blind entailment: The evidence lists migration and onboarding support, priority support, and account management, with no quantified commitments shown. It does not establish that these are listed on a pricing page or that migration and onboarding support is specifically an Enterprise feature.]",
-              "entailmentScore": 0.642,
+              "point": "Enterprise is custom-priced and available with annual billing only.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing custom pricing or annual-only billing. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Enterprise as “Custom” and says “Annual billing only,” supporting both parts of the claim. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.942,
               "evidenceSpans": [
-                "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management"
+                "Enterprise Custom Annual billing only",
+                "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales"
               ],
-              "spanMatch": true,
-              "blindLabel": "partially_entailed",
-              "falsifications": []
-            },
-            {
-              "point": "Linear’s security page says it undergoes regular SOC 2 Type II audits, has achieved ISO/IEC 27001:2022 certification, and is committed to GDPR compliance; these are vendor statements in the supplied evidence.",
-              "status": "unsupported",
-              "reason": "Only a security-page URL is cited; no evidence text span supports these statements or their stated scope. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 2, 27001, 2022.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
               "spanMatch": false,
-              "blindLabel": null,
+              "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The security-page text describes safeguards for PHI and invites users to request a BAA. The supplied text does not establish blanket HIPAA compliance or provide BAA terms.",
-              "status": "unsupported",
-              "reason": "No security-page text span is supplied to establish the PHI safeguards, BAA invitation, or the stated limits of the evidence. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
-              "spanMatch": false,
-              "blindLabel": null,
-              "falsifications": []
-            },
-            {
-              "point": "The security page claims HTTPS on all connections, TLS 1.2 for data in transit, and AES-256 encryption for data at rest.",
-              "status": "contradicted",
-              "reason": "Only a security-page URL is cited; no evidence text span establishes these encryption claims. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
-              "entailmentScore": 0.05,
+              "point": "The Enterprise listing includes enterprise-grade security, migration and onboarding support, priority support, and account management.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing these Enterprise offerings. [CLBE-SF: Blind entailment: The Enterprise listing explicitly includes enterprise-grade security, migration and onboarding support, priority support, and account management.]",
+              "entailmentScore": 0.996,
               "evidenceSpans": [
-                "Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption."
+                "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales"
               ],
               "spanMatch": true,
               "blindLabel": "entailed",
-              "falsifications": [
-                {
-                  "sentence": "Data encryption Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2.",
-                  "coverage": 0.538,
-                  "reason": "conflicting number"
-                }
-              ]
+              "falsifications": []
             },
             {
-              "point": "The security page says a workspace can be configured at creation to store data in the EU or US; the supplied claim does not define which data copies or processing activities that choice covers.",
-              "status": "unsupported",
-              "reason": "No security-page text span is supplied to establish the regional-storage option or its stated limitations. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
+              "point": "The comparison table lists 10MB file uploads for Free and unlimited file uploads for the other plans; it lists 250 issues for Free and unlimited issues for the other plans, and team limits of 2, 5, unlimited, and unlimited, respectively.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no comparison-table excerpt to establish the stated limits. [CLBE-SF: Blind entailment: The evidence lists file uploads as 10MB for Free and unlimited for Basic, Business, and Enterprise; issues as 250 for Free and unlimited for the other plans; and teams as 2, 5, unlimited, and unlimited, respectively.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it undergoes regular SOC 2 Type II audits.",
+              "status": "partially_supported",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing this audit claim. [CLBE-SF: Blind entailment: The evidence says Linear undergoes regular SOC 2 Type II audits, but it does not say that Linear itself makes this claim.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II)."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it has achieved ISO/IEC 27001:2022 certification for its information security management system.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing the certification claim. [CLBE-SF: Blind entailment: The evidence states the same certification claim.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "Linear has achieved ISO/IEC 27001:2022 certification for its information security management system."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it has measures to safeguard PHI and provides a BAA on request.",
+              "status": "partially_supported",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing the PHI safeguards or BAA availability. [CLBE-SF: Blind entailment: The evidence mentions measures to safeguard PHI and a “Request BAA” option, supporting those points. It does not identify Linear or explicitly state that Linear provides a BAA upon request.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear states that it is committed to GDPR compliance.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing this GDPR statement. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly says it is committed to compliance with GDPR. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
+                "Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace."
+              ],
               "spanMatch": false,
-              "blindLabel": null,
+              "blindLabel": "entailed",
               "falsifications": []
             }
           ]
@@ -457,47 +425,53 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:07:36.913Z",
-        "finishedAt": "2026-12-02T14:08:09.584Z",
+        "startedAt": "2026-12-02T22:23:54.476Z",
+        "finishedAt": "2026-12-02T22:25:51.149Z",
         "output": {
-          "title": "Linear vendor diligence: key claims remain unverified",
-          "summary": "The supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.",
+          "title": "Linear vendor diligence: public-page claims and verification gaps",
+          "summary": "Linear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.",
           "sections": [
             {
-              "heading": "Pricing and plan entitlements",
-              "body": "The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it. The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged contradicted by a conflicting-number check; the supplied material does not resolve the correct figures. An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.",
-              "citations": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "heading": "Support and uptime",
-              "body": "The review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.",
+              "heading": "Pricing and plan limits",
+              "body": "The pricing page lists Free at $0 (unlimited members, 2 teams, 250 issues, 10MB file uploads); Basic at $10/user/month billed yearly (5 teams, unlimited issues and uploads, admin roles); and Business at $16/user/month billed yearly (unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations). Enterprise is custom-priced with annual billing only; listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.",
               "citations": [
                 "https://linear.app/pricing"
               ]
             },
             {
               "heading": "Security and compliance",
-              "body": "Claims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged contradicted by a conflicting-number check and should not be relied on without primary evidence.",
+              "body": "The security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.",
               "citations": [
                 "https://linear.app/security"
               ]
             },
             {
-              "heading": "Data handling and residency",
-              "body": "The claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.",
+              "heading": "Data handling",
+              "body": "The supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.",
               "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.",
+              "citations": []
+            },
+            {
+              "heading": "Evidence quality",
+              "body": "The pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.",
+              "citations": [
+                "https://linear.app/pricing",
                 "https://linear.app/security"
               ]
             }
           ],
           "openQuestions": [
-            "Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?",
-            "What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?",
-            "Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?",
-            "Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?",
-            "What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+            "What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?",
+            "Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?",
+            "Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?",
+            "Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?",
+            "Can Linear confirm current prices and plan limits in an order form?"
           ]
         }
       },
@@ -505,65 +479,71 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T14:08:09.664Z",
-        "finishedAt": "2026-12-02T14:08:27.190Z",
+        "startedAt": "2026-12-02T22:25:51.157Z",
+        "finishedAt": "2026-12-02T22:26:11.581Z",
         "output": {
-          "markdown": "# Linear Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these findings as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.\n\n## Findings by topic\n\n### Pricing and plan entitlements\n\n- The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it.\n- The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged as contradicted by a conflicting-number check. The supplied material does not resolve the correct figures.\n- An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Support and uptime\n\nThe review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nClaims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged as contradicted by a conflicting-number check and should not be relied on without primary evidence.\n\nSource: [Linear security page](https://linear.app/security)\n\n### Data handling and residency\n\nThe claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.\n\nSource: [Linear security page](https://linear.app/security)\n\n## Contradictions and evidence gaps\n\n- **Contradicted:** The combined Basic/Business pricing and entitlement claim is flagged by a conflicting-number check; the supplied material does not resolve the correct figures.\n- **Contradicted:** The HTTPS/TLS 1.2/AES-256 statement is flagged by a conflicting-number check and needs primary evidence.\n- **Partial support or mismatch:** The Free plan claim is only partially supported because its quoted text did not match the fetched-page evidence. The support listing is also only partially supported, and the evidence does not establish that all listed services are Enterprise-only.\n- **Unverified:** The supplied record provides no quantified uptime or service-level commitment, supporting text spans for the listed security and compliance claims, or verification of EU/US residency availability and scope.\n\n## Overall diligence cautions\n\nTreat the reviewed claims as diligence leads, not contractual assurances. Confirm pricing, plan entitlements, support terms, and any service-level commitments against current page evidence and contract documents. Obtain primary compliance and data-handling documentation before relying on security, privacy, or residency claims.\n\n## Open questions\n\n- Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?\n- What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?\n- Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?\n- Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?\n- What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+          "markdown": "# Linear vendor diligence: public-page claims and verification gaps\n\n## Executive summary\n\nLinear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.\n\n## Claim ledger\n\n### Pricing and plan limits\n\nThe pricing page lists:\n\n- **Free — $0:** Unlimited members, 2 teams, 250 issues, and 10MB file uploads.\n- **Basic — $10/user/month, billed yearly:** 5 teams, unlimited issues and uploads, and admin roles.\n- **Business — $16/user/month, billed yearly:** Unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations.\n- **Enterprise — custom-priced, annual billing only:** Listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nThe security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### Data handling\n\nThe supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### SLA and uptime\n\nThe supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.\n\n### Evidence quality\n\nThe pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing) · [Linear security page](https://linear.app/security)\n\n## Open questions\n\n1. What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?\n2. Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?\n3. Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?\n4. Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?\n5. Can Linear confirm current prices and plan limits in an order form?"
         }
       }
     },
     "usage": {
       "promptTokens": 0,
-      "completionTokens": 29414,
-      "costUsd": 0.1917552
+      "completionTokens": 27275,
+      "costUsd": 0.23664459999999998
     },
     "result": {
-      "title": "Linear vendor diligence: key claims remain unverified",
-      "summary": "The supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.",
+      "title": "Linear vendor diligence: public-page claims and verification gaps",
+      "summary": "Linear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.",
       "sections": [
         {
-          "heading": "Pricing and plan entitlements",
-          "body": "The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it. The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged contradicted by a conflicting-number check; the supplied material does not resolve the correct figures. An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.",
-          "citations": [
-            "https://linear.app/pricing"
-          ]
-        },
-        {
-          "heading": "Support and uptime",
-          "body": "The review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.",
+          "heading": "Pricing and plan limits",
+          "body": "The pricing page lists Free at $0 (unlimited members, 2 teams, 250 issues, 10MB file uploads); Basic at $10/user/month billed yearly (5 teams, unlimited issues and uploads, admin roles); and Business at $16/user/month billed yearly (unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations). Enterprise is custom-priced with annual billing only; listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.",
           "citations": [
             "https://linear.app/pricing"
           ]
         },
         {
           "heading": "Security and compliance",
-          "body": "Claims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged contradicted by a conflicting-number check and should not be relied on without primary evidence.",
+          "body": "The security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.",
           "citations": [
             "https://linear.app/security"
           ]
         },
         {
-          "heading": "Data handling and residency",
-          "body": "The claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.",
+          "heading": "Data handling",
+          "body": "The supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.",
           "citations": [
+            "https://linear.app/security"
+          ]
+        },
+        {
+          "heading": "SLA and uptime",
+          "body": "The supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.",
+          "citations": []
+        },
+        {
+          "heading": "Evidence quality",
+          "body": "The pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.",
+          "citations": [
+            "https://linear.app/pricing",
             "https://linear.app/security"
           ]
         }
       ],
       "openQuestions": [
-        "Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?",
-        "What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?",
-        "Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?",
-        "Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?",
-        "What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+        "What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?",
+        "Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?",
+        "Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?",
+        "Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?",
+        "Can Linear confirm current prices and plan limits in an order form?"
       ],
-      "markdown": "# Linear Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these findings as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.\n\n## Findings by topic\n\n### Pricing and plan entitlements\n\n- The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it.\n- The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged as contradicted by a conflicting-number check. The supplied material does not resolve the correct figures.\n- An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Support and uptime\n\nThe review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nClaims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged as contradicted by a conflicting-number check and should not be relied on without primary evidence.\n\nSource: [Linear security page](https://linear.app/security)\n\n### Data handling and residency\n\nThe claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.\n\nSource: [Linear security page](https://linear.app/security)\n\n## Contradictions and evidence gaps\n\n- **Contradicted:** The combined Basic/Business pricing and entitlement claim is flagged by a conflicting-number check; the supplied material does not resolve the correct figures.\n- **Contradicted:** The HTTPS/TLS 1.2/AES-256 statement is flagged by a conflicting-number check and needs primary evidence.\n- **Partial support or mismatch:** The Free plan claim is only partially supported because its quoted text did not match the fetched-page evidence. The support listing is also only partially supported, and the evidence does not establish that all listed services are Enterprise-only.\n- **Unverified:** The supplied record provides no quantified uptime or service-level commitment, supporting text spans for the listed security and compliance claims, or verification of EU/US residency availability and scope.\n\n## Overall diligence cautions\n\nTreat the reviewed claims as diligence leads, not contractual assurances. Confirm pricing, plan entitlements, support terms, and any service-level commitments against current page evidence and contract documents. Obtain primary compliance and data-handling documentation before relying on security, privacy, or residency claims.\n\n## Open questions\n\n- Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?\n- What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?\n- Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?\n- Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?\n- What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+      "markdown": "# Linear vendor diligence: public-page claims and verification gaps\n\n## Executive summary\n\nLinear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.\n\n## Claim ledger\n\n### Pricing and plan limits\n\nThe pricing page lists:\n\n- **Free — $0:** Unlimited members, 2 teams, 250 issues, and 10MB file uploads.\n- **Basic — $10/user/month, billed yearly:** 5 teams, unlimited issues and uploads, and admin roles.\n- **Business — $16/user/month, billed yearly:** Unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations.\n- **Enterprise — custom-priced, annual billing only:** Listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nThe security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### Data handling\n\nThe supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### SLA and uptime\n\nThe supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.\n\n### Evidence quality\n\nThe pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing) · [Linear security page](https://linear.app/security)\n\n## Open questions\n\n1. What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?\n2. Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?\n3. Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?\n4. Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?\n5. Can Linear confirm current prices and plan limits in an order form?"
     },
     "checkpointResolved": false,
     "events": [
       {
-        "ts": "2026-12-02T14:04:47.768Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:09.636Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
         "stepId": "plan",
         "agent": "planner",
@@ -571,8 +551,8 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:54.489Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:19.821Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_completed",
         "stepId": "plan",
         "agent": "planner",
@@ -582,44 +562,44 @@
             {
               "id": "r1",
               "agent": "researcher",
-              "title": "Research Linear pricing page",
+              "title": "Research Linear pricing claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://linear.app/pricing",
-                "task": "Extract atomic, verifiable claims about plans, prices, billing terms, feature limits, and any SLA, support, security, or data-handling details stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+                "task": "Extract atomic, explicitly stated pricing claims, including plan names, prices, billing terms, feature limits, and any SLA, support, security, or data-handling statements. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
               }
             },
             {
               "id": "r2",
               "agent": "researcher",
-              "title": "Research Linear security page",
+              "title": "Research Linear security and data-handling claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://linear.app/security",
-                "task": "Extract atomic, verifiable claims about security, compliance, privacy, data handling, availability or SLA, and support stated on this page. Record exact wording, relevant qualifications, and evidence gaps; do not infer unstated terms."
+                "task": "Extract atomic, explicitly stated claims about security, compliance, privacy, data handling, availability or SLA, and support. Record exact wording and relevant page context; distinguish absent or unclear evidence from claims."
               }
             },
             {
               "id": "a1",
               "agent": "analyst",
-              "title": "Build vendor claim ledger and identify gaps",
+              "title": "Build vendor claim ledger and identify evidence gaps",
               "dependsOn": [
                 "r1",
                 "r2"
               ],
               "input": {
-                "task": "Organize sourced claims into a diligence ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Include evidence and qualifications for each claim, flag cross-page contradictions, and list topics with no evidence. Never state unsupported vendor claims as fact."
+                "task": "Using only the researchers' findings, build a topic-grouped claim ledger for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute each claim to its source, flag cross-page contradictions or ambiguities, and list topics with no evidence. Do not present unsupported claims as facts."
               }
             },
             {
               "id": "c1",
               "agent": "critic",
-              "title": "Review evidence and diligence conclusions",
+              "title": "Review evidence quality and audit conclusions",
               "dependsOn": [
                 "a1"
               ],
               "input": {
-                "task": "Check the claim ledger for unsupported assertions, overstatement, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections and cautions grounded only in the research."
+                "task": "Check the claim ledger for unsupported assertions, missing source attribution, overstatement, overlooked contradictions, and evidence gaps. Require uncertainty to be explicit and conclusions to stay within the supplied page evidence."
               }
             },
             {
@@ -630,56 +610,56 @@
                 "c1"
               ],
               "input": {
-                "task": "Write a concise diligence briefing using the reviewed claim ledger. Clearly distinguish sourced claims from gaps and caveats; do not present unsupported claims as facts."
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Organize findings by topic, distinguish verified page claims from gaps and ambiguities, flag contradictions, and avoid treating vendor statements as independently verified facts."
               }
             },
             {
               "id": "f1",
               "agent": "formatter",
-              "title": "Format final diligence briefing",
+              "title": "Format the diligence briefing",
               "dependsOn": [
                 "w1"
               ],
               "input": {
-                "task": "Format the briefing for readability with clear sections for findings by topic, contradictions, evidence gaps, and overall diligence cautions. Preserve qualifications and sourcing."
+                "task": "Format the briefing for clear review, using descriptive headings and a readable claim-ledger structure. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
               }
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 1243
+          "completionTokens": 1326
         },
-        "costUsd": 0.012430000000000002,
+        "costUsd": 0.013260000000000001,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T14:04:54.652Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:19.840Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
         "stepId": "r1",
         "agent": "researcher",
-        "title": "Research Linear pricing page",
+        "title": "Research Linear pricing claims",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:54.669Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:19.842Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
         "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear security and data-handling claims",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:54.688Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:19.847Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_called",
         "stepId": "r1",
         "agent": "researcher",
-        "title": "Research Linear pricing page",
+        "title": "Research Linear pricing claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/pricing"
@@ -687,12 +667,12 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:54.716Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:19.849Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_called",
         "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear security and data-handling claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/pricing"
@@ -700,12 +680,12 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:56.713Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:20.262Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_result",
-        "stepId": "r2",
+        "stepId": "r1",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear pricing claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/pricing"
@@ -715,18 +695,18 @@
           "finalUrl": "https://linear.app/pricing",
           "status": 200,
           "title": "Pricing – Linear",
-          "textLength": 1460,
+          "textLength": 1282,
           "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams an"
         },
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:56.746Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:20.269Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_called",
-        "stepId": "r2",
+        "stepId": "r1",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear pricing claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/security"
@@ -734,12 +714,33 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:56.881Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:20.735Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_result",
         "stepId": "r1",
         "agent": "researcher",
-        "title": "Research Linear pricing page",
+        "title": "Research Linear pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://linear.app/security"
+        },
+        "result": {
+          "url": "https://linear.app/security",
+          "finalUrl": "https://linear.app/security",
+          "status": 200,
+          "title": "Security – Linear",
+          "textLength": 2902,
+          "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified L"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T21:54:21.212Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Linear security and data-handling claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/pricing"
@@ -748,19 +749,19 @@
           "url": "https://linear.app/pricing",
           "finalUrl": "https://linear.app/pricing",
           "status": 200,
-          "title": "",
-          "textLength": 1278,
+          "title": "Pricing – Linear",
+          "textLength": 1282,
           "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams an"
         },
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:56.952Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:21.216Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_called",
-        "stepId": "r1",
+        "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Linear pricing page",
+        "title": "Research Linear security and data-handling claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/security"
@@ -768,12 +769,12 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:57.919Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:21.826Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "tool_result",
         "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear security and data-handling claims",
         "tool": "fetch_url",
         "input": {
           "url": "https://linear.app/security"
@@ -782,100 +783,19 @@
           "url": "https://linear.app/security",
           "finalUrl": "https://linear.app/security",
           "status": 200,
-          "title": "",
-          "textLength": 2657,
+          "title": "Security – Linear",
+          "textLength": 2902,
           "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified L"
         },
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:04:58.575Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
-        "type": "tool_result",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Linear pricing page",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://linear.app/security"
-        },
-        "result": {
-          "url": "https://linear.app/security",
-          "finalUrl": "https://linear.app/security",
-          "status": 200,
-          "title": "",
-          "textLength": 2657,
-          "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified L"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T14:05:11.828Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
-        "type": "step_completed",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Linear pricing page",
-        "output": {
-          "findings": [
-            {
-              "claim": "The Free plan costs $0, is free for everyone, allows unlimited members, and includes 2 teams and 250 issues.",
-              "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
-              "evidenceVerified": true,
-              "entailmentScore": 0.636,
-              "numericOk": true
-            },
-            {
-              "claim": "The Basic plan costs $10 per user per month when billed yearly and includes 5 teams, unlimited issues and file uploads, and admin roles.",
-              "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Basic $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
-              "evidenceVerified": false,
-              "entailmentScore": 0.4,
-              "numericOk": true
-            },
-            {
-              "claim": "The Business plan costs $16 per user per month when billed yearly and includes unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integrations.",
-              "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Business $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
-              "evidenceVerified": false,
-              "entailmentScore": 0.4,
-              "numericOk": true
-            },
-            {
-              "claim": "Enterprise pricing is custom and annual billing is required.",
-              "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Enterprise Custom Annual billing only",
-              "evidenceVerified": true,
-              "entailmentScore": 0.667,
-              "numericOk": true
-            },
-            {
-              "claim": "The Enterprise plan lists invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, migration and onboarding support, priority support, and account management.",
-              "sourceUrl": "https://linear.app/pricing",
-              "evidence": "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management",
-              "evidenceVerified": true,
-              "entailmentScore": 0.895,
-              "numericOk": true
-            }
-          ]
-        },
-        "usage": {
-          "promptTokens": 0,
-          "completionTokens": 2953
-        },
-        "costUsd": 0.0017717999999999998,
-        "modelUsed": "multos/deepseek-v4-1-flash",
-        "repaired": false,
-        "attempts": 1
-      },
-      {
-        "ts": "2026-12-02T14:05:19.008Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:42.973Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_completed",
         "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Linear security page",
+        "title": "Research Linear security and data-handling claims",
         "output": {
           "findings": [
             {
@@ -887,14 +807,6 @@
               "numericOk": true
             },
             {
-              "claim": "Linear’s page describes HIPAA compliance as safeguards for PHI and says to request a BAA.",
-              "sourceUrl": "https://linear.app/security",
-              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →",
-              "evidenceVerified": true,
-              "entailmentScore": 0.3,
-              "numericOk": true
-            },
-            {
               "claim": "Linear says it has achieved ISO/IEC 27001:2022 certification for its information security management system.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Linear has achieved ISO/IEC 27001:2022 certification for its information security management system.",
@@ -903,7 +815,15 @@
               "numericOk": true
             },
             {
-              "claim": "Linear says it is committed to compliance with GDPR.",
+              "claim": "Linear says it has measures to safeguard PHI and provides a BAA on request.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear states that it is committed to GDPR compliance.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
               "evidenceVerified": true,
@@ -911,256 +831,277 @@
               "numericOk": true
             },
             {
-              "claim": "Linear says it forces HTTPS on all connections, uses TLS 1.2 for data in transit, and secures data at rest with AES 256-bit encryption.",
+              "claim": "Linear says it forces HTTPS, encrypts data in transit with TLS 1.2, and secures data at rest with AES 256-bit encryption.",
               "sourceUrl": "https://linear.app/security",
               "evidence": "Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption.",
               "evidenceVerified": true,
-              "entailmentScore": 0.813,
+              "entailmentScore": 0.857,
               "numericOk": true
             },
             {
-              "claim": "Linear says a workspace can be configured at creation to store data in the European Union or the United States.",
+              "claim": "Linear says customers can choose to store workspace data in the EU or US when creating a workspace.",
               "sourceUrl": "https://linear.app/security",
-              "evidence": "Choose to store your data in the European Union or the United States when creating a Linear workspace.",
+              "evidence": "Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace.",
               "evidenceVerified": true,
-              "entailmentScore": 0.667,
+              "entailmentScore": 0.545,
               "numericOk": true
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 4511
+          "completionTokens": 2454
         },
-        "costUsd": 0.0027066,
-        "modelUsed": "multos/deepseek-v4-1-flash",
-        "repaired": false,
-        "attempts": 1
-      },
-      {
-        "ts": "2026-12-02T14:05:19.105Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
-        "type": "step_started",
-        "stepId": "a1",
-        "agent": "analyst",
-        "title": "Build vendor claim ledger and identify gaps",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T14:07:02.299Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
-        "type": "step_completed",
-        "stepId": "a1",
-        "agent": "analyst",
-        "title": "Build vendor claim ledger and identify gaps",
-        "output": {
-          "keyPoints": [
-            {
-              "point": "The pricing page lists Free at $0, available to everyone, with unlimited members, 2 teams, and 250 issues.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "The extracted pricing text lists Basic at $10 per user/month billed yearly, with 5 teams, unlimited issues and file uploads, and admin roles; it lists Business at $16 per user/month billed yearly, with unlimited teams, private teams and guests, and the stated intelligence, insights, Asks, and Zendesk/Intercom integrations. Both findings are marked unverified with entailment scores of 0.4, so treat the prices and entitlements as provisional pending confirmation.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "Enterprise is listed as custom-priced and annual-billing-only, with invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "The pricing page also lists Enterprise migration and onboarding support, priority support, and account management; the supplied findings do not give quantified service commitments for these features.",
-              "support": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "point": "Linear’s security page says it undergoes regular SOC 2 Type II audits, has achieved ISO/IEC 27001:2022 certification, and is committed to GDPR compliance; these are vendor statements in the supplied evidence.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security-page text describes safeguards for PHI and invites users to request a BAA. The supplied text does not establish blanket HIPAA compliance or provide BAA terms.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security page claims HTTPS on all connections, TLS 1.2 for data in transit, and AES-256 encryption for data at rest.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            },
-            {
-              "point": "The security page says a workspace can be configured at creation to store data in the EU or US; the supplied claim does not define which data copies or processing activities that choice covers.",
-              "support": [
-                "https://linear.app/security"
-              ]
-            }
-          ],
-          "tensions": [
-            "No direct contradiction between the pricing and security claims is evident in the supplied findings; the pages primarily address different topics.",
-            "A categorical interpretation of “HIPAA compliant” would be stronger than the supplied text, which describes PHI safeguards and asks users to request a BAA.",
-            "Basic and Business prices and feature claims are extracted from pricing text but marked unverified, unlike the Free and Enterprise findings; confidence in the plan details is uneven.",
-            "Enterprise “priority support” is a listed feature, but the supplied findings give no response-time or uptime commitment that would make it an SLA."
-          ],
-          "gaps": [
-            "The supplied research contains no uptime target, availability measurement or period, SLA remedies or service credits, or status-history evidence.",
-            "Data-handling evidence is limited to encryption and EU/US workspace selection; the supplied findings do not address retention, deletion, export, backups, subprocessors, AI/model use, breach notification, or the scope of regional storage and processing.",
-            "The supplied findings include no underlying SOC 2 report, ISO certificate and scope, GDPR DPA or transfer terms, or BAA form and conditions to assess the scope and contractual status of the claims.",
-            "Support evidence lacks response targets, coverage hours, escalation processes, and details on which plan tiers receive which support."
-          ]
-        },
-        "usage": {
-          "promptTokens": 0,
-          "completionTokens": 7579
-        },
-        "costUsd": 0.07579,
+        "costUsd": 0.024540000000000003,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T14:07:02.328Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T21:54:53.043Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Linear pricing claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "The Free plan costs $0 and includes unlimited members, two teams, and 250 issues.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Basic costs $10 per user per month, billed yearly, and adds five teams, unlimited issues, unlimited file uploads, and admin roles to Free features.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "Business costs $16 per user per month, billed yearly, and adds unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integration features to Basic features.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.81,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise is custom-priced and available with annual billing only.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom Annual billing only",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "The Enterprise listing includes enterprise-grade security, migration and onboarding support, priority support, and account management.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales",
+              "evidenceVerified": true,
+              "entailmentScore": 0.818,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison table lists 10MB file uploads for Free and unlimited file uploads for the other plans; it lists 250 issues for Free and unlimited issues for the other plans, and team limits of 2, 5, unlimited, and unlimited, respectively.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Features Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 5056
+        },
+        "costUsd": 0.05056,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T21:54:53.080Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
-        "stepId": "c1",
-        "agent": "critic",
-        "title": "Review evidence and diligence conclusions",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify evidence gaps",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:07:36.783Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:07:36.554Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify evidence gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T22:22:36.572Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence quality and audit conclusions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T22:23:54.436Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_completed",
         "stepId": "c1",
         "agent": "critic",
-        "title": "Review evidence and diligence conclusions",
+        "title": "Review evidence quality and audit conclusions",
         "output": {
           "verdicts": [
             {
-              "point": "The pricing page lists Free at $0, available to everyone, with unlimited members, 2 teams, and 250 issues.",
-              "status": "partially_supported",
-              "reason": "Only a pricing-page URL is cited; no evidence text span is supplied to establish the price or entitlements. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Free at $0, free for everyone, with unlimited members, 2 teams, and 250 issues. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
-              "entailmentScore": 0.5,
+              "point": "The Free plan costs $0 and includes unlimited members, two teams, and 250 issues.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price or included features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Free costs $0 and includes unlimited members, 2 teams, and 250 issues. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
                 "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
-                "Basic $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
               ],
               "spanMatch": false,
               "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The extracted pricing text lists Basic at $10 per user/month billed yearly, with 5 teams, unlimited issues and file uploads, and admin roles; it lists Business at $16 per user/month billed yearly, with unlimited teams, private teams and guests, and the stated intelligence, insights, Asks, and Zendesk/Intercom integrations. Both findings are marked unverified with entailment scores of 0.4, so treat the prices and entitlements as provisional pending confirmation.",
-              "status": "contradicted",
-              "reason": "The cited URL is not accompanied by a pricing-text span. The details about the plan features, verification status, and entailment scores cannot be checked from the citation provided. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
-              "entailmentScore": 0.05,
+              "point": "Basic costs $10 per user per month, billed yearly, and adds five teams, unlimited issues, unlimited file uploads, and admin roles to Free features.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price, billing cadence, or listed features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Basic costs $10 per user per month, is billed yearly, and includes all Free features plus 5 teams, unlimited issues, unlimited file uploads, and admin roles. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
-                "Business $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations",
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
               ],
               "spanMatch": false,
-              "blindLabel": "partially_entailed",
-              "falsifications": [
-                {
-                  "sentence": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 p",
-                  "coverage": 0.6,
-                  "reason": "conflicting number"
-                }
-              ]
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "point": "Enterprise is listed as custom-priced and annual-billing-only, with invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling.",
-              "status": "partially_supported",
-              "reason": "Only a pricing-page URL is cited; no evidence text span establishes these Enterprise terms or features. [CLBE-SF: Blind entailment: The evidence lists invoice/PO billing, SAML and SCIM, granular admin controls, enterprise-grade security, and advanced org modeling. It does not establish that Enterprise is custom-priced or annual-billing-only.]",
-              "entailmentScore": 0.648,
+              "point": "Business costs $16 per user per month, billed yearly, and adds unlimited teams, private teams and guests, and the listed intelligence, insights, Asks, and Zendesk and Intercom integration features to Basic features.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing the price, billing cadence, or listed features. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that Business costs $16 per user per month, is billed yearly, and includes all Basic features plus unlimited teams, private teams and guests, the listed intelligence and insights features, Linear Asks, and Zendesk and Intercom integrations. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
               "evidenceSpans": [
-                "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management"
+                "Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles",
+                "Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations"
               ],
-              "spanMatch": true,
-              "blindLabel": "partially_entailed",
+              "spanMatch": false,
+              "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The pricing page also lists Enterprise migration and onboarding support, priority support, and account management; the supplied findings do not give quantified service commitments for these features.",
-              "status": "partially_supported",
-              "reason": "No pricing-page text span is supplied to establish the listed features or the absence of quantified commitments. [CLBE-SF: Blind entailment: The evidence lists migration and onboarding support, priority support, and account management, with no quantified commitments shown. It does not establish that these are listed on a pricing page or that migration and onboarding support is specifically an Enterprise feature.]",
-              "entailmentScore": 0.642,
+              "point": "Enterprise is custom-priced and available with annual billing only.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing custom pricing or annual-only billing. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Enterprise as “Custom” and says “Annual billing only,” supporting both parts of the claim. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.942,
               "evidenceSpans": [
-                "Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management"
+                "Enterprise Custom Annual billing only",
+                "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales"
               ],
-              "spanMatch": true,
-              "blindLabel": "partially_entailed",
-              "falsifications": []
-            },
-            {
-              "point": "Linear’s security page says it undergoes regular SOC 2 Type II audits, has achieved ISO/IEC 27001:2022 certification, and is committed to GDPR compliance; these are vendor statements in the supplied evidence.",
-              "status": "unsupported",
-              "reason": "Only a security-page URL is cited; no evidence text span supports these statements or their stated scope. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 2, 27001, 2022.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
               "spanMatch": false,
-              "blindLabel": null,
+              "blindLabel": "entailed",
               "falsifications": []
             },
             {
-              "point": "The security-page text describes safeguards for PHI and invites users to request a BAA. The supplied text does not establish blanket HIPAA compliance or provide BAA terms.",
-              "status": "unsupported",
-              "reason": "No security-page text span is supplied to establish the PHI safeguards, BAA invitation, or the stated limits of the evidence. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
-              "spanMatch": false,
-              "blindLabel": null,
-              "falsifications": []
-            },
-            {
-              "point": "The security page claims HTTPS on all connections, TLS 1.2 for data in transit, and AES-256 encryption for data at rest.",
-              "status": "contradicted",
-              "reason": "Only a security-page URL is cited; no evidence text span establishes these encryption claims. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
-              "entailmentScore": 0.05,
+              "point": "The Enterprise listing includes enterprise-grade security, migration and onboarding support, priority support, and account management.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no evidence excerpt establishing these Enterprise offerings. [CLBE-SF: Blind entailment: The Enterprise listing explicitly includes enterprise-grade security, migration and onboarding support, priority support, and account management.]",
+              "entailmentScore": 0.996,
               "evidenceSpans": [
-                "Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption."
+                "Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales"
               ],
               "spanMatch": true,
               "blindLabel": "entailed",
-              "falsifications": [
-                {
-                  "sentence": "Data encryption Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2.",
-                  "coverage": 0.538,
-                  "reason": "conflicting number"
-                }
-              ]
+              "falsifications": []
             },
             {
-              "point": "The security page says a workspace can be configured at creation to store data in the EU or US; the supplied claim does not define which data copies or processing activities that choice covers.",
-              "status": "unsupported",
-              "reason": "No security-page text span is supplied to establish the regional-storage option or its stated limitations. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
-              "entailmentScore": 0,
-              "evidenceSpans": [],
+              "point": "The comparison table lists 10MB file uploads for Free and unlimited file uploads for the other plans; it lists 250 issues for Free and unlimited issues for the other plans, and team limits of 2, 5, unlimited, and unlimited, respectively.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a pricing-page URL but no comparison-table excerpt to establish the stated limits. [CLBE-SF: Blind entailment: The evidence lists file uploads as 10MB for Free and unlimited for Basic, Business, and Enterprise; issues as 250 for Free and unlimited for the other plans; and teams as 2, 5, unlimited, and unlimited, respectively.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "res Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, init"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it undergoes regular SOC 2 Type II audits.",
+              "status": "partially_supported",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing this audit claim. [CLBE-SF: Blind entailment: The evidence says Linear undergoes regular SOC 2 Type II audits, but it does not say that Linear itself makes this claim.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II)."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it has achieved ISO/IEC 27001:2022 certification for its information security management system.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing the certification claim. [CLBE-SF: Blind entailment: The evidence states the same certification claim.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "Linear has achieved ISO/IEC 27001:2022 certification for its information security management system."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear says it has measures to safeguard PHI and provides a BAA on request.",
+              "status": "partially_supported",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing the PHI safeguards or BAA availability. [CLBE-SF: Blind entailment: The evidence mentions measures to safeguard PHI and a “Request BAA” option, supporting those points. It does not identify Linear or explicitly state that Linear provides a BAA upon request.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA →"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear states that it is committed to GDPR compliance.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The supplied record gives a security-page URL but no evidence excerpt establishing this GDPR statement. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly says it is committed to compliance with GDPR. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
+                "Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace."
+              ],
               "spanMatch": false,
-              "blindLabel": null,
+              "blindLabel": "entailed",
               "falsifications": []
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 2911
+          "completionTokens": 2653
         },
-        "costUsd": 0.02911,
+        "costUsd": 0.02653,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T14:07:36.913Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:23:54.476Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
         "stepId": "w1",
         "agent": "writer",
@@ -1168,147 +1109,171 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:08:09.540Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:25:11.623Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
+        "type": "step_retry",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify evidence gaps",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: fast: Request timed out after 60000ms; strong: Request timed out after 60000ms"
+      },
+      {
+        "ts": "2026-12-02T22:25:51.142Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_completed",
         "stepId": "w1",
         "agent": "writer",
         "title": "Draft Linear vendor diligence briefing",
         "output": {
-          "title": "Linear vendor diligence: key claims remain unverified",
-          "summary": "The supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.",
+          "title": "Linear vendor diligence: public-page claims and verification gaps",
+          "summary": "Linear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.",
           "sections": [
             {
-              "heading": "Pricing and plan entitlements",
-              "body": "The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it. The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged contradicted by a conflicting-number check; the supplied material does not resolve the correct figures. An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.",
-              "citations": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "heading": "Support and uptime",
-              "body": "The review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.",
+              "heading": "Pricing and plan limits",
+              "body": "The pricing page lists Free at $0 (unlimited members, 2 teams, 250 issues, 10MB file uploads); Basic at $10/user/month billed yearly (5 teams, unlimited issues and uploads, admin roles); and Business at $16/user/month billed yearly (unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations). Enterprise is custom-priced with annual billing only; listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.",
               "citations": [
                 "https://linear.app/pricing"
               ]
             },
             {
               "heading": "Security and compliance",
-              "body": "Claims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged contradicted by a conflicting-number check and should not be relied on without primary evidence.",
+              "body": "The security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.",
               "citations": [
                 "https://linear.app/security"
               ]
             },
             {
-              "heading": "Data handling and residency",
-              "body": "The claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.",
+              "heading": "Data handling",
+              "body": "The supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.",
               "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.",
+              "citations": []
+            },
+            {
+              "heading": "Evidence quality",
+              "body": "The pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.",
+              "citations": [
+                "https://linear.app/pricing",
                 "https://linear.app/security"
               ]
             }
           ],
           "openQuestions": [
-            "Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?",
-            "What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?",
-            "Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?",
-            "Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?",
-            "What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+            "What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?",
+            "Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?",
+            "Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?",
+            "Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?",
+            "Can Linear confirm current prices and plan limits in an order form?"
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 6789
+          "completionTokens": 11945
         },
-        "costUsd": 0.06788999999999999,
+        "costUsd": 0.11945,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T14:08:09.664Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:25:51.157Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_started",
         "stepId": "f1",
         "agent": "formatter",
-        "title": "Format final diligence briefing",
+        "title": "Format the diligence briefing",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T14:08:27.091Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:26:11.578Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "step_completed",
         "stepId": "f1",
         "agent": "formatter",
-        "title": "Format final diligence briefing",
+        "title": "Format the diligence briefing",
         "output": {
-          "markdown": "# Linear Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these findings as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.\n\n## Findings by topic\n\n### Pricing and plan entitlements\n\n- The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it.\n- The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged as contradicted by a conflicting-number check. The supplied material does not resolve the correct figures.\n- An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Support and uptime\n\nThe review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nClaims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged as contradicted by a conflicting-number check and should not be relied on without primary evidence.\n\nSource: [Linear security page](https://linear.app/security)\n\n### Data handling and residency\n\nThe claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.\n\nSource: [Linear security page](https://linear.app/security)\n\n## Contradictions and evidence gaps\n\n- **Contradicted:** The combined Basic/Business pricing and entitlement claim is flagged by a conflicting-number check; the supplied material does not resolve the correct figures.\n- **Contradicted:** The HTTPS/TLS 1.2/AES-256 statement is flagged by a conflicting-number check and needs primary evidence.\n- **Partial support or mismatch:** The Free plan claim is only partially supported because its quoted text did not match the fetched-page evidence. The support listing is also only partially supported, and the evidence does not establish that all listed services are Enterprise-only.\n- **Unverified:** The supplied record provides no quantified uptime or service-level commitment, supporting text spans for the listed security and compliance claims, or verification of EU/US residency availability and scope.\n\n## Overall diligence cautions\n\nTreat the reviewed claims as diligence leads, not contractual assurances. Confirm pricing, plan entitlements, support terms, and any service-level commitments against current page evidence and contract documents. Obtain primary compliance and data-handling documentation before relying on security, privacy, or residency claims.\n\n## Open questions\n\n- Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?\n- What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?\n- Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?\n- Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?\n- What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+          "markdown": "# Linear vendor diligence: public-page claims and verification gaps\n\n## Executive summary\n\nLinear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.\n\n## Claim ledger\n\n### Pricing and plan limits\n\nThe pricing page lists:\n\n- **Free — $0:** Unlimited members, 2 teams, 250 issues, and 10MB file uploads.\n- **Basic — $10/user/month, billed yearly:** 5 teams, unlimited issues and uploads, and admin roles.\n- **Business — $16/user/month, billed yearly:** Unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations.\n- **Enterprise — custom-priced, annual billing only:** Listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nThe security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### Data handling\n\nThe supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### SLA and uptime\n\nThe supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.\n\n### Evidence quality\n\nThe pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing) · [Linear security page](https://linear.app/security)\n\n## Open questions\n\n1. What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?\n2. Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?\n3. Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?\n4. Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?\n5. Can Linear confirm current prices and plan limits in an order form?"
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 3428
+          "completionTokens": 3841
         },
-        "costUsd": 0.0020567999999999997,
+        "costUsd": 0.0023046,
         "modelUsed": "multos/deepseek-v4-1-flash",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T14:08:27.364Z",
-        "runId": "6c1a6574-c0db-4ef6-aeb2-08cfdd674ca7",
+        "ts": "2026-12-02T22:26:11.591Z",
+        "runId": "ff4595b0-7635-406c-af86-57cfcde7e97e",
         "type": "run_completed",
         "result": {
-          "title": "Linear vendor diligence: key claims remain unverified",
-          "summary": "The supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.",
+          "title": "Linear vendor diligence: public-page claims and verification gaps",
+          "summary": "Linear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.",
           "sections": [
             {
-              "heading": "Pricing and plan entitlements",
-              "body": "The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it. The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged contradicted by a conflicting-number check; the supplied material does not resolve the correct figures. An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.",
-              "citations": [
-                "https://linear.app/pricing"
-              ]
-            },
-            {
-              "heading": "Support and uptime",
-              "body": "The review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.",
+              "heading": "Pricing and plan limits",
+              "body": "The pricing page lists Free at $0 (unlimited members, 2 teams, 250 issues, 10MB file uploads); Basic at $10/user/month billed yearly (5 teams, unlimited issues and uploads, admin roles); and Business at $16/user/month billed yearly (unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations). Enterprise is custom-priced with annual billing only; listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.",
               "citations": [
                 "https://linear.app/pricing"
               ]
             },
             {
               "heading": "Security and compliance",
-              "body": "Claims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged contradicted by a conflicting-number check and should not be relied on without primary evidence.",
+              "body": "The security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.",
               "citations": [
                 "https://linear.app/security"
               ]
             },
             {
-              "heading": "Data handling and residency",
-              "body": "The claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.",
+              "heading": "Data handling",
+              "body": "The supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.",
               "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.",
+              "citations": []
+            },
+            {
+              "heading": "Evidence quality",
+              "body": "The pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.",
+              "citations": [
+                "https://linear.app/pricing",
                 "https://linear.app/security"
               ]
             }
           ],
           "openQuestions": [
-            "Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?",
-            "What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?",
-            "Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?",
-            "Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?",
-            "What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+            "What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?",
+            "Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?",
+            "Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?",
+            "Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?",
+            "Can Linear confirm current prices and plan limits in an order form?"
           ],
-          "markdown": "# Linear Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review does not fully verify any material claim. Pricing and support details have limited support; several plan, security, encryption, and data-residency claims are contradicted or unsupported. Treat these findings as diligence leads, not contractual assurances, until Linear supplies current page evidence and primary compliance and contract documents.\n\n## Findings by topic\n\n### Pricing and plan entitlements\n\n- The Free $0/unlimited-members/2-teams/250-issues claim is only partially supported: its quoted text did not match the fetched-page evidence, so confirm before relying on it.\n- The combined Basic/Business claim—including $10/$16 per-user monthly prices billed yearly and listed entitlements—is flagged as contradicted by a conflicting-number check. The supplied material does not resolve the correct figures.\n- An Enterprise excerpt provisionally lists invoice/PO billing, SAML/SCIM, granular controls, enterprise-grade security, and advanced org modeling, but does not establish custom pricing or annual-only billing. Treat these terms as provisional.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Support and uptime\n\nThe review only partially supports a listing of migration/onboarding, priority support, and account management; it does not establish that all are Enterprise-only. The supplied record establishes no quantified uptime or service-level commitment. This is an evidence gap, not proof that no such commitments exist elsewhere or in a contract.\n\nSource: [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nClaims of regular SOC 2 Type II audits, ISO/IEC 27001:2022 certification, and a GDPR commitment are unsupported by the supplied evidence, which contains no supporting text spans. Claims of PHI safeguards and a BAA request path are likewise unsupported; the record does not establish blanket HIPAA compliance or BAA terms. The HTTPS/TLS 1.2/AES-256 statement is flagged as contradicted by a conflicting-number check and should not be relied on without primary evidence.\n\nSource: [Linear security page](https://linear.app/security)\n\n### Data handling and residency\n\nThe claim that a workspace can be configured at creation for EU or US data storage is unsupported in the supplied evidence. Neither the availability of that control nor its scope is verified; the review does not establish which data copies or processing activities it would cover. Request authoritative documentation defining residency and processing scope.\n\nSource: [Linear security page](https://linear.app/security)\n\n## Contradictions and evidence gaps\n\n- **Contradicted:** The combined Basic/Business pricing and entitlement claim is flagged by a conflicting-number check; the supplied material does not resolve the correct figures.\n- **Contradicted:** The HTTPS/TLS 1.2/AES-256 statement is flagged by a conflicting-number check and needs primary evidence.\n- **Partial support or mismatch:** The Free plan claim is only partially supported because its quoted text did not match the fetched-page evidence. The support listing is also only partially supported, and the evidence does not establish that all listed services are Enterprise-only.\n- **Unverified:** The supplied record provides no quantified uptime or service-level commitment, supporting text spans for the listed security and compliance claims, or verification of EU/US residency availability and scope.\n\n## Overall diligence cautions\n\nTreat the reviewed claims as diligence leads, not contractual assurances. Confirm pricing, plan entitlements, support terms, and any service-level commitments against current page evidence and contract documents. Obtain primary compliance and data-handling documentation before relying on security, privacy, or residency claims.\n\n## Open questions\n\n- Can Linear provide a current, date-stamped pricing capture or order form confirming plan prices, billing cadence, entitlements, and Enterprise terms?\n- What uptime and support commitments, measurement methods, exclusions, and remedies—if any—are contractually offered?\n- Can Linear provide its current SOC 2 Type II report, ISO certificate and scope, GDPR DPA, and subprocessor materials?\n- Does Linear offer HIPAA/BAA coverage for the intended use, and what exact PHI scope, safeguards, and BAA terms apply?\n- What does EU/US residency cover, including backups, logs, subprocessors, and access or processing locations; can Linear also document current encryption protocols?"
+          "markdown": "# Linear vendor diligence: public-page claims and verification gaps\n\n## Executive summary\n\nLinear’s listed plans range from Free at $0 to Business at $16 per user/month, with paid self-serve plans billed yearly and Enterprise custom-priced. Its security page claims ISO 27001:2022 certification and GDPR commitment; SOC 2 and PHI/BAA wording has caveats. The supplied record does not establish SLA terms or full data-handling controls. Treat page statements as vendor claims pending validation.\n\n## Claim ledger\n\n### Pricing and plan limits\n\nThe pricing page lists:\n\n- **Free — $0:** Unlimited members, 2 teams, 250 issues, and 10MB file uploads.\n- **Basic — $10/user/month, billed yearly:** 5 teams, unlimited issues and uploads, and admin roles.\n- **Business — $16/user/month, billed yearly:** Unlimited teams, private teams and guests, Triage Intelligence, Code Intelligence, Linear Insights, Linear Asks, and Zendesk/Intercom integrations.\n- **Enterprise — custom-priced, annual billing only:** Listed additions include SAML/SCIM, granular controls, onboarding, priority support, and account management.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n### Security and compliance\n\nThe security page states that Linear has achieved ISO/IEC 27001:2022 certification and is committed to GDPR compliance; these are vendor claims, not independently verified by this record. SOC 2 Type II is only partially supported: the excerpt says Linear undergoes regular audits, but the review does not establish that this is a Linear-authored claim. PHI/BAA wording is also partial: it mentions PHI safeguards and a Request BAA option, but does not establish Linear’s undertaking or that it provides a BAA on request.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### Data handling\n\nThe supplied security-page excerpt says workspace creators can choose EU or US data storage. Treat this as a vendor-stated regional option, not independent confirmation of residency or processing scope. The reviewed record does not establish which data the choice covers, where backups or subprocessors operate, or the terms for retention, deletion, transfers, encryption, access logging, or product-data use. These remain diligence gaps, not proof that controls are absent.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n### SLA and uptime\n\nThe supplied ledger does not establish an uptime target, SLA measurement method, service credits, maintenance or exclusion terms, or historical availability. This is a coverage gap, not evidence that Linear offers no SLA; obtain the governing terms and availability or incident history.\n\n### Evidence quality\n\nThe pricing verdicts mark plan figures and features as supported, but several rationales say no verbatim fetched-page excerpt was found despite accompanying evidence spans, including entries with spanMatch=false. This provenance inconsistency weakens auditability but does not show that the listed terms are false. Confirm current prices and limits against an order form, and obtain the underlying assurance and contractual documents.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing) · [Linear security page](https://linear.app/security)\n\n## Open questions\n\n1. What contractual uptime target, measurement period, exclusions, maintenance terms, remedies or credits, and incident history apply?\n2. Can Linear provide its current SOC 2 Type II report and ISO certificate, including scope, validity, and audit coverage?\n3. Will Linear execute a BAA, and what PHI safeguards and service scope would it cover?\n4. Which data is covered by the EU/US storage choice, where are backups and subprocessors located, and what are the retention, deletion, transfer, and product-data-use rules?\n5. Can Linear confirm current prices and plan limits in an order form?"
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 29414,
-          "costUsd": 0.1917552
+          "completionTokens": 27275,
+          "costUsd": 0.23664459999999998
         }
       }
     ],
     "corpus": {
-      "https://linear.app/pricing": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations Get started Get started Contact sales Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales Trusted by more than 50,000 companies Customer stories → Features Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, initiatives Included Included Included <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" role=\"img\" focusable=\"false\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" class=\"sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-13jp3wb sx-18202ia sx-ge2",
-      "https://linear.app/security": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified Linear has achieved ISO/IEC 27001:2022 certification for its information security management system. Request ISO ↗ Enterprise-grade security GDPR compliance Committed to compliance with Europe’s General Data Protection Regulation (GDPR). App approvals Control which third-party applications have access to your Linear workspace. Audit logs Audit logs automatically keep track of important workspace events over the last 3 months. Admin controls Restrict access to system-level privileges. Identity management Single sign-on (SSO) Authenticate into Linear using Google SSO or login via email with email codes. Passkeys Secure and fast login without having to rely on passwords. SAML Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more). SCIM Provision and deprovision users in Linear through your identity provider. Domain claiming Add an extra layer of security and keep your teammates in the right workspace. Login restrictions Restrict login to specific methods for added security (Google SSO or email logins). IP restrictions Restrict workspace access to your private network. Privacy Private teams Create private teams for work that should only be accessed by certain workspace members. Guest accounts Invite contractors, external stakeholders, or other members with limited workspace access. Data encryption Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption. Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace. Built for the future. Available today. Get started Contact sales Open app Download Product Intake Plan AI Build Pricing Security Features Asks Agents Cloud Coding Agent Customer Requests Insights Mobile Reviews Integrations Changelog Company About Customers Careers Now Method Quality Brand Resources Switch Download Documentation Docs Developers Enterprise Startups Status Legal Connect Contact us Community X (Twitter) GitHub YouTube Legal Privacy Terms Other Policies DPA AUP Privacy Terms Other Policies DPA AUP <symbol id=\"Feather"
+      "https://linear.app/pricing": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations Get started Get started Contact sales Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales Trusted by more than 50,000 companies Customer stories → Features Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, initiatives Included Included Included <path fill-rule=\"evenodd\" clip",
+      "https://linear.app/security": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified Linear has achieved ISO/IEC 27001:2022 certification for its information security management system. Request ISO ↗ Enterprise-grade security GDPR compliance Committed to compliance with Europe’s General Data Protection Regulation (GDPR). App approvals Control which third-party applications have access to your Linear workspace. Audit logs Audit logs automatically keep track of important workspace events over the last 3 months. Admin controls Restrict access to system-level privileges. Identity management Single sign-on (SSO) Authenticate into Linear using Google SSO or login via email with email codes. Passkeys Secure and fast login without having to rely on passwords. SAML Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more). SCIM Provision and deprovision users in Linear through your identity provider. Domain claiming Add an extra layer of security and keep your teammates in the right workspace. Login restrictions Restrict login to specific methods for added security (Google SSO or email logins). IP restrictions Restrict workspace access to your private network. Privacy Private teams Create private teams for work that should only be accessed by certain workspace members. Guest accounts Invite contractors, external stakeholders, or other members with limited workspace access. Data encryption Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption. Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace. Built for the future. Available today. Get started Contact sales Open app Download Product Intake Plan AI Build Pricing Security Features Asks Agents Cloud Coding Agent Customer Requests Insights Mobile Reviews Integrations Changelog Company About Customers Careers Now Method Quality Brand Resources Switch Download Documentation Docs Developers Enterprise Startups Status Legal Connect Contact us Community X (Twitter) GitHub YouTube Legal Privacy Terms Other Policies DPA AUP Privacy Terms Other Policies DPA AUP <path fill-rule=\"evenodd\" d=\"M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m.462-2c.85 0 1.538-.689 1.538-1.539V11a2 2 0 1 0-4 0v.461C6 12.311 6.689 13 7.538 13zM6.835 5.83a.75.75 0 0 1 .336 1.005c-.307.614-.82 1.184-1.527 1.386-.762.218-1.532-.048-2.174-.69A.75.75 0 0 1 4.53"
     },
-    "finishedAt": "2026-12-02T14:08:27.234Z"
+    "finishedAt": "2026-12-02T22:26:11.587Z"
   }
 }

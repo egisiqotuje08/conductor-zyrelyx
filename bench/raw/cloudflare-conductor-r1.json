@@ -1,8 +1,8 @@
 {
-  "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-  "wallMs": 685355,
+  "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+  "wallMs": 1309107,
   "run": {
-    "id": "461dd25e-5099-4c93-8e30-b80440ead421",
+    "id": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
     "workflow": "vendor_diligence",
     "goal": "Audit Cloudflare as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
     "sources": [
@@ -12,61 +12,61 @@
     ],
     "autoApprove": true,
     "status": "completed",
-    "createdAt": "2026-12-02T10:21:26.889Z",
+    "createdAt": "2026-12-02T18:41:25.587Z",
     "plan": {
       "steps": [
         {
           "id": "r1",
           "agent": "researcher",
-          "title": "Research Cloudflare plans and pricing",
+          "title": "Research Cloudflare plans and pricing claims",
           "dependsOn": [],
           "input": {
             "sourceUrl": "https://www.cloudflare.com/plans/",
-            "task": "Extract explicit, atomic claims about plan pricing, included features, usage limits, and any stated service-level or uptime commitments. Capture relevant qualifiers and plan tiers; distinguish page claims from terms that are not stated."
+            "task": "Extract atomic, page-supported claims about pricing, plan tiers, features, limits, support, SLA or uptime, security, and data handling. Record relevant wording and context; identify topics the page does not substantiate."
           }
         },
         {
           "id": "r2",
           "agent": "researcher",
-          "title": "Research Cloudflare trust, security, and data handling",
+          "title": "Research Cloudflare trust, security, and data-handling claims",
           "dependsOn": [],
           "input": {
             "sourceUrl": "https://www.cloudflare.com/trust-hub/",
-            "task": "Extract explicit, atomic claims about security, compliance, privacy, data handling, and support where stated. Record qualifications, scope, and links or references to underlying policies; note topics for which the page provides no evidence."
+            "task": "Extract atomic, page-supported claims about security, compliance, certifications, privacy, data handling, support, and any uptime or SLA commitments. Record relevant wording and context; identify topics the page does not substantiate."
           }
         },
         {
           "id": "r3",
           "agent": "researcher",
-          "title": "Research Cloudflare service status",
+          "title": "Research Cloudflare service status and availability evidence",
           "dependsOn": [],
           "input": {
             "sourceUrl": "https://www.cloudflarestatus.com/",
-            "task": "Record the status page's stated service availability, component coverage, incident history, and uptime or performance metrics, including time periods and measurement scope. Do not treat status-page reporting as a contractual SLA unless explicitly stated."
+            "task": "Extract page-supported evidence about service availability, incidents, uptime reporting, and status communications. Distinguish observed status information from contractual SLA commitments; identify unsupported or unaddressed diligence topics."
           }
         },
         {
           "id": "a1",
           "agent": "analyst",
-          "title": "Build claim ledger and identify evidence gaps",
+          "title": "Build claim ledger and assess evidence",
           "dependsOn": [
             "r1",
             "r2",
             "r3"
           ],
           "input": {
-            "task": "Consolidate the research into a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions or differences in scope, and list topics with no supporting evidence. Do not present unsupported vendor claims as facts."
+            "task": "Combine the research into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution, flag cross-page contradictions, distinguish observed evidence from contractual commitments, and list unsupported claims and evidence gaps. Do not present unsupported vendor claims as facts."
           }
         },
         {
           "id": "c1",
           "agent": "critic",
-          "title": "Review evidence quality and claim consistency",
+          "title": "Review diligence analysis for evidence and consistency",
           "dependsOn": [
             "a1"
           ],
           "input": {
-            "task": "Audit the claim ledger for unsupported assertions, missing qualifications, ambiguous wording, temporal or scope mismatches, and unresolved contradictions. Identify conclusions that should be narrowed or labeled as gaps."
+            "task": "Check the claim ledger for unsupported assertions, missing caveats, source misattributions, overlooked contradictions, and gaps in pricing, SLA/uptime, security/compliance, data handling, support, or limits. Return specific corrections and cautions."
           }
         },
         {
@@ -77,18 +77,18 @@
             "c1"
           ],
           "input": {
-            "task": "Write a concise, evidence-based diligence briefing organized by topic. Distinguish documented claims from analysis and evidence gaps, cite the supplied source URLs, and include unresolved contradictions and questions for vendor follow-up."
+            "task": "Write a concise, decision-useful diligence briefing from the reviewed evidence. Group claims by topic, cite the relevant source pages, distinguish verified page statements from analysis, and clearly flag contradictions, unsupported claims, and evidence gaps."
           }
         },
         {
           "id": "f1",
           "agent": "formatter",
-          "title": "Format the final diligence briefing",
+          "title": "Format and validate the diligence briefing",
           "dependsOn": [
             "w1"
           ],
           "input": {
-            "task": "Format the briefing for clear review with a concise summary, topic-grouped claim ledger, contradictions, evidence gaps, and follow-up questions. Preserve source attribution and uncertainty; do not add claims."
+            "task": "Polish the briefing for clear structure and readability. Preserve source attribution, caveats, contradictions, and evidence gaps; do not add claims or remove uncertainty."
           }
         }
       ]
@@ -97,63 +97,63 @@
       "plan": {
         "status": "completed",
         "error": null,
-        "attempts": 3,
-        "startedAt": "2026-12-02T10:21:26.892Z",
-        "finishedAt": "2026-12-02T10:27:14.380Z",
+        "attempts": 1,
+        "startedAt": "2026-12-02T18:41:25.608Z",
+        "finishedAt": "2026-12-02T18:41:43.113Z",
         "output": {
           "steps": [
             {
               "id": "r1",
               "agent": "researcher",
-              "title": "Research Cloudflare plans and pricing",
+              "title": "Research Cloudflare plans and pricing claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflare.com/plans/",
-                "task": "Extract explicit, atomic claims about plan pricing, included features, usage limits, and any stated service-level or uptime commitments. Capture relevant qualifiers and plan tiers; distinguish page claims from terms that are not stated."
+                "task": "Extract atomic, page-supported claims about pricing, plan tiers, features, limits, support, SLA or uptime, security, and data handling. Record relevant wording and context; identify topics the page does not substantiate."
               }
             },
             {
               "id": "r2",
               "agent": "researcher",
-              "title": "Research Cloudflare trust, security, and data handling",
+              "title": "Research Cloudflare trust, security, and data-handling claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflare.com/trust-hub/",
-                "task": "Extract explicit, atomic claims about security, compliance, privacy, data handling, and support where stated. Record qualifications, scope, and links or references to underlying policies; note topics for which the page provides no evidence."
+                "task": "Extract atomic, page-supported claims about security, compliance, certifications, privacy, data handling, support, and any uptime or SLA commitments. Record relevant wording and context; identify topics the page does not substantiate."
               }
             },
             {
               "id": "r3",
               "agent": "researcher",
-              "title": "Research Cloudflare service status",
+              "title": "Research Cloudflare service status and availability evidence",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflarestatus.com/",
-                "task": "Record the status page's stated service availability, component coverage, incident history, and uptime or performance metrics, including time periods and measurement scope. Do not treat status-page reporting as a contractual SLA unless explicitly stated."
+                "task": "Extract page-supported evidence about service availability, incidents, uptime reporting, and status communications. Distinguish observed status information from contractual SLA commitments; identify unsupported or unaddressed diligence topics."
               }
             },
             {
               "id": "a1",
               "agent": "analyst",
-              "title": "Build claim ledger and identify evidence gaps",
+              "title": "Build claim ledger and assess evidence",
               "dependsOn": [
                 "r1",
                 "r2",
                 "r3"
               ],
               "input": {
-                "task": "Consolidate the research into a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions or differences in scope, and list topics with no supporting evidence. Do not present unsupported vendor claims as facts."
+                "task": "Combine the research into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution, flag cross-page contradictions, distinguish observed evidence from contractual commitments, and list unsupported claims and evidence gaps. Do not present unsupported vendor claims as facts."
               }
             },
             {
               "id": "c1",
               "agent": "critic",
-              "title": "Review evidence quality and claim consistency",
+              "title": "Review diligence analysis for evidence and consistency",
               "dependsOn": [
                 "a1"
               ],
               "input": {
-                "task": "Audit the claim ledger for unsupported assertions, missing qualifications, ambiguous wording, temporal or scope mismatches, and unresolved contradictions. Identify conclusions that should be narrowed or labeled as gaps."
+                "task": "Check the claim ledger for unsupported assertions, missing caveats, source misattributions, overlooked contradictions, and gaps in pricing, SLA/uptime, security/compliance, data handling, support, or limits. Return specific corrections and cautions."
               }
             },
             {
@@ -164,18 +164,18 @@
                 "c1"
               ],
               "input": {
-                "task": "Write a concise, evidence-based diligence briefing organized by topic. Distinguish documented claims from analysis and evidence gaps, cite the supplied source URLs, and include unresolved contradictions and questions for vendor follow-up."
+                "task": "Write a concise, decision-useful diligence briefing from the reviewed evidence. Group claims by topic, cite the relevant source pages, distinguish verified page statements from analysis, and clearly flag contradictions, unsupported claims, and evidence gaps."
               }
             },
             {
               "id": "f1",
               "agent": "formatter",
-              "title": "Format the final diligence briefing",
+              "title": "Format and validate the diligence briefing",
               "dependsOn": [
                 "w1"
               ],
               "input": {
-                "task": "Format the briefing for clear review with a concise summary, topic-grouped claim ledger, contradictions, evidence gaps, and follow-up questions. Preserve source attribution and uncertainty; do not add claims."
+                "task": "Polish the briefing for clear structure and readability. Preserve source attribution, caveats, contradictions, and evidence gaps; do not add claims or remove uncertainty."
               }
             }
           ]
@@ -185,16 +185,56 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T10:27:14.385Z",
-        "finishedAt": "2026-12-02T10:32:17.732Z",
+        "startedAt": "2026-12-02T18:41:43.125Z",
+        "finishedAt": "2026-12-02T18:42:33.240Z",
         "output": {
           "findings": [
             {
-              "claim": "The pricing page states, “Pay only for what you use,” and describes its pricing as “Simple, transparent pricing for all Cloudflare products.”",
+              "claim": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
               "sourceUrl": "https://www.cloudflare.com/plans/",
-              "evidence": "Pay only for what you use. Simple, transparent pricing for all Cloudflare products",
+              "evidence": "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"",
               "evidenceVerified": true,
-              "entailmentScore": 0.75,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\"",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison lists a 100% uptime SLA for Business and Contract, and marks the SLA as false for Free and Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+              "evidenceVerified": true,
+              "entailmentScore": 0.727,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison lists 1x uptime service credits for Business and 10x (Standard) or 25x (Premium) for Contract, while marking credits as false for Free and Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+              "evidenceVerified": true,
+              "entailmentScore": 0.765,
+              "numericOk": true
+            },
+            {
+              "claim": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract, but not Free or Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
               "numericOk": true
             }
           ]
@@ -203,62 +243,144 @@
       "r2": {
         "status": "completed",
         "error": null,
-        "attempts": 1,
-        "startedAt": "2026-12-02T10:27:14.386Z",
-        "finishedAt": "2026-12-02T10:28:13.331Z",
-        "output": {
-          "findings": []
-        }
-      },
-      "r3": {
-        "status": "completed",
-        "error": null,
-        "attempts": 1,
-        "startedAt": "2026-12-02T10:27:14.387Z",
-        "finishedAt": "2026-12-02T10:30:51.092Z",
+        "attempts": 2,
+        "startedAt": "2026-12-02T18:41:43.127Z",
+        "finishedAt": "2026-12-02T18:56:42.720Z",
         "output": {
           "findings": [
             {
-              "claim": "The status page lists an active Cloudflare Workers incident in which changes are not producing Event Subscription events, with Workers and Queues marked “Identified.”",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified",
+              "claim": "The plan comparison lists a 100% uptime SLA for Business and Contract, while Free and Pro are marked as having no listed SLA.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}]",
               "evidenceVerified": true,
-              "entailmentScore": 0.688,
+              "entailmentScore": 0.467,
               "numericOk": true
             },
             {
-              "claim": "The page’s Recent incidents section says “No recent incidents.”",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Recent incidents View All No recent incidents",
+              "claim": "The comparison lists uptime service credits as 1x for Business and 10x Standard or 25x Premium for Contract, with Free and Pro marked as having none.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}]",
               "evidenceVerified": true,
-              "entailmentScore": 0.5,
+              "entailmentScore": 0.706,
               "numericOk": true
             },
             {
-              "claim": "The Active maintenance list shows two São Paulo (GRU) Dec 2 windows (04:00–13:00 UTC and 09:00–15:00 UTC), Dublin until Dec 2 at 22:00 UTC, and Istanbul until Dec 3 at 18:29 UTC.",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Istanbul IST Until Dec 3, 18:29 UTC",
+              "claim": "The plan comparison lists PCI DSS 4.0 Compliance for Business and Contract, but not Free or Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]",
               "evidenceVerified": true,
-              "entailmentScore": 0.864,
+              "entailmentScore": 0.636,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks unmetered DDoS protection as included across all four listed plan tiers.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Unmetered DDoS Protection\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks a Web Application Firewall as included across all four listed plan tiers.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Web Application Firewall (WAF)\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "Support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract, with intermediate options on Pro and Business.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.867,
               "numericOk": true
             }
           ]
         }
       },
+      "r3": {
+        "status": "running",
+        "error": null,
+        "attempts": 2,
+        "startedAt": "2026-12-02T18:41:43.130Z",
+        "finishedAt": null
+      },
       "a1": {
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T10:29:14.389Z",
-        "finishedAt": "2026-12-02T10:30:56.998Z",
+        "startedAt": "2026-12-02T18:46:43.174Z",
+        "finishedAt": "2026-12-02T18:50:36.598Z",
         "output": {
-          "keyPoints": [],
+          "keyPoints": [
+            {
+              "point": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists a 100% uptime SLA for Business and Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks the uptime SLA as false for Free and Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists 1x uptime service credits for Business.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists 10x (Standard) or 25x (Premium) uptime service credits for Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks uptime service credits as false for Free and Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as not included on Free or Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            }
+          ],
           "tensions": [],
           "gaps": [
-            "Pricing and plan limits: no findings or page text were supplied from https://www.cloudflare.com/plans/, so prices, inclusions, exclusions, and conditions cannot be verified.",
-            "SLA and uptime: no source text was supplied from the plan pages or https://www.cloudflarestatus.com/; SLA commitments, remedies, measurement periods, exclusions, and observed uptime cannot be assessed.",
-            "Security, compliance, and data handling: no findings or page text were supplied from https://www.cloudflare.com/trust-hub/, so controls, certifications and their scope, audit details, and data-handling claims cannot be substantiated.",
-            "Support and cross-page consistency: the supplied research findings and tool results are empty, leaving support terms and limits unverified and preventing assessment of contradictions or differences in scope across the listed pages."
+            "The supplied findings contain no Trust Hub or Cloudflare Status page content, so cross-page consistency and observed uptime cannot be evaluated from this material.",
+            "No contractual terms or eligibility and measurement details for the listed SLA and credits are supplied, so their binding status and operation cannot be determined from these findings.",
+            "The only supplied security/compliance finding is the plans-page PCI DSS 4.0 inclusion marker; no supporting attestation, scope, or other security/compliance details are supplied.",
+            "No supplied finding addresses data handling or plan/service limits; the listed support options do not specify response targets."
           ]
         }
       },
@@ -266,53 +388,188 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T10:30:57.004Z",
-        "finishedAt": "2026-12-02T10:31:56.118Z",
+        "startedAt": "2026-12-02T18:50:36.711Z",
+        "finishedAt": "2026-12-02T19:02:09.218Z",
         "output": {
-          "verdicts": []
+          "verdicts": [
+            {
+              "point": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied; the support field only names the plans URL, which does not establish either price or billing term. [CLBE-SF: Blind entailment: The evidence identifies the tier as Pro and lists $20 per month billed annually or $25 per month billed monthly.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\""
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied; the support field only names the plans URL, which does not establish either price or billing term. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence identifies the tier as Business and lists $200 per month billed annually or $250 per month billed monthly. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"",
+                "\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\""
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison lists a 100% uptime SLA for Business and Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the percentage, SLA, or applicable tiers. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists the Uptime SLA as 100% for both Business and Contract. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks the uptime SLA as false for Free and Pro.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the comparison's entries for Free or Pro. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists the Uptime SLA as false for both Free and Pro. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison lists 1x uptime service credits for Business.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the service-credit value or applicable tier. [CLBE-SF: Blind entailment: The evidence lists Business uptime service credits as “1x.”]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison lists 10x (Standard) or 25x (Premium) uptime service credits for Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish either credit value or its Contract qualification. [CLBE-SF: Blind entailment: The evidence lists Contract uptime service credits as “10x (Standard); 25x (Premium).”]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks uptime service credits as false for Free and Pro.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the comparison's service-credit entries for Free or Pro. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Uptime Service Credits as false for both Free and Pro. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the listed support channels, tiers, or availability schedule. [CLBE-SF: Blind entailment: The evidence lists Free support as “Community forums + docs” and Contract support as “24x7x365 Tickets + Chat + Phone + Community Forums,” matching both ends of the claim.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the PCI DSS 4.0 inclusion markers or applicable tiers. [CLBE-SF: Blind entailment: The evidence marks PCI DSS 4.0 Compliance as true for both Business and Contract.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as not included on Free or Pro.",
+              "status": "contradicted",
+              "reason": "No evidence excerpt is supplied to establish the PCI DSS 4.0 entries for Free or Pro. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": [
+                {
+                  "sentence": "Simple, transparent pricing for all Cloudflare products\"],\"platformTabs\":[1,[[0,{\"title\":[0,\"Network & CDN\"],\"subtitle\":[0,\"CDN, security, and performance\"],\"icon\":[0,\"globePin\"],\"slug\":[0,\"application-services\"]}],[0,{\"title\":[0,\"SASE / Zero Trust\"],\"subtitle\":[0,\"Employees, apps, email, and data\"],\"icon\":[0,\"passwordLock\"],\"slug\":[0,\"sase\"]}],[0,{\"title\":[0,\"Compute & Storage\"],\"subtitle\":[0,\"Se",
+                  "coverage": 0.556,
+                  "reason": "negation flip"
+                }
+              ]
+            }
+          ]
         }
       },
       "w1": {
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T10:31:56.125Z",
-        "finishedAt": "2026-12-02T10:32:39.939Z",
+        "startedAt": "2026-12-02T19:00:36.736Z",
+        "finishedAt": "2026-12-02T19:02:59.962Z",
         "output": {
-          "title": "Cloudflare vendor diligence: evidence gaps",
-          "summary": "Only plans, Trust Hub, and status URLs were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.",
+          "title": "Cloudflare Vendor Diligence: Evidence-Limited Briefing",
+          "summary": "The supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.",
           "sections": [
             {
-              "heading": "Pricing",
-              "body": "The record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.",
+              "heading": "Evidence boundary",
+              "body": "The input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plans",
+              "body": "No prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.",
               "citations": [
                 "https://www.cloudflare.com/plans/"
               ]
             },
             {
-              "heading": "Service availability and SLA",
-              "body": "A status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.",
+              "heading": "SLA and uptime",
+              "body": "No contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.",
               "citations": [
                 "https://www.cloudflarestatus.com/"
               ]
             },
             {
-              "heading": "Security and compliance",
-              "body": "The record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.",
+              "heading": "Security, compliance, and data handling",
+              "body": "No trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.",
               "citations": [
                 "https://www.cloudflare.com/trust-hub/"
               ]
             },
             {
-              "heading": "Data handling",
-              "body": "No supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.",
-              "citations": [
-                "https://www.cloudflare.com/trust-hub/"
-              ]
-            },
-            {
-              "heading": "Contradictions and evidence quality",
-              "body": "No claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare's public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.",
+              "heading": "Contradictions and diligence disposition",
+              "body": "No statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.",
               "citations": [
                 "https://www.cloudflare.com/plans/",
                 "https://www.cloudflare.com/trust-hub/",
@@ -321,11 +578,11 @@
             }
           ],
           "openQuestions": [
-            "Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?",
-            "What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?",
-            "Which security controls and compliance attestations apply to those specific products, regions, and legal entities?",
-            "What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?",
-            "Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
+            "Can dated copies of the three pages reviewed be provided?",
+            "Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?",
+            "What governing SLA specifies availability metrics, exclusions, remedies, and covered services?",
+            "Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?",
+            "What terms govern data location, retention and deletion, subprocessors, and international transfers?"
           ]
         }
       },
@@ -333,53 +590,55 @@
         "status": "completed",
         "error": null,
         "attempts": 1,
-        "startedAt": "2026-12-02T10:32:39.947Z",
-        "finishedAt": "2026-12-02T10:32:50.969Z",
+        "startedAt": "2026-12-02T19:02:59.999Z",
+        "finishedAt": "2026-12-02T19:03:11.157Z",
         "output": {
-          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n## Summary\nOnly URLs for Cloudflare’s plans, Trust Hub, and status pages were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.\n\n## Claim ledger\n\n### Pricing — Unverified\nThe record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.\n\nSource: [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n### Service availability and SLA — Unverified\nA status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.\n\nSource: [Cloudflare status](https://www.cloudflarestatus.com/)\n\n### Security and compliance — Unverified\nThe record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n### Data handling — Unverified\nNo supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and evidence gaps\nNo claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare’s public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.\n\nSources: [Cloudflare plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Follow-up questions\n1. Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?\n2. What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?\n3. Which security controls and compliance attestations apply to those specific products, regions, and legal entities?\n4. What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?\n5. Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
+          "markdown": "# Cloudflare Vendor Diligence: Evidence-Limited Briefing\n\n## Summary\n\nThe supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.\n\n## Evidence boundary\n\nThe input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Pricing and plans\n\nNo prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.\n\n**Source:** [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n## SLA and uptime\n\nNo contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.\n\n**Source:** [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Security, compliance, and data handling\n\nNo trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.\n\n**Source:** [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and diligence disposition\n\nNo statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Open questions\n\n- Can dated copies of the three pages reviewed be provided?\n- Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?\n- What governing SLA specifies availability metrics, exclusions, remedies, and covered services?\n- Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?\n- What terms govern data location, retention and deletion, subprocessors, and international transfers?"
         }
       }
     },
     "usage": {
       "promptTokens": 0,
-      "completionTokens": 24301,
-      "costUsd": 0.08171540000000001
+      "completionTokens": 36604,
+      "costUsd": 0.3463282
     },
     "result": {
-      "title": "Cloudflare vendor diligence: evidence gaps",
-      "summary": "Only plans, Trust Hub, and status URLs were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.",
+      "title": "Cloudflare Vendor Diligence: Evidence-Limited Briefing",
+      "summary": "The supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.",
       "sections": [
         {
-          "heading": "Pricing",
-          "body": "The record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.",
+          "heading": "Evidence boundary",
+          "body": "The input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.",
+          "citations": [
+            "https://www.cloudflare.com/plans/",
+            "https://www.cloudflare.com/trust-hub/",
+            "https://www.cloudflarestatus.com/"
+          ]
+        },
+        {
+          "heading": "Pricing and plans",
+          "body": "No prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.",
           "citations": [
             "https://www.cloudflare.com/plans/"
           ]
         },
         {
-          "heading": "Service availability and SLA",
-          "body": "A status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.",
+          "heading": "SLA and uptime",
+          "body": "No contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.",
           "citations": [
             "https://www.cloudflarestatus.com/"
           ]
         },
         {
-          "heading": "Security and compliance",
-          "body": "The record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.",
+          "heading": "Security, compliance, and data handling",
+          "body": "No trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.",
           "citations": [
             "https://www.cloudflare.com/trust-hub/"
           ]
         },
         {
-          "heading": "Data handling",
-          "body": "No supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.",
-          "citations": [
-            "https://www.cloudflare.com/trust-hub/"
-          ]
-        },
-        {
-          "heading": "Contradictions and evidence quality",
-          "body": "No claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare's public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.",
+          "heading": "Contradictions and diligence disposition",
+          "body": "No statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.",
           "citations": [
             "https://www.cloudflare.com/plans/",
             "https://www.cloudflare.com/trust-hub/",
@@ -388,19 +647,19 @@
         }
       ],
       "openQuestions": [
-        "Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?",
-        "What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?",
-        "Which security controls and compliance attestations apply to those specific products, regions, and legal entities?",
-        "What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?",
-        "Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
+        "Can dated copies of the three pages reviewed be provided?",
+        "Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?",
+        "What governing SLA specifies availability metrics, exclusions, remedies, and covered services?",
+        "Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?",
+        "What terms govern data location, retention and deletion, subprocessors, and international transfers?"
       ],
-      "markdown": "# Cloudflare Vendor Diligence Briefing\n\n## Summary\nOnly URLs for Cloudflare’s plans, Trust Hub, and status pages were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.\n\n## Claim ledger\n\n### Pricing — Unverified\nThe record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.\n\nSource: [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n### Service availability and SLA — Unverified\nA status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.\n\nSource: [Cloudflare status](https://www.cloudflarestatus.com/)\n\n### Security and compliance — Unverified\nThe record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n### Data handling — Unverified\nNo supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and evidence gaps\nNo claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare’s public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.\n\nSources: [Cloudflare plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Follow-up questions\n1. Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?\n2. What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?\n3. Which security controls and compliance attestations apply to those specific products, regions, and legal entities?\n4. What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?\n5. Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
+      "markdown": "# Cloudflare Vendor Diligence: Evidence-Limited Briefing\n\n## Summary\n\nThe supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.\n\n## Evidence boundary\n\nThe input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Pricing and plans\n\nNo prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.\n\n**Source:** [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n## SLA and uptime\n\nNo contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.\n\n**Source:** [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Security, compliance, and data handling\n\nNo trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.\n\n**Source:** [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and diligence disposition\n\nNo statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Open questions\n\n- Can dated copies of the three pages reviewed be provided?\n- Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?\n- What governing SLA specifies availability metrics, exclusions, remedies, and covered services?\n- Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?\n- What terms govern data location, retention and deletion, subprocessors, and international transfers?"
     },
     "checkpointResolved": false,
     "events": [
       {
-        "ts": "2026-12-02T10:21:26.892Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T18:41:25.608Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_started",
         "stepId": "plan",
         "agent": "planner",
@@ -408,32 +667,8 @@
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T10:22:46.593Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_retry",
-        "stepId": "plan",
-        "agent": "planner",
-        "title": "Create execution plan",
-        "attempt": 1,
-        "nextAttempt": 2,
-        "delayMs": 1000,
-        "error": "Structured completion failed: strong: LLM API request failed with HTTP 502: {\"error\": {\"message\": \"<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)>\", \"type\": \"adapter_error\"}}; fast: LLM API request failed with HTTP 502: {\"error\": {\"message\": \"<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)>\", \"type\": \"adapter_error\"}}"
-      },
-      {
-        "ts": "2026-12-02T10:24:06.588Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_retry",
-        "stepId": "plan",
-        "agent": "planner",
-        "title": "Create execution plan",
-        "attempt": 2,
-        "nextAttempt": 3,
-        "delayMs": 3000,
-        "error": "Structured completion failed: strong: LLM API request failed with HTTP 502: {\"error\": {\"message\": \"<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)>\", \"type\": \"adapter_error\"}}; fast: LLM API request failed with HTTP 502: {\"error\": {\"message\": \"<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)>\", \"type\": \"adapter_error\"}}"
-      },
-      {
-        "ts": "2026-12-02T10:27:14.379Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T18:41:43.110Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_completed",
         "stepId": "plan",
         "agent": "planner",
@@ -443,55 +678,55 @@
             {
               "id": "r1",
               "agent": "researcher",
-              "title": "Research Cloudflare plans and pricing",
+              "title": "Research Cloudflare plans and pricing claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflare.com/plans/",
-                "task": "Extract explicit, atomic claims about plan pricing, included features, usage limits, and any stated service-level or uptime commitments. Capture relevant qualifiers and plan tiers; distinguish page claims from terms that are not stated."
+                "task": "Extract atomic, page-supported claims about pricing, plan tiers, features, limits, support, SLA or uptime, security, and data handling. Record relevant wording and context; identify topics the page does not substantiate."
               }
             },
             {
               "id": "r2",
               "agent": "researcher",
-              "title": "Research Cloudflare trust, security, and data handling",
+              "title": "Research Cloudflare trust, security, and data-handling claims",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflare.com/trust-hub/",
-                "task": "Extract explicit, atomic claims about security, compliance, privacy, data handling, and support where stated. Record qualifications, scope, and links or references to underlying policies; note topics for which the page provides no evidence."
+                "task": "Extract atomic, page-supported claims about security, compliance, certifications, privacy, data handling, support, and any uptime or SLA commitments. Record relevant wording and context; identify topics the page does not substantiate."
               }
             },
             {
               "id": "r3",
               "agent": "researcher",
-              "title": "Research Cloudflare service status",
+              "title": "Research Cloudflare service status and availability evidence",
               "dependsOn": [],
               "input": {
                 "sourceUrl": "https://www.cloudflarestatus.com/",
-                "task": "Record the status page's stated service availability, component coverage, incident history, and uptime or performance metrics, including time periods and measurement scope. Do not treat status-page reporting as a contractual SLA unless explicitly stated."
+                "task": "Extract page-supported evidence about service availability, incidents, uptime reporting, and status communications. Distinguish observed status information from contractual SLA commitments; identify unsupported or unaddressed diligence topics."
               }
             },
             {
               "id": "a1",
               "agent": "analyst",
-              "title": "Build claim ledger and identify evidence gaps",
+              "title": "Build claim ledger and assess evidence",
               "dependsOn": [
                 "r1",
                 "r2",
                 "r3"
               ],
               "input": {
-                "task": "Consolidate the research into a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions or differences in scope, and list topics with no supporting evidence. Do not present unsupported vendor claims as facts."
+                "task": "Combine the research into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution, flag cross-page contradictions, distinguish observed evidence from contractual commitments, and list unsupported claims and evidence gaps. Do not present unsupported vendor claims as facts."
               }
             },
             {
               "id": "c1",
               "agent": "critic",
-              "title": "Review evidence quality and claim consistency",
+              "title": "Review diligence analysis for evidence and consistency",
               "dependsOn": [
                 "a1"
               ],
               "input": {
-                "task": "Audit the claim ledger for unsupported assertions, missing qualifications, ambiguous wording, temporal or scope mismatches, and unresolved contradictions. Identify conclusions that should be narrowed or labeled as gaps."
+                "task": "Check the claim ledger for unsupported assertions, missing caveats, source misattributions, overlooked contradictions, and gaps in pricing, SLA/uptime, security/compliance, data handling, support, or limits. Return specific corrections and cautions."
               }
             },
             {
@@ -502,660 +737,1038 @@
                 "c1"
               ],
               "input": {
-                "task": "Write a concise, evidence-based diligence briefing organized by topic. Distinguish documented claims from analysis and evidence gaps, cite the supplied source URLs, and include unresolved contradictions and questions for vendor follow-up."
+                "task": "Write a concise, decision-useful diligence briefing from the reviewed evidence. Group claims by topic, cite the relevant source pages, distinguish verified page statements from analysis, and clearly flag contradictions, unsupported claims, and evidence gaps."
               }
             },
             {
               "id": "f1",
               "agent": "formatter",
-              "title": "Format the final diligence briefing",
+              "title": "Format and validate the diligence briefing",
               "dependsOn": [
                 "w1"
               ],
               "input": {
-                "task": "Format the briefing for clear review with a concise summary, topic-grouped claim ledger, contradictions, evidence gaps, and follow-up questions. Preserve source attribution and uncertainty; do not add claims."
+                "task": "Polish the briefing for clear structure and readability. Preserve source attribution, caveats, contradictions, and evidence gaps; do not add claims or remove uncertainty."
               }
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 1711
+          "completionTokens": 1463
         },
-        "costUsd": 0.01711,
-        "modelUsed": "multos/deepseek-v4-1-flash",
-        "repaired": false,
-        "attempts": 3
-      },
-      {
-        "ts": "2026-12-02T10:27:14.385Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_started",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.386Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_started",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.387Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_started",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.388Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.389Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.390Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.832Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/plans/",
-          "finalUrl": "https://www.cloudflare.com/plans/",
-          "status": 200,
-          "title": "Pricing",
-          "textLength": 414,
-          "textPreview": "Products Solutions Resources Pricing Login Dashboard Contact sales Start building Dashboard Login Scale predictably Pay only for what you use. Simple, transparent pricing for all Cloudflare products Network & CDN Network & CDN SASE / Zero Trust Compute & Storage Network & CDN SASE / Zero Trust Compute & Storage <h3 class=\"heading-visual-h5 text-foreground-100 font-medium\" data-cms-path=\"pricingPage.plans.appSer"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.834Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.877Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/plans/",
-          "finalUrl": "https://www.cloudflare.com/plans/",
-          "status": 200,
-          "title": "Pricing",
-          "textLength": 414,
-          "textPreview": "Products Solutions Resources Pricing Login Dashboard Contact sales Start building Dashboard Login Scale predictably Pay only for what you use. Simple, transparent pricing for all Cloudflare products Network & CDN Network & CDN SASE / Zero Trust Compute & Storage Network & CDN SASE / Zero Trust Compute & Storage <h3 class=\"heading-visual-h5 text-foreground-100 font-medium\" data-cms-path=\"pricingPage.plans.appSer"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.879Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.905Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/plans/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/plans/",
-          "finalUrl": "https://www.cloudflare.com/plans/",
-          "status": 200,
-          "title": "Pricing",
-          "textLength": 414,
-          "textPreview": "Products Solutions Resources Pricing Login Dashboard Contact sales Start building Dashboard Login Scale predictably Pay only for what you use. Simple, transparent pricing for all Cloudflare products Network & CDN Network & CDN SASE / Zero Trust Compute & Storage Network & CDN SASE / Zero Trust Compute & Storage <h3 class=\"heading-visual-h5 text-foreground-100 font-medium\" data-cms-path=\"pricingPage.plans.appSer"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:14.907Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.217Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/trust-hub/",
-          "finalUrl": "https://www.cloudflare.com/trust-hub/",
-          "status": 200,
-          "title": "",
-          "textLength": 8000,
-          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.219Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.310Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/trust-hub/",
-          "finalUrl": "https://www.cloudflare.com/trust-hub/",
-          "status": 200,
-          "title": "",
-          "textLength": 8000,
-          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.315Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.363Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflare.com/trust-hub/"
-        },
-        "result": {
-          "url": "https://www.cloudflare.com/trust-hub/",
-          "finalUrl": "https://www.cloudflare.com/trust-hub/",
-          "status": 200,
-          "title": "",
-          "textLength": 8000,
-          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.365Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_called",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:15.608Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "result": {
-          "url": "https://www.cloudflarestatus.com/",
-          "finalUrl": "https://www.cloudflarestatus.com/",
-          "status": 200,
-          "title": "Cloudflare Status",
-          "textLength": 784,
-          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:16.120Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r1",
-        "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "result": {
-          "url": "https://www.cloudflarestatus.com/",
-          "finalUrl": "https://www.cloudflarestatus.com/",
-          "status": 200,
-          "title": "Cloudflare Status",
-          "textLength": 784,
-          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:27:16.282Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "tool_result",
-        "stepId": "r3",
-        "agent": "researcher",
-        "title": "Research Cloudflare service status",
-        "tool": "fetch_url",
-        "input": {
-          "url": "https://www.cloudflarestatus.com/"
-        },
-        "result": {
-          "url": "https://www.cloudflarestatus.com/",
-          "finalUrl": "https://www.cloudflarestatus.com/",
-          "status": 200,
-          "title": "Cloudflare Status",
-          "textLength": 784,
-          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00"
-        },
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:28:13.330Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_completed",
-        "stepId": "r2",
-        "agent": "researcher",
-        "title": "Research Cloudflare trust, security, and data handling",
-        "output": {
-          "findings": []
-        },
-        "usage": {
-          "promptTokens": 0,
-          "completionTokens": 3450
-        },
-        "costUsd": 0.00207,
-        "modelUsed": "multos/deepseek-v4-1-flash",
+        "costUsd": 0.01463,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T10:29:14.389Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T18:41:43.125Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_started",
-        "stepId": "a1",
-        "agent": "analyst",
-        "title": "Build claim ledger and identify evidence gaps",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T10:30:51.092Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_completed",
+        "ts": "2026-12-02T18:41:43.127Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:43.130Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_started",
         "stepId": "r3",
         "agent": "researcher",
-        "title": "Research Cloudflare service status",
+        "title": "Research Cloudflare service status and availability evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:43.133Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:43.135Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:43.140Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.254Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.263Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.363Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.378Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.605Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:44.619Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.294Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.305Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.356Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.366Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.547Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.552Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:45.845Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 787,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:46.412Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 787,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:41:46.613Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 787,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:42:33.234Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Cloudflare plans and pricing claims",
         "output": {
           "findings": [
             {
-              "claim": "The status page lists an active Cloudflare Workers incident in which changes are not producing Event Subscription events, with Workers and Queues marked “Identified.”",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified",
+              "claim": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"",
               "evidenceVerified": true,
-              "entailmentScore": 0.688,
+              "entailmentScore": 0.667,
               "numericOk": true
             },
             {
-              "claim": "The page’s Recent incidents section says “No recent incidents.”",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Recent incidents View All No recent incidents",
+              "claim": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\"",
               "evidenceVerified": true,
-              "entailmentScore": 0.5,
+              "entailmentScore": 0.667,
               "numericOk": true
             },
             {
-              "claim": "The Active maintenance list shows two São Paulo (GRU) Dec 2 windows (04:00–13:00 UTC and 09:00–15:00 UTC), Dublin until Dec 2 at 22:00 UTC, and Istanbul until Dec 3 at 18:29 UTC.",
-              "sourceUrl": "https://www.cloudflarestatus.com/",
-              "evidence": "Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Istanbul IST Until Dec 3, 18:29 UTC",
+              "claim": "The comparison lists a 100% uptime SLA for Business and Contract, and marks the SLA as false for Free and Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
               "evidenceVerified": true,
-              "entailmentScore": 0.864,
+              "entailmentScore": 0.727,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison lists 1x uptime service credits for Business and 10x (Standard) or 25x (Premium) for Contract, while marking credits as false for Free and Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+              "evidenceVerified": true,
+              "entailmentScore": 0.765,
+              "numericOk": true
+            },
+            {
+              "claim": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract, but not Free or Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
               "numericOk": true
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 7225
+          "completionTokens": 8990
         },
-        "costUsd": 0.0043349999999999994,
-        "modelUsed": "multos/deepseek-v4-1-flash",
+        "costUsd": 0.08990000000000001,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T10:30:56.994Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T18:46:43.174Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T18:50:36.556Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_completed",
         "stepId": "a1",
         "agent": "analyst",
-        "title": "Build claim ledger and identify evidence gaps",
+        "title": "Build claim ledger and assess evidence",
         "output": {
-          "keyPoints": [],
+          "keyPoints": [
+            {
+              "point": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists a 100% uptime SLA for Business and Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks the uptime SLA as false for Free and Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists 1x uptime service credits for Business.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison lists 10x (Standard) or 25x (Premium) uptime service credits for Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks uptime service credits as false for Free and Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as not included on Free or Pro.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            }
+          ],
           "tensions": [],
           "gaps": [
-            "Pricing and plan limits: no findings or page text were supplied from https://www.cloudflare.com/plans/, so prices, inclusions, exclusions, and conditions cannot be verified.",
-            "SLA and uptime: no source text was supplied from the plan pages or https://www.cloudflarestatus.com/; SLA commitments, remedies, measurement periods, exclusions, and observed uptime cannot be assessed.",
-            "Security, compliance, and data handling: no findings or page text were supplied from https://www.cloudflare.com/trust-hub/, so controls, certifications and their scope, audit details, and data-handling claims cannot be substantiated.",
-            "Support and cross-page consistency: the supplied research findings and tool results are empty, leaving support terms and limits unverified and preventing assessment of contradictions or differences in scope across the listed pages."
+            "The supplied findings contain no Trust Hub or Cloudflare Status page content, so cross-page consistency and observed uptime cannot be evaluated from this material.",
+            "No contractual terms or eligibility and measurement details for the listed SLA and credits are supplied, so their binding status and operation cannot be determined from these findings.",
+            "The only supplied security/compliance finding is the plans-page PCI DSS 4.0 inclusion marker; no supporting attestation, scope, or other security/compliance details are supplied.",
+            "No supplied finding addresses data handling or plan/service limits; the listed support options do not specify response targets."
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 1373
+          "completionTokens": 5836
         },
-        "costUsd": 0.013730000000000001,
+        "costUsd": 0.05836,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T10:30:57.004Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T18:50:36.711Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_started",
         "stepId": "c1",
         "agent": "critic",
-        "title": "Review evidence quality and claim consistency",
+        "title": "Review diligence analysis for evidence and consistency",
         "attempt": 1
       },
       {
-        "ts": "2026-12-02T10:31:56.114Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_completed",
-        "stepId": "c1",
-        "agent": "critic",
-        "title": "Review evidence quality and claim consistency",
-        "output": {
-          "verdicts": []
-        },
-        "usage": {
-          "promptTokens": 0,
-          "completionTokens": 1220
-        },
-        "costUsd": 0.0122,
-        "modelUsed": "multos/openai-gpt6-luna-standard",
-        "repaired": false,
-        "attempts": 1
-      },
-      {
-        "ts": "2026-12-02T10:31:56.125Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_started",
-        "stepId": "w1",
-        "agent": "writer",
-        "title": "Draft Cloudflare vendor diligence briefing",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:32:17.732Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_completed",
-        "stepId": "r1",
+        "ts": "2026-12-02T18:54:52.518Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_retry",
+        "stepId": "r2",
         "agent": "researcher",
-        "title": "Research Cloudflare plans and pricing",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: strong: Request timed out after 60000ms; fast: Request timed out after 60000ms"
+      },
+      {
+        "ts": "2026-12-02T18:54:52.720Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_retry",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: strong: Request timed out after 60000ms; fast: Request timed out after 60000ms"
+      },
+      {
+        "ts": "2026-12-02T18:54:53.540Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:53.822Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.061Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.078Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.561Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.586Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.690Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.727Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.972Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:54.999Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:55.067Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Cloudflare service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 787,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:54:55.690Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 787,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:"
+        },
+        "attempt": 2
+      },
+      {
+        "ts": "2026-12-02T18:56:42.720Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Cloudflare trust, security, and data-handling claims",
         "output": {
           "findings": [
             {
-              "claim": "The pricing page states, “Pay only for what you use,” and describes its pricing as “Simple, transparent pricing for all Cloudflare products.”",
+              "claim": "The plan comparison lists a 100% uptime SLA for Business and Contract, while Free and Pro are marked as having no listed SLA.",
               "sourceUrl": "https://www.cloudflare.com/plans/",
-              "evidence": "Pay only for what you use. Simple, transparent pricing for all Cloudflare products",
+              "evidence": "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}]",
               "evidenceVerified": true,
-              "entailmentScore": 0.75,
+              "entailmentScore": 0.467,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison lists uptime service credits as 1x for Business and 10x Standard or 25x Premium for Contract, with Free and Pro marked as having none.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.706,
+              "numericOk": true
+            },
+            {
+              "claim": "The plan comparison lists PCI DSS 4.0 Compliance for Business and Contract, but not Free or Pro.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks unmetered DDoS protection as included across all four listed plan tiers.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Unmetered DDoS Protection\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "The comparison marks a Web Application Firewall as included across all four listed plan tiers.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Web Application Firewall (WAF)\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "Support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract, with intermediate options on Pro and Business.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.867,
               "numericOk": true
             }
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 4392
+          "completionTokens": 12556
         },
-        "costUsd": 0.0026352,
-        "modelUsed": "multos/deepseek-v4-1-flash",
+        "costUsd": 0.12556,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
-        "attempts": 1
+        "attempts": 2
       },
       {
-        "ts": "2026-12-02T10:32:39.938Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_completed",
+        "ts": "2026-12-02T19:00:36.736Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_started",
         "stepId": "w1",
         "agent": "writer",
         "title": "Draft Cloudflare vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T19:02:09.218Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis for evidence and consistency",
         "output": {
-          "title": "Cloudflare vendor diligence: evidence gaps",
-          "summary": "Only plans, Trust Hub, and status URLs were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.",
-          "sections": [
+          "verdicts": [
             {
-              "heading": "Pricing",
-              "body": "The record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.",
-              "citations": [
-                "https://www.cloudflare.com/plans/"
-              ]
+              "point": "The Pro tier is listed at $20 per month when billed annually or $25 per month when billed monthly.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied; the support field only names the plans URL, which does not establish either price or billing term. [CLBE-SF: Blind entailment: The evidence identifies the tier as Pro and lists $20 per month billed annually or $25 per month billed monthly.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\""
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "heading": "Service availability and SLA",
-              "body": "A status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.",
-              "citations": [
-                "https://www.cloudflarestatus.com/"
-              ]
+              "point": "The Business tier is listed at $200 per month when billed annually or $250 per month when billed monthly.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied; the support field only names the plans URL, which does not establish either price or billing term. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence identifies the tier as Business and lists $200 per month billed annually or $250 per month billed monthly. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"",
+                "\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\""
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "heading": "Security and compliance",
-              "body": "The record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.",
-              "citations": [
-                "https://www.cloudflare.com/trust-hub/"
-              ]
+              "point": "The comparison lists a 100% uptime SLA for Business and Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the percentage, SLA, or applicable tiers. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists the Uptime SLA as 100% for both Business and Contract. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "heading": "Data handling",
-              "body": "No supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.",
-              "citations": [
-                "https://www.cloudflare.com/trust-hub/"
-              ]
+              "point": "The comparison marks the uptime SLA as false for Free and Pro.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the comparison's entries for Free or Pro. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists the Uptime SLA as false for both Free and Pro. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
             },
             {
-              "heading": "Contradictions and evidence quality",
-              "body": "No claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare's public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.",
-              "citations": [
-                "https://www.cloudflare.com/plans/",
-                "https://www.cloudflare.com/trust-hub/",
-                "https://www.cloudflarestatus.com/"
+              "point": "The comparison lists 1x uptime service credits for Business.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the service-credit value or applicable tier. [CLBE-SF: Blind entailment: The evidence lists Business uptime service credits as “1x.”]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison lists 10x (Standard) or 25x (Premium) uptime service credits for Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish either credit value or its Contract qualification. [CLBE-SF: Blind entailment: The evidence lists Contract uptime service credits as “10x (Standard); 25x (Premium).”]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks uptime service credits as false for Free and Pro.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the comparison's service-credit entries for Free or Pro. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence lists Uptime Service Credits as false for both Free and Pro. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.95,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}",
+                "\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}",
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Listed support ranges from community forums and docs on Free to 24x7x365 tickets, chat, phone, and community forums on Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the listed support channels, tiers, or availability schedule. [CLBE-SF: Blind entailment: The evidence lists Free support as “Community forums + docs” and Contract support as “24x7x365 Tickets + Chat + Phone + Community Forums,” matching both ends of the claim.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as included on Business and Contract.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No evidence excerpt is supplied to establish the PCI DSS 4.0 inclusion markers or applicable tiers. [CLBE-SF: Blind entailment: The evidence marks PCI DSS 4.0 Compliance as true for both Business and Contract.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The comparison marks PCI DSS 4.0 Compliance as not included on Free or Pro.",
+              "status": "contradicted",
+              "reason": "No evidence excerpt is supplied to establish the PCI DSS 4.0 entries for Free or Pro. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": [
+                {
+                  "sentence": "Simple, transparent pricing for all Cloudflare products\"],\"platformTabs\":[1,[[0,{\"title\":[0,\"Network & CDN\"],\"subtitle\":[0,\"CDN, security, and performance\"],\"icon\":[0,\"globePin\"],\"slug\":[0,\"application-services\"]}],[0,{\"title\":[0,\"SASE / Zero Trust\"],\"subtitle\":[0,\"Employees, apps, email, and data\"],\"icon\":[0,\"passwordLock\"],\"slug\":[0,\"sase\"]}],[0,{\"title\":[0,\"Compute & Storage\"],\"subtitle\":[0,\"Se",
+                  "coverage": 0.556,
+                  "reason": "negation flip"
+                }
               ]
             }
-          ],
-          "openQuestions": [
-            "Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?",
-            "What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?",
-            "Which security controls and compliance attestations apply to those specific products, regions, and legal entities?",
-            "What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?",
-            "Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
           ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 2838
+          "completionTokens": 2425
         },
-        "costUsd": 0.028380000000000002,
+        "costUsd": 0.024249999999999997,
         "modelUsed": "multos/openai-gpt6-luna-standard",
         "repaired": false,
         "attempts": 1
       },
       {
-        "ts": "2026-12-02T10:32:39.947Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "step_started",
-        "stepId": "f1",
-        "agent": "formatter",
-        "title": "Format the final diligence briefing",
-        "attempt": 1
-      },
-      {
-        "ts": "2026-12-02T10:32:50.965Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
+        "ts": "2026-12-02T19:02:59.946Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
         "type": "step_completed",
-        "stepId": "f1",
-        "agent": "formatter",
-        "title": "Format the final diligence briefing",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Cloudflare vendor diligence briefing",
         "output": {
-          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n## Summary\nOnly URLs for Cloudflare’s plans, Trust Hub, and status pages were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.\n\n## Claim ledger\n\n### Pricing — Unverified\nThe record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.\n\nSource: [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n### Service availability and SLA — Unverified\nA status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.\n\nSource: [Cloudflare status](https://www.cloudflarestatus.com/)\n\n### Security and compliance — Unverified\nThe record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n### Data handling — Unverified\nNo supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and evidence gaps\nNo claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare’s public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.\n\nSources: [Cloudflare plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Follow-up questions\n1. Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?\n2. What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?\n3. Which security controls and compliance attestations apply to those specific products, regions, and legal entities?\n4. What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?\n5. Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
-        },
-        "usage": {
-          "promptTokens": 0,
-          "completionTokens": 2092
-        },
-        "costUsd": 0.0012552,
-        "modelUsed": "multos/deepseek-v4-1-flash",
-        "repaired": false,
-        "attempts": 1
-      },
-      {
-        "ts": "2026-12-02T10:32:50.977Z",
-        "runId": "461dd25e-5099-4c93-8e30-b80440ead421",
-        "type": "run_completed",
-        "result": {
-          "title": "Cloudflare vendor diligence: evidence gaps",
-          "summary": "Only plans, Trust Hub, and status URLs were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.",
+          "title": "Cloudflare Vendor Diligence: Evidence-Limited Briefing",
+          "summary": "The supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.",
           "sections": [
             {
-              "heading": "Pricing",
-              "body": "The record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.",
+              "heading": "Evidence boundary",
+              "body": "The input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plans",
+              "body": "No prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.",
               "citations": [
                 "https://www.cloudflare.com/plans/"
               ]
             },
             {
-              "heading": "Service availability and SLA",
-              "body": "A status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.",
+              "heading": "SLA and uptime",
+              "body": "No contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.",
               "citations": [
                 "https://www.cloudflarestatus.com/"
               ]
             },
             {
-              "heading": "Security and compliance",
-              "body": "The record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.",
+              "heading": "Security, compliance, and data handling",
+              "body": "No trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.",
               "citations": [
                 "https://www.cloudflare.com/trust-hub/"
               ]
             },
             {
-              "heading": "Data handling",
-              "body": "No supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.",
-              "citations": [
-                "https://www.cloudflare.com/trust-hub/"
-              ]
-            },
-            {
-              "heading": "Contradictions and evidence quality",
-              "body": "No claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare's public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.",
+              "heading": "Contradictions and diligence disposition",
+              "body": "No statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.",
               "citations": [
                 "https://www.cloudflare.com/plans/",
                 "https://www.cloudflare.com/trust-hub/",
@@ -1164,26 +1777,119 @@
             }
           ],
           "openQuestions": [
-            "Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?",
-            "What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?",
-            "Which security controls and compliance attestations apply to those specific products, regions, and legal entities?",
-            "What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?",
-            "Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
-          ],
-          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n## Summary\nOnly URLs for Cloudflare’s plans, Trust Hub, and status pages were supplied; no page text, claim-level research, or critic verdicts were provided. Pricing, SLA/uptime, security/compliance, and data-handling claims therefore cannot be verified. This briefing identifies evidence needed for diligence rather than treating vendor claims as established facts.\n\n## Claim ledger\n\n### Pricing — Unverified\nThe record lists a plans URL but provides no plan details, prices, billing terms, usage limits, or add-on costs. No pricing claim can be confirmed or compared. Request current pricing for the specific products, configuration, usage, and contract term under consideration.\n\nSource: [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n### Service availability and SLA — Unverified\nA status-page URL is supplied, but no uptime figures, incident history, measurement methodology, or contractual SLA terms are included. A status page alone would not establish applicable service commitments or remedies. Request the governing SLA, including exclusions, measurement windows, and service credits.\n\nSource: [Cloudflare status](https://www.cloudflarestatus.com/)\n\n### Security and compliance — Unverified\nThe record lists a Trust Hub URL but contains no page text or supporting audit materials. Specific controls, certifications, their scope, covered services, and any exceptions are therefore unverified. Request current reports or certificates and confirm that their scope covers the products and deployment in question.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n### Data handling — Unverified\nNo supplied material establishes what data is processed, where it is stored or accessed, how long it is retained, or how deletion, subprocessors, and transfers are handled. Obtain the applicable contractual terms and product-specific data-processing documentation before drawing conclusions.\n\nSource: [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and evidence gaps\nNo claim-level findings, source excerpts, or critic verdicts were supplied, so no contradiction can be established or ruled out. This is an evidence gap, not confirmation that Cloudflare’s public pages or contractual terms agree. The listed URLs are starting points, not substantiation of particular claims.\n\nSources: [Cloudflare plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Follow-up questions\n1. Which products, plan tiers, usage levels, and contract term are in scope, and what current fees and limits apply?\n2. What contractual SLA governs the relevant services, including uptime calculation, exclusions, and remedies?\n3. Which security controls and compliance attestations apply to those specific products, regions, and legal entities?\n4. What data is processed, where, for how long, and under what terms for deletion, subprocessors, and transfers?\n5. Can Cloudflare provide the source-page excerpts and governing documents needed to check for inconsistencies?"
+            "Can dated copies of the three pages reviewed be provided?",
+            "Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?",
+            "What governing SLA specifies availability metrics, exclusions, remedies, and covered services?",
+            "Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?",
+            "What terms govern data location, retention and deletion, subprocessors, and international transfers?"
+          ]
         },
         "usage": {
           "promptTokens": 0,
-          "completionTokens": 24301,
-          "costUsd": 0.08171540000000001
+          "completionTokens": 3237
+        },
+        "costUsd": 0.03237,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T19:02:59.999Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format and validate the diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T19:03:11.139Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format and validate the diligence briefing",
+        "output": {
+          "markdown": "# Cloudflare Vendor Diligence: Evidence-Limited Briefing\n\n## Summary\n\nThe supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.\n\n## Evidence boundary\n\nThe input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Pricing and plans\n\nNo prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.\n\n**Source:** [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n## SLA and uptime\n\nNo contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.\n\n**Source:** [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Security, compliance, and data handling\n\nNo trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.\n\n**Source:** [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and diligence disposition\n\nNo statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Open questions\n\n- Can dated copies of the three pages reviewed be provided?\n- Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?\n- What governing SLA specifies availability metrics, exclusions, remedies, and covered services?\n- Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?\n- What terms govern data location, retention and deletion, subprocessors, and international transfers?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2097
+        },
+        "costUsd": 0.0012582,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T19:03:11.201Z",
+        "runId": "63d8a7f3-2c74-41f4-9f87-83d35b6f4098",
+        "type": "run_completed",
+        "result": {
+          "title": "Cloudflare Vendor Diligence: Evidence-Limited Briefing",
+          "summary": "The supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.",
+          "sections": [
+            {
+              "heading": "Evidence boundary",
+              "body": "The input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plans",
+              "body": "No prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.",
+              "citations": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "No contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.",
+              "citations": [
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, and data handling",
+              "body": "No trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.",
+              "citations": [
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Contradictions and diligence disposition",
+              "body": "No statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "Can dated copies of the three pages reviewed be provided?",
+            "Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?",
+            "What governing SLA specifies availability metrics, exclusions, remedies, and covered services?",
+            "Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?",
+            "What terms govern data location, retention and deletion, subprocessors, and international transfers?"
+          ],
+          "markdown": "# Cloudflare Vendor Diligence: Evidence-Limited Briefing\n\n## Summary\n\nThe supplied record contains URLs for Cloudflare’s plans, trust hub, and status pages, but no page text, dated captures, contract terms, analysis, or critic verdicts. Pricing, SLA/uptime, security/compliance, data handling, and contradictions therefore remain unverified in this record—not findings that disclosures are absent.\n\n## Evidence boundary\n\nThe input identifies three relevant public-page URLs but provides no retrieved page content. URL presence alone does not establish what a page states. No claim can be rated supported, partially supported, contradicted, or unsupported against the supplied evidence.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Pricing and plans\n\nNo prices, plan inclusions, usage limits, add-on costs, or pricing terms can be extracted or checked from the materials provided. Treat any specific pricing or plan comparison as unverified pending review of dated page content and applicable order terms.\n\n**Source:** [Cloudflare plans](https://www.cloudflare.com/plans/)\n\n## SLA and uptime\n\nNo contractual availability commitment, service scope, exclusions, remedies, uptime measurements, or incident history was supplied. The status-page URL alone does not verify contractual SLA coverage or service performance; assess those separately once the relevant evidence is available.\n\n**Source:** [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Security, compliance, and data handling\n\nNo trust-hub disclosures, audit reports, certification scope or dates, data-location or retention terms, subprocessor information, or DPA/privacy language was included. These matters remain unverified in this record; this is not evidence that such disclosures or terms are absent from Cloudflare’s pages.\n\n**Source:** [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/)\n\n## Contradictions and diligence disposition\n\nNo statement-level evidence or critic verdicts were supplied, so no contradiction or unsupported vendor claim can responsibly be identified. Treat the requested categories as open diligence items, not findings, until the underlying disclosures and controlling contract terms are reviewed.\n\n**Sources:** [Cloudflare plans](https://www.cloudflare.com/plans/); [Cloudflare trust hub](https://www.cloudflare.com/trust-hub/); [Cloudflare status](https://www.cloudflarestatus.com/)\n\n## Open questions\n\n- Can dated copies of the three pages reviewed be provided?\n- Which products and plan tiers are in scope, and what prices, limits, and add-ons apply?\n- What governing SLA specifies availability metrics, exclusions, remedies, and covered services?\n- Which security certifications or audit reports apply to the in-scope services, and what are their scope and dates?\n- What terms govern data location, retention and deletion, subprocessors, and international transfers?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 36604,
+          "costUsd": 0.3463282
         }
       }
     ],
     "corpus": {
-      "https://www.cloudflare.com/plans/": "Products Solutions Resources Pricing Login Dashboard Contact sales Start building Dashboard Login Scale predictably Pay only for what you use. Simple, transparent pricing for all Cloudflare products Network & CDN Network & CDN SASE / Zero Trust Compute & Storage Network & CDN SASE / Zero Trust Compute & Storage <h3 class=\"heading-visual-h5 text-foreground-100 font-medium\" data-cms-path=\"pricingPage.plans.appSer",
+      "https://www.cloudflare.com/plans/": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title\":[0,\"Scale predictably\"],\"subtitle\":[0,\"Pay only for what you use. Simple, transparent pricing for all Cloudflare products\"],\"platformTabs\":[1,[[0,{\"title\":[0,\"Network & CDN\"],\"subtitle\":[0,\"CDN, security, and performance\"],\"icon\":[0,\"globePin\"],\"slug\":[0,\"application-services\"]}],[0,{\"title\":[0,\"SASE / Zero Trust\"],\"subtitle\":[0,\"Employees, apps, email, and data\"],\"icon\":[0,\"passwordLock\"],\"slug\":[0,\"sase\"]}],[0,{\"title\":[0,\"Compute & Storage\"],\"subtitle\":[0,\"Serverless apps, data, AI, and observability\"],\"icon\":[0,\"flash\"],\"slug\":[0,\"developer-platform\"]}]]],\"appServicesData\":[0,{\"tiers\":[1,[[0,{\"slug\":[0,\"free\"],\"name\":[0,\"Free\"],\"description\":[0,\"For personal or hobby projects that aren't business-critical.\"],\"price\":[0,\"$0\"],\"billing\":[0,\"/month\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up\"]}],[0,{\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up?pt=p\"]}],[0,{\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up?pt=b\"],\"highlighted\":[0,true]}],[0,{\"slug\":[0,\"contract\"],\"name\":[0,\"Contract\"],\"description\":[0,\"For mission-critical applications that are core to your business.\"],\"price\":[0,\"Custom\"],\"billing\":[0,\"Billed annually\"],\"cta\":[0,\"See plans\"],\"ctaHref\":[0,\"https://www.cloudflare.com/plans/enterprise/\"]}]]],\"featureGroups\":[1,[[0,{\"groupName\":[0,\"Core Features\"],\"rows\":[1,[[0,{\"feature\":[0,\"Fast, Easy-to-use DNS\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Unmetered DDoS Protection\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"CDN\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Universal SSL Certificate\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Free Managed Ruleset\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Web Application Firewall (WAF)\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Lossless Image Optimization\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Accelerated Mobile Pages (AMP)\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}]}],[0,{\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}]}],[0,{\"feature\":[0,\"Single-Sign-On (SSO) Support\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Network Prioritization\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Role-based Account Control\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}]]]}],[0,{\"groupName\":[0,\"Support\"],\"rows\":[1,[[0,{\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}]}]]]}],[0,{\"groupName\":[0,\"Rules & Routing\"],\"rows\":[1,[[0,{\"feature\":[0,\"Cloudflare Rules\"],\"values\":[0,{\"free\":[0,\"70 rules + 10K Bulk Redirects\"],\"pro\":[0,\"225 rules + 25K Bulk Redirects\"],\"business\":[0,\"450 rules + 50K Bulk Redirects\"],\"contract\":[0,\"2,700 rules + 1M Bulk Redirects\"]}]}]]]}],[0,{\"groupName\":[0,\"Security\"],\"rows\":[1,[[0,{\"feature\":[0,\"Bot Mitigation\"],\"values\":[0,{\"free\":[0,\"Simple bots\"],\"pro\":[0,\"Easy-to-detect bots\"],\"business\":[0,\"Sophisticated bots + basic bot analytics\"],\"contract\":[0,\"All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics\"]}]}],[0,{\"feature\":[0,\"API Schema Validation\"],\"values\":[0,{\"free\":[0,\"Up to 5 schemas\"],\"pro\":[0,\"Up to 5 schemas\"],\"business\":[0,\"Up to 10 schemas\"],\"contract\":[0,\"10+ schemas\"]}]}],[0,{\"feature\":[0,\"API Shield\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"Client-Side Security\"],\"values\":[0,{\"free\":[0,\"Script monitoring\"],\"pro\":[0,\"Script monitoring\"],\"business\":[0,\"Additional resource monitoring + alerts\"],\"contract\":[0,\"Malicious resource detection, code change alerts, positive blocking\"]}]}],[0,{\"feature\":[0,\"AI Security for Apps\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"L3 Network DDoS (Magic Transit)\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"China Network Access\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}]]]}],[0,{\"groupName\":[0,\"Platform\"],\"rows\":[1,[[0,{\"feature\":[0,\"Cloudflare for SaaS\"],\"values\":[0,{\"free\":[0,\"<100 hostnames free, $0.10/additional\"],\"pro\":[0,\"<100 hostnames free, $0.10/additional\"],\"business\":[0,\"<100 hostnames free, $0.10/additional\"],\"contract\":[0,\"Custom Pricing\"]}]}]]]}]]],\"addOnsTitle\":[0,\"Get more from Cloudflare\"],\"addOnsDescription\":[0,\"Take your performance and security even further with Cloudflare's paid add-ons.\"],\"addOnCategories\":[1,[[0,{\"slug\":[0,\"performance\"],\"label\":[0,\"Performance\"],\"addOns\":[1,[[0,{\"name\":[0,\"Smart Shield + Argo Smart Routing\"],\"description\":[0,\"Optimized routes across the Cloudflare network for faster, more reliable, secure responses. Includes Smart Routing and Tiered Caching.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/argo-smart-routing/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Load Balancing\"],\"description\":[0,\"Local and global traffic load balancing, geographic routing, health checks, and failover for continuous availability.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/load-balancing/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Stream\"],\"description\":[0,\"Video storage, encoding, and playback. Pro and Business plans get 100 free minutes of video stored and 10,000 minutes of delivery.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/cloudflare-stream/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Automatic Platform Optimization (APO)\"],\"description\":[0,\"WordPress optimization with CDN, intelligent caching, and other key optimizations. Go up to 300% faster.\"],\"price\":[0,\"$5/mo (Free plan); included with Pro/Biz/Ent\"],\"href\":[0,\"https://www.cloudflare.com/automatic-platform-optimization/wordpress/\"],\"ctaText\":[0,\"Speed Up My Site\"]}],[0,{\"name\":[0,\"Cache Reserve\"],\"description\":[0,\"Persistent object storage for cache, eliminates egress costs while saving your origin servers from un",
       "https://www.cloudflare.com/trust-hub/": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer table th span.fw7{color:#f63}@media screen and (min-width:1000px){.sticky-rich-text-renderer{max-height:700px;overflow-y:scroll;position:sticky;top:150px}}.br-checkbox{-webkit-user-select:none;user-select:none}.br-checkbox input{cursor:pointer}.br-checkbox input:checked~.checkmark{background-color:#0051c3;border-color:#0051c3}.br-checkbox input:checked~.checkmark:after{display:block}.br-checkbox .checkmark{left:0;top:0}.br-checkbox .checkmark:after{border:solid #fff;border-width:0 2px 2px 0;content:\"\";display:none;height:10px;left:8px;position:absolute;top:4px;transform:rotate(45deg);width:5px}.pay-enterprise-card .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='10' fill='none' viewBox='0 0 6 10'%3E%3Cpath stroke='%23F63' stroke-width='1.2' d='M.71.801 4.91 5 .71 9.199'/%3E%3C/svg%3E\");top:0}.feature-card{position:relative}.feature-card .ol-text{display:flex;flex-direction:column;padding:15px;position:absolute;width:100%}.feature-card .ol-text__sup{color:#003682;font-size:.8rem;font-weight:700;letter-spacing:.1rem;margin-bottom:8px;text-transform:uppercase}.feature-card .ol-text__text{color:#fff;font-size:1.5rem}@media (max-width:749px){.feature-card .ol-text{padding:25px}.feature-card .ol-text__sup{font-size:1.2rem;margin-bottom:15px}.feature-card .ol-text__text{font-size:2.5rem;line-height:2.4rem}}.element-resource-card-shadow{box-shadow:0 4px 10px #0000001f}.element-resource-card{height:100%;min-height:165px}.element-resource-card .row{height:100%;min-height:inherit}.element-resource-card .learn-more{align-self:flex-start;font-size:14px;letter-spacing:-.32px;line-height:normal}.element-resource-card .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='11' fill='none' viewBox='0 0 7 11'%3E%3Cpath stroke='%23F63' stroke-width='1.2' d='M1 1.301 5.199 5.5 1 9.699'/%3E%3C/svg%3E\")}.element-resource-card .element-resource-card--image-col img{width:100%}.element-resource-card:not(.element-resource-card--block) .element-resource-card--content-col{padding-right:16px!important}.element-resource-card:not(.element-resource-card--block) img{height:100%;object-fit:cover;object-position:center}.element-resource-card .element-resource-card-description>p:last-of-type{margin-bottom:0}.element-resource-card .element-resource-card-description>p:first-of-type{margin-top:0}.blade-card-carousel-wrapper{background-position:100% 100%}@media (max-width:749px){.blade-card-carousel-wrapper{background-size:contain}}@media (min-width:750px) and (max-width:1001px){.blade-card-carousel-wrapper{background-size:auto}}@media (min-width:1000px){.blade-card-carousel-wrapper{background-size:cover}}.blade-card-carousel-wrapper .carousel-arrow svg{height:19px;width:19px}.featured-company-logos{row-gap:32px}@media screen and (min-width:750px){.featured-company-logos{row-gap:48px}}.featured-company-logo{text-align:center}.featured-company-logo img{height:50px;max-width:100%;object-fit:contain;object-position:center}#blade-featured-solutions--container{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#f63,#f68c1f,#fbad41) border-box;padding:48px 66px}@media screen and (max-width:576px){#blade-featured-solutions--container{background:none;padding:0}#blade-featured-solutions--container .row .featured-solutions-column:not(:last-child){margin-bottom:48px}}.featured-statistics--title{max-width:100%;width:900px}.featured-statistics--quote:before{content:\"“\"}.featured-statistics--quote:after{content:\"”\"}.featured-statistics--quote-logo{height:40px}@media (max-width:749px){.blade-full-width-hero-background-image-wrapper .features-wrapper{flex-direction:column;flex-wrap:nowrap;order:1}.blade-full-width-hero-background-image-wrapper .features-wrapper>div{max-width:none;padding-top:48px}.blade-full-width-hero-background-image-wrapper .features-image-wrapper{display:flex;flex-direction:column-reverse;margin-bottom:48px}.blade-full-width-hero-background-image-wrapper .features-image-wrapper .features-image{order:2}}@media (min-width:3200px){.blade-full-width-hero-wrapper .blade-full-width-hero-background-image{background-size:cover!important}}.blade-full-width-hero-wrapper .tertiary-button-wrapper{display:flex;justify-content:center;width:100%!important}.blade-full-width-hero-wrapper .tertiary-button{width:272px!important}@media (max-width:749px){.blade-full-width-hero-wrapper .tertiary-button{width:100%!important}}.blade-full-width-hero-wrapper .copy{max-width:352px}.blade-full-width-hero-wrapper .copy>p{margin-top:0}.hero-tab-label{border-bottom:1px solid #ececec;color:#c6c6c6;font-size:18px;font-weight:600;line-height:24px}.hero-tab-label--active{border-bottom:1px solid #f63;color:#f63}.hero-tab-wrapper:hover .hero-tab-label--inactive{border-bottom:1px solid #000;color:#000}.hero-tab-wrapper:hover .tab-text--inactive{color:#000}.hero-tab-content{padding:16px 0;text-align:center}.tab-text{color:#777;font-size:16px;font-weight:400;line-height:24px}.tab-text--active{color:#000;font-size:16px;font-weight:600}.tab-arrow{color:#f63;float:left}.hero-section-top{margin-bottom:60px;min-height:400px}.hero-section-top .row{max-height:400px}.hero-media{height:308px;overflow:hidden;position:relative}.hero-media img,.hero-media video{height:100%;width:100%}.hero-section-bottom .col{padding:0}.hero-promotional-banner-wrapper{border-radius:8px;box-shadow:0 4px 12px 0 #0000001f;position:relative}.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{border-radius:8px;content:\"\";display:block;height:100%;position:absolute;width:115px}@media (max-width:549px){.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{background:none!important}}@media (max-width:749px){.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{background-size:cover!important}}.hero-promotional-banner-wrapper:before{background:url(/img/icons/orange/new/flare_left.svg) no-repeat 50%;left:0;right:0}.hero-promotional-banner-wrapper:after{background:url(/img/icons/orange/new/flare_right.svg) no-repeat 50%;right:0;top:0}.hero-promotional-banner-wrapper>div{border-color:#0000;display:flex;justify-content:center;max-width:75%;min-height:53px;padding:0;z-index:1}@media (max-width:749px){.hero-promotional-banner-wrapper>div{flex-wrap:wrap;padding-bottom:10px;text-align:center}}.hero-promotional-banner-wrapper .lh-copy{background-color:initial!important;color:#f63!important;font-weight:500!important;margin-right:24px;padding-right:0!important}@media (min-width:1000px){.hero-promotional-banner-wrapper .learn-more{margin-left:24px}}.hero-promotional-banner-wrapper .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='15' fill='none' stroke-width='1.2' viewBox='0 0 8 15'%3E%3Cpath fill='%23f63' d='m1.708.5-1 1 4 4-4 4 1 1 5-5-5-5Z'/%3E%3C/svg%3E\");margin-left:0;position:relative;top:5px}.column-content-card-description>*{color:#000!important;font-size:18px!important}.inline-title-column-card-icon{max-height:30px;max-width:30px}.parallax-hero-wrapper .parallax-hero{align-items:center;display:flex}.parallax-hero-wrapper .old-parallax-hero{background-color:#fafafa;transition:opacity .1s ease-in-out;will-change:opacity}@media (min-width:750px){.parallax-hero-wrapper .old-parallax-hero{position:sticky;top:0}}@media only screen and (max-width:767px){.parallax-hero-wra",
-      "https://www.cloudflarestatus.com/": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All São Paulo GRU 2 windows Until Dec 2, 15:00 UTC Dec 2, 04:00 UTC – 13:00 UTC Dec 2, 09:00 UTC – 15:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Istanbul IST Until Dec 3, 18:29 UTC View all future maintenance About Us (opens in new tab) Developers (opens in new tab) Help Center (opens in new tab) Community (opens in new tab) Dashboard (opens in new tab) Status API RSS Feeds Notifications"
+      "https://www.cloudflarestatus.com/": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All Buenos Aires EZE Until Dec 2, 19:00 UTC Dublin DUB Until Dec 2, 22:00 UTC Tokyo NRT Until Dec 2, 23:00 UTC Istanbul IST Until Dec 3, 18:29 UTC Bangkok BKK Until Dec 4, 23:00 UTC View all future maintenance About Us (opens in new tab) Developers (opens in new tab) Help Center (opens in new tab) Community (opens in new tab) Dashboard (opens in new tab) Status API RSS Feeds Notifications"
     },
-    "finishedAt": "2026-12-02T10:32:50.973Z"
+    "finishedAt": "2026-12-02T19:03:11.180Z"
   }
 }
