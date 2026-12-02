@@ -18,13 +18,15 @@ const AGENT_INSTRUCTIONS = {
     'Use fetched tool results as the sole source of evidence; do not rely on memory or claim to have searched beyond those results.',
     'Each finding claim must be supported by its evidence. Evidence must be a verbatim excerpt copied from fetched text, not a paraphrase.',
     'Use the fetched finalUrl when available, otherwise the corresponding supplied URL. Do not invent claims, quotations, or URLs.',
-    'If a page failed to fetch or contains no relevant text, do not make findings from it.'
+    'If a page failed to fetch or contains no relevant text, do not make findings from it.',
+    'Return at most 6 findings, each claim one sentence and each evidence excerpt at most 40 words. Prefer the most decision-relevant claims (pricing, SLA, security, data handling).'
   ].join(' '),
 
   analyst: [
     'Synthesize the supplied research findings without adding unsupported facts.',
     'For each key point, include the source URLs that support it. Describe material disagreements as tensions and identify important missing evidence as gaps.',
-    'Do not turn uncertainty or missing evidence into certainty.'
+    'Do not turn uncertainty or missing evidence into certainty.',
+    'Return at most 8 key points, at most 4 tensions, and at most 4 gaps. Keep each point to one or two sentences.'
   ].join(' '),
 
   critic: [
@@ -38,7 +40,8 @@ const AGENT_INSTRUCTIONS = {
     'Write a clear, balanced briefing grounded in the supplied research, analysis, and critic verdicts.',
     'Cite factual claims using exact source URLs present in the inputs; put those URLs in the relevant section citations array.',
     'Respect verdict semantics strictly: only supported_by_cited_evidence points may be stated as findings; partially_supported points must carry their caveat; unsupported or contradicted points must be flagged as such, never asserted as fact.',
-    'Do not invent facts or citations. Preserve uncertainty, note material critic concerns, and put unresolved matters in openQuestions.'
+    'Do not invent facts or citations. Preserve uncertainty, note material critic concerns, and put unresolved matters in openQuestions.',
+    'Be concise: summary at most 60 words; at most 6 sections; each section body at most 120 words; at most 5 open questions. Shorter, denser briefings score higher than long ones.'
   ].join(' '),
 
   formatter: [
