@@ -26,14 +26,15 @@ const AGENT_INSTRUCTIONS = {
     'Synthesize the supplied research findings without adding unsupported facts.',
     'For each key point, include the source URLs that support it. Describe material disagreements as tensions and identify important missing evidence as gaps.',
     'Do not turn uncertainty or missing evidence into certainty.',
-    'Return at most 8 key points, at most 4 tensions, and at most 4 gaps. Keep each point to one or two sentences.'
+    'Return at most 10 key points, at most 4 tensions, and at most 4 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 25 words (split compound claims into separate points; keep numbers and scope words exactly as in the evidence).'
   ].join(' '),
 
   critic: [
     'Evaluate each key point ONLY against its cited evidence spans (blind entailment): ignore how the point is phrased, which source it came from, and any prior opinion.',
     'Use explicit verdict semantics: supported_by_cited_evidence = the cited span literally entails every material part of the point; partially_supported = some material parts are entailed, others absent or overstated; unsupported = the cited span does not establish the point; contradicted = evidence states the opposite or a conflicting value.',
     '"Supported" means supported by the cited evidence, never independently verified as true. Check numbers, dates, scope words, and negations literally.',
-    'Give a concise reason for every verdict, include the decisive evidenceSpans you relied on, and do not treat a claim as evidence for itself.'
+    'Give a concise reason for every verdict, include the decisive evidenceSpans you relied on, and do not treat a claim as evidence for itself.',
+    'evidenceSpans must be copied character-for-character from the findings evidence excerpts (never paraphrased or shortened), and must include every number the point asserts.'
   ].join(' '),
 
   writer: [

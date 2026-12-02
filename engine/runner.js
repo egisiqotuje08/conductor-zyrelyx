@@ -259,6 +259,30 @@ function collectFindings(run) {
 
 // CLBE-SF audit of critic verdicts: each verdict is re-checked blind
 // (claim + cited evidence only) plus a deterministic falsification hop over
+// Find the verbatim corpus sentence a (possibly paraphrased) span refers to.
+// Returns the original span when it already appears verbatim or when no
+// sentence matches strongly enough.
+function snapSpanToCorpus(span, pageText) {
+  if (!span || !pageText) return span;
+  const needle = span.replace(/\s+/g, ' ').trim().toLowerCase();
+  const haystack = pageText.replace(/\s+/g, ' ').toLowerCase();
+  if (needle && haystack.includes(needle)) return span;
+  const sentences = pageText.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length >= 25);
+  let best = null;
+  let bestScore = 0;
+  for (const sentence of sentences) {
+    const forward = entailment.lexicalOverlap(span, sentence);
+    if (forward < 0.7) continue;
+    const backward = entailment.lexicalOverlap(sentence, span);
+    const score = forward + backward;
+    if (backward >= 0.4 && score > bestScore) {
+      best = sentence;
+      bestScore = score;
+    }
+  }
+  return best || span;
+}
+
 // the fetched corpus. The combined status replaces the critic's raw status.
 async function auditCriticVerdicts(dependencies, run, data) {
   if (!data || !Array.isArray(data.verdicts) || !data.verdicts.length) return;
@@ -300,7 +324,11 @@ async function auditCriticVerdicts(dependencies, run, data) {
             .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
             .map((f) => f.evidence)
             .slice(0, 3);
-      const evidence = evidenceSpans.join('\n');
+      // Snap paraphrased spans to the verbatim corpus sentence they refer to:
+      // critics often reword excerpts, which would fail the verbatim span
+      // check even when the underlying sentence exists in the fetched page.
+      const snappedSpans = evidenceSpans.map((span) => snapSpanToCorpus(span, pageText));
+      const evidence = snappedSpans.join('\n');
       const audit = await entailment.auditClaim({
         claim: verdict.point,
         evidence,
@@ -313,7 +341,7 @@ async function auditCriticVerdicts(dependencies, run, data) {
       verdict.spanMatch = audit.spanMatch;
       verdict.blindLabel = audit.blindLabel;
       verdict.falsifications = audit.falsifications;
-      verdict.evidenceSpans = evidenceSpans;
+      verdict.evidenceSpans = snappedSpans;
       const auditNote = audit.reasons.length ? ` [CLBE-SF: ${audit.reasons.join(' ')}]` : '';
       verdict.reason = `${verdict.reason || ''}${auditNote}`.trim();
     }));

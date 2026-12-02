@@ -189,6 +189,10 @@ function combineVerdict({ deterministic, blind, falsifications }) {
       if (det.numericOk && det.spanMatch !== false && det.score >= 0.4) {
         return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.6 + 0.4 * confidence), reasons };
       }
+      if (det.numericOk && det.overlap >= 0.6) {
+        reasons.push('Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.');
+        return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.55 + 0.4 * confidence), reasons };
+      }
       reasons.push('Blind verifier said entailed but deterministic checks disagree; downgraded.');
       return { status: 'partially_supported', score: 0.5, reasons };
     case 'partially_entailed':

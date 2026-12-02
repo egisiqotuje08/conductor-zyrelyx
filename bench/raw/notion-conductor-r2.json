@@ -1,0 +1,1243 @@
+{
+  "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+  "wallMs": 256409,
+  "run": {
+    "id": "392a895a-6c2a-4950-854c-c269a2a74226",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Notion as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.notion.com/security",
+      "https://status.notion.so/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-02T14:00:31.321Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research Notion security and data-handling disclosures",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.notion.com/security",
+            "task": "Extract atomic, page-supported claims about security, compliance, data handling, and any pricing, uptime/SLA, support, or usage limits disclosed. Capture relevant qualifications and page context; distinguish explicit claims from omissions. Do not infer beyond the page."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research Notion service status and availability evidence",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.notion.so/",
+            "task": "Record page-supported information about current and historical service availability, incidents, uptime, and any stated SLA or support commitments. Note scope, time period, and qualifications, and identify relevant pricing, security, compliance, or data-handling topics not evidenced on this page. Do not infer beyond the page."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the vendor claim ledger and identify evidence gaps",
+          "dependsOn": [
+            "r1",
+            "r2"
+          ],
+          "input": {
+            "task": "Using the research results, create a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. For each claim record its source and qualifications; flag cross-page contradictions and list topics with no evidence. Never present unsupported vendor claims as fact."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review the claim ledger for unsupported or conflicting statements",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the ledger for unsupported assertions, overgeneralizations, missing caveats, source attribution problems, and unresolved contradictions. Ensure evidence gaps are explicit, especially where the supplied pages do not establish pricing or contractual commitments."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Notion vendor diligence briefing",
+          "dependsOn": [
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing based on the reviewed ledger. Separate verified page claims from gaps and caveats, summarize contradictions if any, and avoid treating unsupported claims as facts."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format the final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for clear review, using sections for executive summary, claim ledger by topic, contradictions, and evidence gaps. Preserve source attribution and qualifications; do not add claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:00:31.387Z",
+        "finishedAt": "2026-12-02T14:00:39.672Z",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Notion security and data-handling disclosures",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.notion.com/security",
+                "task": "Extract atomic, page-supported claims about security, compliance, data handling, and any pricing, uptime/SLA, support, or usage limits disclosed. Capture relevant qualifications and page context; distinguish explicit claims from omissions. Do not infer beyond the page."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Notion service status and availability evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.notion.so/",
+                "task": "Record page-supported information about current and historical service availability, incidents, uptime, and any stated SLA or support commitments. Note scope, time period, and qualifications, and identify relevant pricing, security, compliance, or data-handling topics not evidenced on this page. Do not infer beyond the page."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and identify evidence gaps",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {
+                "task": "Using the research results, create a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. For each claim record its source and qualifications; flag cross-page contradictions and list topics with no evidence. Never present unsupported vendor claims as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review the claim ledger for unsupported or conflicting statements",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the ledger for unsupported assertions, overgeneralizations, missing caveats, source attribution problems, and unresolved contradictions. Ensure evidence gaps are explicit, especially where the supplied pages do not establish pricing or contractual commitments."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Notion vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Separate verified page claims from gaps and caveats, summarize contradictions if any, and avoid treating unsupported claims as facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format the final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review, using sections for executive summary, claim ledger by topic, contradictions, and evidence gaps. Preserve source attribution and qualifications; do not add claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:00:39.725Z",
+        "finishedAt": "2026-12-02T14:02:20.423Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion says customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, with keys rotated regularly.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.786,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, and that reports are available on its Trust Center.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.947,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion states that neither it nor its subprocessors uses customer data to train AI models.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Customer data is never used to train AI models by Notion or its subprocessors.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion says it keeps data only as long as needed to provide its services and meet legal requirements, as documented in its Terms and Privacy.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.933,
+              "numericOk": true
+            },
+            {
+              "claim": "For businesses subject to HIPAA, Notion says Enterprise-grade HIPAA security features are available and a Business Associate Agreement is available to Enterprise customers.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.929,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion describes its infrastructure as using highly available cloud services with multi-region failover to minimize downtime and provide continuity during localized failures.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:00:39.749Z",
+        "finishedAt": "2026-12-02T14:01:34.573Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "The page reports that Notion is fully operational and that it is not aware of issues affecting its systems.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "The displayed system-status period is labeled Sep 2026 - Dec 2026.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "For Core Services, the page names login and user accounts, viewing and editing content, databases, search, and notifications as five components.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "The Notion AI section is labeled as four components and the fetched text names Notion Agent and Enterprise Search.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "The fetched status-page text provides no historical incident details, numerical uptime figure, SLA, or support commitment.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.067,
+              "numericOk": true
+            },
+            {
+              "claim": "The fetched status-page text provides no pricing, compliance, or data-handling terms; its security reference is the Security Advisories label.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Subscribe to updates 🔐 Security Advisories",
+              "evidenceVerified": true,
+              "entailmentScore": 0.133,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:02:20.534Z",
+        "finishedAt": "2026-12-02T14:03:13.724Z",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Security — encryption: Notion states that customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, and that keys are rotated regularly. The supplied text does not specify the rotation cadence.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Compliance: Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, with reports available through its Trust Center. It also says Enterprise-grade HIPAA features are available to businesses subject to HIPAA and a BAA is available to Enterprise customers; the supplied findings do not include the reports or BAA itself.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Data handling: Notion states that neither it nor its subprocessors uses customer data to train AI models, and that it retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. The supplied excerpts do not provide detailed retention schedules or processing terms.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Availability: Notion describes highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. The status-page finding reports that Notion was fully operational and that no issues were known at the time; this is a snapshot, not a historical uptime figure or contractual SLA.",
+              "support": [
+                "https://www.notion.com/security",
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Status-page scope: The fetched text labels Core Services as five components and names login and user accounts, viewing and editing content, databases, search, and notifications. It labels Notion AI as four components but names only Notion Agent and Enterprise Search in the fetched text.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            }
+          ],
+          "tensions": [
+            "The status extract pairs “fully operational” and “not aware of any issues” with a displayed system-status period of “Sep 2026 - Dec 2026”; the extract does not explain what that period represents or how it relates to the status assertion. This is an unresolved date/context ambiguity, not proof of an uptime contradiction.",
+            "The status extract says Notion AI has four components but names only two. The discrepancy could reflect omitted or truncated fetched text, so it cannot be treated as a confirmed inconsistency in the underlying page."
+          ],
+          "gaps": [
+            "Pricing: The supplied research contains no plan prices, billing terms, or pricing qualifications.",
+            "Service commitments and support: No numerical uptime commitment, historical uptime or incident record, SLA terms, support hours, or response-time commitments are supplied.",
+            "Security and data substantiation: The supplied findings do not include audit reports, the actual BAA, a subprocessor list, detailed retention or deletion controls, or detailed AI-processing terms.",
+            "Limits and source verification: No plan-specific entitlements or usage, storage, API, or seat limits are supplied. The status finding cites https://www.notion-status.com/ while the source inventory lists https://status.notion.so/; verify which page was fetched before relying on the status evidence."
+          ]
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:03:13.758Z",
+        "finishedAt": "2026-12-02T14:03:40.205Z",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Security — encryption: Notion states that customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, and that keys are rotated regularly. The supplied text does not specify the rotation cadence.",
+              "status": "contradicted",
+              "reason": "The citation is a URL, but no evidence span from the page is supplied. The encryption, key-rotation, and cadence claims cannot be checked from the cited evidence provided. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": [
+                {
+                  "sentence": "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or h",
+                  "coverage": 0.609,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Compliance: Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, with reports available through its Trust Center. It also says Enterprise-grade HIPAA features are available to businesses subject to HIPAA and a BAA is available to Enterprise customers; the supplied findings do not include the reports or BAA itself.",
+              "status": "partially_supported",
+              "reason": "No page excerpt is supplied to establish the audits, report availability, HIPAA features, or BAA availability. The URL alone does not entail these claims. [CLBE-SF: Blind entailment: The evidence supports the annual audits, named standards, and availability of audit reports on the Trust Center. It does not mention HIPAA features or a BAA, so those parts of the claim are not established.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Data handling: Notion states that neither it nor its subprocessors uses customer data to train AI models, and that it retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. The supplied excerpts do not provide detailed retention schedules or processing terms.",
+              "status": "partially_supported",
+              "reason": "No cited text is provided to establish the AI-training or retention claims, or the stated limits of the supplied excerpts. [CLBE-SF: Blind entailment: The evidence supports the statement that Notion retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. It does not establish that Notion or its subprocessors do not use customer data to train AI models. The excerpt also gives no detailed retention schedule or processing terms.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Availability: Notion describes highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. The status-page finding reports that Notion was fully operational and that no issues were known at the time; this is a snapshot, not a historical uptime figure or contractual SLA.",
+              "status": "partially_supported",
+              "reason": "Neither cited URL is accompanied by an evidence span. The architecture, status snapshot, and distinction from historical uptime or contractual SLA cannot be verified against the supplied evidence. [CLBE-SF: Blind entailment: The evidence supports the description of highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. It says nothing about a status-page finding, current operational status, known issues, historical uptime, or a contractual SLA.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Status-page scope: The fetched text labels Core Services as five components and names login and user accounts, viewing and editing content, databases, search, and notifications. It labels Notion AI as four components but names only Notion Agent and Enterprise Search in the fetched text.",
+              "status": "partially_supported",
+              "reason": "No fetched status-page text is included as a cited evidence span, so the component counts and names cannot be checked. [CLBE-SF: Blind entailment: The evidence labels Core Services as 5 components and lists login and user accounts, viewing and editing content, databases, search, and notifications. It says nothing about Notion AI or its components.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:03:40.333Z",
+        "finishedAt": "2026-12-02T14:04:22.037Z",
+        "output": {
+          "title": "Notion vendor diligence briefing",
+          "summary": "No reviewed point is fully verified by the supplied ledger. It partially supports limited audit, retention, availability-architecture, and Core Services statements; it marks the encryption claim contradicted and leaves pricing, AI training, HIPAA/BAA, Notion AI status scope, historical uptime, and contractual SLA unestablished. Obtain primary records and contractual terms before relying on these representations.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and enterprise commitments therefore cannot be substantiated from this review.",
+              "citations": []
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The encryption representation—TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation—is marked contradicted. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence; treat the specifications as unverified, with rotation cadence also unestablished. Audit claims are partially supported: reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits and Trust Center report availability, but the reports were not supplied. HIPAA features and Enterprise BAA availability are not established.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "The review partially supports the retention representation that data is kept only as needed to provide services and meet legal requirements. It does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "The review partially supports the architecture description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. It does not establish the cited status-page snapshot or a historical uptime figure. No contractual SLA, uptime commitment, or service-credit terms are supplied.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Status-page scope",
+              "body": "The Core Services list is partially supported as five components: login and user accounts, viewing and editing content, databases, search, and notifications. The review does not substantiate the claimed Notion AI component count or full scope; confirm monitored coverage before treating the status page as comprehensive.",
+              "citations": [
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are current plan prices, included features, billing terms, and any Enterprise minimums?",
+            "Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?",
+            "Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?",
+            "What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?",
+            "What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:04:22.137Z",
+        "finishedAt": "2026-12-02T14:04:46.103Z",
+        "output": {
+          "markdown": "# Notion Vendor Diligence Briefing\n\n## Executive summary\n\nNo reviewed point is fully verified by the supplied ledger. The evidence partially supports limited audit, retention, availability-architecture, and Core Services statements. The encryption claim is marked contradicted, while pricing, AI training, HIPAA/BAA, Notion AI status-page scope, historical uptime, and a contractual SLA remain unestablished. Obtain primary records and contractual terms before relying on these representations.\n\n## Claim ledger by topic\n\n### Pricing\n\n**Assessment — Not established.** The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and Enterprise commitments therefore cannot be substantiated from this review.\n\n### Security and compliance\n\n- **Encryption — Marked contradicted; not verified.** The representation specifies TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence. Treat the specifications as unverified; the rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n- **Audits — Partially supported.** Reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits, and Trust Center report availability. The reports were not supplied. [Notion Security](https://www.notion.com/security)\n- **HIPAA and BAA — Not established.** HIPAA features and Enterprise BAA availability are not established. [Notion Security](https://www.notion.com/security)\n\n### Data handling\n\n- **Retention — Partially supported.** The review partially supports the representation that data is kept only as needed to provide services and meet legal requirements. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents. [Notion Security](https://www.notion.com/security)\n- **AI model training — Not established.** The review does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. [Notion Security](https://www.notion.com/security)\n\n### Availability and SLA\n\n- **Availability architecture — Partially supported.** The review partially supports a description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. [Notion Security](https://www.notion.com/security)\n- **Historical uptime — Not established.** The cited status-page snapshot or a historical uptime figure is not established by the review. [Notion status page](https://status.notion.so/)\n- **Contractual SLA — Not established.** No contractual SLA, uptime commitment, or service-credit terms are supplied.\n\n### Status-page scope\n\n- **Core Services — Partially supported.** The list is supported as five components: login and user accounts; viewing and editing content; databases; search; and notifications. [Notion status page](https://status.notion.so/)\n- **Notion AI coverage — Not established.** The claimed Notion AI component count and full scope are not substantiated. Confirm monitored coverage before treating the status page as comprehensive. [Notion status page](https://status.notion.so/)\n\n## Contradictions\n\n- **Encryption representation:** The ledger marks the claim contradicted and flags a negation-flip concern. The supplied citation lacks checkable supporting evidence, so the specifications should be treated as unverified; key-rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n\n## Evidence gaps\n\n- Pricing materials, plan entitlements, billing terms, and Enterprise commitments were not supplied.\n- Primary documentation for encryption standards, key management, and rotation cadence is needed.\n- Audit reports were not supplied; HIPAA feature scope and BAA terms remain unestablished.\n- Applicable terms for AI training, subprocessors, retention, deletion, and processing are needed.\n- Historical uptime and the status-page snapshot are not established; contractual uptime, SLA, and service-credit terms were not supplied.\n- The Notion AI component count and the status page's full monitored scope remain unsubstantiated.\n\n### Open questions\n\n1. What are current plan prices, included features, billing terms, and any Enterprise minimums?\n2. Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?\n3. Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?\n4. What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?\n5. What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 42342,
+      "costUsd": 0.22210019999999997
+    },
+    "result": {
+      "title": "Notion vendor diligence briefing",
+      "summary": "No reviewed point is fully verified by the supplied ledger. It partially supports limited audit, retention, availability-architecture, and Core Services statements; it marks the encryption claim contradicted and leaves pricing, AI training, HIPAA/BAA, Notion AI status scope, historical uptime, and contractual SLA unestablished. Obtain primary records and contractual terms before relying on these representations.",
+      "sections": [
+        {
+          "heading": "Pricing",
+          "body": "The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and enterprise commitments therefore cannot be substantiated from this review.",
+          "citations": []
+        },
+        {
+          "heading": "Security and compliance",
+          "body": "The encryption representation—TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation—is marked contradicted. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence; treat the specifications as unverified, with rotation cadence also unestablished. Audit claims are partially supported: reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits and Trust Center report availability, but the reports were not supplied. HIPAA features and Enterprise BAA availability are not established.",
+          "citations": [
+            "https://www.notion.com/security"
+          ]
+        },
+        {
+          "heading": "Data handling",
+          "body": "The review partially supports the retention representation that data is kept only as needed to provide services and meet legal requirements. It does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents.",
+          "citations": [
+            "https://www.notion.com/security"
+          ]
+        },
+        {
+          "heading": "Availability and SLA",
+          "body": "The review partially supports the architecture description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. It does not establish the cited status-page snapshot or a historical uptime figure. No contractual SLA, uptime commitment, or service-credit terms are supplied.",
+          "citations": [
+            "https://www.notion.com/security",
+            "https://status.notion.so/"
+          ]
+        },
+        {
+          "heading": "Status-page scope",
+          "body": "The Core Services list is partially supported as five components: login and user accounts, viewing and editing content, databases, search, and notifications. The review does not substantiate the claimed Notion AI component count or full scope; confirm monitored coverage before treating the status page as comprehensive.",
+          "citations": [
+            "https://status.notion.so/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are current plan prices, included features, billing terms, and any Enterprise minimums?",
+        "Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?",
+        "Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?",
+        "What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?",
+        "What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+      ],
+      "markdown": "# Notion Vendor Diligence Briefing\n\n## Executive summary\n\nNo reviewed point is fully verified by the supplied ledger. The evidence partially supports limited audit, retention, availability-architecture, and Core Services statements. The encryption claim is marked contradicted, while pricing, AI training, HIPAA/BAA, Notion AI status-page scope, historical uptime, and a contractual SLA remain unestablished. Obtain primary records and contractual terms before relying on these representations.\n\n## Claim ledger by topic\n\n### Pricing\n\n**Assessment — Not established.** The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and Enterprise commitments therefore cannot be substantiated from this review.\n\n### Security and compliance\n\n- **Encryption — Marked contradicted; not verified.** The representation specifies TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence. Treat the specifications as unverified; the rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n- **Audits — Partially supported.** Reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits, and Trust Center report availability. The reports were not supplied. [Notion Security](https://www.notion.com/security)\n- **HIPAA and BAA — Not established.** HIPAA features and Enterprise BAA availability are not established. [Notion Security](https://www.notion.com/security)\n\n### Data handling\n\n- **Retention — Partially supported.** The review partially supports the representation that data is kept only as needed to provide services and meet legal requirements. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents. [Notion Security](https://www.notion.com/security)\n- **AI model training — Not established.** The review does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. [Notion Security](https://www.notion.com/security)\n\n### Availability and SLA\n\n- **Availability architecture — Partially supported.** The review partially supports a description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. [Notion Security](https://www.notion.com/security)\n- **Historical uptime — Not established.** The cited status-page snapshot or a historical uptime figure is not established by the review. [Notion status page](https://status.notion.so/)\n- **Contractual SLA — Not established.** No contractual SLA, uptime commitment, or service-credit terms are supplied.\n\n### Status-page scope\n\n- **Core Services — Partially supported.** The list is supported as five components: login and user accounts; viewing and editing content; databases; search; and notifications. [Notion status page](https://status.notion.so/)\n- **Notion AI coverage — Not established.** The claimed Notion AI component count and full scope are not substantiated. Confirm monitored coverage before treating the status page as comprehensive. [Notion status page](https://status.notion.so/)\n\n## Contradictions\n\n- **Encryption representation:** The ledger marks the claim contradicted and flags a negation-flip concern. The supplied citation lacks checkable supporting evidence, so the specifications should be treated as unverified; key-rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n\n## Evidence gaps\n\n- Pricing materials, plan entitlements, billing terms, and Enterprise commitments were not supplied.\n- Primary documentation for encryption standards, key management, and rotation cadence is needed.\n- Audit reports were not supplied; HIPAA feature scope and BAA terms remain unestablished.\n- Applicable terms for AI training, subprocessors, retention, deletion, and processing are needed.\n- Historical uptime and the status-page snapshot are not established; contractual uptime, SLA, and service-credit terms were not supplied.\n- The Notion AI component count and the status page's full monitored scope remain unsubstantiated.\n\n### Open questions\n\n1. What are current plan prices, included features, billing terms, and any Enterprise minimums?\n2. Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?\n3. Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?\n4. What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?\n5. What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-02T14:00:31.387Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:39.627Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Notion security and data-handling disclosures",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.notion.com/security",
+                "task": "Extract atomic, page-supported claims about security, compliance, data handling, and any pricing, uptime/SLA, support, or usage limits disclosed. Capture relevant qualifications and page context; distinguish explicit claims from omissions. Do not infer beyond the page."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Notion service status and availability evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.notion.so/",
+                "task": "Record page-supported information about current and historical service availability, incidents, uptime, and any stated SLA or support commitments. Note scope, time period, and qualifications, and identify relevant pricing, security, compliance, or data-handling topics not evidenced on this page. Do not infer beyond the page."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and identify evidence gaps",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {
+                "task": "Using the research results, create a topic-grouped ledger of atomic claims covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. For each claim record its source and qualifications; flag cross-page contradictions and list topics with no evidence. Never present unsupported vendor claims as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review the claim ledger for unsupported or conflicting statements",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the ledger for unsupported assertions, overgeneralizations, missing caveats, source attribution problems, and unresolved contradictions. Ensure evidence gaps are explicit, especially where the supplied pages do not establish pricing or contractual commitments."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Notion vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Separate verified page claims from gaps and caveats, summarize contradictions if any, and avoid treating unsupported claims as facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format the final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review, using sections for executive summary, claim ledger by topic, contradictions, and evidence gaps. Preserve source attribution and qualifications; do not add claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1413
+        },
+        "costUsd": 0.01413,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:39.725Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:39.749Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:39.753Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:39.774Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:40.489Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "result": {
+          "url": "https://www.notion.com/security",
+          "finalUrl": "https://www.notion.com/security",
+          "status": 200,
+          "title": "Notion Security & Compliance | SOC 2 Certified, trusted by Enterprises",
+          "textLength": 7995,
+          "textPreview": "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what’s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion Request a demo Log in Log in Notion security Security @ Notion Your security, safety, and privacy is our top priority — and we build Notion accordingly. Notion maintains a"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:40.521Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:41.277Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "result": {
+          "url": "https://www.notion.com/security",
+          "finalUrl": "https://www.notion.com/security",
+          "status": 200,
+          "title": "Notion Security & Compliance | SOC 2 Certified, trusted by Enterprises",
+          "textLength": 8000,
+          "textPreview": "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what’s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion More ways to try Notion Company OS Get started on Notion Start with your agent Copy prompt Prompt copied Copy failed. Try again. Download the Notion app Request a demo Log"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:41.401Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:42.585Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "result": {
+          "url": "https://status.notion.so/",
+          "finalUrl": "https://www.notion-status.com/",
+          "status": 200,
+          "title": "Notion Status",
+          "textLength": 485,
+          "textPreview": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:00:43.195Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "result": {
+          "url": "https://status.notion.so/",
+          "finalUrl": "https://www.notion-status.com/",
+          "status": 200,
+          "title": "Notion Status",
+          "textLength": 485,
+          "textPreview": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:01:34.559Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Notion service status and availability evidence",
+        "output": {
+          "findings": [
+            {
+              "claim": "The page reports that Notion is fully operational and that it is not aware of issues affecting its systems.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "The displayed system-status period is labeled Sep 2026 - Dec 2026.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "For Core Services, the page names login and user accounts, viewing and editing content, databases, search, and notifications as five components.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "The Notion AI section is labeled as four components and the fetched text names Notion Agent and Enterprise Search.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "The fetched status-page text provides no historical incident details, numerical uptime figure, SLA, or support commitment.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.067,
+              "numericOk": true
+            },
+            {
+              "claim": "The fetched status-page text provides no pricing, compliance, or data-handling terms; its security reference is the Security Advisories label.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Subscribe to updates 🔐 Security Advisories",
+              "evidenceVerified": true,
+              "entailmentScore": 0.133,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 9304
+        },
+        "costUsd": 0.0055823999999999995,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:02:20.388Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Notion security and data-handling disclosures",
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion says customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, with keys rotated regularly.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.786,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, and that reports are available on its Trust Center.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.947,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion states that neither it nor its subprocessors uses customer data to train AI models.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Customer data is never used to train AI models by Notion or its subprocessors.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion says it keeps data only as long as needed to provide its services and meet legal requirements, as documented in its Terms and Privacy.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.933,
+              "numericOk": true
+            },
+            {
+              "claim": "For businesses subject to HIPAA, Notion says Enterprise-grade HIPAA security features are available and a Business Associate Agreement is available to Enterprise customers.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.929,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion describes its infrastructure as using highly available cloud services with multi-region failover to minimize downtime and provide continuity during localized failures.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 7501
+        },
+        "costUsd": 0.0045005999999999996,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:02:20.534Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and identify evidence gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:03:13.704Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and identify evidence gaps",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Security — encryption: Notion states that customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, and that keys are rotated regularly. The supplied text does not specify the rotation cadence.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Compliance: Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, with reports available through its Trust Center. It also says Enterprise-grade HIPAA features are available to businesses subject to HIPAA and a BAA is available to Enterprise customers; the supplied findings do not include the reports or BAA itself.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Data handling: Notion states that neither it nor its subprocessors uses customer data to train AI models, and that it retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. The supplied excerpts do not provide detailed retention schedules or processing terms.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Availability: Notion describes highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. The status-page finding reports that Notion was fully operational and that no issues were known at the time; this is a snapshot, not a historical uptime figure or contractual SLA.",
+              "support": [
+                "https://www.notion.com/security",
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Status-page scope: The fetched text labels Core Services as five components and names login and user accounts, viewing and editing content, databases, search, and notifications. It labels Notion AI as four components but names only Notion Agent and Enterprise Search in the fetched text.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            }
+          ],
+          "tensions": [
+            "The status extract pairs “fully operational” and “not aware of any issues” with a displayed system-status period of “Sep 2026 - Dec 2026”; the extract does not explain what that period represents or how it relates to the status assertion. This is an unresolved date/context ambiguity, not proof of an uptime contradiction.",
+            "The status extract says Notion AI has four components but names only two. The discrepancy could reflect omitted or truncated fetched text, so it cannot be treated as a confirmed inconsistency in the underlying page."
+          ],
+          "gaps": [
+            "Pricing: The supplied research contains no plan prices, billing terms, or pricing qualifications.",
+            "Service commitments and support: No numerical uptime commitment, historical uptime or incident record, SLA terms, support hours, or response-time commitments are supplied.",
+            "Security and data substantiation: The supplied findings do not include audit reports, the actual BAA, a subprocessor list, detailed retention or deletion controls, or detailed AI-processing terms.",
+            "Limits and source verification: No plan-specific entitlements or usage, storage, API, or seat limits are supplied. The status finding cites https://www.notion-status.com/ while the source inventory lists https://status.notion.so/; verify which page was fetched before relying on the status evidence."
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 8809
+        },
+        "costUsd": 0.08808999999999999,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:03:13.758Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review the claim ledger for unsupported or conflicting statements",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:03:40.125Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review the claim ledger for unsupported or conflicting statements",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Security — encryption: Notion states that customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, and that keys are rotated regularly. The supplied text does not specify the rotation cadence.",
+              "status": "contradicted",
+              "reason": "The citation is a URL, but no evidence span from the page is supplied. The encryption, key-rotation, and cadence claims cannot be checked from the cited evidence provided. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": [
+                {
+                  "sentence": "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or h",
+                  "coverage": 0.609,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Compliance: Notion says it undergoes multiple annual industry-standard audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, with reports available through its Trust Center. It also says Enterprise-grade HIPAA features are available to businesses subject to HIPAA and a BAA is available to Enterprise customers; the supplied findings do not include the reports or BAA itself.",
+              "status": "partially_supported",
+              "reason": "No page excerpt is supplied to establish the audits, report availability, HIPAA features, or BAA availability. The URL alone does not entail these claims. [CLBE-SF: Blind entailment: The evidence supports the annual audits, named standards, and availability of audit reports on the Trust Center. It does not mention HIPAA features or a BAA, so those parts of the claim are not established.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Data handling: Notion states that neither it nor its subprocessors uses customer data to train AI models, and that it retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. The supplied excerpts do not provide detailed retention schedules or processing terms.",
+              "status": "partially_supported",
+              "reason": "No cited text is provided to establish the AI-training or retention claims, or the stated limits of the supplied excerpts. [CLBE-SF: Blind entailment: The evidence supports the statement that Notion retains data only as needed to provide services and meet legal requirements, as documented in its Terms and Privacy. It does not establish that Notion or its subprocessors do not use customer data to train AI models. The excerpt also gives no detailed retention schedule or processing terms.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Availability: Notion describes highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. The status-page finding reports that Notion was fully operational and that no issues were known at the time; this is a snapshot, not a historical uptime figure or contractual SLA.",
+              "status": "partially_supported",
+              "reason": "Neither cited URL is accompanied by an evidence span. The architecture, status snapshot, and distinction from historical uptime or contractual SLA cannot be verified against the supplied evidence. [CLBE-SF: Blind entailment: The evidence supports the description of highly available cloud services and multi-region failover intended to minimize downtime and maintain continuity during localized failures. It says nothing about a status-page finding, current operational status, known issues, historical uptime, or a contractual SLA.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Status-page scope: The fetched text labels Core Services as five components and names login and user accounts, viewing and editing content, databases, search, and notifications. It labels Notion AI as four components but names only Notion Agent and Enterprise Search in the fetched text.",
+              "status": "partially_supported",
+              "reason": "No fetched status-page text is included as a cited evidence span, so the component counts and names cannot be checked. [CLBE-SF: Blind entailment: The evidence labels Core Services as 5 components and lists login and user accounts, viewing and editing content, databases, search, and notifications. It says nothing about Notion AI or its components.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2635
+        },
+        "costUsd": 0.02635,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:03:40.333Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Notion vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:04:22.005Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Notion vendor diligence briefing",
+        "output": {
+          "title": "Notion vendor diligence briefing",
+          "summary": "No reviewed point is fully verified by the supplied ledger. It partially supports limited audit, retention, availability-architecture, and Core Services statements; it marks the encryption claim contradicted and leaves pricing, AI training, HIPAA/BAA, Notion AI status scope, historical uptime, and contractual SLA unestablished. Obtain primary records and contractual terms before relying on these representations.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and enterprise commitments therefore cannot be substantiated from this review.",
+              "citations": []
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The encryption representation—TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation—is marked contradicted. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence; treat the specifications as unverified, with rotation cadence also unestablished. Audit claims are partially supported: reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits and Trust Center report availability, but the reports were not supplied. HIPAA features and Enterprise BAA availability are not established.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "The review partially supports the retention representation that data is kept only as needed to provide services and meet legal requirements. It does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "The review partially supports the architecture description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. It does not establish the cited status-page snapshot or a historical uptime figure. No contractual SLA, uptime commitment, or service-credit terms are supplied.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Status-page scope",
+              "body": "The Core Services list is partially supported as five components: login and user accounts, viewing and editing content, databases, search, and notifications. The review does not substantiate the claimed Notion AI component count or full scope; confirm monitored coverage before treating the status page as comprehensive.",
+              "citations": [
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are current plan prices, included features, billing terms, and any Enterprise minimums?",
+            "Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?",
+            "Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?",
+            "What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?",
+            "What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 8068
+        },
+        "costUsd": 0.08068,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:04:22.137Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format the final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:04:45.977Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format the final diligence briefing",
+        "output": {
+          "markdown": "# Notion Vendor Diligence Briefing\n\n## Executive summary\n\nNo reviewed point is fully verified by the supplied ledger. The evidence partially supports limited audit, retention, availability-architecture, and Core Services statements. The encryption claim is marked contradicted, while pricing, AI training, HIPAA/BAA, Notion AI status-page scope, historical uptime, and a contractual SLA remain unestablished. Obtain primary records and contractual terms before relying on these representations.\n\n## Claim ledger by topic\n\n### Pricing\n\n**Assessment — Not established.** The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and Enterprise commitments therefore cannot be substantiated from this review.\n\n### Security and compliance\n\n- **Encryption — Marked contradicted; not verified.** The representation specifies TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence. Treat the specifications as unverified; the rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n- **Audits — Partially supported.** Reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits, and Trust Center report availability. The reports were not supplied. [Notion Security](https://www.notion.com/security)\n- **HIPAA and BAA — Not established.** HIPAA features and Enterprise BAA availability are not established. [Notion Security](https://www.notion.com/security)\n\n### Data handling\n\n- **Retention — Partially supported.** The review partially supports the representation that data is kept only as needed to provide services and meet legal requirements. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents. [Notion Security](https://www.notion.com/security)\n- **AI model training — Not established.** The review does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. [Notion Security](https://www.notion.com/security)\n\n### Availability and SLA\n\n- **Availability architecture — Partially supported.** The review partially supports a description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. [Notion Security](https://www.notion.com/security)\n- **Historical uptime — Not established.** The cited status-page snapshot or a historical uptime figure is not established by the review. [Notion status page](https://status.notion.so/)\n- **Contractual SLA — Not established.** No contractual SLA, uptime commitment, or service-credit terms are supplied.\n\n### Status-page scope\n\n- **Core Services — Partially supported.** The list is supported as five components: login and user accounts; viewing and editing content; databases; search; and notifications. [Notion status page](https://status.notion.so/)\n- **Notion AI coverage — Not established.** The claimed Notion AI component count and full scope are not substantiated. Confirm monitored coverage before treating the status page as comprehensive. [Notion status page](https://status.notion.so/)\n\n## Contradictions\n\n- **Encryption representation:** The ledger marks the claim contradicted and flags a negation-flip concern. The supplied citation lacks checkable supporting evidence, so the specifications should be treated as unverified; key-rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n\n## Evidence gaps\n\n- Pricing materials, plan entitlements, billing terms, and Enterprise commitments were not supplied.\n- Primary documentation for encryption standards, key management, and rotation cadence is needed.\n- Audit reports were not supplied; HIPAA feature scope and BAA terms remain unestablished.\n- Applicable terms for AI training, subprocessors, retention, deletion, and processing are needed.\n- Historical uptime and the status-page snapshot are not established; contractual uptime, SLA, and service-credit terms were not supplied.\n- The Notion AI component count and the status page's full monitored scope remain unsubstantiated.\n\n### Open questions\n\n1. What are current plan prices, included features, billing terms, and any Enterprise minimums?\n2. Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?\n3. Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?\n4. What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?\n5. What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 4612
+        },
+        "costUsd": 0.0027671999999999996,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:04:46.234Z",
+        "runId": "392a895a-6c2a-4950-854c-c269a2a74226",
+        "type": "run_completed",
+        "result": {
+          "title": "Notion vendor diligence briefing",
+          "summary": "No reviewed point is fully verified by the supplied ledger. It partially supports limited audit, retention, availability-architecture, and Core Services statements; it marks the encryption claim contradicted and leaves pricing, AI training, HIPAA/BAA, Notion AI status scope, historical uptime, and contractual SLA unestablished. Obtain primary records and contractual terms before relying on these representations.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and enterprise commitments therefore cannot be substantiated from this review.",
+              "citations": []
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The encryption representation—TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation—is marked contradicted. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence; treat the specifications as unverified, with rotation cadence also unestablished. Audit claims are partially supported: reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits and Trust Center report availability, but the reports were not supplied. HIPAA features and Enterprise BAA availability are not established.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "The review partially supports the retention representation that data is kept only as needed to provide services and meet legal requirements. It does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "The review partially supports the architecture description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. It does not establish the cited status-page snapshot or a historical uptime figure. No contractual SLA, uptime commitment, or service-credit terms are supplied.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Status-page scope",
+              "body": "The Core Services list is partially supported as five components: login and user accounts, viewing and editing content, databases, search, and notifications. The review does not substantiate the claimed Notion AI component count or full scope; confirm monitored coverage before treating the status page as comprehensive.",
+              "citations": [
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are current plan prices, included features, billing terms, and any Enterprise minimums?",
+            "Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?",
+            "Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?",
+            "What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?",
+            "What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+          ],
+          "markdown": "# Notion Vendor Diligence Briefing\n\n## Executive summary\n\nNo reviewed point is fully verified by the supplied ledger. The evidence partially supports limited audit, retention, availability-architecture, and Core Services statements. The encryption claim is marked contradicted, while pricing, AI training, HIPAA/BAA, Notion AI status-page scope, historical uptime, and a contractual SLA remain unestablished. Obtain primary records and contractual terms before relying on these representations.\n\n## Claim ledger by topic\n\n### Pricing\n\n**Assessment — Not established.** The supplied ledger contains no pricing page, plan table, or price or billing terms. Prices, tier entitlements, and Enterprise commitments therefore cannot be substantiated from this review.\n\n### Security and compliance\n\n- **Encryption — Marked contradicted; not verified.** The representation specifies TLS 1.2 or higher in transit, AES-256 at rest, and regular key rotation. The review flags a negation-flip concern and says the supplied citation lacks checkable supporting evidence. Treat the specifications as unverified; the rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n- **Audits — Partially supported.** Reviewed evidence names annual SOC 2, ISO 27001, ISMAP, and BSI C5 audits, and Trust Center report availability. The reports were not supplied. [Notion Security](https://www.notion.com/security)\n- **HIPAA and BAA — Not established.** HIPAA features and Enterprise BAA availability are not established. [Notion Security](https://www.notion.com/security)\n\n### Data handling\n\n- **Retention — Partially supported.** The review partially supports the representation that data is kept only as needed to provide services and meet legal requirements. No detailed retention schedule or processing terms are supplied; request the applicable contractual and privacy documents. [Notion Security](https://www.notion.com/security)\n- **AI model training — Not established.** The review does not establish the claim that Notion and its subprocessors do not use customer data to train AI models. [Notion Security](https://www.notion.com/security)\n\n### Availability and SLA\n\n- **Availability architecture — Partially supported.** The review partially supports a description of highly available cloud services and multi-region failover intended to limit downtime during localized failures. [Notion Security](https://www.notion.com/security)\n- **Historical uptime — Not established.** The cited status-page snapshot or a historical uptime figure is not established by the review. [Notion status page](https://status.notion.so/)\n- **Contractual SLA — Not established.** No contractual SLA, uptime commitment, or service-credit terms are supplied.\n\n### Status-page scope\n\n- **Core Services — Partially supported.** The list is supported as five components: login and user accounts; viewing and editing content; databases; search; and notifications. [Notion status page](https://status.notion.so/)\n- **Notion AI coverage — Not established.** The claimed Notion AI component count and full scope are not substantiated. Confirm monitored coverage before treating the status page as comprehensive. [Notion status page](https://status.notion.so/)\n\n## Contradictions\n\n- **Encryption representation:** The ledger marks the claim contradicted and flags a negation-flip concern. The supplied citation lacks checkable supporting evidence, so the specifications should be treated as unverified; key-rotation cadence is also unestablished. [Notion Security](https://www.notion.com/security)\n\n## Evidence gaps\n\n- Pricing materials, plan entitlements, billing terms, and Enterprise commitments were not supplied.\n- Primary documentation for encryption standards, key management, and rotation cadence is needed.\n- Audit reports were not supplied; HIPAA feature scope and BAA terms remain unestablished.\n- Applicable terms for AI training, subprocessors, retention, deletion, and processing are needed.\n- Historical uptime and the status-page snapshot are not established; contractual uptime, SLA, and service-credit terms were not supplied.\n- The Notion AI component count and the status page's full monitored scope remain unsubstantiated.\n\n### Open questions\n\n1. What are current plan prices, included features, billing terms, and any Enterprise minimums?\n2. Can Notion provide primary documentation for encryption standards, key management, and rotation cadence?\n3. Which current audit reports are available, and what are the scope and terms for HIPAA features and a BAA?\n4. What contractual terms govern AI training, subprocessors, data retention, deletion, and processing?\n5. What uptime history and contractual SLA apply, and which services—including Notion AI—are covered by status reporting?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 42342,
+          "costUsd": 0.22210019999999997
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.notion.com/security": "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what’s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion Request a demo Log in Log in Notion security Security @ Notion Your security, safety, and privacy is our top priority — and we build Notion accordingly. Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources. For more detailed information about the technical and organizational measures Notion maintains to protect customer data, review our Security Exhibit and the Technical and Organisational Security Measures in our Data Processing Addendum . Notion also operates a Shared Responsibility Model to ensure that Notion and its users work together to create a safe and effective workspace experience. Product Security Controls for You Notion takes a security-by-design approach to protecting your data. Our team continues to make investments so you can use Notion with confidence. Authentication & Access Controls Sign in with SSO, add MFA, and enforce role‑based and least‑privilege permissions. Logging in and out of Notion Your Data, Your Rules You decide what data to enter into the platform, what you retain, delete with backup controls for continuity. Back up your data Data Residency Ensure your data is stored in your specified region. Available to Enterprise customers only. Data residency for Notion Audit Logging Get detailed audit log information about security and safety-related activity in your workspace. Notion can integrate with your DLP or SIEM of choice. Audit log Domain Management Claim ownership over an email address domain associated with your workspace, allowing you to control workspace creation and configure connections. Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly. Strict Access Controls Least privilege access based on role, business need, and need-to-know coupled with time-bound access, reviewed frequently. Robust Vulnerability Management Regular vulnerability management via scanning, package monitoring, and patching. Notion also maintains a bug bounty program. Notion bug bounty 24/7 Incident Response Defense-in-depth monitoring using network and host-based IDS/IPS. Centralized security information and event management (SIEM) logging and security alerting for 24/7 incident response. SDLC Secure software development lifecycle (SDLC) with threat modeling, secure design reviews, code analysis and review, and security testing to ensure changes are managed and deployed securely. Employee Security Background checks and ongoing security training so every Notion teammate helps keep your data safe. Environment Separation Separate development, testing, and production environments. Customer data is logically separated. Strong Technical Controls Web Application Firewalls (WAF) and Distributed denial of service (DDoS) protection through third-party services. Defense-in-depth monitoring using network and host-based IDS/IPS. Endpoint Security Managed employee devices through centralized mobile device management (MDM) system allowing for remote wipe and block capabilities. Compliance Audit and Compliance Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center. Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications. Penetration tests are available on the Notion Trust Center. Visit the Notion Trust Center SOC 2-audited data centers An independent, up-to-date audit of data center service providers means your data is protected behind the latest technology and the best physical and technical controls. Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures. Backups Automated cross region backups to protect your data against accidental loss or corruption. Disaster Recovery and Business Continuity Notion maintains a comprehensive Disaster Recovery (DR) and Business Continuity Plan (BCP) that is tested annually to verify its effectiveness. Artificial intelligence (AI) governance Notion leverages AI to improve the core product experience and provide real value to our users in their day-to-day work. We strive to do this in a way that’s trustworthy, reliable, and user-centric. Our AI security and privacy practices Third-party Management AI features and partners are reviewed for security and legal compliance before being used in Notion. These reviews follow the same rigorous security practices applied to the rest of the platform. Data Governance Customer data is never used to train AI models by Notion or its subprocessors. Controls and permissions over data access and use are strictly enforced. AI Security Features include prompt-injection guardrails, least-privilege permission enforcement, human-in-the-loop confirmation, hidden-command detection, and OWASP LLM Top 10-aligned adversarial testing. How Notion protects against prompt injection risks Privacy Our Terms and Privacy Policies Data retention & deletion Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy. View our Terms and Privacy Subprocessors Notion works with vetted service providers for infrastructure, analytics, and email. Each subprocessor is bound by contract, assessed for privacy and security, and processes data only under our instructions. Subprocessor List Privacy-by-Design Notion embeds privacy by design across the data lifecycle, with controls aligned to GDPR and CCPA and independently attested to against ISO 27701 and ISO 27018. CCPA Notion complies with California privacy laws, including CCPA and CPRA, which grant rights such as data access, deletion, and opt-out of data sale. GDPR Notion is aligned with the General Data Protection Regulation (GDPR), ensuring transparency, accountability, and user control over personal data. HIPAA and HITECH Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers. HIPAA configuration Contact us about security issues: [email protected] Contact us with platform safety or account-integrity issues: [email protected] Learn about our enterprise plan Interested in advanced security and control? Let us know your needs and we can help! Get Notion free Request a demo We shape our tools, and thereafter our tools shape us. Marshall McLuhan Product Features What's New Notion AI Pricing Request a demo Download Explore more Resources Customer stories Connections Marketplace Help Center Academy Community Company About us Careers Security Status Terms & privacy Your privacy rights Notion for Enterprise Small businesses Startups Developers Explore more English (US) English (US) Bahasa Indonesia Dansk Deutsch English (UK) Español (España) Español (Latinoamérica) Français (France) Italiano Nederlands Norsk Português (Brasil) Suomi Svenska Tiếng Việt עברית العربية ภาษาไทย 한국어 日本語 简体中文 繁體中文 Cookie settings © 2026 Notion Labs, Inc.",
+      "https://status.notion.so/": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1",
+      "https://www.notion-status.com/": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+    },
+    "finishedAt": "2026-12-02T14:04:46.157Z"
+  }
+}

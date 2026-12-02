@@ -1,0 +1,1491 @@
+{
+  "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+  "wallMs": 342255,
+  "run": {
+    "id": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Vercel as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://vercel.com/pricing",
+      "https://vercel.com/security",
+      "https://www.vercel-status.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-02T14:12:29.866Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract pricing, plan limits, and billing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/pricing",
+            "task": "Review this page for atomic vendor claims about pricing, billing, plan features, usage limits, and support. Record exact wording or carefully attributed summaries with relevant plan/context and any evidence gaps; do not infer unstated terms."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract security, compliance, and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/security",
+            "task": "Review this page for atomic claims about security controls, certifications and compliance, privacy, data handling, retention, and incident practices. Record exact wording or carefully attributed summaries with relevant scope and any evidence gaps; do not infer unstated terms."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract service availability and incident evidence",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.vercel-status.com/",
+            "task": "Review the status page for published uptime or availability commitments, historical incidents, maintenance, and service/component scope. Distinguish observed status-page evidence from contractual SLA claims and note evidence gaps."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build claim ledger and assess evidence",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Synthesize researcher findings into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute claims to their source, distinguish explicit evidence from inference, flag cross-page contradictions, and list topics with no evidence."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review diligence analysis for unsupported claims and gaps",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the claim ledger for misattribution, overstatement, missing caveats, contradictions, and unsupported vendor claims. Ensure gaps are explicit and that status-page observations are not presented as contractual commitments."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft Vercel vendor diligence briefing",
+          "dependsOn": [
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing based on the reviewed claim ledger. Organize by pricing, SLA/uptime, security/compliance, data handling, support, and limits; cite the supplied public pages by URL, flag contradictions and evidence gaps, and never present unsupported claims as fact."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Polish the briefing for clear headings, readable claim-ledger structure, consistent source attribution, and an explicit evidence-gaps section. Preserve qualifications and do not add claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:12:29.973Z",
+        "finishedAt": "2026-12-02T14:12:38.812Z",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract pricing, plan limits, and billing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Review this page for atomic vendor claims about pricing, billing, plan features, usage limits, and support. Record exact wording or carefully attributed summaries with relevant plan/context and any evidence gaps; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Review this page for atomic claims about security controls, certifications and compliance, privacy, data handling, retention, and incident practices. Record exact wording or carefully attributed summaries with relevant scope and any evidence gaps; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract service availability and incident evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Review the status page for published uptime or availability commitments, historical incidents, maintenance, and service/component scope. Distinguish observed status-page evidence from contractual SLA claims and note evidence gaps."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and assess evidence",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Synthesize researcher findings into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute claims to their source, distinguish explicit evidence from inference, flag cross-page contradictions, and list topics with no evidence."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis for unsupported claims and gaps",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for misattribution, overstatement, missing caveats, contradictions, and unsupported vendor claims. Ensure gaps are explicit and that status-page observations are not presented as contractual commitments."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed claim ledger. Organize by pricing, SLA/uptime, security/compliance, data handling, support, and limits; cite the supplied public pages by URL, flag contradictions and evidence gaps, and never present unsupported claims as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clear headings, readable claim-ledger structure, consistent source attribution, and an explicit evidence-gaps section. Preserve qualifications and do not add claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:12:38.956Z",
+        "finishedAt": "2026-12-02T14:13:35.050Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel lists Hobby at $0 per month and Pro at $20 per month.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD Web Application Firewall Global, automated CDN Fluid compute DDoS Mitigation Traffic & performance insights Start deploying Pro Popular $20 /mo.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Pro includes $20 of usage credit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Pro Popular $20 /mo. Everything you need to build and scale your app. All Hobby features, plus: $20 of included usage credit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "The page labels Enterprise pricing “Custom” and lists a 99.99% SLA and Advanced Support for that plan.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.545,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are calculated from the billing address and added to the invoice where legally required.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Fluid Compute charges for actual execution time, not idle resources.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "No idle, no waste Only pay for actual execution time, not idle resources.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.545,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Spend Management lets customers set a limit and get alerts, and that it will stop usage before they go over budget.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Control your spending Set a limit, get alerts, and we'll stop usage before you go over budget.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:12:38.965Z",
+        "finishedAt": "2026-12-02T14:12:50.477Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel states that security is built into every deployment, from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:12:38.983Z",
+        "finishedAt": "2026-12-02T14:15:39.111Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "The retrieved status-page snapshot reports “All Systems Operational” and a 90-day uptime/history view, but the excerpt provides no numeric uptime percentage or specific maintenance entry.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "All Systems Operational Uptime over the past 90 days. View historical uptime.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel’s pricing page lists a 99.99% SLA for Enterprise, but the retrieved pricing excerpt does not state its measurement window, exclusions, or remedy terms.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.176,
+              "numericOk": true
+            },
+            {
+              "claim": "The operational component inventory spans AI Gateway, API, build/deploy, npm Registry, CI/CD, deploy hooks, Git integrations, integration webhooks, and CDN.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "AI Gateway Operational API Operational Build & Deploy Operational Builds Operational npm Registry Operational CI/CD Operational Deploy Hooks Operational Git Integrations Operational Integration Webhooks Operational CDN Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.842,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page also breaks CDN status out across named geographic locations, including Stockholm, Mumbai, Paris, Cleveland, and Cape Town, each shown as operational.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "CDN Operational ARN1 - Stockholm, Sweden Operational BOM1 - Mumbai, India Operational CDG1 - Paris, France, Europe Operational CLE1 - Cleveland, East US Operational CPT1 - Cape Town, South Africa Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "A historical incident affected Sandbox creations or resumes using private VCR images, with teams that previously had access receiving 404 errors between 13:10 and 13:56 UTC.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.762,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page records a Nov. 18, 2026 incident titled “Delays in observability data” and marks it resolved.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "Nov 18 , 2026 Delays in observability data Resolved - This incident has been resolved.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:14:39.029Z",
+        "finishedAt": "2026-12-02T14:15:24.410Z",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "The pricing page explicitly lists Hobby at $0/month, Pro at $20/month, and Enterprise as custom; it says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are added based on billing address where required by law.",
+              "support": [
+                "https://vercel.com/pricing — lists the plan prices and the tax qualification."
+              ]
+            },
+            {
+              "point": "The pricing page says Pro includes $20 of usage credit and describes Fluid Compute as charging for actual execution time rather than idle resources.",
+              "support": [
+                "https://vercel.com/pricing — lists the included credit and the Fluid Compute billing claim."
+              ]
+            },
+            {
+              "point": "The pricing page lists a 99.99% SLA and Advanced Support for Enterprise; these are explicit plan-page claims, not details of the SLA or support terms.",
+              "support": [
+                "https://vercel.com/pricing — lists 99.99% SLA and Advanced Support under Enterprise."
+              ]
+            },
+            {
+              "point": "The pricing page says Spend Management lets customers set a limit and receive alerts, and that Vercel will stop usage before the customer goes over budget.",
+              "support": [
+                "https://vercel.com/pricing — states the limit, alert, and usage-stoppage claims."
+              ]
+            },
+            {
+              "point": "The security page states that security is built into every deployment from code to runtime; the supplied finding supports this broad positioning, but does not establish particular controls, certifications, or compliance status.",
+              "support": [
+                "https://vercel.com/security — states, “From code to runtime, security is built into every deployment.”"
+              ]
+            }
+          ],
+          "tensions": [
+            "No material cross-page contradiction is established by the supplied findings; there are no status-page or data-handling findings to compare with the pricing and security claims.",
+            "Enterprise's 99.99% SLA and Advanced Support are explicitly listed, but the supplied evidence gives no contractual scope, measurement rules, remedies, or support targets, leaving their operational meaning unresolved.",
+            "Spend Management's promise to stop usage before a budget is exceeded is explicit, but the supplied evidence does not specify covered usage or exceptions; its practical scope is therefore unclear, though no conflicting statement is supplied."
+          ],
+          "gaps": [
+            "Availability and SLA: no findings were supplied from https://www.vercel-status.com/, so uptime history or current availability cannot be assessed; the supplied findings also lack the terms behind the Enterprise 99.99% SLA.",
+            "Security and compliance: the supplied security finding is a broad statement and provides no evidence about specific controls, certifications, audit reports, or compliance commitments.",
+            "Data handling: the supplied findings contain no evidence about data location, retention or deletion, subprocessors, customer-content use, or data-processing terms.",
+            "Support, pricing, and limits: beyond the Advanced Support label, no response targets or support channels are supplied; the findings also do not detail usage-credit scope, metered rates, or the scope and exceptions for Spend Management's usage-stoppage claim."
+          ]
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:15:24.493Z",
+        "finishedAt": "2026-12-02T14:16:42.425Z",
+        "output": {
+          "verdicts": [
+            {
+              "point": "The pricing page explicitly lists Hobby at $0/month, Pro at $20/month, and Enterprise as custom; it says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are added based on billing address where required by law.",
+              "status": "partially_supported",
+              "reason": "The cited note says plan prices and a tax qualification are listed, but does not give the amounts, currency, specific taxes, billing-address rule, or legal condition. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0, 20. Blind entailment: The evidence says the page lists plan prices and a tax qualification, but it does not provide the specific prices, currencies, tax exclusions, or billing-address terms stated in the claim.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists the plan prices and the tax qualification."
+              ],
+              "entailmentScore": 0.648,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page says Pro includes $20 of usage credit and describes Fluid Compute as charging for actual execution time rather than idle resources.",
+              "status": "partially_supported",
+              "reason": "The cited note confirms an included credit and a Fluid Compute billing claim, but does not state the $20 amount or the actual-execution-time-versus-idle-resources distinction. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 20. Blind entailment: The evidence indicates that the page lists an included credit and a Fluid Compute billing claim, but it does not specify the $20 amount or that billing is based on actual execution time rather than idle resources.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists the included credit and the Fluid Compute billing claim."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page lists a 99.99% SLA and Advanced Support for Enterprise; these are explicit plan-page claims, not details of the SLA or support terms.",
+              "status": "partially_supported",
+              "reason": "The cited note supports the Enterprise labels, but does not establish that the page provides no further SLA or support terms. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the pricing page lists a 99.99% SLA and Advanced Support under Enterprise. It does not establish that these are not details of the SLA or support terms.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists 99.99% SLA and Advanced Support under Enterprise."
+              ],
+              "entailmentScore": 0.642,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page says Spend Management lets customers set a limit and receive alerts, and that Vercel will stop usage before the customer goes over budget.",
+              "status": "partially_supported",
+              "reason": "The cited note mentions limit, alert, and usage-stoppage claims, but does not establish the specific guarantee that usage is stopped before the budget is exceeded. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the pricing page states limit, alert, and usage-stoppage claims, but it does not specify that Spend Management lets customers set the limit and receive alerts, or that usage stops before the customer exceeds budget.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — states the limit, alert, and usage-stoppage claims."
+              ],
+              "entailmentScore": 0.632,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The security page states that security is built into every deployment from code to runtime; the supplied finding supports this broad positioning, but does not establish particular controls, certifications, or compliance status.",
+              "status": "partially_supported",
+              "reason": "The quoted sentence directly supports the broad positioning. It provides no specific controls, certifications, or compliance commitments, so the limitation is accurate for this supplied evidence. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that security is built into “every deployment” from code to runtime. It gives only this broad positioning and does not specify particular controls, certifications, or compliance status. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "evidenceSpans": [
+                "https://vercel.com/security — states, “From code to runtime, security is built into every deployment.”"
+              ],
+              "entailmentScore": 0.5,
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:16:42.673Z",
+        "finishedAt": "2026-12-02T14:17:28.129Z",
+        "output": {
+          "title": "Vercel vendor diligence: evidence and gaps",
+          "summary": "The supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records Enterprise 99.99% SLA and Advanced Support labels, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.",
+          "sections": [
+            {
+              "heading": "Pricing and usage",
+              "body": "The pricing evidence partially supports that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed actual-execution-time-versus-idle-resources distinction are not established by the supplied evidence.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and support",
+              "body": "The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.",
+              "citations": []
+            },
+            {
+              "heading": "Spend limits and evidence limits",
+              "body": "The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded; treat cap behavior as unverified pending product documentation or contract terms. The supplied verdicts identify no direct contradiction, but the evidence is limited.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?",
+            "What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?",
+            "What response and escalation obligations are included in Advanced Support?",
+            "Which security controls, audits or certifications, and compliance reports can Vercel substantiate?",
+            "What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T14:17:28.349Z",
+        "finishedAt": "2026-12-02T14:18:07.467Z",
+        "output": {
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Overall assessment\n\nThe supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records an Enterprise 99.99% SLA label and an Advanced Support label, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.\n\n## Claim ledger\n\n### Pricing and usage\n\n**Evidence status: Partially supported.** The pricing evidence indicates that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed distinction between actual execution time and idle resources are not established by the supplied evidence.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n### SLA, uptime, and support\n\n**Evidence status: Labels supported; detailed terms and realized availability unestablished.** The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.\n\n**Sources:** [Vercel pricing](https://vercel.com/pricing); [Vercel status page](https://www.vercel-status.com/)\n\n### Security and compliance\n\n**Evidence status: Broad positioning only.** The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.\n\n**Source:** [Vercel security](https://vercel.com/security)\n\n### Data handling\n\n**Evidence status: Unassessed.** No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.\n\n### Spend limits\n\n**Evidence status: Unverified.** The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded. Treat cap behavior as unverified pending product documentation or contract terms.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n## Evidence gaps and open questions\n\n- What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?\n- What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?\n- What response and escalation obligations are included in Advanced Support?\n- Which security controls, audits or certifications, and compliance reports can Vercel substantiate?\n- What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 53898,
+      "costUsd": 0.2598752
+    },
+    "result": {
+      "title": "Vercel vendor diligence: evidence and gaps",
+      "summary": "The supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records Enterprise 99.99% SLA and Advanced Support labels, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.",
+      "sections": [
+        {
+          "heading": "Pricing and usage",
+          "body": "The pricing evidence partially supports that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed actual-execution-time-versus-idle-resources distinction are not established by the supplied evidence.",
+          "citations": [
+            "https://vercel.com/pricing"
+          ]
+        },
+        {
+          "heading": "SLA, uptime, and support",
+          "body": "The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.",
+          "citations": [
+            "https://vercel.com/pricing",
+            "https://www.vercel-status.com/"
+          ]
+        },
+        {
+          "heading": "Security and compliance",
+          "body": "The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.",
+          "citations": [
+            "https://vercel.com/security"
+          ]
+        },
+        {
+          "heading": "Data handling",
+          "body": "No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.",
+          "citations": []
+        },
+        {
+          "heading": "Spend limits and evidence limits",
+          "body": "The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded; treat cap behavior as unverified pending product documentation or contract terms. The supplied verdicts identify no direct contradiction, but the evidence is limited.",
+          "citations": [
+            "https://vercel.com/pricing"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?",
+        "What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?",
+        "What response and escalation obligations are included in Advanced Support?",
+        "Which security controls, audits or certifications, and compliance reports can Vercel substantiate?",
+        "What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+      ],
+      "markdown": "# Vercel Vendor Diligence Briefing\n\n## Overall assessment\n\nThe supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records an Enterprise 99.99% SLA label and an Advanced Support label, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.\n\n## Claim ledger\n\n### Pricing and usage\n\n**Evidence status: Partially supported.** The pricing evidence indicates that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed distinction between actual execution time and idle resources are not established by the supplied evidence.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n### SLA, uptime, and support\n\n**Evidence status: Labels supported; detailed terms and realized availability unestablished.** The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.\n\n**Sources:** [Vercel pricing](https://vercel.com/pricing); [Vercel status page](https://www.vercel-status.com/)\n\n### Security and compliance\n\n**Evidence status: Broad positioning only.** The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.\n\n**Source:** [Vercel security](https://vercel.com/security)\n\n### Data handling\n\n**Evidence status: Unassessed.** No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.\n\n### Spend limits\n\n**Evidence status: Unverified.** The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded. Treat cap behavior as unverified pending product documentation or contract terms.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n## Evidence gaps and open questions\n\n- What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?\n- What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?\n- What response and escalation obligations are included in Advanced Support?\n- Which security controls, audits or certifications, and compliance reports can Vercel substantiate?\n- What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-02T14:12:29.973Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:38.779Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract pricing, plan limits, and billing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Review this page for atomic vendor claims about pricing, billing, plan features, usage limits, and support. Record exact wording or carefully attributed summaries with relevant plan/context and any evidence gaps; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Review this page for atomic claims about security controls, certifications and compliance, privacy, data handling, retention, and incident practices. Record exact wording or carefully attributed summaries with relevant scope and any evidence gaps; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract service availability and incident evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Review the status page for published uptime or availability commitments, historical incidents, maintenance, and service/component scope. Distinguish observed status-page evidence from contractual SLA claims and note evidence gaps."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and assess evidence",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Synthesize researcher findings into a topic-grouped claim ledger covering pricing, SLA/uptime, security/compliance, data handling, support, and limits. Attribute claims to their source, distinguish explicit evidence from inference, flag cross-page contradictions, and list topics with no evidence."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis for unsupported claims and gaps",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for misattribution, overstatement, missing caveats, contradictions, and unsupported vendor claims. Ensure gaps are explicit and that status-page observations are not presented as contractual commitments."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed claim ledger. Organize by pricing, SLA/uptime, security/compliance, data handling, support, and limits; cite the supplied public pages by URL, flag contradictions and evidence gaps, and never present unsupported claims as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clear headings, readable claim-ledger structure, consistent source attribution, and an explicit evidence-gaps section. Preserve qualifications and do not add claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1414
+        },
+        "costUsd": 0.01414,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:38.956Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:38.966Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:38.983Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.005Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.016Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.019Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.671Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "result": {
+          "url": "https://vercel.com/pricing",
+          "finalUrl": "https://vercel.com/pricing",
+          "status": 200,
+          "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+          "textLength": 2803,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.784Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.943Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "result": {
+          "url": "https://vercel.com/pricing",
+          "finalUrl": "https://vercel.com/pricing",
+          "status": 200,
+          "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+          "textLength": 2803,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:39.961Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:40.099Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "result": {
+          "url": "https://vercel.com/pricing",
+          "finalUrl": "https://vercel.com/pricing",
+          "status": 200,
+          "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+          "textLength": 2803,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:40.184Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:40.471Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "result": {
+          "url": "https://vercel.com/security",
+          "finalUrl": "https://vercel.com/security",
+          "status": 200,
+          "title": "Security - Vercel",
+          "textLength": 1148,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:40.637Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.050Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "result": {
+          "url": "https://vercel.com/security",
+          "finalUrl": "https://vercel.com/security",
+          "status": 200,
+          "title": "Security - Vercel",
+          "textLength": 1148,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.103Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.402Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "result": {
+          "url": "https://www.vercel-status.com/",
+          "finalUrl": "https://www.vercel-status.com/",
+          "status": 200,
+          "title": "Vercel Status",
+          "textLength": 8000,
+          "textPreview": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.776Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "result": {
+          "url": "https://www.vercel-status.com/",
+          "finalUrl": "https://www.vercel-status.com/",
+          "status": 200,
+          "title": "Vercel Status",
+          "textLength": 8000,
+          "textPreview": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.895Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "result": {
+          "url": "https://vercel.com/security",
+          "finalUrl": "https://vercel.com/security",
+          "status": 200,
+          "title": "Security - Vercel",
+          "textLength": 1148,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:41.942Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:42.407Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "result": {
+          "url": "https://www.vercel-status.com/",
+          "finalUrl": "https://www.vercel-status.com/",
+          "status": 200,
+          "title": "Vercel Status",
+          "textLength": 8000,
+          "textPreview": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:12:50.434Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel states that security is built into every deployment, from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 3794
+        },
+        "costUsd": 0.0022764,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:13:35.017Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract pricing, plan limits, and billing claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel lists Hobby at $0 per month and Pro at $20 per month.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD Web Application Firewall Global, automated CDN Fluid compute DDoS Mitigation Traffic & performance insights Start deploying Pro Popular $20 /mo.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Pro includes $20 of usage credit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Pro Popular $20 /mo. Everything you need to build and scale your app. All Hobby features, plus: $20 of included usage credit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "The page labels Enterprise pricing “Custom” and lists a 99.99% SLA and Advanced Support for that plan.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.545,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are calculated from the billing address and added to the invoice where legally required.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Fluid Compute charges for actual execution time, not idle resources.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "No idle, no waste Only pay for actual execution time, not idle resources.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.545,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel says Spend Management lets customers set a limit and get alerts, and that it will stop usage before they go over budget.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Control your spending Set a limit, get alerts, and we'll stop usage before you go over budget.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 11182
+        },
+        "costUsd": 0.006709199999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:14:39.029Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:15:24.365Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "The pricing page explicitly lists Hobby at $0/month, Pro at $20/month, and Enterprise as custom; it says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are added based on billing address where required by law.",
+              "support": [
+                "https://vercel.com/pricing — lists the plan prices and the tax qualification."
+              ]
+            },
+            {
+              "point": "The pricing page says Pro includes $20 of usage credit and describes Fluid Compute as charging for actual execution time rather than idle resources.",
+              "support": [
+                "https://vercel.com/pricing — lists the included credit and the Fluid Compute billing claim."
+              ]
+            },
+            {
+              "point": "The pricing page lists a 99.99% SLA and Advanced Support for Enterprise; these are explicit plan-page claims, not details of the SLA or support terms.",
+              "support": [
+                "https://vercel.com/pricing — lists 99.99% SLA and Advanced Support under Enterprise."
+              ]
+            },
+            {
+              "point": "The pricing page says Spend Management lets customers set a limit and receive alerts, and that Vercel will stop usage before the customer goes over budget.",
+              "support": [
+                "https://vercel.com/pricing — states the limit, alert, and usage-stoppage claims."
+              ]
+            },
+            {
+              "point": "The security page states that security is built into every deployment from code to runtime; the supplied finding supports this broad positioning, but does not establish particular controls, certifications, or compliance status.",
+              "support": [
+                "https://vercel.com/security — states, “From code to runtime, security is built into every deployment.”"
+              ]
+            }
+          ],
+          "tensions": [
+            "No material cross-page contradiction is established by the supplied findings; there are no status-page or data-handling findings to compare with the pricing and security claims.",
+            "Enterprise's 99.99% SLA and Advanced Support are explicitly listed, but the supplied evidence gives no contractual scope, measurement rules, remedies, or support targets, leaving their operational meaning unresolved.",
+            "Spend Management's promise to stop usage before a budget is exceeded is explicit, but the supplied evidence does not specify covered usage or exceptions; its practical scope is therefore unclear, though no conflicting statement is supplied."
+          ],
+          "gaps": [
+            "Availability and SLA: no findings were supplied from https://www.vercel-status.com/, so uptime history or current availability cannot be assessed; the supplied findings also lack the terms behind the Enterprise 99.99% SLA.",
+            "Security and compliance: the supplied security finding is a broad statement and provides no evidence about specific controls, certifications, audit reports, or compliance commitments.",
+            "Data handling: the supplied findings contain no evidence about data location, retention or deletion, subprocessors, customer-content use, or data-processing terms.",
+            "Support, pricing, and limits: beyond the Advanced Support label, no response targets or support channels are supplied; the findings also do not detail usage-credit scope, metered rates, or the scope and exceptions for Spend Management's usage-stoppage claim."
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 6383
+        },
+        "costUsd": 0.06383,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:15:24.493Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis for unsupported claims and gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:15:39.111Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract service availability and incident evidence",
+        "output": {
+          "findings": [
+            {
+              "claim": "The retrieved status-page snapshot reports “All Systems Operational” and a 90-day uptime/history view, but the excerpt provides no numeric uptime percentage or specific maintenance entry.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "All Systems Operational Uptime over the past 90 days. View historical uptime.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel’s pricing page lists a 99.99% SLA for Enterprise, but the retrieved pricing excerpt does not state its measurement window, exclusions, or remedy terms.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.176,
+              "numericOk": true
+            },
+            {
+              "claim": "The operational component inventory spans AI Gateway, API, build/deploy, npm Registry, CI/CD, deploy hooks, Git integrations, integration webhooks, and CDN.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "AI Gateway Operational API Operational Build & Deploy Operational Builds Operational npm Registry Operational CI/CD Operational Deploy Hooks Operational Git Integrations Operational Integration Webhooks Operational CDN Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.842,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page also breaks CDN status out across named geographic locations, including Stockholm, Mumbai, Paris, Cleveland, and Cape Town, each shown as operational.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "CDN Operational ARN1 - Stockholm, Sweden Operational BOM1 - Mumbai, India Operational CDG1 - Paris, France, Europe Operational CLE1 - Cleveland, East US Operational CPT1 - Cape Town, South Africa Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "A historical incident affected Sandbox creations or resumes using private VCR images, with teams that previously had access receiving 404 errors between 13:10 and 13:56 UTC.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.762,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page records a Nov. 18, 2026 incident titled “Delays in observability data” and marks it resolved.",
+              "sourceUrl": "https://www.vercel-status.com/",
+              "evidence": "Nov 18 , 2026 Delays in observability data Resolved - This incident has been resolved.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 11673
+        },
+        "costUsd": 0.007003799999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:16:42.349Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis for unsupported claims and gaps",
+        "output": {
+          "verdicts": [
+            {
+              "point": "The pricing page explicitly lists Hobby at $0/month, Pro at $20/month, and Enterprise as custom; it says displayed prices are in USD and exclude VAT, GST, and other applicable taxes, which are added based on billing address where required by law.",
+              "status": "partially_supported",
+              "reason": "The cited note says plan prices and a tax qualification are listed, but does not give the amounts, currency, specific taxes, billing-address rule, or legal condition. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0, 20. Blind entailment: The evidence says the page lists plan prices and a tax qualification, but it does not provide the specific prices, currencies, tax exclusions, or billing-address terms stated in the claim.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists the plan prices and the tax qualification."
+              ],
+              "entailmentScore": 0.648,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page says Pro includes $20 of usage credit and describes Fluid Compute as charging for actual execution time rather than idle resources.",
+              "status": "partially_supported",
+              "reason": "The cited note confirms an included credit and a Fluid Compute billing claim, but does not state the $20 amount or the actual-execution-time-versus-idle-resources distinction. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 20. Blind entailment: The evidence indicates that the page lists an included credit and a Fluid Compute billing claim, but it does not specify the $20 amount or that billing is based on actual execution time rather than idle resources.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists the included credit and the Fluid Compute billing claim."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page lists a 99.99% SLA and Advanced Support for Enterprise; these are explicit plan-page claims, not details of the SLA or support terms.",
+              "status": "partially_supported",
+              "reason": "The cited note supports the Enterprise labels, but does not establish that the page provides no further SLA or support terms. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the pricing page lists a 99.99% SLA and Advanced Support under Enterprise. It does not establish that these are not details of the SLA or support terms.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — lists 99.99% SLA and Advanced Support under Enterprise."
+              ],
+              "entailmentScore": 0.642,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The pricing page says Spend Management lets customers set a limit and receive alerts, and that Vercel will stop usage before the customer goes over budget.",
+              "status": "partially_supported",
+              "reason": "The cited note mentions limit, alert, and usage-stoppage claims, but does not establish the specific guarantee that usage is stopped before the budget is exceeded. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the pricing page states limit, alert, and usage-stoppage claims, but it does not specify that Spend Management lets customers set the limit and receive alerts, or that usage stops before the customer exceeds budget.]",
+              "evidenceSpans": [
+                "https://vercel.com/pricing — states the limit, alert, and usage-stoppage claims."
+              ],
+              "entailmentScore": 0.632,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The security page states that security is built into every deployment from code to runtime; the supplied finding supports this broad positioning, but does not establish particular controls, certifications, or compliance status.",
+              "status": "partially_supported",
+              "reason": "The quoted sentence directly supports the broad positioning. It provides no specific controls, certifications, or compliance commitments, so the limitation is accurate for this supplied evidence. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence states that security is built into “every deployment” from code to runtime. It gives only this broad positioning and does not specify particular controls, certifications, or compliance status. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "evidenceSpans": [
+                "https://vercel.com/security — states, “From code to runtime, security is built into every deployment.”"
+              ],
+              "entailmentScore": 0.5,
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 7705
+        },
+        "costUsd": 0.07705000000000001,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:16:42.673Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:17:28.089Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel vendor diligence briefing",
+        "output": {
+          "title": "Vercel vendor diligence: evidence and gaps",
+          "summary": "The supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records Enterprise 99.99% SLA and Advanced Support labels, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.",
+          "sections": [
+            {
+              "heading": "Pricing and usage",
+              "body": "The pricing evidence partially supports that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed actual-execution-time-versus-idle-resources distinction are not established by the supplied evidence.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and support",
+              "body": "The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.",
+              "citations": []
+            },
+            {
+              "heading": "Spend limits and evidence limits",
+              "body": "The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded; treat cap behavior as unverified pending product documentation or contract terms. The supplied verdicts identify no direct contradiction, but the evidence is limited.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?",
+            "What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?",
+            "What response and escalation obligations are included in Advanced Support?",
+            "Which security controls, audits or certifications, and compliance reports can Vercel substantiate?",
+            "What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 8704
+        },
+        "costUsd": 0.08704,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:17:28.349Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T14:18:07.457Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "output": {
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Overall assessment\n\nThe supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records an Enterprise 99.99% SLA label and an Advanced Support label, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.\n\n## Claim ledger\n\n### Pricing and usage\n\n**Evidence status: Partially supported.** The pricing evidence indicates that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed distinction between actual execution time and idle resources are not established by the supplied evidence.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n### SLA, uptime, and support\n\n**Evidence status: Labels supported; detailed terms and realized availability unestablished.** The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.\n\n**Sources:** [Vercel pricing](https://vercel.com/pricing); [Vercel status page](https://www.vercel-status.com/)\n\n### Security and compliance\n\n**Evidence status: Broad positioning only.** The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.\n\n**Source:** [Vercel security](https://vercel.com/security)\n\n### Data handling\n\n**Evidence status: Unassessed.** No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.\n\n### Spend limits\n\n**Evidence status: Unverified.** The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded. Treat cap behavior as unverified pending product documentation or contract terms.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n## Evidence gaps and open questions\n\n- What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?\n- What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?\n- What response and escalation obligations are included in Advanced Support?\n- Which security controls, audits or certifications, and compliance reports can Vercel substantiate?\n- What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 3043
+        },
+        "costUsd": 0.0018258,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T14:18:07.496Z",
+        "runId": "c8cb510f-0509-4511-a56c-8eec920aacb7",
+        "type": "run_completed",
+        "result": {
+          "title": "Vercel vendor diligence: evidence and gaps",
+          "summary": "The supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records Enterprise 99.99% SLA and Advanced Support labels, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.",
+          "sections": [
+            {
+              "heading": "Pricing and usage",
+              "body": "The pricing evidence partially supports that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed actual-execution-time-versus-idle-resources distinction are not established by the supplied evidence.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and support",
+              "body": "The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.",
+              "citations": []
+            },
+            {
+              "heading": "Spend limits and evidence limits",
+              "body": "The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded; treat cap behavior as unverified pending product documentation or contract terms. The supplied verdicts identify no direct contradiction, but the evidence is limited.",
+              "citations": [
+                "https://vercel.com/pricing"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?",
+            "What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?",
+            "What response and escalation obligations are included in Advanced Support?",
+            "Which security controls, audits or certifications, and compliance reports can Vercel substantiate?",
+            "What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+          ],
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Overall assessment\n\nThe supplied ledger only partially substantiates key pricing, usage, SLA, and spend-control claims. It records an Enterprise 99.99% SLA label and an Advanced Support label, plus broad security positioning, but does not establish full terms, controls, certifications, data-handling commitments, or realized uptime. No direct contradiction is identified in this limited evidence set.\n\n## Claim ledger\n\n### Pricing and usage\n\n**Evidence status: Partially supported.** The pricing evidence indicates that the page lists plan prices and a tax note, but does not verify the claimed Hobby $0/month, Pro $20/month, Enterprise custom pricing, USD denomination, tax exclusions, or billing-address and legal conditions. It supports only a generic included-usage-credit and Fluid Compute billing claim; the $20 credit and the claimed distinction between actual execution time and idle resources are not established by the supplied evidence.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n### SLA, uptime, and support\n\n**Evidence status: Labels supported; detailed terms and realized availability unestablished.** The pricing evidence supports an Enterprise 99.99% SLA label and an Advanced Support label, but not their detailed terms. Measurement windows, exclusions, remedies, and support response or escalation commitments remain unestablished by the supplied evidence. No status-page uptime or incident observations were included, so these labels should not be treated as evidence of realized availability.\n\n**Sources:** [Vercel pricing](https://vercel.com/pricing); [Vercel status page](https://www.vercel-status.com/)\n\n### Security and compliance\n\n**Evidence status: Broad positioning only.** The security page states that security is built into every deployment from code to runtime. The supplied finding supports only this broad positioning; it does not establish particular controls, certifications, or compliance status.\n\n**Source:** [Vercel security](https://vercel.com/security)\n\n### Data handling\n\n**Evidence status: Unassessed.** No data-handling claims or supporting page text were included in the supplied ledger. Retention and deletion periods, data residency, processing and use purposes (including any training), subprocessors, and customer controls therefore remain unassessed; no commitments should be inferred.\n\n### Spend limits\n\n**Evidence status: Unverified.** The pricing evidence note references claims about limits, alerts, and usage stoppage. It does not verify that customers can set limits and receive alerts, or that Vercel guarantees usage stops before a budget is exceeded. Treat cap behavior as unverified pending product documentation or contract terms.\n\n**Source:** [Vercel pricing](https://vercel.com/pricing)\n\n## Evidence gaps and open questions\n\n- What are the current plan prices, included credit amount, applicable taxes and currency, and billing-address rules?\n- What does the 99.99% SLA measure, what exclusions and remedies apply, and how do uptime and incident records compare?\n- What response and escalation obligations are included in Advanced Support?\n- Which security controls, audits or certifications, and compliance reports can Vercel substantiate?\n- What contractual data-handling terms and spend-cap behavior apply, including any guarantee against budget overrun?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 53898,
+          "costUsd": 0.2598752
+        }
+      }
+    ],
+    "corpus": {
+      "https://vercel.com/pricing": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Scale your app, control your costs Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD Web Application Firewall Global, automated CDN Fluid compute DDoS Mitigation Traffic & performance insights Start deploying Pro Popular $20 /mo. Everything you need to build and scale your app. All Hobby features, plus: $20 of included usage credit Flat Rate CDN with traffic spike protection Advanced spend management Team collaboration & free viewer seats Cold start prevention Free custom domain Start a free trial Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support Get a demo All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law. Learn more about taxes . Learn about Fluid Compute No idle, no waste Only pay for actual execution time, not idle resources. LIMIT Learn about Spend Management Control your spending Set a limit, get alerts, and we'll stop usage before you go over budget. Hobby Pro Enterprise Hobby Pro Enterprise Vercel Delivery Network Ultra-fast, secure by default global application delivery. Vercel Network Global Points of Presence Vercel Regions Automatic Routing HTTPS Certificates TLS/SSL Encryption Traffic Load Balancing Private Inter-Region Network Automatic Region Failover Configurable Routing Reverse Proxy Rewrites Redirects Middleware Support <div aria-hidden=\"true\" class=\"AMTIxG_guide AMTIxG_mdGuide\" style=\"--x:2;--y:5;border-right:non",
+      "https://vercel.com/security": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ship fast, securely From code to runtime, security is built into every deployment Book a demo Read the docs <circle cx=\"300.4\" c",
+      "https://www.vercel-status.com/": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua and Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia/Cocos/Christmas Island (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bolivia (+591) Bosnia and Herzegovina (+387) Botswana (+267) Brazil (+55) Brunei (+673) Bulgaria (+359) Burkina Faso (+226) Burundi (+257) Cambodia (+855) Cameroon (+237) Canada (+1) Cape Verde (+238) Cayman Islands (+1) Central Africa (+236) Chad (+235) Chile (+56) China (+86) Colombia (+57) Comoros (+269) Congo (+242) Congo, Dem Rep (+243) Costa Rica (+506) Croatia (+385) Cyprus (+357) Czech Republic (+420) Denmark (+45) Djibouti (+253) Dominica (+1) Dominican Republic (+1) Egypt (+20) El Salvador (+503) Equatorial Guinea (+240) Estonia (+372) Ethiopia (+251) Faroe Islands (+298) Fiji (+679) Finland/Aland Islands (+358) France (+33) French Guiana (+594) French Polynesia (+689) Gabon (+241) Gambia (+220) Georgia (+995) Germany (+49) Ghana (+233) Gibraltar (+350) Greece (+30) Greenland (+299) Grenada (+1) Guadeloupe (+590) Guam (+1) Guatemala (+502) Guinea (+224) Guyana (+592) Haiti (+509) Honduras (+504) Hong Kong (+852) Hungary (+36) Iceland (+354) India (+91) Indonesia (+62) Iraq (+964) Ireland (+353) Israel (+972) Italy (+39) Jamaica (+1) Japan (+81) Jordan (+962) Kenya (+254) Korea, Republic of (+82) Kosovo (+383) Kuwait (+965) Kyrgyzstan (+996) Laos (+856) Latvia (+371) Lebanon (+961) Lesotho (+266) Liberia (+231) Libya (+218) Liechtenstein (+423) Lithuania (+370) Luxembourg (+352) Macao (+853) Macedonia (+389) Madagascar (+261) Malawi (+265) Malaysia (+60) Maldives (+960) Mali (+223) Malta (+356) Martinique (+596) Mauritania (+222) Mauritius (+230) Mexico (+52) Monaco (+377) Mongolia (+976) Montenegro (+382) Montserrat (+1) Morocco/Western Sahara (+212) Mozambique (+258) Namibia (+264) Nepal (+977) Netherlands (+31) New Zealand (+64) Nicaragua (+505) Niger (+227) Nigeria (+234) Norway (+47) Oman (+968) Pakistan (+92) Palestinian Territory (+970) Panama (+507) Paraguay (+595) Peru (+51) Philippines (+63) Poland (+48) Portugal (+351) Puerto Rico (+1) Qatar (+974) Reunion/Mayotte (+262) Romania (+40) Russia/Kazakhstan (+7) Rwanda (+250) Samoa (+685) San Marino (+378) Saudi Arabia (+966) Senegal (+221) Serbia (+381) Seychelles (+248) Sierra Leone (+232) Singapore (+65) Slovakia (+421) Slovenia (+386) South Africa (+27) Spain (+34) Sri Lanka (+94) St Kitts and Nevis (+1) St Lucia (+1) St Vincent Grenadines (+1) Sudan (+249) Suriname (+597) Swaziland (+268) Sweden (+46) Switzerland (+41) Taiwan (+886) Tajikistan (+992) Tanzania (+255) Thailand (+66) Togo (+228) Tonga (+676) Trinidad and Tobago (+1) Tunisia (+216) Turkey (+90) Turks and Caicos Islands (+1) Uganda (+256) Ukraine (+380) United Arab Emirates (+971) United Kingdom (+44) United States (+1) Uruguay (+598) Uzbekistan (+998) Venezuela (+58) Vietnam (+84) Virgin Islands, British (+1) Virgin Islands, U.S. (+1) Yemen (+967) Zambia (+260) Zimbabwe (+263) Phone number: Change number Enter OTP: Resend OTP in: 30 seconds Didn't receive the OTP? Resend OTP Message and data rates may apply. By subscribing you agree to our Privacy Policy , the Atlassian Terms of Service , and the Atlassian Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get incident updates and maintenance status messages in Slack. Subscribe via Slack By subscribing you acknowledge our Privacy Policy . In addition, you agree to the Atlassian Cloud Terms of Service and acknowledge Atlassian's Privacy Policy . Get webhook notifications whenever Vercel creates an incident, updates an incident, resolves an incident or changes a component status. Webhook URL: The URL we should send the webhooks to Email address: We'll send you email if your endpoint fails By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Visit our support site . Get the Atom Feed or RSS Feed . All Systems Operational Uptime over the past 90 days. View historical uptime. AI Gateway Operational API Operational Build & Deploy Operational Builds Operational npm Registry Operational CI/CD Operational Deploy Hooks Operational Git Integrations Operational Integration Webhooks Operational CDN Operational ARN1 - Stockholm, Sweden Operational BOM1 - Mumbai, India Operational CDG1 - Paris, France, Europe Operational CLE1 - Cleveland, East US Operational CPT1 - Cape Town, South Africa Operational DUB1 - Dublin, Ireland Operational DXB1 - Dubai, UAE Operational FRA1 - Frankfurt, Germany, Europe Operational GRU1 - São Paulo, Brazil Operational HKG1 - Hong Kong Operational HND1 - Tokyo, Japan Operational IAD1 - Washington DC, USA Operational ICN1 - Seoul, South Korea Operational KIX1 - Osaka, Japan Operational LHR1 - London, UK Operational PDX1 - Portland, West US Operational SFO1 - San Francisco, CA, USA Operational SIN1 - Singapore Operational SYD1 - Sydney, Australia Operational YUL1 - Montréal, Canada Operational Community Operational Cron Jobs Operational Dashboard Operational Dashboard Operational Support Center Operational Support Chat Operational Data Cache Operational DNS Operational Domain Registration Operational Firewall Operational Functions Operational Image Optimization Operational Observability Operational Drains Operational Logs Operational Observability Operational Speed Insights Operational Web Analytics Operational Marketplace Operational Queues Operational Remote Caching Operational Routing Middleware Operational SAML Single Sign-On Operational Sandbox Operational Secure Compute Operational Builds Operational TLS Certificates Operational Storage Operational Blob Operational Global Config Operational v0 Operational Output Generation Operational Dashboard Operational Workflow Operational Container Registry Operational Key Management Service Operational Connect Operational Operational Degraded Performance Partial Outage Major Outage Maintenance Major outage Partial outage No downtime recorded on this day. No data exists for this day. had a major outage. had a partial outage. Related No incidents or maintenance related to this downtime. Past Incidents Dec 2 , 2026 No incidents reported today. Dec 1 , 2026 No incidents reported. Nov 30 , 2026 No incidents reported. Nov 29 , 2026 No incidents reported. Nov 28 , 2026 No incidents reported. Nov 27 , 2026 No incidents reported. Nov 26 , 2026 No incidents reported. Nov 25 , 2026 No incidents reported. Nov 24 , 2026 Errors when starting Sandboxes from private Container Registry images Resolved - Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC. This issue has been resolved. Nov 24 , 13:00 UTC Nov 23 , 2026 No incidents reported. Nov 22 , 2026 No incidents reported. Nov 21 , 2026 No incidents reported. Nov 20 , 2026 No incidents reported. Nov 19 , 2026 No incidents reported. Nov 18 , 2026 Delays in observability data Resolved - This incident has been resolved. Nov 18 , 23:53 UTC Monitoring - A fix has been implemented, and recovery is in process. We are monitoring the results and will provide additional updates as we have them. Nov 18 , 21:30 UTC Identified - The issue has been identified and a fix is being implemented. Nov 18 , 20:55 UTC Investigating - We are inves"
+    },
+    "finishedAt": "2026-12-02T14:18:07.472Z"
+  }
+}
