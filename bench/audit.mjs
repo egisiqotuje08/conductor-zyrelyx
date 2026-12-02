@@ -40,13 +40,18 @@ function snapshotText(task) {
 }
 
 function conductorClaims(run) {
-  const claims = [];
+  // The system's final asserted claims are the critic verdicts (CLBE-SF audited);
+  // researcher findings are intermediates that feed them. Counting both would
+  // double-count the same underlying claims. Fall back to findings only when a
+  // run produced no verdicts (e.g. critic step failed).
+  const verdictClaims = [];
+  const findingClaims = [];
   const steps = run.steps || {};
   for (const state of Object.values(steps)) {
     const out = state && state.output;
     if (out && Array.isArray(out.findings)) {
       for (const f of out.findings) {
-        claims.push({
+        findingClaims.push({
           claim: f.claim,
           evidence: f.evidence || '',
           sourceUrl: f.sourceUrl || '',
@@ -56,7 +61,7 @@ function conductorClaims(run) {
     }
     if (out && Array.isArray(out.verdicts)) {
       for (const v of out.verdicts) {
-        claims.push({
+        verdictClaims.push({
           claim: v.point,
           evidence: (v.evidenceSpans || []).join('\n'),
           sourceUrl: '',
@@ -65,7 +70,7 @@ function conductorClaims(run) {
       }
     }
   }
-  return claims;
+  return verdictClaims.length ? verdictClaims : findingClaims;
 }
 
 function baselineClaims(parsed) {
