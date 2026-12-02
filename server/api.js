@@ -3,6 +3,26 @@
 const { randomUUID } = require('node:crypto');
 
 const MAX_BODY_BYTES = 256 * 1024;
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+const RATE_LIMIT_MAX_RUNS = Number(process.env.CONDUCTOR_RATE_LIMIT_RUNS || 12);
+const runCreationLog = new Map();
+
+function clientIp(req) {
+  const forwarded = req.headers && req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) return forwarded.split(',')[0].trim();
+  return (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function assertRunRateLimit(req) {
+  const ip = clientIp(req);
+  const now = Date.now();
+  const recent = (runCreationLog.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX_RUNS) {
+    throw new ApiError(429, 'rate_limited', `Rate limit: max ${RATE_LIMIT_MAX_RUNS} runs per hour per client. Bring your own API key in Model settings to run without the hosted-demo limit.`);
+  }
+  recent.push(now);
+  runCreationLog.set(ip, recent);
+}
 const DEFAULT_BASE_URL = 'https://api.openai.com/v1';
 const DEFAULT_FAST_MODEL = 'gpt-4o-mini';
 const DEFAULT_STRONG_MODEL = 'gpt-4o';
@@ -540,6 +560,7 @@ function createApi({ store, events, scheduler, routerFactory } = {}) {
     }
 
     const input = validateCreateBody(await readJsonBody(req));
+    if (!input.overrides || !input.overrides.apiKey) assertRunRateLimit(req);
     const runId = randomUUID();
     const config = buildRouterConfig(input.overrides);
     const router = await makeRouter(config, {
