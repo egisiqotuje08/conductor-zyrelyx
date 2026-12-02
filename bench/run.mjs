@@ -91,7 +91,7 @@ async function runBaseline(task) {
       briefing: { type: 'string' },
     },
   };
-  const res = await fetch(`${MULTOS}/chat/completions`, {
+  const res = await fetchRetry(`${MULTOS}/chat/completions`, {
     signal: AbortSignal.timeout(300000),
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -134,6 +134,12 @@ const results = [];
 for (const task of tasks) {
   for (let rep = 1; rep <= reps; rep += 1) {
     console.log(`\n=== ${task.id} rep ${rep} ===`);
+    const cFile = path.join(rawDir, `${task.id}-conductor-r${rep}.json`);
+    const bFile = path.join(rawDir, `${task.id}-baseline-r${rep}.json`);
+    if (fs.existsSync(cFile) && fs.existsSync(bFile)) {
+      console.log('skipping (raw files exist)');
+      continue;
+    }
     const conductor = await runConductor(task);
     fs.writeFileSync(path.join(rawDir, `${task.id}-conductor-r${rep}.json`), JSON.stringify(conductor, null, 2));
     console.log(`conductor: ${conductor.run.status} wall=${Math.round(conductor.wallMs / 1000)}s tokens=${(conductor.run.usage?.promptTokens || 0) + (conductor.run.usage?.completionTokens || 0)} cost=$${(conductor.run.usage?.costUsd || 0).toFixed(3)}`);
