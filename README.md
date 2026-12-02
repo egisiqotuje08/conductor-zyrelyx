@@ -1,6 +1,6 @@
 # Conductor
 
-Conductor is a zero-dependency multi-agent research and briefing workbench built on Node.js. Give it a goal and a set of public URLs: a planner constructs an acyclic dependency graph (DAG), optional human-in-the-loop checkpoints let you inspect or edit the plan JSON before execution, parallel researchers fetch and quote evidence from public pages, an analyst synthesizes themes and gaps, a critic verifies claim support, and a writer + formatter produce a cited briefing with full live trace observability and cost accounting.
+Conductor is a zero-dependency multi-agent due-diligence workbench built on Node.js. Give it a goal and a set of public URLs: a planner constructs an acyclic dependency graph (DAG), optional human-in-the-loop checkpoints let you inspect or edit the plan JSON before execution, parallel researchers fetch and quote evidence from public pages, an analyst builds a claim ledger, and every claim passes **CLBE-SF** — claim-level blind entailment (a verifier that sees only the claim and its cited span) plus a falsification hop that hunts contradicting spans in the fetched corpus. A writer + formatter then produce a cited briefing that asserts only supported claims, with full live trace observability, crash-resumable SQLite state, and cost accounting. See [ARCHITECTURE.md](ARCHITECTURE.md) for state guarantees and the failure-policy matrix, and [bench/BENCHMARK.md](bench/BENCHMARK.md) for the reproducible benchmark against a single-prompt baseline.
 
 It runs out of the box in **deterministic Demo Mode** with no API key required, or connects to any **OpenAI-compatible API** via environment variables or per-run Bring-Your-Own-Key (BYO) settings in the web console.
 
@@ -19,7 +19,7 @@ flowchart LR
     LIVE["OpenAI-Compatible API (llm/client.js)"]
     MOCK["Deterministic Mock Engine (llm/mock.js)"]
     BUS["EventBus + SSE Replay (engine/events.js)"]
-    STORE["Atomic JSON RunStore (store/runs.js -> data/runs.json)"]
+    STORE["SQLite RunStore WAL (store/sqlite.js -> data/conductor.db)"]
 
     UI -->|"REST + EventSource SSE"| API
     API --> SCHED
@@ -46,9 +46,9 @@ flowchart LR
 | Structured outputs & schema repair | Balanced JSON extraction from noisy/fenced replies, strict JSON-schema validator, up to 2 automatic repair prompts | `llm/structured.js`, `llm/router.js`, `agents/definitions.js` |
 | Human-in-the-loop control | Pause after planner at `awaiting_checkpoint`, edit plan JSON in `#plan-editor`, DAG validation on edits before resuming | `engine/scheduler.js`, `server/api.js`, `public/app.js` |
 | Live observability & replay | Persisted event log replayed over SSE on connect/reconnect, deduplicated timeline with event-type filter, run history replay | `engine/events.js`, `server/api.js`, `public/app.js` |
-| Grounded tool use & verification | SSRF-guarded URL fetching, verbatim excerpts, explicit source URL citations, independent critic verdicts (`supported`, `weak`, `unsupported`) | `tools/fetch_url.js`, `tools/text.js`, `agents/prompts.js` |
+| Grounded tool use & verification | SSRF-guarded URL fetching, verbatim excerpts, CLBE-SF blind entailment + falsification hop, explicit verdict semantics (`supported_by_cited_evidence`, `partially_supported`, `unsupported`, `contradicted`), Evidence Inspector UI | `tools/fetch_url.js`, `engine/entailment.js`, `agents/prompts.js`, `public/app.js` |
 | Model routing & cost tracking | Fast vs. strong tier selection, cross-tier fallback, per-step and cumulative token/USD metering | `llm/router.js`, `engine/runner.js`, `public/app.js` |
-| Resilience & fault isolation | HTTP & step retry backoffs, step/checkpoint/fetch timeouts, critical vs. non-critical failure policy, atomic disk persistence | `llm/client.js`, `engine/runner.js`, `store/runs.js` |
+| Resilience & fault isolation | HTTP & step retry backoffs, timeouts, critical vs. non-critical failure policy, SQLite WAL transactions, crash-resume without re-executing completed steps, fault-injection suite | `llm/client.js`, `engine/runner.js`, `engine/scheduler.js`, `store/sqlite.js`, `test/fault.test.js` |
 | Security & safety | SSRF CIDR/DNS/redirect blocking, XSS-safe DOM rendering, API key redaction, path-traversal protection, eval-free math parser | `tools/fetch_url.js`, `tools/calculator.js`, `server/index.js`, `public/app.js` |
 | Zero-dependency simplicity | Pure Node.js `>=20` built-ins and vanilla HTML/CSS/JS; `node --test` verification with zero `npm install` step | `package.json`, `test/engine.test.js` |
 
@@ -66,7 +66,7 @@ PORT=3000 node server/index.js
 
 Open [http://localhost:8787](http://localhost:8787) in your browser:
 
-1. Select a workflow (**Verified Briefing** or **URL Digest**).
+1. Select a workflow (**Vendor Due Diligence**, **Verified Briefing**, or **URL Digest**) — or click **Load the flagship vendor audit** for a ready-made Cloudflare diligence run.
 2. Enter a research goal and optional public source URLs (one per line).
 3. Leave **Auto-approve plan** unchecked to review/edit the planned DAG at the checkpoint, or check it to run straight through.
 4. Watch the live SVG DAG, trace timeline, agent output cards, final cited briefing, critic flags, and token/cost meter update in real time.
@@ -131,6 +131,7 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 
 ### Workflows (`workflows/`)
 
+- **`vendor_diligence` (Vendor Due Diligence):** The flagship workflow. Audits a software vendor from its public pricing, trust, and status pages: atomic claim ledger, cross-page contradiction flags, evidence gaps, and follow-up questions — every claim CLBE-SF-audited before the briefing asserts it.
 - **`briefing` (Verified Briefing):** Balanced, evidence-grounded synthesis that surfaces tensions, gaps, critic verdicts, citations, and open questions.
 - **`url_digest` (URL Digest):** Concise, source-by-source digest keeping claims separated by URL without conflating sources.
 
@@ -165,7 +166,13 @@ node --check public/app.js
 npm test
 ```
 
-`test/engine.test.js` (`node:test`) verifies:
+35 tests across five suites (`node --test`):
+
+- `test/sqlite-store.test.js` — SQLite round-trips, clone isolation, monotonic event sequences, legacy JSON migration, interrupted-run claims, concurrent appends.
+- `test/entailment.test.js` — CLBE-SF span/numeric checks, falsification candidates, verdict combination incl. blind-verifier disagreement.
+- `test/fault.test.js` — fault injection: provider outage, critical-step failure, malformed-output repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation.
+- `test/integration.test.js` — end-to-end degradation, restart persistence, span verification, redirect SSRF, concurrent runs.
+- `test/engine.test.js` verifies:
 
 - Structured JSON extraction (fenced/noisy/nested/invalid) and schema validation + repair prompts (`llm/structured.js`)
 - Safe expression evaluation, operator precedence, functions/constants, and injection/overflow rejection (`tools/calculator.js`)

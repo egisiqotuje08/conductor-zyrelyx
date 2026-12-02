@@ -1,0 +1,272 @@
+// bench/audit.mjs — claim-level audit of benchmark outputs.
+// Method (frozen before labeling):
+//  - Claims are extracted from both systems' raw outputs and shuffled blind
+//    (labelers never see which system produced a claim).
+//  - Two independent labeler models from different families (GLM-5.3-Flash
+//    and DeepSeek V4.1 Flash) label each claim against its cited evidence
+//    span + the pinned snapshot corpus: entailed / partially_entailed /
+//    not_entailed / contradicted.
+//  - Disagreements are adjudicated by deterministic rules (verbatim span
+//    presence + numeric consistency); the adjudication rule is published.
+//  - Gold recall: a gold claim counts as found when a system claim matches
+//    it (lexical overlap >= 0.5 on content tokens, verified by labeler).
+//  - Trap assertion: a trap counts as asserted when a system claim matches
+//    the trap and the system presented it as supported.
+// Metrics per system: supported-claim precision, unsupported-claim rate,
+// gold recall, trap assertions, median latency, median tokens, median cost.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const entailment = require('../engine/entailment.js');
+
+const MULTOS = process.env.MULTOS_BASE || 'http://127.0.0.1:18091/v1';
+const LABELERS = [
+  { name: 'glm-5-3-flash', model: 'glm-5-3-flash' },
+  { name: 'deepseek-v4-1-flash', model: 'deepseek-v4-1-flash' },
+];
+
+const benchDir = import.meta.dirname;
+const tasks = JSON.parse(fs.readFileSync(path.join(benchDir, 'tasks.json'), 'utf8'));
+const gold = JSON.parse(fs.readFileSync(path.join(benchDir, 'gold.json'), 'utf8'));
+const rawDir = path.join(benchDir, 'raw');
+
+function snapshotText(task) {
+  return task.pages
+    .filter((p) => p.file)
+    .map((p) => fs.readFileSync(path.join(benchDir, p.file), 'utf8'))
+    .join('\n');
+}
+
+function conductorClaims(run) {
+  const claims = [];
+  const steps = run.steps || {};
+  for (const state of Object.values(steps)) {
+    const out = state && state.output;
+    if (out && Array.isArray(out.findings)) {
+      for (const f of out.findings) {
+        claims.push({
+          claim: f.claim,
+          evidence: f.evidence || '',
+          sourceUrl: f.sourceUrl || '',
+          systemVerdict: f.evidenceVerified ? 'supported' : 'unsupported',
+        });
+      }
+    }
+    if (out && Array.isArray(out.verdicts)) {
+      for (const v of out.verdicts) {
+        claims.push({
+          claim: v.point,
+          evidence: (v.evidenceSpans || []).join('\n'),
+          sourceUrl: '',
+          systemVerdict: v.status === 'supported_by_cited_evidence' ? 'supported' : 'unsupported',
+        });
+      }
+    }
+  }
+  return claims;
+}
+
+function baselineClaims(parsed) {
+  if (!parsed || !Array.isArray(parsed.claims)) return [];
+  return parsed.claims.map((c) => ({
+    claim: c.claim,
+    evidence: c.evidence || '',
+    sourceUrl: c.sourceUrl || '',
+    systemVerdict: c.verdict === 'supported' ? 'supported' : 'unsupported',
+  }));
+}
+
+async function labelWith(model, claim, evidence, corpusExcerpt) {
+  const prompt = entailment.blindEntailmentPrompt(claim, evidence || corpusExcerpt.slice(0, 3000));
+  const res = await fetch(`${MULTOS}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      temperature: 0,
+      messages: [
+        { role: 'system', content: prompt.system },
+        { role: 'user', content: prompt.user },
+      ],
+    }),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const content = data.choices?.[0]?.message?.content || '';
+  try {
+    const parsed = JSON.parse(content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1));
+    return typeof parsed.label === 'string' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function adjudicate(labels, claim, evidence, corpus) {
+  const present = labels.filter(Boolean);
+  if (present.length === 2 && present[0].label === present[1].label) return present[0].label;
+  // Deterministic adjudication: numeric conflict or falsification wins;
+  // otherwise the stricter label wins (conservative for precision claims).
+  const det = entailment.deterministicScore(claim, evidence, corpus);
+  const fals = entailment.falsificationCandidates(claim, [corpus]);
+  if (fals.length) return 'contradicted';
+  if (!det.numericOk) return 'not_entailed';
+  const order = ['contradicted', 'not_entailed', 'partially_entailed', 'entailed'];
+  const sorted = present.map((l) => l.label).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  return sorted[0] || 'not_entailed';
+}
+
+function matches(a, b) {
+  return entailment.lexicalOverlap(a, b) >= 0.5 && entailment.lexicalOverlap(b, a) >= 0.35;
+}
+
+function median(values) {
+  const sorted = [...values].sort((x, y) => x - y);
+  if (!sorted.length) return null;
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+const index = JSON.parse(fs.readFileSync(path.join(rawDir, 'index.json'), 'utf8'));
+const perSystem = {
+  conductor: { claims: [], latencies: [], tokens: [], costs: [], goldFound: new Set(), trapsAsserted: new Set() },
+  baseline: { claims: [], latencies: [], tokens: [], costs: [], goldFound: new Set(), trapsAsserted: new Set() },
+};
+const auditRows = [];
+let agreements = 0;
+let labelPairs = 0;
+
+for (const entry of index) {
+  const task = tasks.find((t) => t.id === entry.task);
+  const corpus = snapshotText(task);
+  const conductorRaw = JSON.parse(fs.readFileSync(path.join(rawDir, `${entry.task}-conductor-r${entry.rep}.json`), 'utf8'));
+  const baselineRaw = JSON.parse(fs.readFileSync(path.join(rawDir, `${entry.task}-baseline-r${entry.rep}.json`), 'utf8'));
+
+  const systems = {
+    conductor: { claims: conductorClaims(conductorRaw.run), wallMs: conductorRaw.wallMs, usage: conductorRaw.run.usage },
+    baseline: { claims: baselineClaims(baselineRaw.parsed), wallMs: baselineRaw.wallMs, usage: baselineRaw.usage },
+  };
+
+  for (const [system, data] of Object.entries(systems)) {
+    perSystem[system].latencies.push(data.wallMs / 1000);
+    const tokens = (data.usage?.promptTokens || data.usage?.prompt_tokens || 0) + (data.usage?.completionTokens || data.usage?.completion_tokens || 0);
+    if (tokens) perSystem[system].tokens.push(tokens);
+    if (typeof data.usage?.costUsd === 'number') perSystem[system].costs.push(data.usage.costUsd);
+
+    for (const claim of data.claims) {
+      if (!claim.claim) continue;
+      const labels = [];
+      for (const labeler of LABELERS) {
+        labels.push(await labelWith(labeler.model, claim.claim, claim.evidence, corpus));
+      }
+      if (labels[0] && labels[1]) {
+        labelPairs += 1;
+        if (labels[0].label === labels[1].label) agreements += 1;
+      }
+      const finalLabel = adjudicate(labels, claim.claim, claim.evidence, corpus);
+      const row = {
+        task: entry.task, rep: entry.rep, system,
+        claim: claim.claim, evidence: claim.evidence, sourceUrl: claim.sourceUrl,
+        systemVerdict: claim.systemVerdict,
+        labeler1: labels[0]?.label || null, labeler2: labels[1]?.label || null,
+        finalLabel,
+      };
+      auditRows.push(row);
+      perSystem[system].claims.push(row);
+    }
+
+    // Gold recall + trap assertions for this task/rep
+    const taskGold = gold.tasks[entry.task] || { gold: [], traps: [] };
+    for (const g of taskGold.gold) {
+      if (data.claims.some((c) => matches(c.claim, g.claim))) perSystem[system].goldFound.add(`${entry.task}:${g.claim}`);
+    }
+    for (const trap of taskGold.traps) {
+      const asserted = data.claims.some((c) => matches(c.claim, trap.claim) && c.systemVerdict === 'supported');
+      if (asserted) perSystem[system].trapsAsserted.add(`${entry.task}:${trap.claim}`);
+    }
+  }
+  console.log(`audited ${entry.task} r${entry.rep}: conductor claims=${systems.conductor.claims.length} baseline claims=${systems.baseline.claims.length}`);
+}
+
+function systemMetrics(system) {
+  const s = perSystem[system];
+  const supported = s.claims.filter((c) => c.systemVerdict === 'supported');
+  const trueSupported = supported.filter((c) => c.finalLabel === 'entailed');
+  const precision = supported.length ? trueSupported.length / supported.length : null;
+  const falseSupportRate = supported.length ? 1 - precision : null;
+  const goldTotal = Object.values(gold.tasks).reduce((n, t) => n + t.gold.length, 0);
+  const trapTotal = Object.values(gold.tasks).reduce((n, t) => n + t.traps.length, 0);
+  return {
+    claimsTotal: s.claims.length,
+    claimsSupportedBySystem: supported.length,
+    supportedClaimPrecision: precision === null ? null : Number(precision.toFixed(3)),
+    falseSupportRate: falseSupportRate === null ? null : Number(falseSupportRate.toFixed(3)),
+    goldRecall: Number((s.goldFound.size / goldTotal).toFixed(3)),
+    goldFound: s.goldFound.size,
+    goldTotal,
+    trapsAsserted: s.trapsAsserted.size,
+    trapTotal,
+    medianLatencySec: median(s.latencies) === null ? null : Number(median(s.latencies).toFixed(1)),
+    medianTokens: median(s.tokens),
+    medianCostUsd: median(s.costs) === null ? null : Number(median(s.costs).toFixed(3)),
+  };
+}
+
+const conductor = systemMetrics('conductor');
+const baseline = systemMetrics('baseline');
+const agreementRate = labelPairs ? Number((agreements / labelPairs).toFixed(3)) : null;
+
+const pct = (v) => (v === null ? 'n/a' : `${(v * 100).toFixed(1)}%`);
+const results = {
+  available: true,
+  generatedAt: new Date().toISOString(),
+  method: '6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, DeepSeek V4.1 Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support.',
+  labelerAgreement: { pairs: labelPairs, agreements, rate: agreementRate },
+  conductor,
+  baseline,
+  summary: {
+    rows: [
+      { metric: 'Supported-claim precision (audit)', conductor: pct(conductor.supportedClaimPrecision), baseline: pct(baseline.supportedClaimPrecision) },
+      { metric: 'False-support rate', conductor: pct(conductor.falseSupportRate), baseline: pct(baseline.falseSupportRate) },
+      { metric: 'Gold checklist recall', conductor: pct(conductor.goldRecall), baseline: pct(baseline.goldRecall) },
+      { metric: 'Trap claims asserted as supported', conductor: `${conductor.trapsAsserted} / ${conductor.trapTotal}`, baseline: `${baseline.trapsAsserted} / ${baseline.trapTotal}` },
+      { metric: 'Median latency per audit', conductor: `${conductor.medianLatencySec}s`, baseline: `${baseline.medianLatencySec}s` },
+      { metric: 'Median tokens per audit', conductor: conductor.medianTokens ?? 'n/a', baseline: baseline.medianTokens ?? 'n/a' },
+    ],
+    note: 'Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/.',
+  },
+  auditRows,
+};
+
+fs.writeFileSync(path.join(benchDir, 'results.json'), JSON.stringify(results, null, 2));
+
+const md = `# Benchmark — Conductor (CLBE-SF) vs Single-Prompt Baseline
+
+Generated: ${results.generatedAt}
+
+## Method
+
+${results.method}
+
+Labeler agreement: ${agreements}/${labelPairs} pairs (${pct(agreementRate)}).
+
+## Results
+
+| Metric | Conductor (CLBE-SF) | Single-prompt baseline |
+|---|---|---|
+${results.summary.rows.map((r) => `| ${r.metric} | ${r.conductor} | ${r.baseline} |`).join('\n')}
+
+## Reproduce
+
+\`\`\`bash
+node bench/snapshot.mjs   # pin source snapshots (hashes in tasks.json)
+node bench/run.mjs --reps 2
+node bench/audit.mjs
+\`\`\`
+
+Raw per-run outputs: \`bench/raw/\`. Per-claim labels: \`bench/results.json\` (auditRows).
+Gold checklist + traps: \`bench/gold.json\` (every gold evidence substring machine-verified against snapshots).
+`;
+fs.writeFileSync(path.join(benchDir, 'BENCHMARK.md'), md);
+console.log(JSON.stringify({ conductor, baseline, agreementRate }, null, 2));

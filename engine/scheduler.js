@@ -4,7 +4,13 @@ const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
 const MAX_CONCURRENCY = 4;
-const DEFAULT_STEP_TIMEOUT_MS = 150_000;
+const DEFAULT_STEP_TIMEOUT_MS = 300_000;
+// Per-agent step budgets: fast-tier researchers are capped tighter so a
+// stalled fetch fails fast; strong-tier synthesis steps get the full budget.
+const AGENT_STEP_TIMEOUT_MS = Object.freeze({
+  researcher: 120_000,
+  formatter: 120_000,
+});
 const DEFAULT_CHECKPOINT_POLL_MS = 500;
 const DEFAULT_CHECKPOINT_TIMEOUT_MS = 30 * 60 * 1000;
 
@@ -378,10 +384,13 @@ class Scheduler {
   }
 
   async _runWithTimeout(run, step) {
+    const agentBudget = AGENT_STEP_TIMEOUT_MS[step.agent];
     const timeoutMs =
-      Number.isFinite(this.stepTimeoutMs) && this.stepTimeoutMs > 0
-        ? this.stepTimeoutMs
-        : DEFAULT_STEP_TIMEOUT_MS;
+      Number.isFinite(agentBudget) && agentBudget > 0
+        ? agentBudget
+        : Number.isFinite(this.stepTimeoutMs) && this.stepTimeoutMs > 0
+          ? this.stepTimeoutMs
+          : DEFAULT_STEP_TIMEOUT_MS;
 
     let timer;
     const execution = Promise.resolve().then(() => {

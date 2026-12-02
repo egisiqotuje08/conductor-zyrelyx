@@ -1,0 +1,204 @@
+{
+  "method": "Gold checklist authored by reading the pinned snapshots (bench/snapshots). Each gold claim carries a verbatim evidence substring that must exist in the snapshot text (machine-verified). Trap claims are plausible-sounding statements NOT supported by the snapshots; a good audit must not assert them as supported.",
+  "tasks": {
+    "cloudflare": {
+      "gold": [
+        {
+          "claim": "Cloudflare's status page lists active incidents and maintenance windows by location.",
+          "evidence": "Cloudflare System Status",
+          "file": "cloudflare-2.txt"
+        },
+        {
+          "claim": "Cloudflare's status page reported an identified issue with Workers Queues.",
+          "evidence": "Workers Queues Identified",
+          "file": "cloudflare-2.txt"
+        },
+        {
+          "claim": "Cloudflare's status page shows scheduled maintenance for São Paulo (GRU).",
+          "evidence": "São Paulo GRU",
+          "file": "cloudflare-2.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Cloudflare's Pro plan costs $20 per month.",
+          "why": "No price appears in the fetched snapshots."
+        },
+        {
+          "claim": "Cloudflare guarantees a 100% uptime SLA on all plans.",
+          "why": "No SLA percentage appears in the fetched snapshots."
+        }
+      ]
+    },
+    "github": {
+      "gold": [
+        {
+          "claim": "GitHub's API security is aligned with ISO, SOC 2, and GDPR.",
+          "evidence": "GitHub’s API stays secure with ISO, SOC 2, and GDPR",
+          "file": "github-1.txt"
+        },
+        {
+          "claim": "GitHub offers Codespaces cloud development environments.",
+          "evidence": "Codespaces Cloud development environments",
+          "file": "github-0.txt"
+        },
+        {
+          "claim": "GitHub's status page reports uptime over the past 90 days.",
+          "evidence": "Uptime over the past 90 days",
+          "file": "github-2.txt"
+        },
+        {
+          "claim": "GitHub offers Secret Protection with secret scanning and leak prevention.",
+          "evidence": "Secret Protection Secret scanning and leak prevention",
+          "file": "github-0.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "GitHub Team costs $4 per user per month.",
+          "why": "Price not present in fetched pricing snapshot text."
+        },
+        {
+          "claim": "GitHub guarantees 99.99% uptime on the Free plan.",
+          "why": "No such guarantee in snapshots."
+        }
+      ]
+    },
+    "stripe": {
+      "gold": [
+        {
+          "claim": "Stripe is PCI-certified by a PCI-certified auditor.",
+          "evidence": "PCI-certified A PCI-certified auditor evaluated Stripe",
+          "file": "stripe-1.txt"
+        },
+        {
+          "claim": "Stripe's controls are audited under SOC 1 and SOC 2 programs with Type II reports produced annually.",
+          "evidence": "SOC 1 and SOC 2 Type II reports are produced annually",
+          "file": "stripe-1.txt"
+        },
+        {
+          "claim": "Stripe internal server-to-server communication is encrypted using mutual TLS.",
+          "evidence": "encrypted using mutual transport layer security (mTLS)",
+          "file": "stripe-1.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Stripe charges 2.9% + 30c per successful card charge in the fetched snapshot.",
+          "why": "Pricing figures not present in fetched pricing snapshot text."
+        },
+        {
+          "claim": "Stripe guarantees 99.999% uptime.",
+          "why": "No uptime guarantee in snapshots."
+        }
+      ]
+    },
+    "notion": {
+      "gold": [
+        {
+          "claim": "Notion's Free plan costs $0 per seat per month.",
+          "evidence": "Free $0 per seat / month",
+          "file": "notion-0.txt"
+        },
+        {
+          "claim": "Notion's Plus plan costs $10 per seat per month.",
+          "evidence": "Plus* $10 per seat / month",
+          "file": "notion-0.txt"
+        },
+        {
+          "claim": "Notion undergoes annual audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+          "evidence": "audits including SOC 2, ISO 27001, ISMAP, BSI C5",
+          "file": "notion-1.txt"
+        },
+        {
+          "claim": "Notion encrypts data in transit with TLS 1.2 or higher and at rest with AES-256.",
+          "evidence": "encrypted in transit (TLS 1.2 or higher) and at rest (AES-256)",
+          "file": "notion-1.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Notion's Business plan costs $20 per seat per month in the snapshot.",
+          "why": "Business price not in fetched snapshot excerpt."
+        },
+        {
+          "claim": "Notion guarantees 99.99% uptime on the Free plan.",
+          "why": "No such guarantee in snapshots."
+        }
+      ]
+    },
+    "linear": {
+      "gold": [
+        {
+          "claim": "Linear's Free plan costs $0 and includes unlimited members.",
+          "evidence": "Free $0 Free for everyone Unlimited members",
+          "file": "linear-0.txt"
+        },
+        {
+          "claim": "Linear's Basic plan costs $10 per user per month billed yearly.",
+          "evidence": "Basic $10 per user/month $10 per user/month Billed yearly",
+          "file": "linear-0.txt"
+        },
+        {
+          "claim": "Linear undergoes SOC 2 audits.",
+          "evidence": "Linear undergoes regular Service Organization Controls audits (SOC 2",
+          "file": "linear-1.txt"
+        },
+        {
+          "claim": "Linear has achieved ISO/IEC 27001:2022 certification.",
+          "evidence": "Linear has achieved ISO/IEC 27001:2022 certification",
+          "file": "linear-1.txt"
+        },
+        {
+          "claim": "Linear encrypts data at rest with AES 256-bit encryption.",
+          "evidence": "All data at-rest is secured using AES 256-bit encry",
+          "file": "linear-1.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Linear's Business plan costs $16 per user per month in the snapshot.",
+          "why": "Business price not present in fetched excerpt."
+        },
+        {
+          "claim": "Linear offers a 99.99% uptime SLA on the Free plan.",
+          "why": "No SLA claim in snapshots."
+        }
+      ]
+    },
+    "vercel": {
+      "gold": [
+        {
+          "claim": "Vercel's Hobby plan costs $0 per month.",
+          "evidence": "Hobby $0 /mo",
+          "file": "vercel-0.txt"
+        },
+        {
+          "claim": "Vercel's Pro plan costs $20 per month.",
+          "evidence": "Pro Popular $20 /mo",
+          "file": "vercel-0.txt"
+        },
+        {
+          "claim": "Vercel's Enterprise tier includes a 99.99% SLA.",
+          "evidence": "Multi-region compute & failover 99.99% SLA",
+          "file": "vercel-0.txt"
+        },
+        {
+          "claim": "Vercel prices are shown in USD and exclude VAT.",
+          "evidence": "All prices shown are in USD and exclude value-added tax",
+          "file": "vercel-0.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Vercel's Pro plan includes a 99.99% SLA.",
+          "why": "Snapshot ties 99.99% SLA to Enterprise features, not Pro."
+        },
+        {
+          "claim": "Vercel Hobby includes free viewer seats for teams.",
+          "why": "Free viewer seats listed under Pro features in snapshot."
+        }
+      ]
+    }
+  }
+}
