@@ -135,7 +135,8 @@ for (const task of tasks) {
     console.log(`\n=== ${task.id} rep ${rep} ===`);
     const cFile = path.join(rawDir, `${task.id}-conductor-r${rep}.json`);
     const bFile = path.join(rawDir, `${task.id}-baseline-r${rep}.json`);
-    if (fs.existsSync(cFile) && fs.existsSync(bFile)) {
+    const skipBaseline = process.env.BENCH_SKIP_BASELINE === '1';
+    if (fs.existsSync(cFile) && (skipBaseline || fs.existsSync(bFile))) {
       console.log('skipping (raw files exist)');
       continue;
     }
@@ -149,13 +150,17 @@ for (const task of tasks) {
       console.log(`conductor ERROR: ${error.message}`);
       fs.writeFileSync(cFile, JSON.stringify({ error: error.message, wallMs: 0, run: { status: 'bench_error', usage: null, steps: {}, briefing: null } }, null, 2));
     }
-    try {
-      baseline = await runBaseline(task);
-      fs.writeFileSync(bFile, JSON.stringify(baseline, null, 2));
-      console.log(`baseline: wall=${Math.round(baseline.wallMs / 1000)}s claims=${baseline.parsed?.claims?.length ?? 'parse-fail'}`);
-    } catch (error) {
-      console.log(`baseline ERROR: ${error.message}`);
-      fs.writeFileSync(bFile, JSON.stringify({ error: error.message, wallMs: 0, parsed: { claims: [], briefing: '' }, usage: null }, null, 2));
+    if (process.env.BENCH_SKIP_BASELINE === '1') {
+      console.log('baseline: skipped (BENCH_SKIP_BASELINE=1)');
+    } else {
+      try {
+        baseline = await runBaseline(task);
+        fs.writeFileSync(bFile, JSON.stringify(baseline, null, 2));
+        console.log(`baseline: wall=${Math.round(baseline.wallMs / 1000)}s claims=${baseline.parsed?.claims?.length ?? 'parse-fail'}`);
+      } catch (error) {
+        console.log(`baseline ERROR: ${error.message}`);
+        fs.writeFileSync(bFile, JSON.stringify({ error: error.message, wallMs: 0, parsed: { claims: [], briefing: '' }, usage: null }, null, 2));
+      }
     }
 
     results.push({ task: task.id, rep, conductorRunId: conductor?.runId || null, conductorWallMs: conductor?.wallMs || 0, baselineWallMs: baseline?.wallMs || 0 });
