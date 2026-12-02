@@ -264,10 +264,11 @@ function collectFindings(run) {
 // sentence matches strongly enough.
 function snapSpanToCorpus(span, pageText) {
   if (!span || !pageText) return span;
-  const needle = span.replace(/\s+/g, ' ').trim().toLowerCase();
-  const haystack = pageText.replace(/\s+/g, ' ').toLowerCase();
+  const norm = (t) => t.replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+  const needle = norm(span);
+  const haystack = norm(pageText);
   if (needle && haystack.includes(needle)) return span;
-  const sentences = pageText.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length >= 25);
+  const sentences = pageText.split(/(?<=[.!?])\s+|\n+|;\s+/).map((s) => s.trim()).filter((s) => s.length >= 15);
   let best = null;
   let bestScore = 0;
   for (const sentence of sentences) {
@@ -275,12 +276,22 @@ function snapSpanToCorpus(span, pageText) {
     if (forward < 0.7) continue;
     const backward = entailment.lexicalOverlap(sentence, span);
     const score = forward + backward;
-    if (backward >= 0.4 && score > bestScore) {
+    if (backward >= 0.25 && score > bestScore) {
       best = sentence;
       bestScore = score;
     }
   }
-  return best || span;
+  if (best) return best;
+  // Fallback: window around the span's rarest content token.
+  const tokens = [...new Set(span.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])].filter((t) => t.length > 3);
+  const lower = pageText.toLowerCase();
+  for (const token of tokens.sort((a, b) => b.length - a.length)) {
+    const at = lower.indexOf(token);
+    if (at < 0) continue;
+    const window = pageText.slice(Math.max(0, at - 100), at + 160).trim();
+    if (entailment.lexicalOverlap(span, window) >= 0.7) return window;
+  }
+  return span;
 }
 
 // the fetched corpus. The combined status replaces the critic's raw status.

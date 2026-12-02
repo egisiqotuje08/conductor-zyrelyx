@@ -26,7 +26,7 @@ const AGENT_INSTRUCTIONS = {
     'Synthesize the supplied research findings without adding unsupported facts.',
     'For each key point, include the source URLs that support it. Describe material disagreements as tensions and identify important missing evidence as gaps.',
     'Do not turn uncertainty or missing evidence into certainty.',
-    'Return at most 10 key points, at most 4 tensions, and at most 4 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 25 words (split compound claims into separate points; keep numbers and scope words exactly as in the evidence).'
+    'Return at most 10 key points, at most 4 tensions, and at most 4 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 25 words (split compound claims into separate points; keep numbers and scope words exactly as in the evidence). Phrase each point as what the evidence literally states, mirroring its wording; do not add framing the evidence does not contain.'
   ].join(' '),
 
   critic: [

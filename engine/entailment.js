@@ -32,7 +32,13 @@ const NEGATION_PATTERNS = [
 ];
 
 function normalizeText(text) {
-  return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[“”«»]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function contentTokens(text) {
