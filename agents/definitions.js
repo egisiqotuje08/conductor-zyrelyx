@@ -59,7 +59,7 @@ const AGENTS = {
   },
 
   analyst: {
-    tier: 'strong',
+    tier: 'fast',
     description: 'Synthesizes research into key points, tensions, and gaps.',
     schema: {
       type: 'object',
