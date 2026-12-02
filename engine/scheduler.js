@@ -386,12 +386,9 @@ class Scheduler {
 
   async _runWithTimeout(run, step) {
     const agentBudget = AGENT_STEP_TIMEOUT_MS[step.agent];
-    const timeoutMs =
-      Number.isFinite(agentBudget) && agentBudget > 0
-        ? agentBudget
-        : Number.isFinite(this.stepTimeoutMs) && this.stepTimeoutMs > 0
-          ? this.stepTimeoutMs
-          : DEFAULT_STEP_TIMEOUT_MS;
+    const budgets = [agentBudget, this.stepTimeoutMs, DEFAULT_STEP_TIMEOUT_MS]
+      .filter((value) => Number.isFinite(value) && value > 0);
+    const timeoutMs = Math.min(...budgets);
 
     let timer;
     const execution = Promise.resolve().then(() => {
