@@ -4,7 +4,7 @@ const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
 const MAX_CONCURRENCY = 4;
-const DEFAULT_STEP_TIMEOUT_MS = 600_000;
+const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // Per-agent step budgets: fast-tier researchers are capped tighter so a
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
 const AGENT_STEP_TIMEOUT_MS = Object.freeze({
