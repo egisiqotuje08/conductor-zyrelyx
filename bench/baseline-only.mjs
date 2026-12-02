@@ -18,10 +18,10 @@ function goalFor(task) {
 }
 
 function snapshotText(task) {
-  return task.snapshots.map((snap) => {
-    const text = fs.readFileSync(path.join(benchDir, snap.file), 'utf8');
-    return `\n--- SOURCE ${snap.url} ---\n${text}`;
-  }).join('\n');
+  return task.pages
+    .filter((p) => p.file)
+    .map((p) => `\n\n=== SOURCE: ${p.url} ===\n${fs.readFileSync(path.join(benchDir, p.file), 'utf8').slice(0, 8000)}`)
+    .join('');
 }
 
 const schema = {
