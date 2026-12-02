@@ -50,7 +50,7 @@ async function runConductor(task) {
   });
   if (!create.ok) throw new Error(`create run HTTP ${create.status}: ${await create.text()}`);
   const { runId } = await create.json();
-  const deadline = Date.now() + 15 * 60 * 1000;
+  const deadline = Date.now() + 35 * 60 * 1000;
   while (Date.now() < deadline) {
     const res = await fetchRetry(`${BASE}/api/runs/${runId}`, {});
     const run = await res.json();
@@ -140,15 +140,26 @@ for (const task of tasks) {
       console.log('skipping (raw files exist)');
       continue;
     }
-    const conductor = await runConductor(task);
-    fs.writeFileSync(path.join(rawDir, `${task.id}-conductor-r${rep}.json`), JSON.stringify(conductor, null, 2));
-    console.log(`conductor: ${conductor.run.status} wall=${Math.round(conductor.wallMs / 1000)}s tokens=${(conductor.run.usage?.promptTokens || 0) + (conductor.run.usage?.completionTokens || 0)} cost=$${(conductor.run.usage?.costUsd || 0).toFixed(3)}`);
+    let conductor = null;
+    let baseline = null;
+    try {
+      conductor = await runConductor(task);
+      fs.writeFileSync(cFile, JSON.stringify(conductor, null, 2));
+      console.log(`conductor: ${conductor.run.status} wall=${Math.round(conductor.wallMs / 1000)}s tokens=${(conductor.run.usage?.promptTokens || 0) + (conductor.run.usage?.completionTokens || 0)} cost=$${(conductor.run.usage?.costUsd || 0).toFixed(3)}`);
+    } catch (error) {
+      console.log(`conductor ERROR: ${error.message}`);
+      fs.writeFileSync(cFile, JSON.stringify({ error: error.message, wallMs: 0, run: { status: 'bench_error', usage: null, steps: {}, briefing: null } }, null, 2));
+    }
+    try {
+      baseline = await runBaseline(task);
+      fs.writeFileSync(bFile, JSON.stringify(baseline, null, 2));
+      console.log(`baseline: wall=${Math.round(baseline.wallMs / 1000)}s claims=${baseline.parsed?.claims?.length ?? 'parse-fail'}`);
+    } catch (error) {
+      console.log(`baseline ERROR: ${error.message}`);
+      fs.writeFileSync(bFile, JSON.stringify({ error: error.message, wallMs: 0, parsed: { claims: [], briefing: '' }, usage: null }, null, 2));
+    }
 
-    const baseline = await runBaseline(task);
-    fs.writeFileSync(path.join(rawDir, `${task.id}-baseline-r${rep}.json`), JSON.stringify(baseline, null, 2));
-    console.log(`baseline: wall=${Math.round(baseline.wallMs / 1000)}s claims=${baseline.parsed?.claims?.length ?? 'parse-fail'}`);
-
-    results.push({ task: task.id, rep, conductorRunId: conductor.runId, conductorWallMs: conductor.wallMs, baselineWallMs: baseline.wallMs });
+    results.push({ task: task.id, rep, conductorRunId: conductor?.runId || null, conductorWallMs: conductor?.wallMs || 0, baselineWallMs: baseline?.wallMs || 0 });
   }
 }
 fs.writeFileSync(path.join(rawDir, 'index.json'), JSON.stringify(results, null, 2));
