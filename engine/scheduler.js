@@ -9,6 +9,7 @@ const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
 const AGENT_STEP_TIMEOUT_MS = Object.freeze({
   researcher: 300_000,
+  analyst: 300_000,
   formatter: 120_000,
 });
 const DEFAULT_CHECKPOINT_POLL_MS = 500;
