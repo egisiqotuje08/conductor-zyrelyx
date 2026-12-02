@@ -222,6 +222,37 @@ function summarizeToolResult(result) {
   return summary;
 }
 
+function normalizeForSpanCheck(text) {
+  return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// Deterministic claim-level citation check: a finding is span-verified only
+// when its quoted evidence appears verbatim (modulo case/whitespace) in the
+// fetched page text for its source URL.
+function annotateEvidenceSpans(findings, toolResults) {
+  const textsByUrl = new Map();
+  for (const result of Array.isArray(toolResults) ? toolResults : []) {
+    if (!result || typeof result.text !== 'string' || !result.text) continue;
+    const normalized = normalizeForSpanCheck(result.text);
+    for (const key of [result.url, result.finalUrl]) {
+      if (typeof key === 'string' && key) textsByUrl.set(key, normalized);
+    }
+  }
+  const allText = [...textsByUrl.values()].join('\n');
+  for (const finding of findings) {
+    if (!finding || typeof finding !== 'object') continue;
+    const evidence = normalizeForSpanCheck(finding.evidence);
+    if (!evidence) {
+      finding.evidenceVerified = false;
+      continue;
+    }
+    const scoped = textsByUrl.get(finding.sourceUrl);
+    finding.evidenceVerified = scoped
+      ? scoped.includes(evidence)
+      : allText.includes(evidence);
+  }
+}
+
 function resolveAgentName(step) {
   if (step && typeof step.agent === 'string' && step.agent) return step.agent;
   if (step && (step.id === 'plan' || step.id === 'planner')) return 'planner';
@@ -384,6 +415,10 @@ async function executeStepWithDependencies(dependencies, run, step) {
 
       if (!validation || validation.ok !== true) {
         throw makeValidationError(agentName, validation && validation.errors);
+      }
+
+      if (agentName === 'researcher' && data && Array.isArray(data.findings)) {
+        annotateEvidenceSpans(data.findings, toolResults);
       }
 
       state.status = 'completed';

@@ -230,6 +230,16 @@
       : '';
 
     let text = `Run ${shortId} · ${friendlyStatus(status)}${liveSuffix}`;
+    const startedMs = Date.parse(state.run?.createdAt || '');
+    if (Number.isFinite(startedMs)) {
+      const finishedMs = Date.parse(state.run?.finishedAt || '');
+      const endMs = Number.isFinite(finishedMs) ? finishedMs : Date.now();
+      const seconds = Math.max(0, Math.round((endMs - startedMs) / 1000));
+      const duration = seconds >= 60
+        ? `${Math.floor(seconds / 60)}m ${seconds % 60}s`
+        : `${seconds}s`;
+      text += Number.isFinite(finishedMs) ? ` · took ${duration}` : ` · ${duration} elapsed`;
+    }
     if (normalised === 'failed' && state.run?.error) {
       text = `Run ${shortId} failed: ${state.run.error}`;
       refs.runStatus.classList.add('error-message');
@@ -1553,6 +1563,17 @@
       summary.textContent = `${agent} · ${title} (${id}) · ${friendlyStatus(status)}${attemptText}`;
       details.appendChild(summary);
 
+      const findings = record.output && Array.isArray(record.output.findings)
+        ? record.output.findings
+        : null;
+      if (findings) {
+        const verified = findings.filter((f) => f && f.evidenceVerified === true).length;
+        const note = document.createElement('p');
+        note.className = 'muted';
+        note.textContent = `${findings.length} findings · ${verified} span-verified (evidence quote machine-checked against fetched page text)`;
+        details.appendChild(note);
+      }
+
       const payload = record.output !== undefined && record.output !== null
         ? record.output
         : { error: record.error || 'Step failed' };
@@ -1931,8 +1952,14 @@
 
     const heading = document.createElement('h3');
     heading.textContent =
-      `Critic review (${counts.supported} supported · ${counts.weak} weak · ${counts.unsupported} unsupported)`;
+      `Critic review of analyst key points (${counts.supported} supported · ${counts.weak} weak · ${counts.unsupported} unsupported)`;
     section.appendChild(heading);
+
+    const semantics = document.createElement('p');
+    semantics.className = 'muted';
+    semantics.textContent =
+      'Verdicts judge each analyst key point against the researcher findings. "Supported" means the cited verbatim evidence backs the point — it is not an independent fact-check of the source itself. Researcher findings marked "span-verified" were machine-checked: the quoted evidence appears verbatim in the fetched page text.';
+    section.appendChild(semantics);
 
     const list = document.createElement('ul');
     list.style.listStyle = 'none';
@@ -2005,6 +2032,16 @@
   }
 
   function bindEvents() {
+    const exampleButton = document.getElementById('example-button');
+    if (exampleButton) {
+      exampleButton.addEventListener('click', () => {
+        if (refs.goal) refs.goal.value = 'Produce a verified briefing on how multi-agent AI systems coordinate work and handle failures';
+        if (refs.sources) refs.sources.value = 'https://en.wikipedia.org/wiki/Multi-agent_system\nhttps://en.wikipedia.org/wiki/Agent-based_model';
+        if (refs.workflow) refs.workflow.value = 'briefing';
+        if (refs.goal) refs.goal.focus();
+      });
+    }
+
     if (refs.form) {
       refs.form.addEventListener('submit', (event) => {
         event.preventDefault();

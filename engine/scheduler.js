@@ -126,8 +126,10 @@ class Scheduler {
 
       run.result = this._buildResult(run, planSteps);
       run.status = 'completed';
+      run.finishedAt = new Date().toISOString();
       await this._persist(run, {
         status: 'completed',
+        finishedAt: run.finishedAt,
         result: run.result,
         steps: run.steps,
         usage: run.usage
@@ -475,9 +477,11 @@ class Scheduler {
   async _failRun(run, error, stepId) {
     const message = errorMessage(error);
     run.status = 'failed';
+    run.finishedAt = new Date().toISOString();
 
     const patch = {
       status: 'failed',
+      finishedAt: run.finishedAt,
       steps: run.steps,
       usage: run.usage
     };
