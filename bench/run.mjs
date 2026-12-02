@@ -21,11 +21,11 @@ function goalFor(task) {
   return `Audit ${task.vendor} as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.`;
 }
 
-async function fetchRetry(url, options, tries = 5) {
+async function fetchRetry(url, options, tries = 5, timeoutMs = 60000) {
   let lastError;
   for (let i = 0; i < tries; i += 1) {
     try {
-      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(60000) });
+      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
       if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
       return res;
     } catch (error) {
@@ -92,7 +92,6 @@ async function runBaseline(task) {
     },
   };
   const res = await fetchRetry(`${MULTOS}/chat/completions`, {
-    signal: AbortSignal.timeout(300000),
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -111,7 +110,7 @@ async function runBaseline(task) {
         { role: 'user', content: `Goal: ${goalFor(task)}\n${snapshotText(task)}` },
       ],
     }),
-  });
+  }, 5, 300000);
   if (!res.ok) throw new Error(`baseline HTTP ${res.status}: ${await res.text()}`);
   const data = await res.json();
   const content = data.choices?.[0]?.message?.content || '';
