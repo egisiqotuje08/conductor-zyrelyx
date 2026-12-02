@@ -99,7 +99,9 @@ async function readErrorBody(response) {
 function httpError(status, body) {
   const label = status === null ? 'unknown status' : `HTTP ${status}`;
   const message = `LLM API request failed with ${label}${body ? `: ${body}` : ''}`;
-  const retryable = status === 429 || (status !== null && status >= 500 && status < 600);
+  // 403 from pooled upstreams is usually a transient per-account WAF/rate
+  // response; a retry may land on a healthy account.
+  const retryable = status === 429 || status === 403 || (status !== null && status >= 500 && status < 600);
 
   return makeError(message, {
     status,
