@@ -455,6 +455,21 @@ async function executeStepWithDependencies(dependencies, run, step) {
       }
 
       const inputs = collectInputs(run, currentStep);
+      // Resilience: if the analyst step failed or produced no key points,
+      // derive atomic points directly from researcher findings so the critic
+      // still audits real claims instead of an empty set.
+      if (agentName === 'critic') {
+        const analystOut = Object.values(inputs).find((v) => v && Array.isArray(v.keyPoints));
+        if (!analystOut || !analystOut.keyPoints.length) {
+          const derived = collectFindings(run)
+            .filter((f) => f && typeof f.claim === 'string' && f.claim.trim())
+            .slice(0, 10)
+            .map((f) => ({ point: f.claim.trim(), support: f.sourceUrl ? [f.sourceUrl] : [] }));
+          if (derived.length) {
+            inputs.a1 = { keyPoints: derived, tensions: [], gaps: ['Analyst synthesis unavailable; points derived directly from researcher findings.'] };
+          }
+        }
+      }
       let toolResults = [];
 
       if (agentName === 'researcher' && Array.isArray(definition.tools) &&
