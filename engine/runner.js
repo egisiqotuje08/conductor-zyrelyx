@@ -285,31 +285,38 @@ async function auditCriticVerdicts(dependencies, run, data) {
       }
     : null;
 
-  for (const verdict of data.verdicts) {
-    if (!verdict || typeof verdict.point !== 'string') continue;
-    const evidenceSpans = Array.isArray(verdict.evidenceSpans) && verdict.evidenceSpans.length
-      ? verdict.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
-      : findings
-          .filter((f) => f && typeof f.evidence === 'string')
-          .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
-          .map((f) => f.evidence)
-          .slice(0, 3);
-    const evidence = evidenceSpans.join('\n');
-    const audit = await entailment.auditClaim({
-      claim: verdict.point,
-      evidence,
-      pageText: texts.join('\n'),
-      corpusTexts: texts,
-      verifyBlind: evidence ? verifyBlind : null,
-    });
-    verdict.status = audit.status;
-    verdict.entailmentScore = audit.entailmentScore;
-    verdict.spanMatch = audit.spanMatch;
-    verdict.blindLabel = audit.blindLabel;
-    verdict.falsifications = audit.falsifications;
-    verdict.evidenceSpans = evidenceSpans;
-    const auditNote = audit.reasons.length ? ` [CLBE-SF: ${audit.reasons.join(' ')}]` : '';
-    verdict.reason = `${verdict.reason || ''}${auditNote}`.trim();
+  const pageText = texts.join('\n');
+  // Blind verifications are independent per verdict: run them in bounded
+  // parallel batches instead of sequentially.
+  const BATCH = 4;
+  for (let offset = 0; offset < data.verdicts.length; offset += BATCH) {
+    const batch = data.verdicts.slice(offset, offset + BATCH);
+    await Promise.all(batch.map(async (verdict) => {
+      if (!verdict || typeof verdict.point !== 'string') return;
+      const evidenceSpans = Array.isArray(verdict.evidenceSpans) && verdict.evidenceSpans.length
+        ? verdict.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
+        : findings
+            .filter((f) => f && typeof f.evidence === 'string')
+            .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
+            .map((f) => f.evidence)
+            .slice(0, 3);
+      const evidence = evidenceSpans.join('\n');
+      const audit = await entailment.auditClaim({
+        claim: verdict.point,
+        evidence,
+        pageText,
+        corpusTexts: texts,
+        verifyBlind: evidence ? verifyBlind : null,
+      });
+      verdict.status = audit.status;
+      verdict.entailmentScore = audit.entailmentScore;
+      verdict.spanMatch = audit.spanMatch;
+      verdict.blindLabel = audit.blindLabel;
+      verdict.falsifications = audit.falsifications;
+      verdict.evidenceSpans = evidenceSpans;
+      const auditNote = audit.reasons.length ? ` [CLBE-SF: ${audit.reasons.join(' ')}]` : '';
+      verdict.reason = `${verdict.reason || ''}${auditNote}`.trim();
+    }));
   }
 }
 
