@@ -68,13 +68,14 @@ async function runBaseline(task) {
     body: JSON.stringify({
       model: STRONG_MODEL,
       temperature: 0.2,
+      max_tokens: 1800,
       messages: [
         {
           role: 'system',
           content: [
             'You are a vendor due-diligence analyst. Using ONLY the source texts provided, extract atomic vendor claims (pricing, SLA/uptime, security/compliance, data handling).',
             'For each claim give a verbatim evidence excerpt copied from the source text, its source URL, and your verdict: supported only if the excerpt literally establishes the claim.',
-            'Then write a short diligence briefing. Flag anything the sources do not establish instead of asserting it.',
+            'Return at most 10 claims, each evidence excerpt at most 30 words. Then write a short diligence briefing (at most 150 words). Flag anything the sources do not establish instead of asserting it.',
             `Respond with ONLY one valid JSON object matching this schema: ${JSON.stringify(schema)}`,
           ].join('\n\n'),
         },
