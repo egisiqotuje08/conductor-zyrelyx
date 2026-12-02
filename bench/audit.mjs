@@ -163,12 +163,15 @@ for (const entry of index) {
     if (tokens) perSystem[system].tokens.push(tokens);
     if (typeof data.usage?.costUsd === 'number') perSystem[system].costs.push(data.usage.costUsd);
 
-    for (const claim of data.claims) {
-      if (!claim.claim) continue;
-      const labels = [];
-      for (const labeler of LABELERS) {
-        labels.push(await labelWith(labeler.model, claim.claim, claim.evidence, corpus));
-      }
+    const labelJobs = data.claims.filter((c) => c.claim).map((claim) => async () => {
+      const labels = await Promise.all(LABELERS.map((labeler) => labelWith(labeler.model, claim.claim, claim.evidence, corpus)));
+      return { claim, labels };
+    });
+    const labeled = [];
+    for (let i = 0; i < labelJobs.length; i += 6) {
+      labeled.push(...await Promise.all(labelJobs.slice(i, i + 6).map((job) => job())));
+    }
+    for (const { claim, labels } of labeled) {
       if (labels[0] && labels[1]) {
         labelPairs += 1;
         if (labels[0].label === labels[1].label) agreements += 1;
