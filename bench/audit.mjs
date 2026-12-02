@@ -146,7 +146,11 @@ for (const entry of index) {
   const task = tasks.find((t) => t.id === entry.task);
   const corpus = snapshotText(task);
   const conductorRaw = JSON.parse(fs.readFileSync(path.join(rawDir, `${entry.task}-conductor-r${entry.rep}.json`), 'utf8'));
-  const baselineRaw = JSON.parse(fs.readFileSync(path.join(rawDir, `${entry.task}-baseline-r${entry.rep}.json`), 'utf8'));
+  const baselinePath = path.join(rawDir, `${entry.task}-baseline-r${entry.rep}.json`);
+  const baselineRaw = fs.existsSync(baselinePath)
+    ? JSON.parse(fs.readFileSync(baselinePath, 'utf8'))
+    : { parsed: { claims: [] }, wallMs: 0, usage: null, missing: true };
+  if (baselineRaw.missing) console.log(`note: baseline missing for ${entry.task} r${entry.rep}; conductor-only metrics for this entry`);
 
   const systems = {
     conductor: { claims: conductorClaims(conductorRaw.run), wallMs: conductorRaw.wallMs, usage: conductorRaw.run.usage },
