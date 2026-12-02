@@ -34,7 +34,7 @@ const AGENTS = {
   },
 
   researcher: {
-    tier: 'fast',
+    tier: 'strong',
     tools: ['fetch_url'],
     description: 'Extracts relevant findings grounded in fetched source text.',
     schema: {

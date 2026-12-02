@@ -502,12 +502,18 @@ async function fetchUrl(input) {
       const html = decodeResponseBody(bytes, contentType);
       const page = extractPage(html);
 
+      const MAX_TEXT_CHARS = 8000;
+      const text = page.text.length > MAX_TEXT_CHARS
+        ? page.text.slice(0, MAX_TEXT_CHARS)
+        : page.text;
+
       return {
         url: originalUrl,
         finalUrl: current.href,
         status: response.status,
         title: page.title,
-        text: page.text
+        text,
+        truncated: page.text.length > MAX_TEXT_CHARS
       };
     } catch (error) {
       if (request.timedOut()) {
