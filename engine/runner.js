@@ -11,7 +11,7 @@ const AGENTS = definitions.AGENTS || definitions;
 const buildPrompt = prompts.buildPrompt || prompts;
 const fetchUrl = fetchUrlModule.fetchUrl || fetchUrlModule;
 const validate = structured.validate;
-const RETRY_DELAYS_MS = [1000, 3000];
+const RETRY_DELAYS_MS = [1000, 3000, 8000];
 
 function hasOwn(object, key) {
   return Object.prototype.hasOwnProperty.call(object, key);
