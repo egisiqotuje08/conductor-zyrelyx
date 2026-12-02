@@ -21,9 +21,24 @@ function goalFor(task) {
   return `Audit ${task.vendor} as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.`;
 }
 
+async function fetchRetry(url, options, tries = 5) {
+  let lastError;
+  for (let i = 0; i < tries; i += 1) {
+    try {
+      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(60000) });
+      if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
+      return res;
+    } catch (error) {
+      lastError = error;
+      await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+    }
+  }
+  throw lastError;
+}
+
 async function runConductor(task) {
   const started = Date.now();
-  const create = await fetch(`${BASE}/api/runs`, {
+  const create = await fetchRetry(`${BASE}/api/runs`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -37,7 +52,7 @@ async function runConductor(task) {
   const { runId } = await create.json();
   const deadline = Date.now() + 15 * 60 * 1000;
   while (Date.now() < deadline) {
-    const res = await fetch(`${BASE}/api/runs/${runId}`);
+    const res = await fetchRetry(`${BASE}/api/runs/${runId}`, {});
     const run = await res.json();
     if (['completed', 'failed', 'cancelled'].includes(run.status)) {
       return { runId, wallMs: Date.now() - started, run };
