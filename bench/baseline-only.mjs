@@ -45,7 +45,7 @@ const schema = {
   },
 };
 
-async function fetchRetry(url, options, tries = 5, timeoutMs = 300000) {
+async function fetchRetry(url, options, tries = 3, timeoutMs = 600000) {
   let lastError;
   for (let i = 0; i < tries; i += 1) {
     try {
