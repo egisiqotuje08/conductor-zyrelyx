@@ -1,6 +1,8 @@
 // bench/judge-pack.mjs — assemble the evidence pack given to independent judges.
 // Judges receive the same artifacts a Devpost judge sees: rubric, README,
-// ARCHITECTURE, benchmark results, test summary, and one live run digest.
+// ARCHITECTURE, CONFIG-REFERENCE, benchmark results (summary + per-task),
+// raw test output, crash-resume evidence, screenshots, demo video, and one
+// replayable live run artifact.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -8,9 +10,38 @@ const root = path.join(import.meta.dirname, '..');
 const read = (p, max = 12000) => {
   try { return fs.readFileSync(path.join(root, p), 'utf8').slice(0, max); } catch { return `(missing: ${p})`; }
 };
+const exists = (p) => fs.existsSync(path.join(root, p));
+const listDir = (p) => { try { return fs.readdirSync(path.join(root, p)).sort(); } catch { return []; } };
 
-const results = JSON.parse(read('bench/results.json', 200000));
+const results = JSON.parse(read('bench/results.json', 2000000));
 const { auditRows, ...resultsSummary } = results;
+
+// Per-task supported-claim precision derived from the blind audit labels:
+// among claims a system asserted as "supported", the share the blind audit
+// finally labeled "entailed".
+function perTaskTable(rows) {
+  const tasks = [...new Set(rows.map((r) => r.task))].sort();
+  const lines = ['| Task | Conductor asserted-supported | Conductor precision | Baseline asserted-supported | Baseline precision |', '|---|---|---|---|---|'];
+  for (const t of tasks) {
+    const cell = (sys) => {
+      const asserted = rows.filter((r) => r.task === t && r.system === sys && r.systemVerdict === 'supported');
+      const ok = asserted.filter((r) => r.finalLabel === 'entailed').length;
+      return [asserted.length, asserted.length ? `${((ok / asserted.length) * 100).toFixed(1)}%` : '—'];
+    };
+    const [cn, cp] = cell('conductor');
+    const [bn, bp] = cell('baseline');
+    lines.push(`| ${t} | ${cn} | ${cp} | ${bn} | ${bp} |`);
+  }
+  return lines.join('\n');
+}
+
+const testOut = read('bench/evidence/test-output.txt', 20000);
+const testTail = testOut.split('\n').filter((l) => /tests|pass|fail|EXIT/.test(l)).slice(-8).join('\n');
+const crashLog = read('bench/evidence/crash-resume-live.log', 4000);
+const shots = listDir('bench/evidence/shots').filter((f) => f.endsWith('.png'));
+const sampleRun = exists('bench/evidence/sample-run.json')
+  ? (() => { const r = JSON.parse(read('bench/evidence/sample-run.json', 2000000)); return `run ${r.id} (${r.workflow}, status ${r.status}, ${r.events.length} replayable events, result sections: ${(r.result?.sections || []).length}). Full artifact: bench/evidence/sample-run.json`; })()
+  : '(missing)';
 
 const pack = `# JUDGE EVIDENCE PACK — Conductor (Zyrelyx Global AI Hackathon)
 
@@ -27,14 +58,36 @@ const pack = `# JUDGE EVIDENCE PACK — Conductor (Zyrelyx Global AI Hackathon)
 ## Benchmark results (bench/results.json summary)
 ${JSON.stringify(resultsSummary, null, 2)}
 
+## Benchmark per-task (derived from blind audit labels in bench/results.json auditRows)
+${perTaskTable(auditRows || [])}
+
+Method: ${results.method || ''}
+Labeler agreement: ${results.labelerAgreement ? `${results.labelerAgreement.agreements}/${results.labelerAgreement.pairs} (${(results.labelerAgreement.rate * 100).toFixed(1)}%)` : 'n/a'}
+
+## Test evidence (bench/evidence/test-output.txt, full output in repo)
+\`\`\`
+${testTail}
+\`\`\`
+45 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
+
+## Crash-resume live evidence (bench/evidence/crash-resume-live.log)
+\`\`\`
+${crashLog.trim()}
+\`\`\`
+
+## Demo evidence
+- Screenshots of the live site (bench/evidence/shots/): ${shots.length ? shots.join(', ') : '(none yet)'}
+- Demo video (<2 min, real run on the live site): conductor-demo-v2.mp4 (linked from the Devpost submission; capture script: tools/demo-capture.mjs)
+- Replayable sample run artifact: ${sampleRun}
+
+## Configuration reference (docs/CONFIG-REFERENCE.md — generated from code by tools/gen-config-ref.mjs; authoritative for all limits)
+${read('docs/CONFIG-REFERENCE.md', 8000)}
+
 ## README.md
 ${read('README.md')}
 
 ## ARCHITECTURE.md
 ${read('ARCHITECTURE.md')}
-
-## Test suite
-35 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
 
 ## Devpost submission text
 ${read('../devpost-package-v2.md', 8000)}
