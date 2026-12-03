@@ -232,12 +232,31 @@ const VERB_TOKENS = new Set([
   'downloads', 'authenticates', 'authorizes', 'notifies', 'alerts',
   'scans', 'patches', 'revokes', 'issues', 'signs', 'publishes',
   'hosts', 'serves', 'processes', 'handles', 'collects', 'retains',
+  // Base + 3rd-person diligence verbs (r3.2b: the r3.2 extension
+  // over-flagged legit claims such as "Linear forces HTTPS on all
+  // connections." and "Stripe's privacy practices comply with CBPR").
+  'force', 'forces', 'stay', 'stays', 'remain', 'remains', 'apply',
+  'applies', 'comply', 'complies', 'mandate', 'mandates', 'let', 'lets',
+  'secure', 'secures', 'protect', 'protects', 'integrate', 'restrict',
+  'limit', 'track', 'log', 'send', 'create', 'share', 'access',
+  'receive', 'generate', 'export', 'import', 'monitor', 'record',
+  'enable', 'control', 'notify', 'alert', 'scan', 'patch', 'revoke',
+  'issue', 'sign', 'publish', 'host', 'serve', 'process', 'handle',
+  'collect', 'retain', 'delete', 'update', 'upload', 'download',
+  'agree', 'agrees', 'achieve', 'achieves', 'guarantee', 'guarantees',
+  'respond', 'responds', 'resolve', 'resolves', 'charge', 'charges',
+  'bill', 'bills', 'include', 'allow', 'require', 'perform', 'test',
+  'audit', 'audits', 'certify', 'certifies', 'verify', 'verifies',
+  'encrypt', 'decrypt', 'store', 'keep', 'run', 'cover', 'contain',
+  'enforce', 'block', 'detect', 'maintain', 'rotate', 'rotates',
+  'back', 'backs', 'sync', 'syncs', 'provision', 'provisions',
 ]);
 
 function isFragmentClaim(text) {
   const tokens = [...entailment.contentTokens(text)];
   const hasVerb = tokens.some((t) => VERB_TOKENS.has(t) || (t.length > 4 && t.endsWith('ed')));
-  const hasDigit = tokens.some((t) => /\d/.test(t));
+  // Digit check on raw text: contentTokens drops single digits ("SOC 2").
+  const hasDigit = /\d/.test(String(text || ''));
   if (tokens.length < 4) return !hasVerb;
   if (tokens.length <= 8 && !hasVerb && !hasDigit) return true;
   return false;
