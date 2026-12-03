@@ -100,7 +100,10 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
   // request with exponential backoff. Models, prompts, temperature,
   // adjudication, matching, gold and tasks are unchanged.
   let res;
-  for (let attempt = 0; attempt < 9; attempt += 1) {
+  // Retry budget (r3.2): 14 attempts, backoff capped at 300s — rides
+  // out the ~15-minute upstream 429 quota windows observed on
+  // 2026-12-03 (a 9-attempt/~10-minute budget exhausted mid-window).
+  for (let attempt = 0; attempt < 14; attempt += 1) {
     try {
       res = await fetch(`${MULTOS}/chat/completions`, {
     method: 'POST',
@@ -119,14 +122,14 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
       });
       if (res.ok) break;
       if (res.status !== 429 && res.status < 500) return null;
-      if (attempt === 8) return null;
+      if (attempt === 13) return null;
       const retryAfter = Number(res.headers.get('retry-after'));
       const backoff = Number.isFinite(retryAfter) && retryAfter > 0
         ? retryAfter * 1000
-        : Math.min(120000, 8000 * 2 ** attempt) + Math.floor(Math.random() * 3000);
+        : Math.min(300000, 8000 * 2 ** attempt) + Math.floor(Math.random() * 3000);
       await new Promise((resolve) => setTimeout(resolve, backoff));
     } catch (error) {
-      if (attempt === 8) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
+      if (attempt === 13) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
       await new Promise((resolve) => setTimeout(resolve, 10000 * (attempt + 1)));
     }
   }
@@ -209,7 +212,7 @@ for (const entry of index) {
     // 429 backoff above absorbs transient windows.
     for (let i = 0; i < labelJobs.length; i += 1) {
       labeled.push(await labelJobs[i]());
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 3000));
     }
     for (const { claim, labels } of labeled) {
       if (labels[0] && labels[1]) {
