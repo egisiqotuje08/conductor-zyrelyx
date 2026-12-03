@@ -845,8 +845,10 @@ async function executeStepWithDependencies(dependencies, run, step) {
         // finish in <60s; a 90s per-call cap (vs 180s default) makes a
         // stalled call fail over to the other tier instead of burning
         // the whole 420s step budget on two hung attempts (round-3
-        // Linear/Vercel researcher timeouts under VPS load).
-        ...(agentName === 'researcher' ? { timeoutMs: 90_000 } : {}),
+        // Linear/Vercel researcher timeouts under VPS load). Planner
+        // gets the same cap; analyst synthesis gets 150s.
+        ...(agentName === 'researcher' || agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
+        ...(agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
