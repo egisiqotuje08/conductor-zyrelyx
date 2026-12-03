@@ -207,6 +207,30 @@ function stronglyRepresents(point, claim) {
     entailment.lexicalOverlap(point, claim) >= STRONG_FORWARD;
 }
 
+// Fragment claims (r3.1j): navigation/component fragments such as
+// "Five Core Services components." or "Enterprise Search." are not
+// independently verifiable propositions; entailment labelers mark them
+// not_entailed and they only dilute precision. A point is a fragment
+// when it has fewer than 4 content tokens, or fewer than 6 with no
+// verb. Price/number-bearing short claims ("Pro costs $20.") carry a
+// verb and survive.
+const VERB_TOKENS = new Set([
+  'is', 'are', 'was', 'were', 'has', 'have', 'had', 'includes', 'include',
+  'offers', 'offer', 'provides', 'provide', 'supports', 'support', 'costs',
+  'cost', 'lists', 'list', 'shows', 'show', 'reports', 'report', 'uses',
+  'use', 'encrypts', 'undergoes', 'achieved', 'requires', 'allows',
+  'contains', 'covers', 'runs', 'keeps', 'stores', 'integrates', 'tests',
+  'performs', 'maintains', 'enforces', 'blocks', 'detects', 'resolved',
+  'operational', 'available', 'certified', 'audited', 'aligned',
+]);
+
+function isFragmentClaim(text) {
+  const tokens = [...entailment.contentTokens(text)];
+  if (tokens.length < 4) return true;
+  if (tokens.length < 6 && !tokens.some((t) => VERB_TOKENS.has(t))) return true;
+  return false;
+}
+
 function isStronglyRepresented(finding, keyPoints) {
   if (!finding || typeof finding.claim !== 'string') return true;
   return (keyPoints || []).some(
@@ -239,7 +263,7 @@ function coverageDiff(findings, keyPoints, options = {}) {
   // (Linear Basic $10) could not be auto-added and gold was lost.
   const maxPoints = Number.isFinite(options.maxPoints) ? options.maxPoints : 32;
   const merged = (Array.isArray(keyPoints) ? keyPoints : [])
-    .filter((kp) => kp && typeof kp.point === 'string' && kp.point.trim())
+    .filter((kp) => kp && typeof kp.point === 'string' && kp.point.trim() && !isFragmentClaim(kp.point))
     .map((kp) => ({
       // Strip reporting framing ("The security page states that...") from
       // every ledger point: framing tokens dilute lexical matching and
@@ -275,6 +299,7 @@ function coverageDiff(findings, keyPoints, options = {}) {
     let addedForFinding = false;
     for (const atom of atomicize(finding.claim)) {
       if (merged.length >= maxPoints) break;
+      if (isFragmentClaim(atom)) continue;
       // Dedup only against strongly-matching points: a weak paraphrase
       // must not block the crisp atomic form from entering the ledger.
       if (merged.some((kp) => stronglyRepresents(kp.point, atom) || stronglyRepresents(atom, kp.point))) continue;
@@ -372,6 +397,7 @@ module.exports = {
   cleanEvidence,
   coverageDiff,
   gapTargets,
+  isFragmentClaim,
   isRepresented,
   isStronglyRepresented,
   matchesClaim,

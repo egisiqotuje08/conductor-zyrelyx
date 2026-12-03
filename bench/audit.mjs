@@ -91,10 +91,13 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
   // identical request does not change labeling methodology (same models,
   // prompts, temperature, adjudication, matching).
   let res;
-  for (let attempt = 0; attempt < 4; attempt += 1) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
     try {
       res = await fetch(`${MULTOS}/chat/completions`, {
     method: 'POST',
+    // Transport timeout (r3.1 audit hardening): without it a hung
+    // upstream connection stalls a labeler batch indefinitely.
+    signal: AbortSignal.timeout(90_000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
@@ -107,8 +110,8 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
       });
       break;
     } catch (error) {
-      if (attempt === 3) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 5000 * (attempt + 1)));
+      if (attempt === 4) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
+      await new Promise((resolve) => setTimeout(resolve, 10000 * (attempt + 1)));
     }
   }
   if (!res.ok) return null;

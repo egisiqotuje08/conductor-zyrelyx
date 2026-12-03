@@ -115,6 +115,19 @@ test('cleanEvidence extracts readable strings from JSON-blob evidence', () => {
   assert.equal(coverage.cleanEvidence('Plain sentence evidence.'), 'Plain sentence evidence.');
 });
 
+test('fragment claims are filtered from the ledger and auto-adds', () => {
+  assert.equal(coverage.isFragmentClaim('Enterprise Search.'), true);
+  assert.equal(coverage.isFragmentClaim('Five Core Services components.'), true);
+  assert.equal(coverage.isFragmentClaim('Pro costs $20.'), false);
+  assert.equal(coverage.isFragmentClaim('Enterprise includes a 99.99% SLA.'), false);
+  const diff = coverage.coverageDiff(
+    [{ claim: 'Notion Agent and Enterprise Search.', sourceUrl: 'https://x/', evidence: 'Notion Agent Enterprise Search', evidenceVerified: true, entailmentScore: 0.9 }],
+    [{ point: 'Login and user accounts.', support: [] }, { point: 'Notion encrypts data at rest with AES-256.', support: [] }],
+  );
+  assert.ok(!diff.keyPoints.some((kp) => /Enterprise Search|Login and user/.test(kp.point)), JSON.stringify(diff.keyPoints));
+  assert.ok(diff.keyPoints.some((kp) => /AES-256/.test(kp.point)));
+});
+
 test('topicCoverage flags thin topics and gapTargets picks empty sources', () => {
   const findings = [
     { claim: 'SOC 2 audits are performed annually.', sourceUrl: 'https://x/security', evidence: 'SOC 2' },
