@@ -192,13 +192,15 @@ function isRepresented(finding, keyPoints) {
 }
 
 // Strong representation (round-3.1): a point that only weakly matches a
-// finding (forward overlap < 0.65) usually rephrased it with framing or
+// finding (forward overlap < 0.75; r3.1i raised from 0.65 after
+// "A 99.99% SLA is listed" hid the Enterprise subject at 0.67)
+// usually rephrased it with framing or
 // qualifiers that dilute external lexical matching — e.g. analyst point
 // "The security page states that data is encrypted in transit..." vs
 // finding "Notion encrypts data in transit using TLS 1.2 or higher."
 // Weak-only representation triggers an auto-add of the atomic finding
 // claim so the crisp form is also in the ledger.
-const STRONG_FORWARD = 0.65;
+const STRONG_FORWARD = 0.75;
 
 function stronglyRepresents(point, claim) {
   return matchesClaim(point, claim) &&
