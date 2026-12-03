@@ -1,0 +1,148 @@
+// bench/report.mjs — enriched BENCHMARK.md from bench/results.json.
+// Pure post-processing of the frozen audit output (audit.mjs): per-task
+// breakdown, Wilson 95% CIs, labeler-disagreement cases, false-support
+// inventory, gold misses, and published caveats. Exits nonzero when
+// labeler coverage is too thin for the audit to be valid (transport
+// outage guard) so a contaminated audit is never published silently.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const entailment = require('../engine/entailment.js');
+const benchDir = import.meta.dirname;
+const results = JSON.parse(fs.readFileSync(path.join(benchDir, 'results.json'), 'utf8'));
+const gold = JSON.parse(fs.readFileSync(path.join(benchDir, 'gold.json'), 'utf8'));
+const index = JSON.parse(fs.readFileSync(path.join(benchDir, 'raw', 'index.json'), 'utf8'));
+
+function wilson(k, n) {
+  if (!n) return null;
+  const z = 1.959964;
+  const p = k / n;
+  const d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const m = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / d;
+  return { lo: Math.max(0, c - m), hi: Math.min(1, c + m) };
+}
+const pct = (v) => (v === null || v === undefined ? 'n/a' : `${(v * 100).toFixed(1)}%`);
+const ci = (k, n) => {
+  const w = wilson(k, n);
+  return w ? `${pct(k / n)} (95% CI ${pct(w.lo)}–${pct(w.hi)}, ${k}/${n})` : 'n/a';
+};
+function matches(a, b) {
+  return entailment.lexicalOverlap(a, b) >= 0.5 && entailment.lexicalOverlap(b, a) >= 0.35;
+}
+function median(values) {
+  const s = [...values].sort((x, y) => x - y);
+  if (!s.length) return null;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+const rows = results.auditRows || [];
+const bothNull = rows.filter((r) => !r.labeler1 && !r.labeler2);
+const anyNull = rows.filter((r) => !r.labeler1 || !r.labeler2);
+const nullRate = rows.length ? bothNull.length / rows.length : 0;
+
+const tasks = [...new Set(index.map((e) => e.task))];
+const perTask = tasks.map((task) => {
+  const cRows = rows.filter((r) => r.task === task && r.system === 'conductor');
+  const sup = cRows.filter((r) => r.systemVerdict === 'supported');
+  const tp = sup.filter((r) => r.finalLabel === 'entailed').length;
+  const taskGold = gold.tasks[task] || { gold: [], traps: [] };
+  const found = taskGold.gold.filter((g) => cRows.some((r) => matches(r.claim, g.claim)));
+  const trapsHit = taskGold.traps.filter((t) => cRows.some((r) => matches(r.claim, t.claim) && r.systemVerdict === 'supported'));
+  const lat = index.filter((e) => e.task === task).map((e) => e.conductorWallMs / 1000);
+  return {
+    task, claims: cRows.length, supported: sup.length, tp,
+    precision: sup.length ? tp / sup.length : null,
+    goldFound: found.length, goldTotal: taskGold.gold.length,
+    goldMissed: taskGold.gold.filter((g) => !found.includes(g)).map((g) => g.claim),
+    traps: trapsHit.length, trapTotal: taskGold.traps.length,
+    medianLatencySec: median(lat),
+  };
+});
+
+const c = results.conductor;
+const b = results.baseline;
+const cSup = rows.filter((r) => r.system === 'conductor' && r.systemVerdict === 'supported');
+const cTp = cSup.filter((r) => r.finalLabel === 'entailed').length;
+const falseSupports = cSup.filter((r) => r.finalLabel !== 'entailed');
+const disagreements = rows.filter((r) => r.labeler1 && r.labeler2 && r.labeler1 !== r.labeler2);
+const supDisagreements = disagreements.filter((r) => r.system === 'conductor' && r.systemVerdict === 'supported');
+
+const md = `# Benchmark — Conductor (CLBE-SF) vs Single-Prompt Baseline
+
+Generated: ${results.generatedAt}
+
+## Method
+
+${results.method}
+
+Labeler agreement: ${results.labelerAgreement.agreements}/${results.labelerAgreement.pairs} pairs (${pct(results.labelerAgreement.rate)}).
+Labeler coverage: ${rows.length - bothNull.length}/${rows.length} rows carry at least one real labeler label; both-null rows: ${bothNull.length} (${pct(nullRate)}); single-null rows: ${anyNull.length - bothNull.length}.
+
+## Results
+
+| Metric | Conductor (CLBE-SF) | Single-prompt baseline |
+|---|---|---|
+| Supported-claim precision (audit) | ${ci(cTp, cSup.length)} | ${pct(b.supportedClaimPrecision)} (${b.claimsSupportedBySystem} supported) |
+| False-support rate | ${pct(c.falseSupportRate)} | ${pct(b.falseSupportRate)} |
+| Gold checklist recall | ${ci(c.goldFound, c.goldTotal)} | ${pct(b.goldRecall)} (${b.goldFound}/${b.goldTotal}) |
+| Trap claims asserted as supported | ${c.trapsAsserted} / ${c.trapTotal} | ${b.trapsAsserted} / ${b.trapTotal} |
+| Median latency per audit | ${c.medianLatencySec}s | ${b.medianLatencySec}s |
+| Median tokens per audit | ${c.medianTokens} | ${b.medianTokens} |
+| Median cost per audit | ${c.medianCostUsd === null ? 'n/a' : `$${c.medianCostUsd}`} | n/a |
+
+## Per-task (Conductor)
+
+| Task | Claims | Supported | Precision | Gold recall | Traps | Median latency |
+|---|---|---|---|---|---|---|
+${perTask.map((t) => `| ${t.task} | ${t.claims} | ${t.supported} | ${t.supported ? ci(t.tp, t.supported) : 'n/a'} | ${t.goldFound}/${t.goldTotal} | ${t.traps}/${t.trapTotal} | ${t.medianLatencySec === null ? 'n/a' : `${t.medianLatencySec.toFixed(0)}s`} |`).join('\n')}
+
+### Gold misses
+
+${perTask.flatMap((t) => t.goldMissed.map((g) => `- [${t.task}] ${g}`)).join('\n') || '- none'}
+
+### False supports (system-supported, audit not entailed)
+
+${falseSupports.map((r) => `- [${r.task} r${r.rep}] final=${r.finalLabel} (L1=${r.labeler1}, L2=${r.labeler2}) — ${r.claim}`).join('\n') || '- none'}
+
+## Labeler disagreements
+
+${disagreements.length} of ${results.labelerAgreement.pairs} doubly-labeled claims disagreed (${pct(results.labelerAgreement.pairs ? disagreements.length / results.labelerAgreement.pairs : null)}); adjudication follows the published deterministic rules (falsification → contradicted; numeric mismatch → not_entailed; otherwise stricter label wins). Disagreements on Conductor-supported claims: ${supDisagreements.length}.
+
+${supDisagreements.map((r) => `- [${r.task} r${r.rep}] L1=${r.labeler1} vs L2=${r.labeler2} → ${r.finalLabel} — ${r.claim}`).join('\n') || '- none on supported claims'}
+
+## Caveats
+
+- **Reachable recall ceiling 21/23 (91.3%):** two Notion pricing gold claims have no source page in the pinned task snapshots (the Notion pricing URL failed to snapshot), so neither system can reach them. Gold and tasks were not altered.
+- **Labeler noise:** two model-family labelers at temperature 0 still disagree on borderline inference claims; the agreement rate and disagreement inventory above bound that noise. Adjudication is conservative (stricter label wins), which biases precision down, not up.
+- **Live pages vs pinned snapshots:** Conductor reads live vendor pages; audit labels against the pinned snapshot corpus. Status/incident claims can drift between snapshot and run time.
+- **Baseline raw outputs are frozen** from the round-2 benchmark and re-labeled by this same audit; baseline latency/tokens are from the original baseline runs.
+
+## Reproduce
+
+\`\`\`bash
+node bench/snapshot.mjs   # pin source snapshots (hashes in tasks.json)
+node bench/run.mjs --reps 2
+node bench/audit.mjs
+node bench/report.mjs
+\`\`\`
+
+Raw per-run outputs: \`bench/raw/\`. Per-claim labels: \`bench/results.json\` (auditRows).
+Gold checklist + traps: \`bench/gold.json\` (every gold evidence substring machine-verified against snapshots).
+`;
+
+fs.writeFileSync(path.join(benchDir, 'BENCHMARK.md'), md);
+console.log(JSON.stringify({
+  precision: c.supportedClaimPrecision, precisionCI: ci(cTp, cSup.length),
+  recall: c.goldRecall, traps: `${c.trapsAsserted}/${c.trapTotal}`,
+  medianLatencySec: c.medianLatencySec, bothNullRows: bothNull.length, nullRate: Number(nullRate.toFixed(3)),
+  falseSupports: falseSupports.length,
+  perTask: perTask.map((t) => ({ task: t.task, supported: t.supported, precision: t.precision, gold: `${t.goldFound}/${t.goldTotal}`, traps: t.traps })),
+}, null, 2));
+if (nullRate > 0.02) {
+  console.error(`INVALID AUDIT: both-null labeler rows ${(nullRate * 100).toFixed(1)}% > 2% — labeler transport outage contaminated labeling; rerun audit when labelers are healthy.`);
+  process.exit(2);
+}

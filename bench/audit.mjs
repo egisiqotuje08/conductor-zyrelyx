@@ -201,11 +201,15 @@ for (const entry of index) {
       return { claim, labels };
     });
     const labeled = [];
-    // Transport pacing (r3.2): 3 concurrent label jobs (6 labeler
-    // calls) instead of 6; the wider fan-out triggered sustained
-    // upstream 429s that nulled whole task/rep batches in r3.1j.
-    for (let i = 0; i < labelJobs.length; i += 3) {
-      labeled.push(...await Promise.all(labelJobs.slice(i, i + 3).map((job) => job())));
+    // Transport pacing (r3.2): 1 label job at a time (2 labeler
+    // calls, one per model family) with a 1s inter-job gap. Wider
+    // fan-out (6 jobs in r3.1j, 3 jobs in the first r3.2 audit
+    // attempt) triggered sustained GLM upstream 429s; sequential
+    // pacing keeps both labelers inside their rate budget while the
+    // 429 backoff above absorbs transient windows.
+    for (let i = 0; i < labelJobs.length; i += 1) {
+      labeled.push(await labelJobs[i]());
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     }
     for (const { claim, labels } of labeled) {
       if (labels[0] && labels[1]) {
