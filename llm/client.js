@@ -297,8 +297,15 @@ async function chat(options = {}) {
     apiKey,
     model,
     messages,
-    timeoutMs: requestedTimeout
+    timeoutMs: requestedTimeout,
+    maxRetries: requestedMaxRetries
   } = options;
+  // Callers with tight step budgets cap transport retries: the default
+  // 6 attempts x per-call timeout otherwise multiplies into step-budget
+  // blowouts on a slow upstream (r3.1g researcher timeouts).
+  const maxRetries = Number.isInteger(requestedMaxRetries) && requestedMaxRetries >= 0
+    ? Math.min(requestedMaxRetries, RETRY_DELAYS.length)
+    : RETRY_DELAYS.length;
 
   const endpoint = buildEndpoint(baseUrl);
 
@@ -343,12 +350,12 @@ async function chat(options = {}) {
     body
   };
 
-  for (let attempt = 0; attempt <= RETRY_DELAYS.length; attempt += 1) {
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     try {
       return await requestWithTimeout(fetchImpl, endpoint, requestOptions, timeoutMs);
     } catch (caught) {
       const error = ensureError(caught);
-      if (!isRetryable(error) || attempt === RETRY_DELAYS.length) throw error;
+      if (!isRetryable(error) || attempt === maxRetries) throw error;
       await sleep(RETRY_DELAYS[attempt]);
     }
   }

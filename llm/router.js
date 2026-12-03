@@ -372,6 +372,9 @@ class Router {
       if (timeoutMs !== undefined && timeoutMs !== null) {
         chatOptions.timeoutMs = timeoutMs;
       }
+      if (request.maxRetries !== undefined && request.maxRetries !== null) {
+        chatOptions.maxRetries = request.maxRetries;
+      }
 
       const response = await this.client.chat(chatOptions);
       addUsage(usage, response && response.usage);

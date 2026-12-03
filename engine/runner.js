@@ -572,7 +572,8 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         schema: definition.schema,
         tools: [],
         agent: 'researcher',
-        timeoutMs: 150_000,
+        timeoutMs: 240_000,
+        maxRetries: 1,
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -854,7 +855,11 @@ async function executeStepWithDependencies(dependencies, run, step) {
         // upstream (r3.1b Cloudflare r1/r3 timeouts), so researcher and
         // analyst get 150s; the small planner call gets 90s.
         ...(agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
-        ...(agentName === 'researcher' ? { timeoutMs: 150_000 } : {}),
+        // Researcher: one transport retry max (r3.1g) — the default
+        // 6-attempt retry chain multiplied 150s caps into 600s step
+        // timeouts; failing fast redraws a fresh upstream account via
+        // tier fallback / step retry instead.
+        ...(agentName === 'researcher' ? { timeoutMs: 240_000, maxRetries: 1 } : {}),
         ...(agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
         context: {
           goal: run.goal || '',
