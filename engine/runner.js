@@ -570,7 +570,7 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         schema: definition.schema,
         tools: [],
         agent: 'researcher',
-        timeoutMs: 90_000,
+        timeoutMs: 150_000,
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -841,14 +841,14 @@ async function executeStepWithDependencies(dependencies, run, step) {
         schema: definition.schema,
         tools,
         agent: agentName,
-        // Round-3.1: researcher extractions are single-page and normally
-        // finish in <60s; a 90s per-call cap (vs 180s default) makes a
-        // stalled call fail over to the other tier instead of burning
-        // the whole 420s step budget on two hung attempts (round-3
-        // Linear/Vercel researcher timeouts under VPS load). Planner
-        // gets the same cap; analyst synthesis gets 150s.
-        ...(agentName === 'researcher' || agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
-        ...(agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
+        // Round-3.1: per-call caps make stalled calls fail over to the
+        // other tier instead of burning whole step budgets on hung
+        // attempts (round-3 researcher timeouts under load). Researcher
+        // extractions on large pages legitimately need >90s on a slow
+        // upstream (r3.1b Cloudflare r1/r3 timeouts), so researcher and
+        // analyst get 150s; the small planner call gets 90s.
+        ...(agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
+        ...(agentName === 'researcher' || agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
