@@ -96,3 +96,110 @@ test('blindEntailmentPrompt hides framing and demands literal judgment', () => {
   assert.match(prompt.user, /CLAIM:\nClaim X/);
   assert.match(prompt.user, /EVIDENCE:\nEvidence Y/);
 });
+
+test('supported gate: dual-blind entailed + numericOk + overlap >= 0.75 passes', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.9, overlap: 0.9, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.85 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'supported_by_cited_evidence');
+});
+
+test('supported gate: missing confirm-blind fails closed to partially_supported', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.95, overlap: 0.95, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.95 },
+    blindConfirm: null,
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /confirm-blind/);
+});
+
+test('supported gate: confirm-blind disagreement downgrades to partially_supported', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.9, overlap: 0.9, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'partially_entailed', confidence: 0.8 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+});
+
+test('supported gate: overlap below 0.75 downgrades despite dual entailed', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.7, overlap: 0.7, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /overlap/);
+});
+
+test('supported gate: numeric mismatch and fragment claims cannot be supported', () => {
+  const numeric = entailment.combineVerdict({
+    deterministic: { score: 0.3, overlap: 0.9, numericOk: false, spanMatch: true, missingNumbers: ['99.99'] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(numeric.status, 'partially_supported');
+  const fragment = entailment.combineVerdict({
+    deterministic: { score: 0.95, overlap: 0.95, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: true,
+  });
+  assert.equal(fragment.status, 'partially_supported');
+  assert.match(fragment.reasons.join(' '), /fragment/);
+});
+
+test('supported gate: contradicted blind label wins over entailed batch', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.9, overlap: 0.9, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'contradicted', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'contradicted');
+});
+
+test('supported gate: no blind labels never yields supported, even at perfect overlap', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 1, overlap: 1, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: null,
+    blindConfirm: null,
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.notEqual(combined.status, 'supported_by_cited_evidence');
+});
+
+test('auditClaim: confirm-blind downgrade blocks supported', async () => {
+  let calls = 0;
+  const audit = await entailment.auditClaim({
+    claim: 'Acme Cloud offers a 99.9% uptime SLA on the Pro plan.',
+    evidence: 'Acme Cloud offers a 99.9% uptime SLA on the Pro plan.',
+    pageText: PAGE,
+    corpusTexts: [PAGE],
+    verifyBlind: async () => {
+      calls += 1;
+      return calls === 1
+        ? { label: 'entailed', confidence: 0.9, rationale: 'Batch says entailed.' }
+        : { label: 'partially_entailed', confidence: 0.8, rationale: 'Confirm disagrees.' };
+    },
+  });
+  assert.equal(calls, 2);
+  assert.equal(audit.blindConfirm, 'partially_entailed');
+  assert.equal(audit.status, 'partially_supported');
+});

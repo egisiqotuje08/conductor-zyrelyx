@@ -120,6 +120,10 @@ test('fragment claims are filtered from the ledger and auto-adds', () => {
   assert.equal(coverage.isFragmentClaim('Five Core Services components.'), true);
   assert.equal(coverage.isFragmentClaim('Pro costs $20.'), false);
   assert.equal(coverage.isFragmentClaim('Enterprise includes a 99.99% SLA.'), false);
+  // r3.2: table-cell enumerations up to 8 tokens with no verb/number.
+  assert.equal(coverage.isFragmentClaim('Login and user accounts and view and edit content.'), true);
+  assert.equal(coverage.isFragmentClaim('Databases, search, and notifications.'), true);
+  assert.equal(coverage.isFragmentClaim('Notion controls third-party app access to workspaces.'), false);
   const diff = coverage.coverageDiff(
     [{ claim: 'Notion Agent and Enterprise Search.', sourceUrl: 'https://x/', evidence: 'Notion Agent Enterprise Search', evidenceVerified: true, entailmentScore: 0.9 }],
     [{ point: 'Login and user accounts.', support: [] }, { point: 'Notion encrypts data at rest with AES-256.', support: [] }],
@@ -272,8 +276,8 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
         return {
           data: {
             verdicts: [
-              { point: 'The Pro plan costs $20 per month.', status: 'unsupported', reason: 'raw', evidenceSpans: ['Pro $20 per month'] },
-              { point: 'Data is encrypted at rest with AES-256.', status: 'unsupported', reason: 'raw', evidenceSpans: ['at rest (AES-256)'] },
+              { point: 'The Pro plan costs $20 per month.', status: 'unsupported', reason: 'raw', evidenceSpans: ['The Pro plan costs $20 per month.'] },
+              { point: 'Data is encrypted at rest with AES-256.', status: 'unsupported', reason: 'raw', evidenceSpans: ['Data is encrypted at rest with AES-256.'] },
             ],
           },
           usage: { promptTokens: 1, completionTokens: 1 },
@@ -306,7 +310,7 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
         },
       },
     },
-    corpus: { 'https://x/': 'Pro $20 per month. Data encrypted at rest (AES-256).' },
+    corpus: { 'https://x/': 'The Pro plan costs $20 per month. Data is encrypted at rest with AES-256.' },
     usage: { promptTokens: 0, completionTokens: 0, costUsd: 0 },
   };
   const output = await runner.executeStep(run, {
@@ -345,7 +349,7 @@ test('confirm-blind downgrades a batched entailed the per-pair check rejects', a
         return {
           data: {
             verdicts: [
-              { point: 'The Pro plan costs $20 per month.', status: 'unsupported', reason: 'raw', evidenceSpans: ['Pro $20 per month'] },
+              { point: 'The Pro plan costs $20 per month.', status: 'unsupported', reason: 'raw', evidenceSpans: ['The Pro plan costs $20 per month.'] },
             ],
           },
           usage: { promptTokens: 1, completionTokens: 1 },
@@ -375,7 +379,7 @@ test('confirm-blind downgrades a batched entailed the per-pair check rejects', a
         },
       },
     },
-    corpus: { 'https://x/': 'Pro $20 per month.' },
+    corpus: { 'https://x/': 'The Pro plan costs $20 per month.' },
     usage: { promptTokens: 0, completionTokens: 0, costUsd: 0 },
   };
   const output = await runner.executeStep(run, {
@@ -386,8 +390,10 @@ test('confirm-blind downgrades a batched entailed the per-pair check rejects', a
     input: {},
   });
   assert.equal(output.verdicts[0].blindConfirm, 'partially_entailed');
-  assert.equal(output.verdicts[0].blindLabel, 'partially_entailed');
-  assert.notEqual(output.verdicts[0].status, 'supported_by_cited_evidence');
+  // r3.2 gate keeps batch and confirm labels separate; the gate (not
+  // label overwriting) performs the downgrade.
+  assert.equal(output.verdicts[0].blindLabel, 'entailed');
+  assert.equal(output.verdicts[0].status, 'partially_supported');
 });
 
 test('abandoned step execution writes nothing after scheduler timeout', async () => {

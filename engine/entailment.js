@@ -216,7 +216,23 @@ function falsificationCandidates(claim, corpusTexts, limit = 3) {
   return candidates;
 }
 
-function combineVerdict({ deterministic, blind, falsifications }) {
+// Round-final supported gate (r3.2): `supported_by_cited_evidence` is
+// granted ONLY when every condition holds — (a) batch-blind entailed,
+// (b) confirm-blind (independent per-pair call) entailed, (c) numeric
+// consistency, (d) claim↔evidence lexical overlap >= 0.75, (e) the claim
+// is not a fragment. Anything else with any entailment signal degrades
+// to partially_supported; contradicted signals and falsification hits
+// still win outright. The gate fails closed: a missing/failed confirm
+// call blocks supported instead of silently inheriting the batch label.
+const SUPPORTED_OVERLAP_MIN = 0.75;
+
+function labelOf(value) {
+  if (!value) return null;
+  if (typeof value === 'string') return value;
+  return typeof value.label === 'string' ? value.label : null;
+}
+
+function combineVerdict({ deterministic, blind, blindConfirm, falsifications, isFragment }) {
   const reasons = [];
   const falsified = Array.isArray(falsifications) && falsifications.length > 0;
 
@@ -226,55 +242,75 @@ function combineVerdict({ deterministic, blind, falsifications }) {
   }
 
   const det = deterministic || { score: 0, numericOk: true, spanMatch: null };
+  const overlap = typeof det.overlap === 'number' ? det.overlap : (det.score || 0);
   if (det.spanMatch === false) reasons.push('Evidence span not found verbatim in fetched page text.');
   if (!det.numericOk) reasons.push(`Claim numbers missing from evidence: ${(det.missingNumbers || []).join(', ')}.`);
 
-  if (!blind || typeof blind.label !== 'string') {
-    // Deterministic-only fallback (offline/demo): be conservative.
-    if (det.score >= 0.85 && det.numericOk && det.spanMatch !== false) {
-      return { status: 'supported_by_cited_evidence', score: det.score, reasons };
-    }
+  const batchLabel = labelOf(blind);
+  const confirmLabel = labelOf(blindConfirm);
+  const labels = [batchLabel, confirmLabel].filter(Boolean);
+
+  if (labels.includes('contradicted')) {
+    if (blind && blind.rationale) reasons.push(`Blind entailment: ${blind.rationale}`);
+    return { status: 'contradicted', score: 0.05, reasons };
+  }
+
+  if (!labels.length) {
+    // Deterministic-only fallback (offline/demo): never supported
+    // without both blind checks; be conservative.
+    reasons.push('No blind entailment label available; supported gate cannot pass.');
     if (det.score >= 0.5) return { status: 'partially_supported', score: det.score, reasons };
     return { status: 'unsupported', score: det.score, reasons };
   }
 
-  const confidence = typeof blind.confidence === 'number' ? blind.confidence : 0.5;
-  if (blind.rationale) reasons.push(`Blind entailment: ${blind.rationale}`);
+  const confidences = [blind, blindConfirm]
+    .filter((v) => v && typeof v === 'object' && typeof v.confidence === 'number')
+    .map((v) => v.confidence);
+  const confidence = confidences.length ? Math.min(...confidences) : 0.5;
+  if (blind && blind.rationale) reasons.push(`Blind entailment: ${blind.rationale}`);
 
-  switch (blind.label) {
-    case 'contradicted':
-      return { status: 'contradicted', score: 0.05, reasons };
-    case 'entailed':
-      if (det.numericOk && det.spanMatch !== false && det.score >= 0.4) {
-        return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.6 + 0.4 * confidence), reasons };
-      }
-      if (det.numericOk && det.overlap >= 0.6) {
-        reasons.push('Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.');
-        return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.55 + 0.4 * confidence), reasons };
-      }
-      reasons.push('Blind verifier said entailed but deterministic checks disagree; downgraded.');
-      return { status: 'partially_supported', score: 0.5, reasons };
-    case 'partially_entailed':
-      return { status: 'partially_supported', score: 0.45 + 0.2 * confidence, reasons };
-    default:
-      return { status: 'unsupported', score: Math.min(0.3, det.score), reasons };
+  const gateFailures = [];
+  if (batchLabel !== 'entailed') gateFailures.push(`batch-blind label is ${batchLabel || 'missing'}, not entailed`);
+  if (confirmLabel !== 'entailed') gateFailures.push(`confirm-blind label is ${confirmLabel || 'missing'}, not entailed`);
+  if (!det.numericOk) gateFailures.push('numeric consistency failed');
+  if (overlap < SUPPORTED_OVERLAP_MIN) gateFailures.push(`claim-evidence overlap ${overlap.toFixed(2)} < ${SUPPORTED_OVERLAP_MIN}`);
+  if (isFragment) gateFailures.push('claim is a fragment, not an independently verifiable proposition');
+
+  if (!gateFailures.length) {
+    return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.6 + 0.4 * confidence), reasons };
   }
+
+  if (labels.includes('entailed') || labels.includes('partially_entailed')) {
+    reasons.push(`Supported gate failed (${gateFailures.join('; ')}); downgraded to partially_supported.`);
+    return { status: 'partially_supported', score: 0.45 + 0.2 * confidence, reasons };
+  }
+  return { status: 'unsupported', score: Math.min(0.3, det.score), reasons };
 }
 
 // Full CLBE-SF audit of one claim. `verifyBlind(claim, evidence)` is an
 // optional async callback returning the blind label object (or null).
-async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind }) {
+// An 'entailed' first label is confirmed with a second independent
+// verifyBlind call; supported requires both (see combineVerdict gate).
+async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind, isFragment }) {
   const deterministic = deterministicScore(claim, evidence, pageText);
   const falsifications = falsificationCandidates(claim, corpusTexts || (pageText ? [pageText] : []));
   let blind = null;
+  let blindConfirm = null;
   if (typeof verifyBlind === 'function') {
     try {
       blind = await verifyBlind(claim, evidence);
     } catch {
       blind = null;
     }
+    if (blind && blind.label === 'entailed') {
+      try {
+        blindConfirm = await verifyBlind(claim, evidence);
+      } catch {
+        blindConfirm = null;
+      }
+    }
   }
-  const combined = combineVerdict({ deterministic, blind, falsifications });
+  const combined = combineVerdict({ deterministic, blind, blindConfirm, falsifications, isFragment });
   return {
     status: combined.status,
     entailmentScore: Number(combined.score.toFixed(3)),
@@ -282,6 +318,7 @@ async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind 
     lexicalOverlap: Number(deterministic.overlap.toFixed(3)),
     numericOk: deterministic.numericOk,
     blindLabel: blind ? blind.label : null,
+    blindConfirm: blindConfirm ? blindConfirm.label : null,
     blindConfidence: blind && typeof blind.confidence === 'number' ? blind.confidence : null,
     falsifications,
     reasons: combined.reasons,
@@ -302,4 +339,5 @@ module.exports = {
   lexicalOverlap,
   numericConsistency,
   spanMatch,
+  SUPPORTED_OVERLAP_MIN,
 };

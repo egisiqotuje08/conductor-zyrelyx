@@ -433,13 +433,19 @@ async function auditCriticVerdicts(dependencies, run, data) {
     // supported requires both to agree (stricter label wins), mirroring
     // dual-labeler adjudication. Non-entailed batch labels are already
     // conservative and need no confirmation.
+    //
+    // Round-final gate (r3.2): batch and confirm labels are kept
+    // separate and both are handed to combineVerdict, whose supported
+    // gate requires batch-entailed AND confirm-entailed AND numericOk
+    // AND overlap >= 0.75 AND non-fragment. A failed confirm call
+    // leaves blindConfirm null and the gate fails closed (previously a
+    // thrown confirm silently inherited the batch 'entailed').
     const toConfirm = prepared.filter((p) => p.blind && p.blind.label === 'entailed');
     for (let i = 0; i < toConfirm.length; i += BLIND_BATCH_CONCURRENCY) {
       await Promise.all(toConfirm.slice(i, i + BLIND_BATCH_CONCURRENCY).map(async (p) => {
         try {
           const confirm = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
-          p.blindConfirm = confirm && typeof confirm.label === 'string' ? confirm.label : null;
-          if (confirm && confirm.label !== 'entailed') p.blind = confirm;
+          p.blindConfirm = confirm && typeof confirm.label === 'string' ? confirm : null;
         } catch {
           p.blindConfirm = null;
         }
@@ -451,13 +457,16 @@ async function auditCriticVerdicts(dependencies, run, data) {
     const combined = entailment.combineVerdict({
       deterministic: p.deterministic,
       blind: p.blind,
+      blindConfirm: p.blindConfirm || null,
       falsifications: p.falsifications,
+      isFragment: coverage.isFragmentClaim(p.verdict.point),
     });
     p.verdict.status = combined.status;
     p.verdict.entailmentScore = Number(combined.score.toFixed(3));
     p.verdict.spanMatch = p.deterministic.spanMatch;
     p.verdict.blindLabel = p.blind ? p.blind.label : null;
-    p.verdict.blindConfirm = p.blindConfirm || null;
+    p.verdict.blindConfirm = p.blindConfirm ? p.blindConfirm.label : null;
+    p.verdict.lexicalOverlap = Number(p.deterministic.overlap.toFixed(3));
     p.verdict.falsifications = p.falsifications;
     p.verdict.evidenceSpans = p.cleanedSpans || p.snappedSpans;
     const auditNote = combined.reasons.length ? ` [CLBE-SF: ${combined.reasons.join(' ')}]` : '';

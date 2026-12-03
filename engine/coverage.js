@@ -207,13 +207,15 @@ function stronglyRepresents(point, claim) {
     entailment.lexicalOverlap(point, claim) >= STRONG_FORWARD;
 }
 
-// Fragment claims (r3.1j): navigation/component fragments such as
-// "Five Core Services components." or "Enterprise Search." are not
-// independently verifiable propositions; entailment labelers mark them
-// not_entailed and they only dilute precision. A point is a fragment
-// when it has fewer than 4 content tokens, or fewer than 6 with no
-// verb. Price/number-bearing short claims ("Pro costs $20.") carry a
-// verb and survive.
+// Fragment claims (r3.1j, extended r3.2): navigation/component
+// fragments such as "Five Core Services components." or "Enterprise
+// Search." are not independently verifiable propositions; entailment
+// labelers mark them not_entailed and they only dilute precision. A
+// point is a fragment when it has fewer than 4 content tokens with no
+// verb, or up to 8 content tokens with no verb and no number (table
+// cell enumerations such as "Login and user accounts and view and
+// edit content." slipped past the old <6 rule). Price/number-bearing
+// short claims ("Pro costs $20.") carry a verb and survive.
 const VERB_TOKENS = new Set([
   'is', 'are', 'was', 'were', 'has', 'have', 'had', 'includes', 'include',
   'offers', 'offer', 'provides', 'provide', 'supports', 'support', 'costs',
@@ -224,13 +226,20 @@ const VERB_TOKENS = new Set([
   'operational', 'available', 'certified', 'audited', 'aligned',
   'encrypted', 'priced', 'billed', 'listed', 'shown', 'reported',
   'stored', 'rotated', 'verified', 'protected', 'managed', 'built',
+  'controls', 'enables', 'monitors', 'records', 'generates', 'exports',
+  'imports', 'receives', 'creates', 'shares', 'accesses', 'restricts',
+  'limits', 'tracks', 'logs', 'sends', 'deletes', 'updates', 'uploads',
+  'downloads', 'authenticates', 'authorizes', 'notifies', 'alerts',
+  'scans', 'patches', 'revokes', 'issues', 'signs', 'publishes',
+  'hosts', 'serves', 'processes', 'handles', 'collects', 'retains',
 ]);
 
 function isFragmentClaim(text) {
   const tokens = [...entailment.contentTokens(text)];
   const hasVerb = tokens.some((t) => VERB_TOKENS.has(t) || (t.length > 4 && t.endsWith('ed')));
+  const hasDigit = tokens.some((t) => /\d/.test(t));
   if (tokens.length < 4) return !hasVerb;
-  if (tokens.length < 6 && !hasVerb) return true;
+  if (tokens.length <= 8 && !hasVerb && !hasDigit) return true;
   return false;
 }
 
