@@ -228,7 +228,7 @@ const VERB_TOKENS = new Set([
 
 function isFragmentClaim(text) {
   const tokens = [...entailment.contentTokens(text)];
-  const hasVerb = tokens.some((t) => VERB_TOKENS.has(t));
+  const hasVerb = tokens.some((t) => VERB_TOKENS.has(t) || (t.length > 4 && t.endsWith('ed')));
   if (tokens.length < 4) return !hasVerb;
   if (tokens.length < 6 && !hasVerb) return true;
   return false;
