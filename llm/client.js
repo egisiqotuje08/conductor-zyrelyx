@@ -1,7 +1,10 @@
 'use strict';
 
 const RETRY_DELAYS = [500, 1500, 4000, 9000, 18000];
-const DEFAULT_TIMEOUT_MS = 60000;
+// 180s: structured extractions over 8k-char pages legitimately take
+// 60-150s on pooled upstreams; a 60s cap turned slow-but-healthy
+// generations into retry storms that burned whole step budgets.
+const DEFAULT_TIMEOUT_MS = 180000;
 const MAX_TIMEOUT_MS = 2147483647;
 
 function makeError(message, {

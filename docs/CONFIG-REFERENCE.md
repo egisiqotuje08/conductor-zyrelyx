@@ -29,7 +29,7 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 
 | Agent | Effective timeout |
 |---|---|
-| researcher | 300s |
+| researcher | 420s |
 | analyst | 600s |
 | critic | 600s |
 | formatter | 180s |
@@ -41,7 +41,7 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 |---|---|---|
 | Step retries | 1000, 3000, 8000 | `engine/runner.js` |
 | LLM HTTP retries (429 / 5xx / network / timeout) | 500, 1500, 4000, 9000, 18000 | `llm/client.js` |
-| LLM per-call timeout | 60s | `llm/client.js` |
+| LLM per-call timeout | 180s | `llm/client.js` |
 
 ## URL fetch tool (`tools/fetch_url.js`)
 

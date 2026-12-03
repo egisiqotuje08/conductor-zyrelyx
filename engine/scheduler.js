@@ -8,7 +8,7 @@ const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // Per-agent step budgets: fast-tier researchers are capped tighter so a
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
 const AGENT_STEP_TIMEOUT_MS = Object.freeze({
-  researcher: 300_000,
+  researcher: 420_000,
   // Analyst budget covers synthesis + coverage-diff + the gap-research
   // pass (targeted re-extraction) that runs inside the analyst step.
   analyst: 600_000,

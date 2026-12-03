@@ -5,7 +5,7 @@
 Conductor is a zero-dependency Node.js (≥22.5) multi-agent workbench. A run is
 a DAG of agent steps (planner → parallel researchers → analyst → critic →
 writer → formatter) executed by a topological scheduler with bounded
-parallelism (4), per-agent step timeouts (300s researcher, 600s
+parallelism (4), per-agent step timeouts (420s researcher, 600s
 analyst/critic, 180s formatter, 900s ceiling — see
 [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the
 code), step retries with backoff, and a
