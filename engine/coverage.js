@@ -222,12 +222,15 @@ const VERB_TOKENS = new Set([
   'contains', 'covers', 'runs', 'keeps', 'stores', 'integrates', 'tests',
   'performs', 'maintains', 'enforces', 'blocks', 'detects', 'resolved',
   'operational', 'available', 'certified', 'audited', 'aligned',
+  'encrypted', 'priced', 'billed', 'listed', 'shown', 'reported',
+  'stored', 'rotated', 'verified', 'protected', 'managed', 'built',
 ]);
 
 function isFragmentClaim(text) {
   const tokens = [...entailment.contentTokens(text)];
-  if (tokens.length < 4) return true;
-  if (tokens.length < 6 && !tokens.some((t) => VERB_TOKENS.has(t))) return true;
+  const hasVerb = tokens.some((t) => VERB_TOKENS.has(t));
+  if (tokens.length < 4) return !hasVerb;
+  if (tokens.length < 6 && !hasVerb) return true;
   return false;
 }
 
