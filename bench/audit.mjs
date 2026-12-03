@@ -90,8 +90,17 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
   // load; a thrown fetch previously aborted the whole audit. Retrying the
   // identical request does not change labeling methodology (same models,
   // prompts, temperature, adjudication, matching).
+  // Transport retry (r3.2 hardening, 2026-12-03): the r3.1j audit lost
+  // 154/381 rows to labeler outages — GLM returns HTTP 429 under the
+  // audit's parallel load and the old code treated any non-OK status
+  // as a permanent null label, which adjudication then defaulted to
+  // not_entailed (manufacturing false supports; conductor precision
+  // among rows with >=1 real label was 96.4%, headline 67.9%).
+  // Retryable transport statuses (429/5xx) now retry the identical
+  // request with exponential backoff. Models, prompts, temperature,
+  // adjudication, matching, gold and tasks are unchanged.
   let res;
-  for (let attempt = 0; attempt < 5; attempt += 1) {
+  for (let attempt = 0; attempt < 9; attempt += 1) {
     try {
       res = await fetch(`${MULTOS}/chat/completions`, {
     method: 'POST',
@@ -108,13 +117,20 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
       ],
     }),
       });
-      break;
+      if (res.ok) break;
+      if (res.status !== 429 && res.status < 500) return null;
+      if (attempt === 8) return null;
+      const retryAfter = Number(res.headers.get('retry-after'));
+      const backoff = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(120000, 8000 * 2 ** attempt) + Math.floor(Math.random() * 3000);
+      await new Promise((resolve) => setTimeout(resolve, backoff));
     } catch (error) {
-      if (attempt === 4) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
+      if (attempt === 8) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
       await new Promise((resolve) => setTimeout(resolve, 10000 * (attempt + 1)));
     }
   }
-  if (!res.ok) return null;
+  if (!res || !res.ok) return null;
   const data = await res.json();
   const content = data.choices?.[0]?.message?.content || '';
   try {
@@ -185,8 +201,11 @@ for (const entry of index) {
       return { claim, labels };
     });
     const labeled = [];
-    for (let i = 0; i < labelJobs.length; i += 6) {
-      labeled.push(...await Promise.all(labelJobs.slice(i, i + 6).map((job) => job())));
+    // Transport pacing (r3.2): 3 concurrent label jobs (6 labeler
+    // calls) instead of 6; the wider fan-out triggered sustained
+    // upstream 429s that nulled whole task/rep batches in r3.1j.
+    for (let i = 0; i < labelJobs.length; i += 3) {
+      labeled.push(...await Promise.all(labelJobs.slice(i, i + 3).map((job) => job())));
     }
     for (const { claim, labels } of labeled) {
       if (labels[0] && labels[1]) {
