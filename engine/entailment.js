@@ -104,6 +104,59 @@ const BLIND_SCHEMA = {
   },
 };
 
+// Batched blind entailment: several independent claim/evidence pairs in
+// one verifier call. Each pair is judged span-only, exactly as in the
+// single-pair prompt — the verifier still never sees the writer's
+// framing, the source identity, or any prior opinion, and is instructed
+// to judge each pair independently. Batching only amortizes call
+// overhead; callers fall back to per-pair calls if the batch reply does
+// not line up with the requested pairs.
+const BATCH_BLIND_SCHEMA = {
+  type: 'object',
+  required: ['labels'],
+  properties: {
+    labels: {
+      type: 'array',
+      items: {
+        type: 'object',
+        required: ['index', 'label', 'confidence', 'rationale'],
+        properties: {
+          index: { type: 'number' },
+          label: {
+            type: 'string',
+            enum: ['entailed', 'partially_entailed', 'not_entailed', 'contradicted'],
+          },
+          confidence: { type: 'number' },
+          rationale: { type: 'string' },
+        },
+      },
+    },
+  },
+};
+
+function blindBatchPrompt(pairs) {
+  const items = (Array.isArray(pairs) ? pairs : [])
+    .map((pair, index) => [
+      `PAIR ${index}:`,
+      'CLAIM:',
+      String((pair && pair.claim) || ''),
+      'EVIDENCE:',
+      String((pair && pair.evidence) || ''),
+    ].join('\n'))
+    .join('\n\n');
+  return {
+    system: [
+      'You are a blind entailment verifier. You see independent CLAIM/EVIDENCE pairs.',
+      'Judge each pair ONLY on whether its EVIDENCE, read literally, entails its CLAIM. Do not use outside knowledge. Judge every pair independently: never let one pair influence another.',
+      'Labels: entailed = every material part of the claim follows from the evidence; partially_entailed = some material parts follow, others are absent or overstated; not_entailed = the evidence does not establish the claim; contradicted = the evidence states the opposite or a conflicting value.',
+      'Pay special attention to numbers, dates, scope words (all, every, always, never), and negations.',
+      'Return exactly one label object per pair, with the pair index. Respond with ONLY one valid JSON object matching the schema. No markdown fences.',
+      `Output schema: ${JSON.stringify(BATCH_BLIND_SCHEMA)}`,
+    ].join('\n\n'),
+    user: items,
+  };
+}
+
 function blindEntailmentPrompt(claim, evidence) {
   return {
     system: [
@@ -237,7 +290,9 @@ async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind 
 
 module.exports = {
   auditClaim,
+  blindBatchPrompt,
   blindEntailmentPrompt,
+  BATCH_BLIND_SCHEMA,
   BLIND_SCHEMA,
   combineVerdict,
   contentTokens,

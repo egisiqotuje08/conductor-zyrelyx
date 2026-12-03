@@ -1,6 +1,6 @@
 # Conductor
 
-Conductor is a zero-dependency multi-agent due-diligence workbench built on Node.js. Give it a goal and a set of public URLs: a planner constructs an acyclic dependency graph (DAG), optional human-in-the-loop checkpoints let you inspect or edit the plan JSON before execution, parallel researchers fetch and quote evidence from public pages, an analyst builds a claim ledger, and every claim passes **CLBE-SF** — claim-level blind entailment (a verifier that sees only the claim and its cited span) plus a falsification hop that hunts contradicting spans in the fetched corpus. A writer + formatter then produce a cited briefing that asserts only supported claims, with full live trace observability, crash-resumable SQLite state, and cost accounting. See [ARCHITECTURE.md](ARCHITECTURE.md) for state guarantees and the failure-policy matrix, and [bench/BENCHMARK.md](bench/BENCHMARK.md) for the reproducible benchmark against a single-prompt baseline.
+Conductor is a zero-dependency multi-agent due-diligence workbench built on Node.js. Give it a goal and a set of public URLs: a planner constructs an acyclic dependency graph (DAG), optional human-in-the-loop checkpoints let you inspect or edit the plan JSON before execution, parallel researchers fetch and quote evidence from public pages, an analyst builds a claim ledger, and every claim passes **CLBE-SF** — claim-level blind entailment (a verifier that sees only the claim and its cited span) plus a falsification hop that hunts contradicting spans in the fetched corpus. A writer + formatter then produce a cited briefing that asserts only supported claims, with full live trace observability, crash-resumable SQLite state, and cost accounting. See [ARCHITECTURE.md](ARCHITECTURE.md) for state guarantees and the failure-policy matrix, [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md) for every runtime limit (generated from the code by `tools/gen-config-ref.mjs` — the single authoritative source for timeouts, concurrency, and persistence settings), and [bench/BENCHMARK.md](bench/BENCHMARK.md) for the reproducible benchmark against a single-prompt baseline.
 
 It runs out of the box in **deterministic Demo Mode** with no API key required, or connects to any **OpenAI-compatible API** via environment variables or per-run Bring-Your-Own-Key (BYO) settings in the web console.
 
@@ -27,7 +27,7 @@ flowchart LR
     API -->|"replay + live stream"| BUS
     SCHED --> CKPT
     CKPT -->|"POST /checkpoint"| API
-    SCHED -->|"topological levels (max 3 concurrent)"| RUNNER
+    SCHED -->|"topological levels (max 4 concurrent)"| RUNNER
     RUNNER --> AGENTS
     RUNNER --> TOOLS
     RUNNER --> ROUTER
@@ -42,7 +42,7 @@ flowchart LR
 
 | Evaluation Area | Implementation in Conductor | Key Files |
 | --- | --- | --- |
-| Multi-agent DAG orchestration | Topological level builder, cycle detection, parallel execution up to 3 concurrent steps, explicit dependency handoff | `engine/scheduler.js`, `workflows/briefing.js`, `workflows/url_digest.js` |
+| Multi-agent DAG orchestration | Topological level builder, cycle detection, parallel execution up to 4 concurrent steps, explicit dependency handoff | `engine/scheduler.js`, `workflows/briefing.js`, `workflows/url_digest.js` |
 | Structured outputs & schema repair | Balanced JSON extraction from noisy/fenced replies, strict JSON-schema validator, up to 2 automatic repair prompts | `llm/structured.js`, `llm/router.js`, `agents/definitions.js` |
 | Human-in-the-loop control | Pause after planner at `awaiting_checkpoint`, edit plan JSON in `#plan-editor`, DAG validation on edits before resuming | `engine/scheduler.js`, `server/api.js`, `public/app.js` |
 | Live observability & replay | Persisted event log replayed over SSE on connect/reconnect, deduplicated timeline with event-type filter, run history replay | `engine/events.js`, `server/api.js`, `public/app.js` |
@@ -50,11 +50,11 @@ flowchart LR
 | Model routing & cost tracking | Fast vs. strong tier selection, cross-tier fallback, per-step and cumulative token/USD metering | `llm/router.js`, `engine/runner.js`, `public/app.js` |
 | Resilience & fault isolation | HTTP & step retry backoffs, timeouts, critical vs. non-critical failure policy, SQLite WAL transactions, crash-resume without re-executing completed steps, fault-injection suite | `llm/client.js`, `engine/runner.js`, `engine/scheduler.js`, `store/sqlite.js`, `test/fault.test.js` |
 | Security & safety | SSRF CIDR/DNS/redirect blocking, XSS-safe DOM rendering, API key redaction, path-traversal protection, eval-free math parser | `tools/fetch_url.js`, `tools/calculator.js`, `server/index.js`, `public/app.js` |
-| Zero-dependency simplicity | Pure Node.js `>=20` built-ins and vanilla HTML/CSS/JS; `node --test` verification with zero `npm install` step | `package.json`, `test/engine.test.js` |
+| Zero-dependency simplicity | Pure Node.js `>=22.5` built-ins (incl. `node:sqlite`) and vanilla HTML/CSS/JS; `node --test` verification with zero `npm install` step | `package.json`, `test/engine.test.js` |
 
 ## Quickstart
 
-**Prerequisites:** Node.js `>= 20` (zero external npm packages required).
+**Prerequisites:** Node.js `>= 22.5` (zero external npm packages required; `node:sqlite` needs 22.5+).
 
 ```bash
 # Start the server (default port 8787)
@@ -122,10 +122,10 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 
 | Agent | Tier | Critical | Tools | Output Schema Contract |
 | --- | --- | --- | --- | --- |
-| `planner` | `strong` | Yes | — | `{ steps: [{ id, agent, title, dependsOn, input? }] }` |
-| `researcher` | `fast` | No | `fetch_url` | `{ findings: [{ claim, sourceUrl, evidence }] }` |
-| `analyst` | `strong` | No | — | `{ keyPoints: [{ point, support }], tensions: string[], gaps: string[] }` |
-| `critic` | `strong` | No | — | `{ verdicts: [{ point, status: "supported" \| "weak" \| "unsupported", reason }] }` |
+| `planner` | `fast` | Yes | — | `{ steps: [{ id, agent, title, dependsOn, input? }] }` (scheduler normalizes: one researcher per source + canonical chain) |
+| `researcher` | `strong` | No | `fetch_url` | `{ findings: [{ claim, sourceUrl, evidence }] }` (atomic, coverage-checklist extraction, ≤12/source) |
+| `analyst` | `fast` | No | — | `{ keyPoints: [{ point, support }], tensions: string[], gaps: string[] }` (+ engine coverage-diff & gap-research pass; `coverage` accounting attached) |
+| `critic` | `fast` | No | — | `{ verdicts: [{ point, status, reason, evidenceSpans }] }` (CLBE-SF re-audits every verdict and sets the final status) |
 | `writer` | `strong` | Yes | — | `{ title, summary, sections: [{ heading, body, citations }], openQuestions }` |
 | `formatter` | `fast` | No | — | `{ markdown }` |
 
@@ -139,9 +139,9 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 
 - **Structured output repair:** `llm/router.js` extracts JSON even when wrapped in Markdown fences or surrounding prose (`llm/structured.js`), validates against the agent's schema, and runs up to **2 targeted repair prompts** per tier before failing.
 - **Cross-tier fallback:** If the preferred tier (`fast` or `strong`) fails after retries/repairs and the alternate tier has an API key configured, `Router` automatically falls back to the other tier.
-- **HTTP & step retries:** `llm/client.js` retries HTTP `429`, `5xx`, network errors, and timeouts (60s per call) with backoffs of `500ms`, `1500ms`, and `4000ms`. `engine/runner.js` retries failed steps with backoffs of `1000ms` and `3000ms` while emitting `step_retry` trace events.
+- **HTTP & step retries:** `llm/client.js` retries HTTP `429`, `5xx`, network errors, and timeouts (60s per call) with backoffs of `500ms`, `1500ms`, `4000ms`, `9000ms`, and `18000ms`. `engine/runner.js` retries failed steps with backoffs of `1000ms`, `3000ms`, and `8000ms` while emitting `step_retry` trace events.
 - **Critical vs. non-critical steps:** Failing a critical step (`planner` or `writer`) transitions the run to `failed` and emits `run_failed`. Non-critical step failures (e.g., an individual researcher or critic error) are recorded on that step while allowing downstream stages to degrade gracefully.
-- **Timeouts & persistence:** Steps enforce a `120s` timeout, checkpoints time out after `30m`, URL fetches enforce an `8s` deadline, and `store/runs.js` serializes writes atomically via `0600` temp file + `fsync` + `rename` so `data/runs.json` is never half-written.
+- **Timeouts & persistence:** Step timeouts are per-agent budgets capped by a `900s` ceiling (`researcher` 300s, `analyst`/`critic` 600s, `formatter` 180s — see [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the code); a timed-out step is abandoned so its in-flight execution cannot overwrite state. Checkpoints time out after `30m`, URL fetches enforce an `8s` deadline, and all run state persists in SQLite (`store/sqlite.js`, WAL, `synchronous=FULL`) with persist-before-notify event commits. A legacy `data/runs.json` from v1 is imported into SQLite exactly once; `store/runs.js` is not used at runtime.
 - **SSE resilience:** `server/api.js` subscribes before loading history and deduplicates overlap so clients reconnecting mid-run never miss or duplicate events.
 
 ## Security
@@ -166,7 +166,9 @@ node --check public/app.js
 npm test
 ```
 
-35 tests across five suites (`node --test`):
+45 tests across six suites (`node --test`):
+
+- `test/coverage.test.js` — coverage engine: topic classification, atomicize (compound splits, negation/quoted-name guards), coverage-diff auto-representation, gap-target selection, researcher URL scoping, plan normalization, gap-research pass integration, batched blind fallback, timeout abandonment.
 
 - `test/sqlite-store.test.js` — SQLite round-trips, clone isolation, monotonic event sequences, legacy JSON migration, interrupted-run claims, concurrent appends.
 - `test/entailment.test.js` — CLBE-SF span/numeric checks, falsification candidates, verdict combination incl. blind-verifier disagreement.
@@ -182,7 +184,7 @@ npm test
 
 ## Disclosure
 
-Conductor was built as a fresh sprint build during **December 1–7, 2026** using **zero npm dependencies**—only Node.js (`>=20`) standard library modules on the server and vanilla HTML, CSS, and JavaScript in the browser.
+Conductor was built as a fresh sprint build during **December 1–7, 2026** using **zero npm dependencies**—only Node.js (`>=22.5`) standard library modules on the server and vanilla HTML, CSS, and JavaScript in the browser.
 
 ## License
 

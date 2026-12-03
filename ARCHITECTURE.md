@@ -2,10 +2,13 @@
 
 ## System shape
 
-Conductor is a zero-dependency Node.js (≥22) multi-agent workbench. A run is
+Conductor is a zero-dependency Node.js (≥22.5) multi-agent workbench. A run is
 a DAG of agent steps (planner → parallel researchers → analyst → critic →
 writer → formatter) executed by a topological scheduler with bounded
-parallelism (4), per-step timeouts (150s), step retries with backoff, and a
+parallelism (4), per-agent step timeouts (300s researcher, 600s
+analyst/critic, 180s formatter, 900s ceiling — see
+[docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the
+code), step retries with backoff, and a
 critical/non-critical failure policy: planner and writer failures fail the
 run honestly; researcher/analyst/critic failures degrade the run and are
 recorded on the step, never hidden.
@@ -24,6 +27,33 @@ flowchart LR
     STORE --> API
 ```
 
+## Coverage engine: no silent claim loss
+
+Recall is guarded deterministically (`engine/coverage.js`), because the
+round-2 benchmark showed claims dying between stages (see
+`bench/recall-diagnosis.md`):
+
+- **Scoped researchers** — each researcher step fetches exactly its own
+  `input.sourceUrl` page and extracts atomic single-fact findings against
+  an eight-topic checklist (pricing, SLA/uptime, security/compliance,
+  data handling, support, limits, status/incidents/maintenance,
+  integrations/products). The scheduler normalizes planner output so
+  every supplied source always gets a researcher.
+- **Coverage-diff** — after the analyst builds the ledger, every
+  researcher finding must be represented by a key point; unrepresented
+  findings are auto-added as atomicized points with source support. The
+  critic/CLBE-SF still decides support status, so coverage cannot
+  inflate precision.
+- **Gap-research pass** — deterministic topic coverage then checks for
+  thin topics and empty sources; targets get a focused re-extraction
+  over the fetched corpus (refetch only when missing), recorded as
+  traced `grN` steps with `gap_research_*` events, merged through
+  coverage-diff before the critic runs.
+- **Timeout abandonment** — a step that exceeds its budget is abandoned:
+  the in-flight execution stops writing state, usage, and events, so a
+  zombie step cannot overwrite the timeout failure or feed stale
+  outputs downstream.
+
 ## CLBE-SF: claim-level blind entailment + single falsification hop
 
 Every claim that reaches the briefing passes three checks
@@ -36,7 +66,11 @@ Every claim that reaches the briefing passes three checks
 2. **Blind entailment** — a verifier model sees *only* the claim and its
    cited evidence span. It never sees the writer's framing, the source's
    identity, or the critic's prior opinion, which removes the most common
-   correlated-bias path in LLM-as-judge setups.
+   correlated-bias path. Pairs are batched five per verifier call (each
+   pair still judged span-only and independently, with per-pair fallback
+   when a batched label is missing), which cuts verification latency
+   without changing the semantics (the correlated-bias path in
+   LLM-as-judge setups).
 3. **Falsification hop** — the fetched corpus is searched for spans that
    contradict the claim (conflicting numbers, negation flips). A hit
    downgrades the verdict to `contradicted`.
@@ -80,7 +114,7 @@ than a distributed claim we cannot prove.
 | Researcher provider outage | Step failed, run completes with gaps | `test/fault.test.js` |
 | Writer (critical) failure | Run marked `failed`, state persisted | `test/fault.test.js` |
 | Malformed model JSON | ≤2 repair prompts per tier, then cross-tier fallback, then honest error with per-tier failures | `test/fault.test.js` |
-| Step timeout (150s) | Step failed with timeout error; non-critical steps degrade | `test/fault.test.js` |
+| Step timeout (per-agent budget, 900s ceiling) | Step failed with timeout error; non-critical steps degrade | `test/fault.test.js` |
 | Process crash mid-run | Boot resume; completed steps not re-executed | `test/fault.test.js` |
 | SSRF (private/loopback/metadata/redirect/credentials) | Blocked before fetch; redirects re-validated | `test/fault.test.js`, `test/engine.test.js` |
 | SSE disconnect | Replay from persisted sequence on reconnect | `server/api.js` + store tests |

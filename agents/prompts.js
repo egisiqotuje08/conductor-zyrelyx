@@ -19,17 +19,21 @@ const AGENT_INSTRUCTIONS = {
     'Each finding claim must be supported by its evidence. Evidence must be a verbatim excerpt copied from fetched text, not a paraphrase.',
     'Use the fetched finalUrl when available, otherwise the corresponding supplied URL. Do not invent claims, quotations, or URLs.',
     'If a page failed to fetch or contains no relevant text, do not make findings from it.',
-    'Return at most 6 findings, each claim one sentence and each evidence excerpt at most 40 words. Prefer the most decision-relevant claims (pricing, SLA, security, data handling).'
+    'Coverage checklist — sweep the page for EVERY topic and extract every concrete fact you find: (1) pricing (each plan price separately; currency, billing period, VAT/tax notes); (2) SLA/uptime (percentages, service credits, which tier they attach to); (3) security/compliance (certifications, audits, encryption, controls); (4) data handling (residency, retention, deletion, subprocessors, privacy); (5) support (channels, hours, response targets); (6) limits (quotas, included usage, overages, member/team/issue caps); (7) status/incidents/maintenance (each incident and each maintenance window separately, with name, status, location, and time window; plus a finding describing what the status page lists, e.g. active incidents and maintenance by location); (8) integrations/products (named products, features, and integrations the vendor offers, including navigation/product listings).',
+    'Atomicity is mandatory: ONE fact per finding. Split compound statements into separate findings (e.g. a plan price, its billing period, and each included feature are separate findings). Each claim: one sentence, at most 20 words, subject + fact + value, mirroring the evidence wording and keeping every number and scope word exactly. Include operational detail (incident names, locations, plan names) — do not summarize several items into one vague finding.',
+    'Return at most 12 findings, each evidence excerpt at most 40 words. Exhaustiveness beats brevity: when the page states many concrete facts, return the full 12 rather than a short selection.'
   ].join(' '),
 
   analyst: [
     'Synthesize the supplied research findings without adding unsupported facts.',
     'For each key point, include the source URLs that support it. Describe material disagreements as tensions and identify important missing evidence as gaps.',
     'Do not turn uncertainty or missing evidence into certainty.',
-    'Return at most 10 key points, at most 4 tensions, and at most 4 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 25 words (split compound claims into separate points; keep numbers and scope words exactly as in the evidence). Phrase each point as what the evidence literally states, mirroring its wording; do not add framing the evidence does not contain.'
+    'Coverage rule: EVERY researcher finding must be represented by at least one key point. Never drop a finding silently. Split compound findings into separate atomic points; merge only exact duplicates (same fact, same numbers, same scope). If two findings disagree, keep both points and describe the disagreement as a tension.',
+    'Return at most 24 key points, at most 4 tensions, and at most 6 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 22 words (keep numbers and scope words exactly as in the evidence). Phrase each point as what the evidence literally states, mirroring its wording; do not add framing the evidence does not contain. List every checklist topic with no represented claim (pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products) as a gap.'
   ].join(' '),
 
   critic: [
+    'Return exactly one verdict per key point, in the same order, echoing each point text verbatim. Never omit, merge, or reword a point.',
     'Evaluate each key point ONLY against its cited evidence spans (blind entailment): ignore how the point is phrased, which source it came from, and any prior opinion.',
     'Use explicit verdict semantics: supported_by_cited_evidence = the cited span literally entails every material part of the point; partially_supported = some material parts are entailed, others absent or overstated; unsupported = the cited span does not establish the point; contradicted = evidence states the opposite or a conflicting value.',
     '"Supported" means supported by the cited evidence, never independently verified as true. Check numbers, dates, scope words, and negations literally.',

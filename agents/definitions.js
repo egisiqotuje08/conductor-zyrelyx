@@ -2,7 +2,10 @@
 
 const AGENTS = {
   planner: {
-    tier: 'strong',
+    // Fast tier is sufficient: the DAG shape is templated and the
+    // scheduler deterministically normalizes the plan (one researcher
+    // per source + canonical chain) before execution.
+    tier: 'fast',
     critical: true,
     description: 'Creates a dependency-aware plan of research and writing steps.',
     schema: {
@@ -92,7 +95,10 @@ const AGENTS = {
   },
 
   critic: {
-    tier: 'strong',
+    // Fast tier: the critic mainly echoes points with their evidence
+    // spans; CLBE-SF (deterministic + blind entailment + falsification)
+    // re-audits every verdict and makes the final status decision.
+    tier: 'fast',
     description: 'Blind-checks each claim against its cited evidence span only (CLBE-SF) and labels entailment with explicit semantics.',
     schema: {
       type: 'object',

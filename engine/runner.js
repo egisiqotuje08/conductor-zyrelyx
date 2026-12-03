@@ -6,6 +6,7 @@ const fetchUrlModule = require('../tools/fetch_url');
 const structured = require('../llm/structured');
 const routerModule = require('../llm/router');
 const entailment = require('./entailment');
+const coverage = require('./coverage');
 
 const AGENTS = definitions.AGENTS || definitions;
 const buildPrompt = prompts.buildPrompt || prompts;
@@ -126,7 +127,17 @@ function normalizeUrls(value) {
 }
 
 function researcherUrls(run, step) {
-  const stepUrls = normalizeUrls(step && step.input && step.input.urls);
+  // Planner contract (agents/prompts.js): the step's own page is
+  // input.sourceUrl (singular). Older plans used input.urls / input.sources.
+  // Scoping matters: round-2 runs fetched EVERY source in EVERY researcher
+  // step, which tripled prompt size, duplicated findings across steps, and
+  // timed out the pricing/status researchers (bench/recall-diagnosis.md).
+  const input = (step && step.input) || {};
+  const stepUrls = [
+    ...normalizeUrls(input.sourceUrl),
+    ...normalizeUrls(input.urls),
+    ...normalizeUrls(input.sources),
+  ];
   const runUrls = normalizeUrls(run && run.sources);
   const selected = stepUrls.length ? stepUrls : runUrls;
   const unique = [];
@@ -295,68 +306,299 @@ function snapSpanToCorpus(span, pageText) {
 }
 
 // the fetched corpus. The combined status replaces the critic's raw status.
+//
+// Blind entailment is batched: up to BLIND_BATCH_SIZE independent
+// claim/evidence pairs share one verifier call (each pair still judged
+// span-only), batches run with bounded concurrency, and any pair whose
+// batched label is missing/invalid falls back to a dedicated per-pair
+// call. Deterministic scoring and the falsification hop stay per-verdict.
+const BLIND_BATCH_SIZE = 5;
+const BLIND_BATCH_CONCURRENCY = 3;
+
 async function auditCriticVerdicts(dependencies, run, data) {
   if (!data || !Array.isArray(data.verdicts) || !data.verdicts.length) return;
   const findings = collectFindings(run);
   const texts = corpusTexts(run);
   const llm = dependencies.llm;
   const blindEnabled = llm && typeof llm.completeStructured === 'function' && llm.mock !== true;
+  const pageText = texts.join('\n');
 
-  const verifyBlind = blindEnabled
-    ? async (claim, evidence) => {
-        const prompt = entailment.blindEntailmentPrompt(claim, evidence);
+  const blindContext = { goal: '', workflow: run.workflow, sources: [], step: null, inputs: {}, toolResults: [] };
+  const verifyBlindSingle = async (claim, evidence) => {
+    const prompt = entailment.blindEntailmentPrompt(claim, evidence);
+    const response = await llm.completeStructured({
+      tier: 'fast',
+      system: prompt.system,
+      user: prompt.user,
+      schema: entailment.BLIND_SCHEMA,
+      tools: [],
+      agent: 'critic',
+      context: blindContext,
+      run,
+    });
+    const blind = response && hasOwn(response, 'data') ? response.data : response;
+    return blind && typeof blind.label === 'string' ? blind : null;
+  };
+
+  // Prepare per-verdict evidence + deterministic layers first (no model).
+  const prepared = [];
+  for (const verdict of data.verdicts) {
+    if (!verdict || typeof verdict.point !== 'string') continue;
+    const evidenceSpans = Array.isArray(verdict.evidenceSpans) && verdict.evidenceSpans.length
+      ? verdict.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
+      : findings
+          .filter((f) => f && typeof f.evidence === 'string')
+          .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
+          .map((f) => f.evidence)
+          .slice(0, 3);
+    // Snap paraphrased spans to the verbatim corpus sentence they refer to:
+    // critics often reword excerpts, which would fail the verbatim span
+    // check even when the underlying sentence exists in the fetched page.
+    const snappedSpans = evidenceSpans.map((span) => snapSpanToCorpus(span, pageText));
+    prepared.push({
+      verdict,
+      snappedSpans,
+      evidence: snappedSpans.join('\n'),
+      deterministic: entailment.deterministicScore(verdict.point, snappedSpans.join('\n'), pageText),
+      falsifications: entailment.falsificationCandidates(verdict.point, texts),
+      blind: null,
+    });
+  }
+
+  if (blindEnabled) {
+    const needingBlind = prepared.filter((p) => p.evidence);
+    const batches = [];
+    for (let i = 0; i < needingBlind.length; i += BLIND_BATCH_SIZE) {
+      batches.push(needingBlind.slice(i, i + BLIND_BATCH_SIZE));
+    }
+    const runBatch = async (batch) => {
+      let labels = null;
+      try {
+        const prompt = entailment.blindBatchPrompt(
+          batch.map((p) => ({ claim: p.verdict.point, evidence: p.evidence })),
+        );
         const response = await llm.completeStructured({
           tier: 'fast',
           system: prompt.system,
           user: prompt.user,
-          schema: entailment.BLIND_SCHEMA,
+          schema: entailment.BATCH_BLIND_SCHEMA,
           tools: [],
           agent: 'critic',
-          context: { goal: '', workflow: run.workflow, sources: [], step: null, inputs: {}, toolResults: [] },
+          context: blindContext,
           run,
         });
-        const blind = response && hasOwn(response, 'data') ? response.data : response;
-        return blind && typeof blind.label === 'string' ? blind : null;
+        const parsed = response && hasOwn(response, 'data') ? response.data : response;
+        if (parsed && Array.isArray(parsed.labels)) labels = parsed.labels;
+      } catch {
+        labels = null;
       }
-    : null;
-
-  const pageText = texts.join('\n');
-  // Blind verifications are independent per verdict: run them in bounded
-  // parallel batches instead of sequentially.
-  const BATCH = 4;
-  for (let offset = 0; offset < data.verdicts.length; offset += BATCH) {
-    const batch = data.verdicts.slice(offset, offset + BATCH);
-    await Promise.all(batch.map(async (verdict) => {
-      if (!verdict || typeof verdict.point !== 'string') return;
-      const evidenceSpans = Array.isArray(verdict.evidenceSpans) && verdict.evidenceSpans.length
-        ? verdict.evidenceSpans.filter((s) => typeof s === 'string' && s.trim())
-        : findings
-            .filter((f) => f && typeof f.evidence === 'string')
-            .filter((f) => entailment.lexicalOverlap(verdict.point, f.evidence) >= 0.35)
-            .map((f) => f.evidence)
-            .slice(0, 3);
-      // Snap paraphrased spans to the verbatim corpus sentence they refer to:
-      // critics often reword excerpts, which would fail the verbatim span
-      // check even when the underlying sentence exists in the fetched page.
-      const snappedSpans = evidenceSpans.map((span) => snapSpanToCorpus(span, pageText));
-      const evidence = snappedSpans.join('\n');
-      const audit = await entailment.auditClaim({
-        claim: verdict.point,
-        evidence,
-        pageText,
-        corpusTexts: texts,
-        verifyBlind: evidence ? verifyBlind : null,
-      });
-      verdict.status = audit.status;
-      verdict.entailmentScore = audit.entailmentScore;
-      verdict.spanMatch = audit.spanMatch;
-      verdict.blindLabel = audit.blindLabel;
-      verdict.falsifications = audit.falsifications;
-      verdict.evidenceSpans = snappedSpans;
-      const auditNote = audit.reasons.length ? ` [CLBE-SF: ${audit.reasons.join(' ')}]` : '';
-      verdict.reason = `${verdict.reason || ''}${auditNote}`.trim();
-    }));
+      const byIndex = new Map();
+      for (const entry of labels || []) {
+        // Stable pair IDs: first label per index wins; duplicates or
+        // out-of-range indexes are ignored and fall back per-pair below.
+        if (entry && Number.isInteger(entry.index) && typeof entry.label === 'string' &&
+            entry.index >= 0 && entry.index < batch.length && !byIndex.has(entry.index)) {
+          byIndex.set(entry.index, entry);
+        }
+      }
+      await Promise.all(batch.map(async (p, index) => {
+        const batched = byIndex.get(index);
+        if (batched) {
+          p.blind = batched;
+          return;
+        }
+        // Fallback: dedicated per-pair blind call (original behavior).
+        try {
+          p.blind = await verifyBlindSingle(p.verdict.point, p.evidence);
+        } catch {
+          p.blind = null;
+        }
+      }));
+    };
+    for (let i = 0; i < batches.length; i += BLIND_BATCH_CONCURRENCY) {
+      await Promise.all(batches.slice(i, i + BLIND_BATCH_CONCURRENCY).map(runBatch));
+    }
   }
+
+  for (const p of prepared) {
+    const combined = entailment.combineVerdict({
+      deterministic: p.deterministic,
+      blind: p.blind,
+      falsifications: p.falsifications,
+    });
+    p.verdict.status = combined.status;
+    p.verdict.entailmentScore = Number(combined.score.toFixed(3));
+    p.verdict.spanMatch = p.deterministic.spanMatch;
+    p.verdict.blindLabel = p.blind ? p.blind.label : null;
+    p.verdict.falsifications = p.falsifications;
+    p.verdict.evidenceSpans = p.snappedSpans;
+    const auditNote = combined.reasons.length ? ` [CLBE-SF: ${combined.reasons.join(' ')}]` : '';
+    p.verdict.reason = `${p.verdict.reason || ''}${auditNote}`.trim();
+  }
+}
+
+// Gap-research pass (engine step, traced): after the analyst builds the
+// ledger, deterministic topic coverage decides whether research must run
+// again. Targets are sources that produced no findings (failed/timed-out
+// researchers) and sources whose fetched corpus mentions a thin topic.
+// Each target gets a focused researcher extraction over the already
+// fetched corpus (refetched only when the corpus is missing), recorded
+// as a synthetic grN step plus gap_research_* events, and the merged
+// findings flow through coverage-diff before the critic runs.
+const MAX_GAP_TARGETS = 3;
+
+async function runGapResearch(dependencies, run, analystData, metadata) {
+  const findings = collectFindings(run);
+  const before = coverage.topicCoverage(findings, analystData.keyPoints);
+  const targets = coverage.gapTargets({
+    sources: Array.isArray(run.sources) ? run.sources : [],
+    findings,
+    corpus: run.corpus || {},
+    thinTopics: before.thinTopics,
+  }).slice(0, MAX_GAP_TARGETS);
+
+  if (!targets.length) {
+    return { ran: false, targets: [], newFindings: [], thinTopicsBefore: before.thinTopics };
+  }
+
+  await emitEvent(dependencies.events, run.id, 'gap_research_started', {
+    ...metadata,
+    targets: targets.map((t) => ({ url: t.url, reason: t.reason, topics: t.topics })),
+    thinTopics: before.thinTopics,
+  });
+
+  const newFindings = [];
+  await Promise.all(targets.map(async (target, index) => {
+    let stepId = `gr${index + 1}`;
+    let suffix = 1;
+    while (run.steps && hasOwn(run.steps, stepId)) {
+      suffix += 1;
+      stepId = `gr${index + 1}-${suffix}`;
+    }
+    const gapMeta = { stepId, agent: 'researcher', title: `Gap research: ${target.url}` };
+    const state = ensureStepState(run, stepId);
+    state.status = 'running';
+    state.attempts = 1;
+    state.startedAt = new Date().toISOString();
+    state.finishedAt = null;
+    state.error = null;
+    state.gapPass = true;
+    await emitEvent(dependencies.events, run.id, 'step_started', { ...gapMeta, attempt: 1, gapPass: true });
+
+    try {
+      let text = run.corpus && typeof run.corpus[target.url] === 'string' ? run.corpus[target.url] : '';
+      let toolResults;
+      if (text) {
+        toolResults = [{ url: target.url, finalUrl: target.url, status: 200, title: '', text }];
+      } else {
+        const result = await dependencies.fetchUrl(target.url);
+        toolResults = [result];
+        recordCorpus(run, toolResults);
+        text = result && typeof result.text === 'string' ? result.text : '';
+      }
+      if (!text) throw new Error(`Gap research: no fetched text for ${target.url}`);
+
+      const existingClaims = findings
+        .filter((f) => f && f.sourceUrl === target.url)
+        .map((f) => f.claim);
+      const topicLabels = (target.topics && target.topics.length ? target.topics : before.thinTopics)
+        .map((id) => (coverage.TOPICS.find((t) => t.id === id) || {}).label || id)
+        .join(', ');
+      const gapStep = {
+        id: stepId,
+        agent: 'researcher',
+        title: gapMeta.title,
+        dependsOn: [],
+        input: {
+          sourceUrl: target.url,
+          task: [
+            `Gap-research pass: the first research pass left these diligence topics thin or empty: ${topicLabels || 'coverage checklist topics'}.`,
+            'Re-read ONLY this page and extract every concrete atomic fact for those topics, plus any checklist fact (pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products) not already listed.',
+            existingClaims.length
+              ? `Already extracted from this source (do not repeat): ${existingClaims.join(' | ')}`
+              : 'No findings were extracted from this source in the first pass.',
+          ].join(' '),
+        },
+      };
+      const prompt = buildPrompt('researcher', {
+        goal: run.goal || '',
+        workflow: run.workflow,
+        sources: Array.isArray(run.sources) ? run.sources : [],
+        step: gapStep,
+        inputs: {},
+        toolResults,
+      });
+      const definition = AGENTS.researcher;
+      const response = await dependencies.llm.completeStructured({
+        tier: definition.tier,
+        system: prompt.system,
+        user: prompt.user,
+        schema: definition.schema,
+        tools: [],
+        agent: 'researcher',
+        context: {
+          goal: run.goal || '',
+          workflow: run.workflow,
+          sources: Array.isArray(run.sources) ? run.sources : [],
+          step: gapStep,
+          inputs: {},
+          toolResults,
+        },
+        run,
+      });
+      recordUsage(run, response && response.usage, definition.tier, dependencies.llm, response);
+      const data = response && hasOwn(response, 'data') ? response.data : response;
+      const validation = validate(definition.schema, data);
+      if (!validation || validation.ok !== true) {
+        throw makeValidationError('researcher', validation && validation.errors);
+      }
+
+      annotateEvidenceSpans(data.findings, toolResults);
+      for (const finding of data.findings) {
+        if (!finding || typeof finding !== 'object') continue;
+        const pageText = (run.corpus && run.corpus[finding.sourceUrl]) || text;
+        const det = entailment.deterministicScore(finding.claim, finding.evidence, pageText);
+        finding.entailmentScore = Number(det.score.toFixed(3));
+        finding.numericOk = det.numericOk;
+      }
+      const fresh = data.findings.filter((finding) => {
+        if (!finding || typeof finding.claim !== 'string' || !finding.claim.trim()) return false;
+        return !findings.some(
+          (f) => coverage.matchesClaim(finding.claim, f.claim) || coverage.matchesClaim(f.claim, finding.claim),
+        );
+      });
+
+      state.status = 'completed';
+      state.fetchedAt = new Date().toISOString();
+      state.corpusReused = Boolean(run.corpus && run.corpus[target.url]);
+      state.output = { findings: fresh, gapTopics: target.topics || [], sourceUrl: target.url };
+      state.error = null;
+      state.finishedAt = new Date().toISOString();
+      newFindings.push(...fresh);
+      await emitEvent(dependencies.events, run.id, 'step_completed', {
+        ...gapMeta,
+        output: state.output,
+        gapPass: true,
+        attempts: 1,
+      });
+      await emitEvent(dependencies.events, run.id, 'gap_research_completed', {
+        ...gapMeta,
+        url: target.url,
+        newFindings: fresh.length,
+      });
+    } catch (error) {
+      state.status = 'failed';
+      state.error = errorMessage(error);
+      state.finishedAt = new Date().toISOString();
+      await emitEvent(dependencies.events, run.id, 'gap_research_failed', {
+        ...gapMeta,
+        url: target.url,
+        error: errorMessage(error),
+      });
+    }
+  }));
+
+  return { ran: true, targets, newFindings, thinTopicsBefore: before.thinTopics };
 }
 
 // Deterministic claim-level citation check: a finding is span-verified only
@@ -430,6 +672,10 @@ async function executeStepWithDependencies(dependencies, run, step) {
   state.startedAt = startedAt;
   state.finishedAt = null;
   state.error = null;
+  // Fresh execution generation: the scheduler sets state.abandoned=true
+  // when this step times out; from then on this (zombie) execution must
+  // not write state, usage, or events — downstream steps already moved on.
+  state.abandoned = false;
   delete state.output;
 
   await emitEvent(dependencies.events, runId, 'step_started', {
@@ -439,7 +685,16 @@ async function executeStepWithDependencies(dependencies, run, step) {
 
   let lastError;
 
+  const throwIfAbandoned = () => {
+    if (state.abandoned) {
+      const error = new Error(`Step ${stepId} abandoned after scheduler timeout`);
+      error.code = 'STEP_ABANDONED';
+      throw error;
+    }
+  };
+
   for (let attempt = 1; attempt <= RETRY_DELAYS_MS.length + 1; attempt += 1) {
+    throwIfAbandoned();
     state.status = 'running';
     state.attempts = attempt;
     state.finishedAt = null;
@@ -461,10 +716,16 @@ async function executeStepWithDependencies(dependencies, run, step) {
       if (agentName === 'critic') {
         const analystOut = Object.values(inputs).find((v) => v && Array.isArray(v.keyPoints));
         if (!analystOut || !analystOut.keyPoints.length) {
-          const derived = collectFindings(run)
-            .filter((f) => f && typeof f.claim === 'string' && f.claim.trim())
-            .slice(0, 10)
-            .map((f) => ({ point: f.claim.trim(), support: f.sourceUrl ? [f.sourceUrl] : [] }));
+          const derived = [];
+          for (const f of collectFindings(run)) {
+            if (!f || typeof f.claim !== 'string' || !f.claim.trim()) continue;
+            for (const atom of coverage.atomicize(f.claim)) {
+              if (derived.length >= 24) break;
+              if (derived.some((d) => coverage.matchesClaim(d.point, atom))) continue;
+              derived.push({ point: atom, support: f.sourceUrl ? [f.sourceUrl] : [] });
+            }
+            if (derived.length >= 24) break;
+          }
           if (derived.length) {
             inputs.a1 = { keyPoints: derived, tensions: [], gaps: ['Analyst synthesis unavailable; points derived directly from researcher findings.'] };
           }
@@ -551,6 +812,7 @@ async function executeStepWithDependencies(dependencies, run, step) {
         run,
       });
 
+      throwIfAbandoned();
       const accounting = recordUsage(
         run,
         response && response.usage,
@@ -575,6 +837,52 @@ async function executeStepWithDependencies(dependencies, run, step) {
           finding.entailmentScore = Number(det.score.toFixed(3));
           finding.numericOk = det.numericOk;
         }
+        // Dedupe near-identical findings and cap per source: duplicates
+        // waste analyst/critic budget without adding coverage.
+        const deduped = [];
+        for (const finding of data.findings) {
+          if (!finding || typeof finding.claim !== 'string' || !finding.claim.trim()) continue;
+          if (deduped.some((f) => coverage.matchesClaim(finding.claim, f.claim) || coverage.matchesClaim(f.claim, finding.claim))) continue;
+          deduped.push(finding);
+          if (deduped.length >= 12) break;
+        }
+        data.findings = deduped;
+      }
+
+      if (agentName === 'analyst' && data && Array.isArray(data.keyPoints)) {
+        // Coverage-diff: no finding may vanish silently. Unrepresented
+        // findings become atomic keyPoints (critic/CLBE-SF still decides
+        // their support status, so precision is unaffected).
+        let diff = coverage.coverageDiff(collectFindings(run), data.keyPoints, { maxPoints: 24 });
+        data.keyPoints = diff.keyPoints;
+        // Gap-research pass: thin topics / empty sources trigger targeted
+        // re-extraction, then coverage-diff merges the new findings.
+        const gap = await runGapResearch(dependencies, run, data, metadata);
+        if (gap.newFindings.length) {
+          diff = coverage.coverageDiff(collectFindings(run), data.keyPoints, { maxPoints: 24 });
+          data.keyPoints = diff.keyPoints;
+        }
+        const tc = coverage.topicCoverage(collectFindings(run), data.keyPoints);
+        data.coverage = {
+          findingsTotal: diff.findingsTotal,
+          represented: diff.represented,
+          autoAdded: diff.autoAdded.length,
+          gapResearch: {
+            ran: gap.ran,
+            targets: gap.targets.map((t) => ({ url: t.url, reason: t.reason, topics: t.topics })),
+            newFindings: gap.newFindings.length,
+            thinTopicsBefore: gap.thinTopicsBefore,
+          },
+          topics: tc.topics,
+          thinTopics: tc.thinTopics,
+        };
+        run.coverage = data.coverage;
+        const thinLines = tc.thinTopics.map((id) => {
+          const label = (coverage.TOPICS.find((t) => t.id === id) || {}).label || id;
+          return `No represented claim for topic: ${label}.`;
+        });
+        const existingGaps = Array.isArray(data.gaps) ? data.gaps : [];
+        data.gaps = [...new Set([...existingGaps, ...thinLines])].slice(0, 8);
       }
 
       if (agentName === 'critic' && data && Array.isArray(data.verdicts)) {
@@ -599,6 +907,9 @@ async function executeStepWithDependencies(dependencies, run, step) {
 
       return data;
     } catch (error) {
+      // Zombie execution after a scheduler timeout: write nothing, emit
+      // nothing — the scheduler already recorded the timeout failure.
+      if (state.abandoned || (error && error.code === 'STEP_ABANDONED')) throw error;
       lastError = error;
       state.error = errorMessage(error);
 
@@ -657,4 +968,5 @@ module.exports = {
   Runner,
   createRunner,
   executeStep,
+  _internals: { researcherUrls, runGapResearch, collectFindings },
 };

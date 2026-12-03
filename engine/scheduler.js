@@ -9,8 +9,12 @@ const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
 const AGENT_STEP_TIMEOUT_MS = Object.freeze({
   researcher: 300_000,
-  analyst: 300_000,
-  formatter: 120_000,
+  // Analyst budget covers synthesis + coverage-diff + the gap-research
+  // pass (targeted re-extraction) that runs inside the analyst step.
+  analyst: 600_000,
+  // Critic budget covers the verdict call + batched CLBE-SF blind checks.
+  critic: 600_000,
+  formatter: 180_000,
 });
 const DEFAULT_CHECKPOINT_POLL_MS = 500;
 const DEFAULT_CHECKPOINT_TIMEOUT_MS = 30 * 60 * 1000;
@@ -79,6 +83,11 @@ class Scheduler {
         }
 
         run.plan = this._stepState(run, plannerStep.id).output;
+        // Deterministic plan normalization: guarantee one researcher per
+        // supplied source and the analyst->critic->writer->formatter
+        // chain, whatever the planner model emitted. Applied only to
+        // planner-generated plans; checkpoint edits are respected as-is.
+        this._normalizePlan(run);
 
         if (!this._rawPlanSteps(run.plan)) {
           const message = 'Planner returned a plan without a steps array';
@@ -230,6 +239,91 @@ class Scheduler {
       if (!hasOwn(state, 'startedAt')) state.startedAt = null;
       if (!hasOwn(state, 'finishedAt')) state.finishedAt = null;
     }
+  }
+
+  // Repair a planner-generated DAG into the canonical pipeline shape:
+  // one parallel researcher per supplied source URL (input.sourceUrl),
+  // then analyst (depends on every researcher), critic, writer,
+  // formatter. Existing steps, ids, titles, and tasks are preserved;
+  // only missing coverage is added. This removes planner variance as a
+  // recall/latency risk while keeping the planner's focused tasks.
+  _normalizePlan(run) {
+    const steps = this._rawPlanSteps(run.plan);
+    if (!steps) return;
+    const sources = (Array.isArray(run.sources) ? run.sources : [])
+      .filter((s) => typeof s === 'string' && s.trim());
+    const byAgent = (agent) => steps.filter((s) => s && s.agent === agent);
+    const usedIds = new Set(steps.map((s) => s.id));
+    const newId = (base) => {
+      let id = base;
+      let i = 2;
+      while (usedIds.has(id)) {
+        id = `${base}-${i}`;
+        i += 1;
+      }
+      usedIds.add(id);
+      return id;
+    };
+    const urlOf = (step) => {
+      const input = (step && step.input) || {};
+      if (typeof input.sourceUrl === 'string' && input.sourceUrl) return input.sourceUrl;
+      if (Array.isArray(input.urls) && input.urls[0]) return input.urls[0];
+      if (Array.isArray(input.sources) && input.sources[0]) return input.sources[0];
+      return null;
+    };
+
+    const covered = new Set(byAgent('researcher').map(urlOf).filter(Boolean));
+    let researcherCount = byAgent('researcher').length;
+    for (const url of sources) {
+      if (covered.has(url)) continue;
+      researcherCount += 1;
+      steps.push({
+        id: newId(`r${researcherCount}`),
+        agent: 'researcher',
+        title: `Research ${url}`,
+        dependsOn: [],
+        input: {
+          sourceUrl: url,
+          task: 'Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products).',
+        },
+      });
+      covered.add(url);
+    }
+    for (const researcher of byAgent('researcher')) {
+      researcher.dependsOn = [];
+    }
+    const researcherIds = byAgent('researcher').map((s) => s.id);
+
+    const ensure = (agent, id, title, dependsOn) => {
+      let step = steps.find((s) => s && s.agent === agent);
+      if (!step) {
+        step = { id: newId(id), agent, title, dependsOn, input: {} };
+        steps.push(step);
+      }
+      return step;
+    };
+    const analyst = ensure('analyst', 'a1', 'Analyze findings', researcherIds);
+    analyst.dependsOn = [...new Set(researcherIds)];
+    const critic = ensure('critic', 'c1', 'Blind-check claims', [analyst.id]);
+    if (!Array.isArray(critic.dependsOn) || !critic.dependsOn.includes(analyst.id)) {
+      critic.dependsOn = [analyst.id];
+    }
+    const writer = ensure('writer', 'w1', 'Write briefing', [analyst.id, critic.id]);
+    // Writer needs both the ledger (gaps/tensions) and the verdicts.
+    writer.dependsOn = [...new Set([
+      analyst.id,
+      critic.id,
+      ...(Array.isArray(writer.dependsOn) ? writer.dependsOn : []),
+    ])].filter((id) => usedIds.has(id));
+    const formatter = ensure('formatter', 'f1', 'Format briefing', [writer.id]);
+    if (!Array.isArray(formatter.dependsOn) || !formatter.dependsOn.includes(writer.id)) {
+      formatter.dependsOn = [writer.id];
+    }
+
+    const rank = { researcher: 0, analyst: 1, critic: 2, writer: 3, formatter: 4 };
+    run.plan.steps = [...steps].sort(
+      (a, b) => (rank[a.agent] ?? 5) - (rank[b.agent] ?? 5),
+    );
   }
 
   _rawPlanSteps(plan) {
@@ -400,6 +494,13 @@ class Scheduler {
 
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(() => {
+        // Abandon the in-flight execution: the runner checks this flag
+        // and stops writing state/usage/events, so a zombie step cannot
+        // overwrite the timeout failure or feed stale outputs downstream
+        // (round-2 cloudflare r1: analyst ran without r2/r3 outputs while
+        // zombies later marked themselves completed).
+        const state = this._stepState(run, step.id);
+        state.abandoned = true;
         const error = new Error(
           `Step "${step.id}" exceeded its timeout of ${timeoutMs}ms`
         );
