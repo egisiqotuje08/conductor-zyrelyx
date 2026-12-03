@@ -16,6 +16,7 @@
 // gold recall, trap assertions, median latency, median tokens, median cost.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -28,6 +29,9 @@ const LABELERS = [
 ];
 
 const benchDir = import.meta.dirname;
+const labelCachePath = path.join(benchDir, 'labels-cache.json');
+let labelCache = {};
+try { labelCache = JSON.parse(fs.readFileSync(labelCachePath, 'utf8')); } catch { labelCache = {}; }
 const tasks = JSON.parse(fs.readFileSync(path.join(benchDir, 'tasks.json'), 'utf8'));
 const gold = JSON.parse(fs.readFileSync(path.join(benchDir, 'gold.json'), 'utf8'));
 const rawDir = path.join(benchDir, 'raw');
@@ -100,10 +104,11 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
   // request with exponential backoff. Models, prompts, temperature,
   // adjudication, matching, gold and tasks are unchanged.
   let res;
-  // Retry budget (r3.2): 14 attempts, backoff capped at 300s — rides
-  // out the ~15-minute upstream 429 quota windows observed on
-  // 2026-12-03 (a 9-attempt/~10-minute budget exhausted mid-window).
-  for (let attempt = 0; attempt < 14; attempt += 1) {
+  // Retry budget (r3.2): 30 attempts, backoff capped at 600s — rides
+  // out the multi-hour upstream 429 quota windows observed on
+  // 2026-12-03 (short budgets exhausted mid-window; combined with
+  // the label cache, progress survives restarts).
+  for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
       res = await fetch(`${MULTOS}/chat/completions`, {
     method: 'POST',
@@ -122,14 +127,14 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
       });
       if (res.ok) break;
       if (res.status !== 429 && res.status < 500) return null;
-      if (attempt === 13) return null;
+      if (attempt === 29) return null;
       const retryAfter = Number(res.headers.get('retry-after'));
       const backoff = Number.isFinite(retryAfter) && retryAfter > 0
         ? retryAfter * 1000
-        : Math.min(300000, 8000 * 2 ** attempt) + Math.floor(Math.random() * 3000);
+        : Math.min(600000, 15000 * 2 ** attempt) + Math.floor(Math.random() * 5000);
       await new Promise((resolve) => setTimeout(resolve, backoff));
     } catch (error) {
-      if (attempt === 13) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
+      if (attempt === 29) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
       await new Promise((resolve) => setTimeout(resolve, 10000 * (attempt + 1)));
     }
   }
@@ -200,7 +205,24 @@ for (const entry of index) {
     if (typeof data.usage?.costUsd === 'number') perSystem[system].costs.push(data.usage.costUsd);
 
     const labelJobs = data.claims.filter((c) => c.claim).map((claim) => async () => {
+      // Label cache (r3.2 transport bookkeeping): upstream 429 quota
+      // windows on 2026-12-03 open for only ~40 labeler calls at a
+      // time, so the audit must survive restarts without re-burning
+      // quota on already-labeled claims. Cache key = hash of the
+      // exact (task, rep, system, claim, evidence) labeling request;
+      // cached entries are labels returned for identical requests
+      // (same models/prompts/temperature). Only non-null label pairs
+      // are cached, and the cache file is written after every claim.
+      const cacheKey = createHash('sha256')
+        .update(`${entry.task}|${entry.rep}|${system}|${claim.claim}|${claim.evidence || ''}`)
+        .digest('hex');
+      const hit = labelCache[cacheKey];
+      if (hit && hit[0] && hit[1]) return { claim, labels: hit };
       const labels = await Promise.all(LABELERS.map((labeler) => labelWith(labeler.model, claim.claim, claim.evidence, corpus)));
+      if (labels[0] && labels[1]) {
+        labelCache[cacheKey] = labels;
+        fs.writeFileSync(labelCachePath, JSON.stringify(labelCache));
+      }
       return { claim, labels };
     });
     const labeled = [];
