@@ -572,7 +572,7 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         schema: definition.schema,
         tools: [],
         agent: 'researcher',
-        timeoutMs: 240_000,
+        timeoutMs: 150_000,
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -854,7 +854,7 @@ async function executeStepWithDependencies(dependencies, run, step) {
         // upstream (r3.1b Cloudflare r1/r3 timeouts), so researcher and
         // analyst get 150s; the small planner call gets 90s.
         ...(agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
-        ...(agentName === 'researcher' ? { timeoutMs: 240_000 } : {}),
+        ...(agentName === 'researcher' ? { timeoutMs: 150_000 } : {}),
         ...(agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
         context: {
           goal: run.goal || '',
@@ -892,14 +892,15 @@ async function executeStepWithDependencies(dependencies, run, step) {
           finding.entailmentScore = Number(det.score.toFixed(3));
           finding.numericOk = det.numericOk;
         }
-        // Dedupe near-identical findings and cap per source: duplicates
-        // waste analyst/critic budget without adding coverage.
+        // Dedupe near-identical findings and cap per source (8, r3.1f:
+        // shorter generations complete reliably; gap-research extracts
+        // more when coverage is thin).
         const deduped = [];
         for (const finding of data.findings) {
           if (!finding || typeof finding.claim !== 'string' || !finding.claim.trim()) continue;
           if (deduped.some((f) => coverage.matchesClaim(finding.claim, f.claim) || coverage.matchesClaim(f.claim, finding.claim))) continue;
           deduped.push(finding);
-          if (deduped.length >= 12) break;
+          if (deduped.length >= 8) break;
         }
         data.findings = deduped;
       }
