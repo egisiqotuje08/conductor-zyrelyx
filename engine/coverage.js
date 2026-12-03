@@ -191,16 +191,60 @@ function isRepresented(finding, keyPoints) {
   );
 }
 
+// Strong representation (round-3.1): a point that only weakly matches a
+// finding (forward overlap < 0.65) usually rephrased it with framing or
+// qualifiers that dilute external lexical matching — e.g. analyst point
+// "The security page states that data is encrypted in transit..." vs
+// finding "Notion encrypts data in transit using TLS 1.2 or higher."
+// Weak-only representation triggers an auto-add of the atomic finding
+// claim so the crisp form is also in the ledger.
+const STRONG_FORWARD = 0.65;
+
+function stronglyRepresents(point, claim) {
+  return matchesClaim(point, claim) &&
+    entailment.lexicalOverlap(point, claim) >= STRONG_FORWARD;
+}
+
+function isStronglyRepresented(finding, keyPoints) {
+  if (!finding || typeof finding.claim !== 'string') return true;
+  return (keyPoints || []).some(
+    (kp) => kp && typeof kp.point === 'string' && stronglyRepresents(kp.point, finding.claim),
+  );
+}
+
+// Evidence cleanup (round-3.1): some pages (Cloudflare plans) embed
+// pricing matrices as JSON blobs; researchers quoted raw JSON fragments
+// as evidence, which entailment labelers cannot reliably verify. When
+// evidence looks like JSON, extract its human-readable string values.
+function cleanEvidence(evidence) {
+  const text = String(evidence || '');
+  if (!/["']\s*:\s*\[|^\s*\{|"\w+"\s*:/.test(text)) return text;
+  const strings = [...text.matchAll(/"([^"\\]{2,120})"/g)]
+    .map((m) => m[1].trim())
+    .filter((s) => /[a-zA-Z]/.test(s) && !/^(slug|name|description|feature|values|free|pro|business|contract)$/i.test(s));
+  const readable = strings.filter((s) => s.split(/\s+/).length >= 2 || /\d/.test(s));
+  if (!readable.length) return text;
+  return [...new Set(readable)].join('; ');
+}
+
 // Merge analyst keyPoints with auto-added points for every unrepresented
 // finding. Returns the merged ledger plus coverage accounting. Existing
 // analyst points are never removed; duplicates (by matchesClaim) are
 // skipped. Auto points are atomicized finding claims with source support.
 function coverageDiff(findings, keyPoints, options = {}) {
-  const maxPoints = Number.isFinite(options.maxPoints) ? options.maxPoints : 24;
+  // Round-3.1: engine cap 32 (analyst prompt still targets <=24). Round-3
+  // benchmark: analyst filled all 24 slots, so gap-research findings
+  // (Linear Basic $10) could not be auto-added and gold was lost.
+  const maxPoints = Number.isFinite(options.maxPoints) ? options.maxPoints : 32;
   const merged = (Array.isArray(keyPoints) ? keyPoints : [])
     .filter((kp) => kp && typeof kp.point === 'string' && kp.point.trim())
     .map((kp) => ({
-      point: kp.point.trim(),
+      // Strip reporting framing ("The security page states that...") from
+      // every ledger point: framing tokens dilute lexical matching and
+      // make entailment labelers treat the point as a meta-claim about
+      // the page instead of the underlying fact (Notion round-3: 16 of
+      // 34 false supports carried framing).
+      point: stripFraming(kp.point.trim()),
       support: Array.isArray(kp.support) ? [...kp.support] : [],
       ...(kp.auto ? { auto: true } : {}),
     }));
@@ -221,7 +265,7 @@ function coverageDiff(findings, keyPoints, options = {}) {
   const autoAdded = [];
   let represented = 0;
   for (const finding of ordered) {
-    if (isRepresented(finding, merged)) {
+    if (isStronglyRepresented(finding, merged)) {
       represented += 1;
       continue;
     }
@@ -229,7 +273,9 @@ function coverageDiff(findings, keyPoints, options = {}) {
     let addedForFinding = false;
     for (const atom of atomicize(finding.claim)) {
       if (merged.length >= maxPoints) break;
-      if (merged.some((kp) => matchesClaim(kp.point, atom) || matchesClaim(atom, kp.point))) continue;
+      // Dedup only against strongly-matching points: a weak paraphrase
+      // must not block the crisp atomic form from entering the ledger.
+      if (merged.some((kp) => stronglyRepresents(kp.point, atom) || stronglyRepresents(atom, kp.point))) continue;
       const point = {
         point: atom,
         support: finding.sourceUrl ? [finding.sourceUrl] : [],
@@ -251,19 +297,35 @@ function coverageDiff(findings, keyPoints, options = {}) {
   };
 }
 
+// Substance predicates (round-3.1): a topic with points can still be
+// substantively empty — Vercel round-3 had pricing points but no SLA
+// figure, so the gap pass never targeted the pricing page for SLA and
+// the Enterprise 99.99% SLA gold was lost. A topic counts as covered
+// only when at least one point carries its decisive substance.
+const SUBSTANCE = Object.freeze({
+  pricing: /(\$\s?\d|\bfree\b|\bcustom\b|\bper (seat|user|month)\b|\bbilled\b)/i,
+  sla_uptime: /\b(sla|uptime|99\.\d|100%|service credit)\b/i,
+  security_compliance: /\b(soc ?[123]|iso|gdpr|pci|hipaa|encrypt|tls|aes|certif|penetration|audit)\b/i,
+  status_incidents: /\b(incident|operational|maintenance|outage|uptime|status|resolved|investigating)\b/i,
+});
+
 // Per-topic coverage over represented points and raw findings.
 function topicCoverage(findings, keyPoints) {
   const topics = {};
-  for (const id of TOPIC_IDS) topics[id] = { points: 0, findings: 0 };
+  for (const id of TOPIC_IDS) topics[id] = { points: 0, findings: 0, substance: false };
   for (const kp of keyPoints || []) {
     if (!kp || typeof kp.point !== 'string') continue;
-    for (const id of classifyTopics(kp.point)) topics[id].points += 1;
+    for (const id of classifyTopics(kp.point)) {
+      topics[id].points += 1;
+      if (SUBSTANCE[id] && SUBSTANCE[id].test(kp.point)) topics[id].substance = true;
+    }
   }
   for (const f of findings || []) {
     if (!f || typeof f.claim !== 'string') continue;
     for (const id of classifyTopics(`${f.claim} ${f.evidence || ''}`)) topics[id].findings += 1;
   }
-  const thinTopics = TOPIC_IDS.filter((id) => topics[id].points === 0);
+  const thinTopics = TOPIC_IDS.filter((id) =>
+    topics[id].points === 0 || (SUBSTANCE[id] && !topics[id].substance));
   const emptyTopics = TOPIC_IDS.filter((id) => topics[id].findings === 0 && topics[id].points === 0);
   return { topics, thinTopics, emptyTopics };
 }
@@ -305,10 +367,13 @@ module.exports = {
   TOPIC_IDS,
   atomicize,
   classifyTopics,
+  cleanEvidence,
   coverageDiff,
   gapTargets,
   isRepresented,
+  isStronglyRepresented,
   matchesClaim,
+  stronglyRepresents,
   stripFraming,
   topicCoverage,
 };

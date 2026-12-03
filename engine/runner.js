@@ -355,10 +355,17 @@ async function auditCriticVerdicts(dependencies, run, data) {
     // critics often reword excerpts, which would fail the verbatim span
     // check even when the underlying sentence exists in the fetched page.
     const snappedSpans = evidenceSpans.map((span) => snapSpanToCorpus(span, pageText));
+    // Round-3.1: blind verifiers and downstream auditors read the
+    // cleaned (human-readable) evidence; deterministic span checks keep
+    // the verbatim snapped spans. JSON-blob evidence (Cloudflare plans
+    // matrix) otherwise reads as unverifiable to entailment labelers.
+    const cleanedSpans = snappedSpans.map((span) => coverage.cleanEvidence(span));
     prepared.push({
       verdict,
       snappedSpans,
+      cleanedSpans,
       evidence: snappedSpans.join('\n'),
+      blindEvidence: cleanedSpans.join('\n'),
       deterministic: entailment.deterministicScore(verdict.point, snappedSpans.join('\n'), pageText),
       falsifications: entailment.falsificationCandidates(verdict.point, texts),
       blind: null,
@@ -375,7 +382,7 @@ async function auditCriticVerdicts(dependencies, run, data) {
       let labels = null;
       try {
         const prompt = entailment.blindBatchPrompt(
-          batch.map((p) => ({ claim: p.verdict.point, evidence: p.evidence })),
+          batch.map((p) => ({ claim: p.verdict.point, evidence: p.blindEvidence || p.evidence })),
         );
         const response = await llm.completeStructured({
           tier: 'fast',
@@ -409,7 +416,7 @@ async function auditCriticVerdicts(dependencies, run, data) {
         }
         // Fallback: dedicated per-pair blind call (original behavior).
         try {
-          p.blind = await verifyBlindSingle(p.verdict.point, p.evidence);
+          p.blind = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
         } catch {
           p.blind = null;
         }
@@ -417,6 +424,26 @@ async function auditCriticVerdicts(dependencies, run, data) {
     };
     for (let i = 0; i < batches.length; i += BLIND_BATCH_CONCURRENCY) {
       await Promise.all(batches.slice(i, i + BLIND_BATCH_CONCURRENCY).map(runBatch));
+    }
+
+    // Round-3.1 confirm-blind: round-3 audit showed the single batched
+    // blind verifier is more lenient than two independent labelers
+    // (34/121 supported claims adjudicated partially_entailed). Every
+    // batched 'entailed' now gets a dedicated per-pair confirmation;
+    // supported requires both to agree (stricter label wins), mirroring
+    // dual-labeler adjudication. Non-entailed batch labels are already
+    // conservative and need no confirmation.
+    const toConfirm = prepared.filter((p) => p.blind && p.blind.label === 'entailed');
+    for (let i = 0; i < toConfirm.length; i += BLIND_BATCH_CONCURRENCY) {
+      await Promise.all(toConfirm.slice(i, i + BLIND_BATCH_CONCURRENCY).map(async (p) => {
+        try {
+          const confirm = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
+          p.blindConfirm = confirm && typeof confirm.label === 'string' ? confirm.label : null;
+          if (confirm && confirm.label !== 'entailed') p.blind = confirm;
+        } catch {
+          p.blindConfirm = null;
+        }
+      }));
     }
   }
 
@@ -430,8 +457,9 @@ async function auditCriticVerdicts(dependencies, run, data) {
     p.verdict.entailmentScore = Number(combined.score.toFixed(3));
     p.verdict.spanMatch = p.deterministic.spanMatch;
     p.verdict.blindLabel = p.blind ? p.blind.label : null;
+    p.verdict.blindConfirm = p.blindConfirm || null;
     p.verdict.falsifications = p.falsifications;
-    p.verdict.evidenceSpans = p.snappedSpans;
+    p.verdict.evidenceSpans = p.cleanedSpans || p.snappedSpans;
     const auditNote = combined.reasons.length ? ` [CLBE-SF: ${combined.reasons.join(' ')}]` : '';
     p.verdict.reason = `${p.verdict.reason || ''}${auditNote}`.trim();
   }
@@ -529,13 +557,20 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         toolResults,
       });
       const definition = AGENTS.researcher;
-      const response = await dependencies.llm.completeStructured({
+      // Round-3.1: hard 300s race per gap target. Round-3 gap calls hung
+      // past the analyst budget under load (analyst timeouts at 600s
+      // with gap_research_failed only after full retry exhaustion);
+      // the race records the failure and lets the analyst proceed.
+      let gapTimer;
+      const response = await Promise.race([
+        dependencies.llm.completeStructured({
         tier: definition.tier,
         system: prompt.system,
         user: prompt.user,
         schema: definition.schema,
         tools: [],
         agent: 'researcher',
+        timeoutMs: 90_000,
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -545,7 +580,12 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
           toolResults,
         },
         run,
-      });
+        }),
+        new Promise((_, reject) => {
+          gapTimer = setTimeout(() => reject(new Error('Gap research target timed out after 300000ms')), 300_000);
+          if (typeof gapTimer.unref === 'function') gapTimer.unref();
+        }),
+      ]).finally(() => clearTimeout(gapTimer));
       recordUsage(run, response && response.usage, definition.tier, dependencies.llm, response);
       const data = response && hasOwn(response, 'data') ? response.data : response;
       const validation = validate(definition.schema, data);
@@ -720,11 +760,11 @@ async function executeStepWithDependencies(dependencies, run, step) {
           for (const f of collectFindings(run)) {
             if (!f || typeof f.claim !== 'string' || !f.claim.trim()) continue;
             for (const atom of coverage.atomicize(f.claim)) {
-              if (derived.length >= 24) break;
+              if (derived.length >= 32) break;
               if (derived.some((d) => coverage.matchesClaim(d.point, atom))) continue;
               derived.push({ point: atom, support: f.sourceUrl ? [f.sourceUrl] : [] });
             }
-            if (derived.length >= 24) break;
+            if (derived.length >= 32) break;
           }
           if (derived.length) {
             inputs.a1 = { keyPoints: derived, tensions: [], gaps: ['Analyst synthesis unavailable; points derived directly from researcher findings.'] };
@@ -801,6 +841,12 @@ async function executeStepWithDependencies(dependencies, run, step) {
         schema: definition.schema,
         tools,
         agent: agentName,
+        // Round-3.1: researcher extractions are single-page and normally
+        // finish in <60s; a 90s per-call cap (vs 180s default) makes a
+        // stalled call fail over to the other tier instead of burning
+        // the whole 420s step budget on two hung attempts (round-3
+        // Linear/Vercel researcher timeouts under VPS load).
+        ...(agentName === 'researcher' ? { timeoutMs: 90_000 } : {}),
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -853,13 +899,13 @@ async function executeStepWithDependencies(dependencies, run, step) {
         // Coverage-diff: no finding may vanish silently. Unrepresented
         // findings become atomic keyPoints (critic/CLBE-SF still decides
         // their support status, so precision is unaffected).
-        let diff = coverage.coverageDiff(collectFindings(run), data.keyPoints, { maxPoints: 24 });
+        let diff = coverage.coverageDiff(collectFindings(run), data.keyPoints);
         data.keyPoints = diff.keyPoints;
         // Gap-research pass: thin topics / empty sources trigger targeted
         // re-extraction, then coverage-diff merges the new findings.
         const gap = await runGapResearch(dependencies, run, data, metadata);
         if (gap.newFindings.length) {
-          diff = coverage.coverageDiff(collectFindings(run), data.keyPoints, { maxPoints: 24 });
+          diff = coverage.coverageDiff(collectFindings(run), data.keyPoints);
           data.keyPoints = diff.keyPoints;
         }
         const tc = coverage.topicCoverage(collectFindings(run), data.keyPoints);

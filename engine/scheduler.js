@@ -14,6 +14,10 @@ const AGENT_STEP_TIMEOUT_MS = Object.freeze({
   analyst: 600_000,
   // Critic budget covers the verdict call + batched CLBE-SF blind checks.
   critic: 600_000,
+  // Writer budget (round-3.1): writing is a single synthesis call; the
+  // 900s default let a stalled writer hold a run for 30+ minutes under
+  // load (round-3 Vercel r2). 600s bounds tail latency.
+  writer: 600_000,
   formatter: 180_000,
 });
 const DEFAULT_CHECKPOINT_POLL_MS = 500;

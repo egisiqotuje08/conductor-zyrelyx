@@ -32,6 +32,7 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 | researcher | 420s |
 | analyst | 600s |
 | critic | 600s |
+| writer | 600s |
 | formatter | 180s |
 | all other agents | 900s |
 

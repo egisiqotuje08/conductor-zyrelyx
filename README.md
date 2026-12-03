@@ -141,7 +141,7 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 - **Cross-tier fallback:** If the preferred tier (`fast` or `strong`) fails after retries/repairs and the alternate tier has an API key configured, `Router` automatically falls back to the other tier.
 - **HTTP & step retries:** `llm/client.js` retries HTTP `429`, `5xx`, network errors, and timeouts (180s per call) with backoffs of `500ms`, `1500ms`, `4000ms`, `9000ms`, and `18000ms`. `engine/runner.js` retries failed steps with backoffs of `1000ms`, `3000ms`, and `8000ms` while emitting `step_retry` trace events.
 - **Critical vs. non-critical steps:** Failing a critical step (`planner` or `writer`) transitions the run to `failed` and emits `run_failed`. Non-critical step failures (e.g., an individual researcher or critic error) are recorded on that step while allowing downstream stages to degrade gracefully.
-- **Timeouts & persistence:** Step timeouts are per-agent budgets capped by a `900s` ceiling (`researcher` 420s, `analyst`/`critic` 600s, `formatter` 180s — see [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the code); a timed-out step is abandoned so its in-flight execution cannot overwrite state. Checkpoints time out after `30m`, URL fetches enforce an `8s` deadline, and all run state persists in SQLite (`store/sqlite.js`, WAL, `synchronous=FULL`) with persist-before-notify event commits. A legacy `data/runs.json` from v1 is imported into SQLite exactly once; `store/runs.js` is not used at runtime.
+- **Timeouts & persistence:** Step timeouts are per-agent budgets capped by a `900s` ceiling (`researcher` 420s, `analyst`/`critic`/`writer` 600s, `formatter` 180s — see [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the code); a timed-out step is abandoned so its in-flight execution cannot overwrite state. Checkpoints time out after `30m`, URL fetches enforce an `8s` deadline, and all run state persists in SQLite (`store/sqlite.js`, WAL, `synchronous=FULL`) with persist-before-notify event commits. A legacy `data/runs.json` from v1 is imported into SQLite exactly once; `store/runs.js` is not used at runtime.
 - **SSE resilience:** `server/api.js` subscribes before loading history and deduplicates overlap so clients reconnecting mid-run never miss or duplicate events.
 
 ## Security
@@ -166,9 +166,9 @@ node --check public/app.js
 npm test
 ```
 
-45 tests across six suites (`node --test`):
+50 tests across six suites (`node --test`):
 
-- `test/coverage.test.js` — coverage engine: topic classification, atomicize (compound splits, negation/quoted-name guards), coverage-diff auto-representation, gap-target selection, researcher URL scoping, plan normalization, gap-research pass integration, batched blind fallback, timeout abandonment.
+- `test/coverage.test.js` — coverage engine: topic classification, atomicize (compound splits, negation/quoted-name guards), coverage-diff auto-representation (framing strip, weak-match auto-add, cap-32 gap room), topic substance + gap-target selection, evidence cleanup, researcher URL scoping, plan normalization, gap-research pass integration, batched blind fallback + confirm-blind downgrade, timeout abandonment.
 
 - `test/sqlite-store.test.js` — SQLite round-trips, clone isolation, monotonic event sequences, legacy JSON migration, interrupted-run claims, concurrent appends.
 - `test/entailment.test.js` — CLBE-SF span/numeric checks, falsification candidates, verdict combination incl. blind-verifier disagreement.

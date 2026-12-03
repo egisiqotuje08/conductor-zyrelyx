@@ -85,7 +85,15 @@ function baselineClaims(parsed) {
 
 async function labelWith(model, claim, evidence, corpusExcerpt) {
   const prompt = entailment.blindEntailmentPrompt(claim, evidence || corpusExcerpt.slice(0, 3000));
-  const res = await fetch(`${MULTOS}/chat/completions`, {
+  // Transport retry only (round-3 infra hardening, 2026-12-03): the local
+  // Multos adapter intermittently resets sockets under parallel labeler
+  // load; a thrown fetch previously aborted the whole audit. Retrying the
+  // identical request does not change labeling methodology (same models,
+  // prompts, temperature, adjudication, matching).
+  let res;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      res = await fetch(`${MULTOS}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -96,7 +104,13 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
         { role: 'user', content: prompt.user },
       ],
     }),
-  });
+      });
+      break;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 5000 * (attempt + 1)));
+    }
+  }
   if (!res.ok) return null;
   const data = await res.json();
   const content = data.choices?.[0]?.message?.content || '';

@@ -6,7 +6,7 @@ Conductor is a zero-dependency Node.js (≥22.5) multi-agent workbench. A run is
 a DAG of agent steps (planner → parallel researchers → analyst → critic →
 writer → formatter) executed by a topological scheduler with bounded
 parallelism (4), per-agent step timeouts (420s researcher, 600s
-analyst/critic, 180s formatter, 900s ceiling — see
+analyst/critic/writer, 180s formatter, 900s ceiling — see
 [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the
 code), step retries with backoff, and a
 critical/non-critical failure policy: planner and writer failures fail the
@@ -43,12 +43,20 @@ round-2 benchmark showed claims dying between stages (see
   researcher finding must be represented by a key point; unrepresented
   findings are auto-added as atomicized points with source support. The
   critic/CLBE-SF still decides support status, so coverage cannot
-  inflate precision.
+  inflate precision. Round-3.1 refinements: reporting framing ("The
+  security page states that...") is stripped from every ledger point; a
+  finding represented only weakly (forward overlap < 0.65) also gets its
+  crisp atomic form auto-added; the engine ledger cap is 32 so gap
+  findings are never blocked by a full analyst ledger.
 - **Gap-research pass** — deterministic topic coverage then checks for
-  thin topics and empty sources; targets get a focused re-extraction
-  over the fetched corpus (refetch only when missing), recorded as
-  traced `grN` steps with `gap_research_*` events, merged through
-  coverage-diff before the critic runs.
+  thin topics and empty sources; a topic is thin when it has no points
+  or lacks its decisive substance (e.g. pricing points but no SLA
+  figure). Targets get a focused re-extraction over the fetched corpus
+  (refetch only when missing), recorded as traced `grN` steps with
+  `gap_research_*` events, merged through coverage-diff before the
+  critic runs. Each gap target is hard-bounded by a 300s race and
+  researcher calls by a 90s per-call timeout, so a stalled extraction
+  fails over instead of consuming the analyst budget.
 - **Timeout abandonment** — a step that exceeds its budget is abandoned:
   the in-flight execution stops writing state, usage, and events, so a
   zombie step cannot overwrite the timeout failure or feed stale
@@ -70,7 +78,14 @@ Every claim that reaches the briefing passes three checks
    pair still judged span-only and independently, with per-pair fallback
    when a batched label is missing), which cuts verification latency
    without changing the semantics (the correlated-bias path in
-   LLM-as-judge setups).
+   LLM-as-judge setups). Every batched `entailed` then receives a
+   dedicated per-pair confirmation call; `supported` requires both
+   checks to agree (the stricter label wins), mirroring dual-labeler
+   adjudication — round-3 audit showed a single batched verifier is
+   systematically more lenient than two independent labelers. Evidence
+   shown to verifiers is cleaned of raw JSON syntax (readable string
+   values extracted) while deterministic span checks keep the verbatim
+   spans.
 3. **Falsification hop** — the fetched corpus is searched for spans that
    contradict the claim (conflicting numbers, negation flips). A hit
    downgrades the verdict to `contradicted`.

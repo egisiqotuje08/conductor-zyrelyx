@@ -1,0 +1,1105 @@
+{
+  "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+  "wallMs": 1978283,
+  "run": {
+    "id": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Vercel as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://vercel.com/pricing",
+      "https://vercel.com/security",
+      "https://www.vercel-status.com/"
+    ],
+    "autoApprove": true,
+    "status": "failed",
+    "createdAt": "2026-12-03T02:50:00.661Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research Vercel pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/pricing",
+            "task": "Extract atomic pricing claims, including plan prices, billing terms, included allowances, overage charges, and usage limits. Record exact page wording and any qualifications; identify pricing details not stated on this page."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research Vercel security and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/security",
+            "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications, controls, data locations or retention, and relevant limitations. Record exact page wording and qualifications; identify topics not evidenced on this page."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Research Vercel service-status and uptime evidence",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.vercel-status.com/",
+            "task": "Extract available service availability and incident evidence, including uptime or SLA statements, service components, measurement periods, and exclusions. Distinguish status-page history from contractual guarantees; identify details not evidenced on this page."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build vendor claim ledger and identify gaps",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Using the researcher findings, build a topic-grouped ledger of atomic claims for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions, and list topics with no evidence. Do not treat unsupported claims as facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review evidence quality and contradictions",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the claim ledger for unsupported assertions, overstatement, missing qualifications, source ambiguity, and unresolved contradictions. Check that status-page evidence is not presented as a contractual SLA and that evidence gaps remain explicit."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft Vercel diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise vendor diligence briefing based on the reviewed ledger, organizing findings by topic and clearly distinguishing sourced claims, contradictions, and evidence gaps. Never present an unsupported vendor claim as fact."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for readability with clear headings and a compact claim-ledger presentation. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:50:00.668Z",
+        "finishedAt": "2026-12-03T02:50:10.971Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Vercel pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Extract atomic pricing claims, including plan prices, billing terms, included allowances, overage charges, and usage limits. Record exact page wording and any qualifications; identify pricing details not stated on this page."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Vercel security and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications, controls, data locations or retention, and relevant limitations. Record exact page wording and qualifications; identify topics not evidenced on this page."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Vercel service-status and uptime evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Extract available service availability and incident evidence, including uptime or SLA statements, service components, measurement periods, and exclusions. Distinguish status-page history from contractual guarantees; identify details not evidenced on this page."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Using the researcher findings, build a topic-grouped ledger of atomic claims for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions, and list topics with no evidence. Do not treat unsupported claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence quality and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for unsupported assertions, overstatement, missing qualifications, source ambiguity, and unresolved contradictions. Check that status-page evidence is not presented as a contractual SLA and that evidence gaps remain explicit."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise vendor diligence briefing based on the reviewed ledger, organizing findings by topic and clearly distinguishing sourced claims, contradictions, and evidence gaps. Never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for readability with clear headings and a compact claim-ledger presentation. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:50:10.999Z",
+        "finishedAt": "2026-12-03T02:50:40.291Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel's Hobby plan costs $0 per month.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "$0 /mo.",
+              "evidenceVerified": true,
+              "entailmentScore": 0,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel's Enterprise plan has custom pricing.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes $20 of usage credit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "$20 of included usage credit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes Flat Rate CDN with traffic spike protection.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Flat Rate CDN with traffic spike protection",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel lists prices in USD.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel prices exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.923,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel calculates taxes based on the billing address.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Taxes are calculated based on your billing address",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel adds taxes to invoices where required by law.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "added to your invoice where required by law.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "Fluid Compute charges only for actual execution time, not idle resources.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Only pay for actual execution time, not idle resources.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Spend Management lets users set a spending limit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Set a limit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel stops usage before users go over budget.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "we'll stop usage before you go over budget.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:50:11.006Z",
+        "finishedAt": "2026-12-03T02:50:23.819Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel says security is built into every deployment from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "failed",
+        "error": "Step \"r3\" exceeded its timeout of 420000ms",
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:50:11.010Z",
+        "finishedAt": "2026-12-03T02:57:11.012Z",
+        "abandoned": true
+      },
+      "a1": {
+        "status": "failed",
+        "error": "Step \"a1\" exceeded its timeout of 600000ms",
+        "attempts": 2,
+        "startedAt": "2026-12-03T02:57:11.083Z",
+        "finishedAt": "2026-12-03T03:07:11.094Z",
+        "abandoned": true
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T03:07:11.137Z",
+        "finishedAt": "2026-12-03T03:07:41.299Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Vercel's Hobby plan costs $0 per month.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the price. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Vercel's Enterprise plan has custom pricing.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the pricing model. [CLBE-SF: Blind entailment: “Enterprise Custom” identifies Enterprise pricing as custom.]",
+              "entailmentScore": 0.976,
+              "evidenceSpans": [
+                "Enterprise Custom"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Pro includes $20 of usage credit.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the credit amount. [CLBE-SF: Blind entailment: The evidence supports $20 of included usage credit, but does not establish that it is included with Pro.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "$20 of included usage credit"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Pro includes Flat Rate CDN with traffic spike protection.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes these plan features. [CLBE-SF: Blind entailment: The evidence states the CDN feature and traffic-spike protection, but does not establish that Pro includes them.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "Flat Rate CDN with traffic spike protection"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel lists prices in USD.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the currency. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly says all prices shown are in USD. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "All prices shown are in USD",
+                "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel prices exclude value-added tax (VAT), goods and services tax (GST) and other applicable taxes.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the tax exclusion. [CLBE-SF: Blind entailment: The evidence explicitly says prices exclude VAT, GST, and other applicable taxes.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel calculates taxes based on the billing address.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes how taxes are calculated. [CLBE-SF: Blind entailment: The evidence states that taxes are calculated based on the billing address, but does not identify Vercel as the calculator.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "Taxes are calculated based on your billing address"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel adds taxes to invoices where required by law.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes this invoicing practice. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Fluid Compute charges only for actual execution time, not idle resources.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the charging basis or idle-resource qualification. [CLBE-SF: Blind entailment: The evidence supports paying only for actual execution time rather than idle resources, but does not identify Fluid Compute.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "Only pay for actual execution time, not idle resources."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Spend Management lets users set a spending limit.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes this capability. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Vercel stops usage before users go over budget.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes that usage is stopped before exceeding a budget. [CLBE-SF: Blind entailment: The evidence says usage will be stopped before the user goes over budget, but does not identify Vercel as the speaker.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "we'll stop usage before you go over budget."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel security is built into every deployment from code to runtime.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the scope of this security claim. [CLBE-SF: Blind entailment: The evidence says security is built into every deployment from code to runtime, but does not identify Vercel.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "From code to runtime, security is built into every deployment"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "failed",
+        "error": "Step \"w1\" exceeded its timeout of 900000ms",
+        "attempts": 3,
+        "startedAt": "2026-12-03T03:07:41.362Z",
+        "finishedAt": "2026-12-03T03:22:41.365Z",
+        "abandoned": true
+      },
+      "f1": {
+        "status": "pending",
+        "output": null,
+        "error": null,
+        "attempts": 0,
+        "startedAt": null,
+        "finishedAt": null
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 10623,
+      "costUsd": 0.0683856
+    },
+    "result": null,
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-03T02:50:00.668Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:10.953Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Vercel pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Extract atomic pricing claims, including plan prices, billing terms, included allowances, overage charges, and usage limits. Record exact page wording and any qualifications; identify pricing details not stated on this page."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Vercel security and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications, controls, data locations or retention, and relevant limitations. Record exact page wording and qualifications; identify topics not evidenced on this page."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Vercel service-status and uptime evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Extract available service availability and incident evidence, including uptime or SLA statements, service components, measurement periods, and exclusions. Distinguish status-page history from contractual guarantees; identify details not evidenced on this page."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Using the researcher findings, build a topic-grouped ledger of atomic claims for pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and qualifications, flag cross-page contradictions, and list topics with no evidence. Do not treat unsupported claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence quality and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for unsupported assertions, overstatement, missing qualifications, source ambiguity, and unresolved contradictions. Check that status-page evidence is not presented as a contractual SLA and that evidence gaps remain explicit."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise vendor diligence briefing based on the reviewed ledger, organizing findings by topic and clearly distinguishing sourced claims, contradictions, and evidence gaps. Never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for readability with clear headings and a compact claim-ledger presentation. Preserve source attribution, qualifications, contradictions, and evidence gaps without adding claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1402
+        },
+        "costUsd": 0.0008411999999999998,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:10.999Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.006Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.010Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel service-status and uptime evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.018Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.038Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.048Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel service-status and uptime evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.770Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "result": {
+          "url": "https://vercel.com/security",
+          "finalUrl": "https://vercel.com/security",
+          "status": 200,
+          "title": "Security - Vercel",
+          "textLength": 1148,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.833Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "result": {
+          "url": "https://vercel.com/pricing",
+          "finalUrl": "https://vercel.com/pricing",
+          "status": 200,
+          "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+          "textLength": 2803,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:11.889Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel service-status and uptime evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "result": {
+          "url": "https://www.vercel-status.com/",
+          "finalUrl": "https://www.vercel-status.com/",
+          "status": 200,
+          "title": "Vercel Status",
+          "textLength": 7692,
+          "textPreview": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:23.805Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security and data-handling claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel says security is built into every deployment from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1646
+        },
+        "costUsd": 0.01646,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:50:40.281Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel's Hobby plan costs $0 per month.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "$0 /mo.",
+              "evidenceVerified": true,
+              "entailmentScore": 0,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel's Enterprise plan has custom pricing.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes $20 of usage credit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "$20 of included usage credit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes Flat Rate CDN with traffic spike protection.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Flat Rate CDN with traffic spike protection",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel lists prices in USD.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel prices exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.923,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel calculates taxes based on the billing address.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Taxes are calculated based on your billing address",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel adds taxes to invoices where required by law.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "added to your invoice where required by law.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "Fluid Compute charges only for actual execution time, not idle resources.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Only pay for actual execution time, not idle resources.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Spend Management lets users set a spending limit.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "Set a limit",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Vercel stops usage before users go over budget.",
+              "sourceUrl": "https://vercel.com/pricing",
+              "evidence": "we'll stop usage before you go over budget.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 4951
+        },
+        "costUsd": 0.04951,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:57:11.083Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T03:04:17.825Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_retry",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify gaps",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: fast: fetch failed; strong: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T03:07:11.137Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence quality and contradictions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T03:07:41.270Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence quality and contradictions",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Vercel's Hobby plan costs $0 per month.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the price. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Vercel's Enterprise plan has custom pricing.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the pricing model. [CLBE-SF: Blind entailment: “Enterprise Custom” identifies Enterprise pricing as custom.]",
+              "entailmentScore": 0.976,
+              "evidenceSpans": [
+                "Enterprise Custom"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Pro includes $20 of usage credit.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the credit amount. [CLBE-SF: Blind entailment: The evidence supports $20 of included usage credit, but does not establish that it is included with Pro.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "$20 of included usage credit"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Pro includes Flat Rate CDN with traffic spike protection.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes these plan features. [CLBE-SF: Blind entailment: The evidence states the CDN feature and traffic-spike protection, but does not establish that Pro includes them.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "Flat Rate CDN with traffic spike protection"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel lists prices in USD.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the currency. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly says all prices shown are in USD. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "All prices shown are in USD",
+                "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel prices exclude value-added tax (VAT), goods and services tax (GST) and other applicable taxes.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the tax exclusion. [CLBE-SF: Blind entailment: The evidence explicitly says prices exclude VAT, GST, and other applicable taxes.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel calculates taxes based on the billing address.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes how taxes are calculated. [CLBE-SF: Blind entailment: The evidence states that taxes are calculated based on the billing address, but does not identify Vercel as the calculator.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "Taxes are calculated based on your billing address"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel adds taxes to invoices where required by law.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes this invoicing practice. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Fluid Compute charges only for actual execution time, not idle resources.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the charging basis or idle-resource qualification. [CLBE-SF: Blind entailment: The evidence supports paying only for actual execution time rather than idle resources, but does not identify Fluid Compute.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "Only pay for actual execution time, not idle resources."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Spend Management lets users set a spending limit.",
+              "status": "unsupported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes this capability. [CLBE-SF: Evidence span not found verbatim in fetched page text.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "falsifications": []
+            },
+            {
+              "point": "Vercel stops usage before users go over budget.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes that usage is stopped before exceeding a budget. [CLBE-SF: Blind entailment: The evidence says usage will be stopped before the user goes over budget, but does not identify Vercel as the speaker.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "we'll stop usage before you go over budget."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Vercel security is built into every deployment from code to runtime.",
+              "status": "partially_supported",
+              "reason": "Only a source URL is provided; no cited evidence excerpt establishes the scope of this security claim. [CLBE-SF: Blind entailment: The evidence says security is built into every deployment from code to runtime, but does not identify Vercel.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "From code to runtime, security is built into every deployment"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2624
+        },
+        "costUsd": 0.0015743999999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T03:07:41.362Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T03:14:48.142Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_retry",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel diligence briefing",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T03:21:55.899Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "step_retry",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel diligence briefing",
+        "attempt": 2,
+        "nextAttempt": 3,
+        "delayMs": 3000,
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T03:22:41.386Z",
+        "runId": "22c40b8c-a4bc-4bd1-8db7-2494b2e0d8e6",
+        "type": "run_failed",
+        "error": "Step \"w1\" exceeded its timeout of 900000ms",
+        "stepId": "w1"
+      }
+    ],
+    "corpus": {
+      "https://vercel.com/security": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ship fast, securely From code to runtime, security is built into every deployment Book a demo Read the docs <circle cx=\"300.4\" c",
+      "https://vercel.com/pricing": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Scale your app, control your costs Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD Web Application Firewall Global, automated CDN Fluid compute DDoS Mitigation Traffic & performance insights Start deploying Pro Popular $20 /mo. Everything you need to build and scale your app. All Hobby features, plus: $20 of included usage credit Flat Rate CDN with traffic spike protection Advanced spend management Team collaboration & free viewer seats Cold start prevention Free custom domain Start a free trial Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support Get a demo All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law. Learn more about taxes . Learn about Fluid Compute No idle, no waste Only pay for actual execution time, not idle resources. LIMIT Learn about Spend Management Control your spending Set a limit, get alerts, and we'll stop usage before you go over budget. Hobby Pro Enterprise Hobby Pro Enterprise Vercel Delivery Network Ultra-fast, secure by default global application delivery. Vercel Network Global Points of Presence Vercel Regions Automatic Routing HTTPS Certificates TLS/SSL Encryption Traffic Load Balancing Private Inter-Region Network Automatic Region Failover Configurable Routing Reverse Proxy Rewrites Redirects Middleware Support <div aria-hidden=\"true\" class=\"AMTIxG_guide AMTIxG_mdGuide\" style=\"--x:2;--y:5;border-right:non"
+    },
+    "finishedAt": "2026-12-03T03:22:41.372Z"
+  }
+}

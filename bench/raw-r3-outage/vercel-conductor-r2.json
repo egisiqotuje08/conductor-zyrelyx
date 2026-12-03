@@ -1,0 +1,1231 @@
+{
+  "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+  "wallMs": 1083502,
+  "run": {
+    "id": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Vercel as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://vercel.com/pricing",
+      "https://vercel.com/security",
+      "https://www.vercel-status.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-03T01:56:20.643Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research Vercel pricing page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/pricing",
+            "task": "Extract atomic pricing claims, including plan prices, billing terms, usage limits, included features, and any SLA or support terms stated on this page. Record exact wording and relevant context; identify information not stated."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research Vercel security page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://vercel.com/security",
+            "task": "Extract atomic security, compliance, and data-handling claims, including certifications, controls, data types and processing practices, and any stated limitations. Record exact wording and relevant context; identify information not stated."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Research Vercel status page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.vercel-status.com/",
+            "task": "Extract claims about service availability, uptime, incidents, components, and any SLA or service-credit commitments stated on the page. Distinguish status history from contractual guarantees; identify information not stated."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build claim ledger and identify gaps",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Build a diligence claim ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and wording, compare claims across pages, flag contradictions or differences in scope, and list topics with no evidence. Do not treat unsupported claims as facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review evidence and contradiction handling",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the claim ledger for unsupported assertions, missing caveats, ambiguous wording, conflation of status history with contractual SLA, overlooked contradictions, and evidence gaps. Return corrections and qualifications for the briefing."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft Vercel vendor diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing based on the reviewed ledger. Separate evidenced claims from gaps and unresolved questions, attribute claims to their source pages, and avoid presenting unsupported vendor claims as facts."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for readability with clear sections for executive summary, claim ledger by topic, contradictions or caveats, evidence gaps, and follow-up diligence questions. Preserve source attribution and qualifications."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 3,
+        "startedAt": "2026-12-03T01:56:20.668Z",
+        "finishedAt": "2026-12-03T01:58:54.412Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Vercel pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Extract atomic pricing claims, including plan prices, billing terms, usage limits, included features, and any SLA or support terms stated on this page. Record exact wording and relevant context; identify information not stated."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Vercel security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Extract atomic security, compliance, and data-handling claims, including certifications, controls, data types and processing practices, and any stated limitations. Record exact wording and relevant context; identify information not stated."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Vercel status page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Extract claims about service availability, uptime, incidents, components, and any SLA or service-credit commitments stated on the page. Distinguish status history from contractual guarantees; identify information not stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Build a diligence claim ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and wording, compare claims across pages, flag contradictions or differences in scope, and list topics with no evidence. Do not treat unsupported claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence and contradiction handling",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for unsupported assertions, missing caveats, ambiguous wording, conflation of status history with contractual SLA, overlooked contradictions, and evidence gaps. Return corrections and qualifications for the briefing."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel vendor diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Separate evidenced claims from gaps and unresolved questions, attribute claims to their source pages, and avoid presenting unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for readability with clear sections for executive summary, claim ledger by topic, contradictions or caveats, evidence gaps, and follow-up diligence questions. Preserve source attribution and qualifications."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "failed",
+        "error": "Step \"r1\" exceeded its timeout of 420000ms",
+        "attempts": 1,
+        "startedAt": "2026-12-03T01:58:54.428Z",
+        "finishedAt": "2026-12-03T02:05:54.435Z",
+        "abandoned": true
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T01:58:54.433Z",
+        "finishedAt": "2026-12-03T01:59:05.305Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel says security is built into every deployment, from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "failed",
+        "error": "Step \"r3\" exceeded its timeout of 420000ms",
+        "attempts": 1,
+        "startedAt": "2026-12-03T01:58:54.434Z",
+        "finishedAt": "2026-12-03T02:05:54.435Z",
+        "abandoned": true
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:05:54.510Z",
+        "finishedAt": "2026-12-03T02:13:12.958Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Vercel says security is built into every deployment, from code to runtime.",
+              "support": [
+                "https://vercel.com/security"
+              ]
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "No pricing claims are represented.",
+            "No SLA/uptime claims are represented.",
+            "Security is represented, but no compliance claims are represented.",
+            "No data-handling claims are represented.",
+            "No support or limits claims are represented.",
+            "No status/incidents/maintenance or integrations/products claims are represented.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 1,
+            "represented": 1,
+            "autoAdded": 0,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://vercel.com/pricing",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://www.vercel-status.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://vercel.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "pricing",
+                    "support",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 0,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "data_handling",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 0,
+                "findings": 0
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 1
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0
+              },
+              "support": {
+                "points": 0,
+                "findings": 0
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0
+              },
+              "integrations": {
+                "points": 0,
+                "findings": 0
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:13:12.990Z",
+        "finishedAt": "2026-12-03T02:13:30.500Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Vercel says security is built into every deployment, from code to runtime.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this claim; the URL alone is not an evidence span. [CLBE-SF: Blind entailment: The evidence states that security is built into every deployment, from code to runtime, but does not establish that Vercel says this.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "From code to runtime, security is built into every deployment"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:13:30.509Z",
+        "finishedAt": "2026-12-03T02:14:00.443Z",
+        "abandoned": false,
+        "output": {
+          "title": "Vercel vendor diligence: insufficient evidence in the reviewed corpus",
+          "summary": "The supplied review is insufficient for a full vendor assessment: it contains one only partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps, not proof that Vercel lacks relevant terms or controls.",
+          "sections": [
+            {
+              "heading": "Security positioning",
+              "body": "The ledger associates the wording “From code to runtime, security is built into every deployment” with Vercel’s security page. The critic rated the claim partially supported: the supplied evidence does not establish that Vercel itself made the statement, and the URL alone is not sufficient evidence. Treat it as unverified attribution, not proof of implemented controls. No compliance claims were represented.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Pricing, SLA and availability",
+              "body": "The review contains no represented pricing or SLA/uptime claims. Its gap research targeted Vercel’s pricing page and public status page but produced no findings. The supplied evidence therefore does not establish plan prices, contractual uptime commitments, service credits, or historical availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and other diligence gaps",
+              "body": "No data-handling findings were represented. The review also contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. These are unresolved evidence gaps, not confirmation that the terms, practices, or capabilities are absent.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://vercel.com/security",
+                "https://www.vercel-status.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, usage limits, overage charges, and support entitlements?",
+            "Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?",
+            "What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?",
+            "What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?",
+            "Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:14:00.469Z",
+        "finishedAt": "2026-12-03T02:14:21.009Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review is insufficient for a full vendor assessment. It contains one partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps—not proof that Vercel lacks relevant terms or controls.\n\n## Claim ledger by topic\n\n| Topic | Finding and evidence | Assessment / caveat |\n|---|---|---|\n| **Security positioning** | The ledger associates the wording “From code to runtime, security is built into every deployment” with [Vercel’s security page](https://vercel.com/security). | The critic rated the claim partially supported. The supplied evidence does not establish that Vercel itself made the statement, and the URL alone is insufficient evidence. Treat the attribution as unverified, not as proof of implemented controls. No compliance claims were represented. |\n| **Pricing** | The review contains no represented pricing claims. Gap research targeted [Vercel’s pricing page](https://vercel.com/pricing), but produced no findings. | The supplied evidence does not establish plan prices. |\n| **SLA and availability** | The review contains no represented SLA/uptime claims. Gap research targeted [Vercel’s public status page](https://www.vercel-status.com/), but produced no findings. | The supplied evidence does not establish contractual uptime commitments, service credits, or historical availability. |\n| **Data handling** | No data-handling findings were represented. The review’s gap research references [Vercel’s pricing page](https://vercel.com/pricing), [security page](https://vercel.com/security), and [public status page](https://www.vercel-status.com/). | The review does not establish data-processing or handling terms or practices. |\n| **Other diligence areas** | The review contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. | These remain unresolved evidence gaps, not confirmation that relevant terms, practices, or capabilities are absent. |\n\n## Contradictions or caveats\n\nNo direct contradictions are documented in the supplied review. The main caveat is the limited and uncertain evidence: the security statement’s attribution is unverified, and the review contains no represented findings for several material diligence areas. Missing findings should not be treated as evidence that relevant terms or controls do not exist.\n\n## Evidence gaps\n\n- **Pricing:** Current plan prices, usage limits, overage charges, and support entitlements.\n- **SLA and availability:** Contractual uptime commitments, measurement rules, exclusions, remedies, service credits, and historical availability.\n- **Security and compliance:** Applicable security controls, independent assurance reports, and compliance certifications. No compliance claims were represented in the review.\n- **Data handling:** Data processed, storage locations, retention, deletion, backups, and subprocessors.\n- **Other areas:** Support, product limits, incidents or maintenance, and integrations.\n\n## Follow-up diligence questions\n\n1. What are the current plan prices, usage limits, overage charges, and support entitlements?\n2. Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?\n3. What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?\n4. What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?\n5. Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+        }
+      },
+      "gr1": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:06:05.363Z",
+        "finishedAt": "2026-12-03T02:13:12.503Z",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed",
+        "gapPass": true
+      },
+      "gr2": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:06:05.390Z",
+        "finishedAt": "2026-12-03T02:13:12.938Z",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed",
+        "gapPass": true
+      },
+      "gr3": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T02:06:05.400Z",
+        "finishedAt": "2026-12-03T02:13:12.074Z",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed",
+        "gapPass": true
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 14999,
+      "costUsd": 0.0738218
+    },
+    "result": {
+      "title": "Vercel vendor diligence: insufficient evidence in the reviewed corpus",
+      "summary": "The supplied review is insufficient for a full vendor assessment: it contains one only partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps, not proof that Vercel lacks relevant terms or controls.",
+      "sections": [
+        {
+          "heading": "Security positioning",
+          "body": "The ledger associates the wording “From code to runtime, security is built into every deployment” with Vercel’s security page. The critic rated the claim partially supported: the supplied evidence does not establish that Vercel itself made the statement, and the URL alone is not sufficient evidence. Treat it as unverified attribution, not proof of implemented controls. No compliance claims were represented.",
+          "citations": [
+            "https://vercel.com/security"
+          ]
+        },
+        {
+          "heading": "Pricing, SLA and availability",
+          "body": "The review contains no represented pricing or SLA/uptime claims. Its gap research targeted Vercel’s pricing page and public status page but produced no findings. The supplied evidence therefore does not establish plan prices, contractual uptime commitments, service credits, or historical availability.",
+          "citations": [
+            "https://vercel.com/pricing",
+            "https://www.vercel-status.com/"
+          ]
+        },
+        {
+          "heading": "Data handling and other diligence gaps",
+          "body": "No data-handling findings were represented. The review also contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. These are unresolved evidence gaps, not confirmation that the terms, practices, or capabilities are absent.",
+          "citations": [
+            "https://vercel.com/pricing",
+            "https://vercel.com/security",
+            "https://www.vercel-status.com/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the current plan prices, usage limits, overage charges, and support entitlements?",
+        "Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?",
+        "What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?",
+        "What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?",
+        "Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+      ],
+      "markdown": "# Vercel Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review is insufficient for a full vendor assessment. It contains one partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps—not proof that Vercel lacks relevant terms or controls.\n\n## Claim ledger by topic\n\n| Topic | Finding and evidence | Assessment / caveat |\n|---|---|---|\n| **Security positioning** | The ledger associates the wording “From code to runtime, security is built into every deployment” with [Vercel’s security page](https://vercel.com/security). | The critic rated the claim partially supported. The supplied evidence does not establish that Vercel itself made the statement, and the URL alone is insufficient evidence. Treat the attribution as unverified, not as proof of implemented controls. No compliance claims were represented. |\n| **Pricing** | The review contains no represented pricing claims. Gap research targeted [Vercel’s pricing page](https://vercel.com/pricing), but produced no findings. | The supplied evidence does not establish plan prices. |\n| **SLA and availability** | The review contains no represented SLA/uptime claims. Gap research targeted [Vercel’s public status page](https://www.vercel-status.com/), but produced no findings. | The supplied evidence does not establish contractual uptime commitments, service credits, or historical availability. |\n| **Data handling** | No data-handling findings were represented. The review’s gap research references [Vercel’s pricing page](https://vercel.com/pricing), [security page](https://vercel.com/security), and [public status page](https://www.vercel-status.com/). | The review does not establish data-processing or handling terms or practices. |\n| **Other diligence areas** | The review contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. | These remain unresolved evidence gaps, not confirmation that relevant terms, practices, or capabilities are absent. |\n\n## Contradictions or caveats\n\nNo direct contradictions are documented in the supplied review. The main caveat is the limited and uncertain evidence: the security statement’s attribution is unverified, and the review contains no represented findings for several material diligence areas. Missing findings should not be treated as evidence that relevant terms or controls do not exist.\n\n## Evidence gaps\n\n- **Pricing:** Current plan prices, usage limits, overage charges, and support entitlements.\n- **SLA and availability:** Contractual uptime commitments, measurement rules, exclusions, remedies, service credits, and historical availability.\n- **Security and compliance:** Applicable security controls, independent assurance reports, and compliance certifications. No compliance claims were represented in the review.\n- **Data handling:** Data processed, storage locations, retention, deletion, backups, and subprocessors.\n- **Other areas:** Support, product limits, incidents or maintenance, and integrations.\n\n## Follow-up diligence questions\n\n1. What are the current plan prices, usage limits, overage charges, and support entitlements?\n2. Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?\n3. What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?\n4. What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?\n5. Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-03T01:56:20.668Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:57:27.595Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_retry",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1,
+        "nextAttempt": 2,
+        "delayMs": 1000,
+        "error": "Structured completion failed: fast: fetch failed; strong: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T01:58:35.284Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_retry",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 2,
+        "nextAttempt": 3,
+        "delayMs": 3000,
+        "error": "Structured completion failed: fast: fetch failed; strong: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T01:58:54.407Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Vercel pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/pricing",
+                "task": "Extract atomic pricing claims, including plan prices, billing terms, usage limits, included features, and any SLA or support terms stated on this page. Record exact wording and relevant context; identify information not stated."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Vercel security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://vercel.com/security",
+                "task": "Extract atomic security, compliance, and data-handling claims, including certifications, controls, data types and processing practices, and any stated limitations. Record exact wording and relevant context; identify information not stated."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Vercel status page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.vercel-status.com/",
+                "task": "Extract claims about service availability, uptime, incidents, components, and any SLA or service-credit commitments stated on the page. Distinguish status history from contractual guarantees; identify information not stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Build a diligence claim ledger grouped by pricing, SLA/uptime, security/compliance, data handling, support, and limits. Preserve source attribution and wording, compare claims across pages, flag contradictions or differences in scope, and list topics with no evidence. Do not treat unsupported claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence and contradiction handling",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger for unsupported assertions, missing caveats, ambiguous wording, conflation of status history with contractual SLA, overlooked contradictions, and evidence gaps. Return corrections and qualifications for the briefing."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Vercel vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing based on the reviewed ledger. Separate evidenced claims from gaps and unresolved questions, attribute claims to their source pages, and avoid presenting unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for readability with clear sections for executive summary, claim ledger by topic, contradictions or caveats, evidence gaps, and follow-up diligence questions. Preserve source attribution and qualifications."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1649
+        },
+        "costUsd": 0.0009893999999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 3
+      },
+      {
+        "ts": "2026-12-03T01:58:54.428Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.433Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.434Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel status page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.435Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.436Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.439Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.606Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Vercel pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/pricing"
+        },
+        "result": {
+          "url": "https://vercel.com/pricing",
+          "finalUrl": "https://vercel.com/pricing",
+          "status": 200,
+          "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+          "textLength": 2803,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:54.772Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://vercel.com/security"
+        },
+        "result": {
+          "url": "https://vercel.com/security",
+          "finalUrl": "https://vercel.com/security",
+          "status": 200,
+          "title": "Security - Vercel",
+          "textLength": 1148,
+          "textPreview": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Ente"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:58:55.043Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Vercel status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.vercel-status.com/"
+        },
+        "result": {
+          "url": "https://www.vercel-status.com/",
+          "finalUrl": "https://www.vercel-status.com/",
+          "status": 200,
+          "title": "Vercel Status",
+          "textLength": 7692,
+          "textPreview": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T01:59:05.290Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Vercel security page",
+        "output": {
+          "findings": [
+            {
+              "claim": "Vercel says security is built into every deployment, from code to runtime.",
+              "sourceUrl": "https://vercel.com/security",
+              "evidence": "From code to runtime, security is built into every deployment",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2033
+        },
+        "costUsd": 0.02033,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:05:54.510Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and identify gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:06:05.330Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and identify gaps",
+        "targets": [
+          {
+            "url": "https://vercel.com/pricing",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://www.vercel-status.com/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://vercel.com/security",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "pricing",
+              "support",
+              "integrations"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "data_handling",
+          "support",
+          "limits",
+          "status_incidents",
+          "integrations"
+        ]
+      },
+      {
+        "ts": "2026-12-03T02:06:05.364Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://vercel.com/pricing",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T02:06:05.390Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.vercel-status.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T02:06:05.400Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://vercel.com/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T02:13:12.074Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "gap_research_failed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://vercel.com/security",
+        "url": "https://vercel.com/security",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T02:13:12.503Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "gap_research_failed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://vercel.com/pricing",
+        "url": "https://vercel.com/pricing",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T02:13:12.938Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "gap_research_failed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.vercel-status.com/",
+        "url": "https://www.vercel-status.com/",
+        "error": "Structured completion failed: strong: fetch failed; fast: fetch failed"
+      },
+      {
+        "ts": "2026-12-03T02:13:12.948Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and identify gaps",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Vercel says security is built into every deployment, from code to runtime.",
+              "support": [
+                "https://vercel.com/security"
+              ]
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "No pricing claims are represented.",
+            "No SLA/uptime claims are represented.",
+            "Security is represented, but no compliance claims are represented.",
+            "No data-handling claims are represented.",
+            "No support or limits claims are represented.",
+            "No status/incidents/maintenance or integrations/products claims are represented.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 1,
+            "represented": 1,
+            "autoAdded": 0,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://vercel.com/pricing",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://www.vercel-status.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://vercel.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "pricing",
+                    "support",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 0,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "data_handling",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 0,
+                "findings": 0
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 1
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0
+              },
+              "support": {
+                "points": 0,
+                "findings": 0
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0
+              },
+              "integrations": {
+                "points": 0,
+                "findings": 0
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1606
+        },
+        "costUsd": 0.0009636,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:13:12.990Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence and contradiction handling",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:13:30.493Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence and contradiction handling",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Vercel says security is built into every deployment, from code to runtime.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this claim; the URL alone is not an evidence span. [CLBE-SF: Blind entailment: The evidence states that security is built into every deployment, from code to runtime, but does not establish that Vercel says this.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "From code to runtime, security is built into every deployment"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1744
+        },
+        "costUsd": 0.0010463999999999998,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:13:30.509Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:14:00.436Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Vercel vendor diligence briefing",
+        "output": {
+          "title": "Vercel vendor diligence: insufficient evidence in the reviewed corpus",
+          "summary": "The supplied review is insufficient for a full vendor assessment: it contains one only partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps, not proof that Vercel lacks relevant terms or controls.",
+          "sections": [
+            {
+              "heading": "Security positioning",
+              "body": "The ledger associates the wording “From code to runtime, security is built into every deployment” with Vercel’s security page. The critic rated the claim partially supported: the supplied evidence does not establish that Vercel itself made the statement, and the URL alone is not sufficient evidence. Treat it as unverified attribution, not proof of implemented controls. No compliance claims were represented.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Pricing, SLA and availability",
+              "body": "The review contains no represented pricing or SLA/uptime claims. Its gap research targeted Vercel’s pricing page and public status page but produced no findings. The supplied evidence therefore does not establish plan prices, contractual uptime commitments, service credits, or historical availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and other diligence gaps",
+              "body": "No data-handling findings were represented. The review also contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. These are unresolved evidence gaps, not confirmation that the terms, practices, or capabilities are absent.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://vercel.com/security",
+                "https://www.vercel-status.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, usage limits, overage charges, and support entitlements?",
+            "Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?",
+            "What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?",
+            "What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?",
+            "Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 4863
+        },
+        "costUsd": 0.04863000000000001,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:14:00.469Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T02:14:20.986Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "output": {
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review is insufficient for a full vendor assessment. It contains one partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps—not proof that Vercel lacks relevant terms or controls.\n\n## Claim ledger by topic\n\n| Topic | Finding and evidence | Assessment / caveat |\n|---|---|---|\n| **Security positioning** | The ledger associates the wording “From code to runtime, security is built into every deployment” with [Vercel’s security page](https://vercel.com/security). | The critic rated the claim partially supported. The supplied evidence does not establish that Vercel itself made the statement, and the URL alone is insufficient evidence. Treat the attribution as unverified, not as proof of implemented controls. No compliance claims were represented. |\n| **Pricing** | The review contains no represented pricing claims. Gap research targeted [Vercel’s pricing page](https://vercel.com/pricing), but produced no findings. | The supplied evidence does not establish plan prices. |\n| **SLA and availability** | The review contains no represented SLA/uptime claims. Gap research targeted [Vercel’s public status page](https://www.vercel-status.com/), but produced no findings. | The supplied evidence does not establish contractual uptime commitments, service credits, or historical availability. |\n| **Data handling** | No data-handling findings were represented. The review’s gap research references [Vercel’s pricing page](https://vercel.com/pricing), [security page](https://vercel.com/security), and [public status page](https://www.vercel-status.com/). | The review does not establish data-processing or handling terms or practices. |\n| **Other diligence areas** | The review contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. | These remain unresolved evidence gaps, not confirmation that relevant terms, practices, or capabilities are absent. |\n\n## Contradictions or caveats\n\nNo direct contradictions are documented in the supplied review. The main caveat is the limited and uncertain evidence: the security statement’s attribution is unverified, and the review contains no represented findings for several material diligence areas. Missing findings should not be treated as evidence that relevant terms or controls do not exist.\n\n## Evidence gaps\n\n- **Pricing:** Current plan prices, usage limits, overage charges, and support entitlements.\n- **SLA and availability:** Contractual uptime commitments, measurement rules, exclusions, remedies, service credits, and historical availability.\n- **Security and compliance:** Applicable security controls, independent assurance reports, and compliance certifications. No compliance claims were represented in the review.\n- **Data handling:** Data processed, storage locations, retention, deletion, backups, and subprocessors.\n- **Other areas:** Support, product limits, incidents or maintenance, and integrations.\n\n## Follow-up diligence questions\n\n1. What are the current plan prices, usage limits, overage charges, and support entitlements?\n2. Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?\n3. What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?\n4. What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?\n5. Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 3104
+        },
+        "costUsd": 0.0018624,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T02:14:21.063Z",
+        "runId": "30857ccc-8ef9-486d-a6a0-7bc6c132ba07",
+        "type": "run_completed",
+        "result": {
+          "title": "Vercel vendor diligence: insufficient evidence in the reviewed corpus",
+          "summary": "The supplied review is insufficient for a full vendor assessment: it contains one only partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps, not proof that Vercel lacks relevant terms or controls.",
+          "sections": [
+            {
+              "heading": "Security positioning",
+              "body": "The ledger associates the wording “From code to runtime, security is built into every deployment” with Vercel’s security page. The critic rated the claim partially supported: the supplied evidence does not establish that Vercel itself made the statement, and the URL alone is not sufficient evidence. Treat it as unverified attribution, not proof of implemented controls. No compliance claims were represented.",
+              "citations": [
+                "https://vercel.com/security"
+              ]
+            },
+            {
+              "heading": "Pricing, SLA and availability",
+              "body": "The review contains no represented pricing or SLA/uptime claims. Its gap research targeted Vercel’s pricing page and public status page but produced no findings. The supplied evidence therefore does not establish plan prices, contractual uptime commitments, service credits, or historical availability.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://www.vercel-status.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and other diligence gaps",
+              "body": "No data-handling findings were represented. The review also contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. These are unresolved evidence gaps, not confirmation that the terms, practices, or capabilities are absent.",
+              "citations": [
+                "https://vercel.com/pricing",
+                "https://vercel.com/security",
+                "https://www.vercel-status.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, usage limits, overage charges, and support entitlements?",
+            "Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?",
+            "What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?",
+            "What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?",
+            "Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+          ],
+          "markdown": "# Vercel Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied review is insufficient for a full vendor assessment. It contains one partially supported security-positioning claim and no represented findings on pricing, SLA/uptime, compliance, or data handling. These are evidence gaps—not proof that Vercel lacks relevant terms or controls.\n\n## Claim ledger by topic\n\n| Topic | Finding and evidence | Assessment / caveat |\n|---|---|---|\n| **Security positioning** | The ledger associates the wording “From code to runtime, security is built into every deployment” with [Vercel’s security page](https://vercel.com/security). | The critic rated the claim partially supported. The supplied evidence does not establish that Vercel itself made the statement, and the URL alone is insufficient evidence. Treat the attribution as unverified, not as proof of implemented controls. No compliance claims were represented. |\n| **Pricing** | The review contains no represented pricing claims. Gap research targeted [Vercel’s pricing page](https://vercel.com/pricing), but produced no findings. | The supplied evidence does not establish plan prices. |\n| **SLA and availability** | The review contains no represented SLA/uptime claims. Gap research targeted [Vercel’s public status page](https://www.vercel-status.com/), but produced no findings. | The supplied evidence does not establish contractual uptime commitments, service credits, or historical availability. |\n| **Data handling** | No data-handling findings were represented. The review’s gap research references [Vercel’s pricing page](https://vercel.com/pricing), [security page](https://vercel.com/security), and [public status page](https://www.vercel-status.com/). | The review does not establish data-processing or handling terms or practices. |\n| **Other diligence areas** | The review contains no findings on support, product limits, incidents or maintenance, or integrations; targeted gap research produced no new findings. | These remain unresolved evidence gaps, not confirmation that relevant terms, practices, or capabilities are absent. |\n\n## Contradictions or caveats\n\nNo direct contradictions are documented in the supplied review. The main caveat is the limited and uncertain evidence: the security statement’s attribution is unverified, and the review contains no represented findings for several material diligence areas. Missing findings should not be treated as evidence that relevant terms or controls do not exist.\n\n## Evidence gaps\n\n- **Pricing:** Current plan prices, usage limits, overage charges, and support entitlements.\n- **SLA and availability:** Contractual uptime commitments, measurement rules, exclusions, remedies, service credits, and historical availability.\n- **Security and compliance:** Applicable security controls, independent assurance reports, and compliance certifications. No compliance claims were represented in the review.\n- **Data handling:** Data processed, storage locations, retention, deletion, backups, and subprocessors.\n- **Other areas:** Support, product limits, incidents or maintenance, and integrations.\n\n## Follow-up diligence questions\n\n1. What are the current plan prices, usage limits, overage charges, and support entitlements?\n2. Is there a contractual uptime SLA, and what measurement rules, exclusions, and remedies apply?\n3. What security controls, independent assurance reports, or compliance certifications apply to the services under consideration?\n4. What customer data is processed, where is it stored, and what retention, deletion, backup, and subprocessor terms apply?\n5. Can Vercel provide an authoritative source and supporting evidence for the security statement, including its scope and implementation?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 14999,
+          "costUsd": 0.0738218
+        }
+      }
+    ],
+    "corpus": {
+      "https://vercel.com/security": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ship fast, securely From code to runtime, security is built into every deployment Book a demo Read the docs <circle cx=\"300.4\" c",
+      "https://vercel.com/pricing": "Skip to content Copy Wordmark Copy Logo Download Brand Assets Brand Guidelines Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Ask AI Dashboard Products Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains ↗ v0 ↗ Resources Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community ↗ Enterprise Pricing Get a Demo Log In Sign Up Scale your app, control your costs Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD Web Application Firewall Global, automated CDN Fluid compute DDoS Mitigation Traffic & performance insights Start deploying Pro Popular $20 /mo. Everything you need to build and scale your app. All Hobby features, plus: $20 of included usage credit Flat Rate CDN with traffic spike protection Advanced spend management Team collaboration & free viewer seats Cold start prevention Free custom domain Start a free trial Enterprise Custom Critical security, performance, observability, platform SLAs, and support. All Pro features, plus: Guest & Team access controls SCIM & Directory Sync Managed WAF Rulesets Multi-region compute & failover 99.99% SLA Advanced Support Get a demo All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law. Learn more about taxes . Learn about Fluid Compute No idle, no waste Only pay for actual execution time, not idle resources. LIMIT Learn about Spend Management Control your spending Set a limit, get alerts, and we'll stop usage before you go over budget. Hobby Pro Enterprise Hobby Pro Enterprise Vercel Delivery Network Ultra-fast, secure by default global application delivery. Vercel Network Global Points of Presence Vercel Regions Automatic Routing HTTPS Certificates TLS/SSL Encryption Traffic Load Balancing Private Inter-Region Network Automatic Region Failover Configurable Routing Reverse Proxy Rewrites Redirects Middleware Support <div aria-hidden=\"true\" class=\"AMTIxG_guide AMTIxG_mdGuide\" style=\"--x:2;--y:5;border-right:non",
+      "https://www.vercel-status.com/": "Subscribe to Updates Subscribe x Get email notifications whenever Vercel creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Vercel creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua and Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia/Cocos/Christmas Island (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bolivia (+591) Bosnia and Herzegovina (+387) Botswana (+267) Brazil (+55) Brunei (+673) Bulgaria (+359) Burkina Faso (+226) Burundi (+257) Cambodia (+855) Cameroon (+237) Canada (+1) Cape Verde (+238) Cayman Islands (+1) Central Africa (+236) Chad (+235) Chile (+56) China (+86) Colombia (+57) Comoros (+269) Congo (+242) Congo, Dem Rep (+243) Costa Rica (+506) Croatia (+385) Cyprus (+357) Czech Republic (+420) Denmark (+45) Djibouti (+253) Dominica (+1) Dominican Republic (+1) Egypt (+20) El Salvador (+503) Equatorial Guinea (+240) Estonia (+372) Ethiopia (+251) Faroe Islands (+298) Fiji (+679) Finland/Aland Islands (+358) France (+33) French Guiana (+594) French Polynesia (+689) Gabon (+241) Gambia (+220) Georgia (+995) Germany (+49) Ghana (+233) Gibraltar (+350) Greece (+30) Greenland (+299) Grenada (+1) Guadeloupe (+590) Guam (+1) Guatemala (+502) Guinea (+224) Guyana (+592) Haiti (+509) Honduras (+504) Hong Kong (+852) Hungary (+36) Iceland (+354) India (+91) Indonesia (+62) Iraq (+964) Ireland (+353) Israel (+972) Italy (+39) Jamaica (+1) Japan (+81) Jordan (+962) Kenya (+254) Korea, Republic of (+82) Kosovo (+383) Kuwait (+965) Kyrgyzstan (+996) Laos (+856) Latvia (+371) Lebanon (+961) Lesotho (+266) Liberia (+231) Libya (+218) Liechtenstein (+423) Lithuania (+370) Luxembourg (+352) Macao (+853) Macedonia (+389) Madagascar (+261) Malawi (+265) Malaysia (+60) Maldives (+960) Mali (+223) Malta (+356) Martinique (+596) Mauritania (+222) Mauritius (+230) Mexico (+52) Monaco (+377) Mongolia (+976) Montenegro (+382) Montserrat (+1) Morocco/Western Sahara (+212) Mozambique (+258) Namibia (+264) Nepal (+977) Netherlands (+31) New Zealand (+64) Nicaragua (+505) Niger (+227) Nigeria (+234) Norway (+47) Oman (+968) Pakistan (+92) Palestinian Territory (+970) Panama (+507) Paraguay (+595) Peru (+51) Philippines (+63) Poland (+48) Portugal (+351) Puerto Rico (+1) Qatar (+974) Reunion/Mayotte (+262) Romania (+40) Russia/Kazakhstan (+7) Rwanda (+250) Samoa (+685) San Marino (+378) Saudi Arabia (+966) Senegal (+221) Serbia (+381) Seychelles (+248) Sierra Leone (+232) Singapore (+65) Slovakia (+421) Slovenia (+386) South Africa (+27) Spain (+34) Sri Lanka (+94) St Kitts and Nevis (+1) St Lucia (+1) St Vincent Grenadines (+1) Sudan (+249) Suriname (+597) Swaziland (+268) Sweden (+46) Switzerland (+41) Taiwan (+886) Tajikistan (+992) Tanzania (+255) Thailand (+66) Togo (+228) Tonga (+676) Trinidad and Tobago (+1) Tunisia (+216) Turkey (+90) Turks and Caicos Islands (+1) Uganda (+256) Ukraine (+380) United Arab Emirates (+971) United Kingdom (+44) United States (+1) Uruguay (+598) Uzbekistan (+998) Venezuela (+58) Vietnam (+84) Virgin Islands, British (+1) Virgin Islands, U.S. (+1) Yemen (+967) Zambia (+260) Zimbabwe (+263) Phone number: Change number Enter OTP: Resend OTP in: 30 seconds Didn't receive the OTP? Resend OTP Message and data rates may apply. By subscribing you agree to our Privacy Policy , the Atlassian Terms of Service , and the Atlassian Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get incident updates and maintenance status messages in Slack. Subscribe via Slack By subscribing you acknowledge our Privacy Policy . In addition, you agree to the Atlassian Cloud Terms of Service and acknowledge Atlassian's Privacy Policy . Get webhook notifications whenever Vercel creates an incident, updates an incident, resolves an incident or changes a component status. Webhook URL: The URL we should send the webhooks to Email address: We'll send you email if your endpoint fails By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Visit our support site . Get the Atom Feed or RSS Feed . All Systems Operational Uptime over the past 90 days. View historical uptime. AI Gateway Operational API Operational Build & Deploy Operational Builds Operational npm Registry Operational CI/CD Operational Deploy Hooks Operational Git Integrations Operational Integration Webhooks Operational CDN Operational ARN1 - Stockholm, Sweden Operational BOM1 - Mumbai, India Operational CDG1 - Paris, France, Europe Operational CLE1 - Cleveland, East US Operational CPT1 - Cape Town, South Africa Operational DUB1 - Dublin, Ireland Operational DXB1 - Dubai, UAE Operational FRA1 - Frankfurt, Germany, Europe Operational GRU1 - São Paulo, Brazil Operational HKG1 - Hong Kong Operational HND1 - Tokyo, Japan Operational IAD1 - Washington DC, USA Operational ICN1 - Seoul, South Korea Operational KIX1 - Osaka, Japan Operational LHR1 - London, UK Operational PDX1 - Portland, West US Operational SFO1 - San Francisco, CA, USA Operational SIN1 - Singapore Operational SYD1 - Sydney, Australia Operational YUL1 - Montréal, Canada Operational Community Operational Cron Jobs Operational Dashboard Operational Dashboard Operational Support Center Operational Support Chat Operational Data Cache Operational DNS Operational Domain Registration Operational Firewall Operational Functions Operational Image Optimization Operational Observability Operational Drains Operational Logs Operational Observability Operational Speed Insights Operational Web Analytics Operational Marketplace Operational Queues Operational Remote Caching Operational Routing Middleware Operational SAML Single Sign-On Operational Sandbox Operational Secure Compute Operational Builds Operational TLS Certificates Operational Storage Operational Blob Operational Global Config Operational v0 Operational Output Generation Operational Dashboard Operational Workflow Operational Container Registry Operational Key Management Service Operational Connect Operational Operational Degraded Performance Partial Outage Major Outage Maintenance Major outage Partial outage No downtime recorded on this day. No data exists for this day. had a major outage. had a partial outage. Related No incidents or maintenance related to this downtime. Past Incidents Dec 3 , 2026 No incidents reported today. Dec 2 , 2026 No incidents reported. Dec 1 , 2026 No incidents reported. Nov 30 , 2026 No incidents reported. Nov 29 , 2026 No incidents reported. Nov 28 , 2026 No incidents reported. Nov 27 , 2026 No incidents reported. Nov 26 , 2026 No incidents reported. Nov 25 , 2026 No incidents reported. Nov 24 , 2026 Errors when starting Sandboxes from private Container Registry images Resolved - Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC. This issue has been resolved. Nov 24 , 13:00 UTC Nov 23 , 2026 No incidents reported. Nov 22 , 2026 No incidents reported. Nov 21 , 2026 No incidents reported. Nov 20 , 2026 No incidents reported. Nov 19 , 2026 No incidents reported. &larr; Incident History Powered by Atlassian Statuspage"
+    },
+    "finishedAt": "2026-12-03T02:14:21.027Z"
+  }
+}

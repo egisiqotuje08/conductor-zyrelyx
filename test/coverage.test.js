@@ -63,6 +63,58 @@ test('coverageDiff auto-adds unrepresented findings and never duplicates', () =>
   assert.equal(capped.keyPoints.length, 2);
 });
 
+test('coverageDiff strips framing and auto-adds crisp form on weak representation', () => {
+  const findings = [
+    { claim: 'Notion encrypts data in transit using TLS 1.2 or higher.', sourceUrl: 'https://x/security', evidence: 'encrypted in transit (TLS 1.2 or higher)', evidenceVerified: true, entailmentScore: 0.9 },
+  ];
+  const analystPoints = [
+    { point: 'The security page states that data is encrypted in transit using TLS 1.2 or higher.', support: ['https://x/security'] },
+  ];
+  const diff = coverage.coverageDiff(findings, analystPoints);
+  // Framing stripped from the analyst point itself.
+  assert.ok(!diff.keyPoints.some((kp) => /^The security page states/.test(kp.point)), JSON.stringify(diff.keyPoints));
+  // The stripped point now strongly represents the finding, or the crisp
+  // atomic form was auto-added — either way a matchable point exists.
+  assert.ok(diff.keyPoints.some((kp) => coverage.matchesClaim(kp.point, findings[0].claim)));
+  assert.equal(diff.represented, 1);
+});
+
+test('coverageDiff cap 32 leaves room for gap findings after 24 analyst points', () => {
+  const analystPoints = Array.from({ length: 24 }, (_, i) => ({
+    point: `Vendor feature number ${i} is included in the plan.`,
+    support: ['https://x/pricing'],
+  }));
+  const findings = [
+    { claim: 'The Basic plan costs $10 per user per month billed yearly.', sourceUrl: 'https://x/pricing', evidence: 'Basic $10 billed yearly', evidenceVerified: true, entailmentScore: 0.95 },
+  ];
+  const diff = coverage.coverageDiff(findings, analystPoints);
+  assert.ok(diff.keyPoints.length > 24, `cap should allow auto-adds past 24: ${diff.keyPoints.length}`);
+  assert.ok(diff.keyPoints.some((kp) => kp.auto && /\$10/.test(kp.point)));
+});
+
+test('topicCoverage substance: pricing points without an SLA figure leave sla_uptime thin', () => {
+  const keyPoints = [
+    { point: "Vercel's Enterprise plan has custom pricing.", support: ['https://x/pricing'] },
+    { point: 'Vercel lists prices in USD.', support: ['https://x/pricing'] },
+  ];
+  const tc = coverage.topicCoverage([], keyPoints);
+  assert.ok(tc.thinTopics.includes('sla_uptime'));
+  const withSla = coverage.topicCoverage([], [
+    ...keyPoints,
+    { point: "Vercel's Enterprise tier includes a 99.99% SLA.", support: ['https://x/pricing'] },
+  ]);
+  assert.ok(!withSla.thinTopics.includes('sla_uptime'));
+});
+
+test('cleanEvidence extracts readable strings from JSON-blob evidence', () => {
+  const blob = '"feature":[0,"Uptime SLA"],"values":[0,{"free":[0,false],"business":[0,"100% uptime SLA"]}]';
+  const cleaned = coverage.cleanEvidence(blob);
+  assert.ok(/Uptime SLA/.test(cleaned), cleaned);
+  assert.ok(/100% uptime SLA/.test(cleaned), cleaned);
+  assert.ok(!/\[0,/.test(cleaned), cleaned);
+  assert.equal(coverage.cleanEvidence('Plain sentence evidence.'), 'Plain sentence evidence.');
+});
+
 test('topicCoverage flags thin topics and gapTargets picks empty sources', () => {
   const findings = [
     { claim: 'SOC 2 audits are performed annually.', sourceUrl: 'https://x/security', evidence: 'SOC 2' },
@@ -252,10 +304,77 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
     input: {},
   });
   assert.equal(batchCalls, 1);
-  assert.equal(singleCalls, 1, 'missing batch label must fall back to a per-pair call');
+  // 1 per-pair fallback (missing batch label) + 2 confirm calls (both
+  // verdicts batched/fallback 'entailed' require confirmation).
+  assert.equal(singleCalls, 3, 'missing batch label falls back per-pair; entailed labels get confirm calls');
   assert.equal(output.verdicts[0].blindLabel, 'entailed');
   assert.equal(output.verdicts[1].blindLabel, 'entailed');
+  assert.equal(output.verdicts[0].blindConfirm, 'entailed');
   assert.equal(output.verdicts[0].status, 'supported_by_cited_evidence');
+});
+
+test('confirm-blind downgrades a batched entailed the per-pair check rejects', async () => {
+  const llm = {
+    async completeStructured({ schema, agent }) {
+      if (agent === 'critic' && schema === entailment.BATCH_BLIND_SCHEMA) {
+        return {
+          data: { labels: [{ index: 0, label: 'entailed', confidence: 0.9, rationale: 'batch says yes' }] },
+          usage: { promptTokens: 1, completionTokens: 1 },
+        };
+      }
+      if (agent === 'critic' && schema === entailment.BLIND_SCHEMA) {
+        return {
+          data: { label: 'partially_entailed', confidence: 0.7, rationale: 'span covers only part' },
+          usage: { promptTokens: 1, completionTokens: 1 },
+        };
+      }
+      if (agent === 'critic') {
+        return {
+          data: {
+            verdicts: [
+              { point: 'The Pro plan costs $20 per month.', status: 'unsupported', reason: 'raw', evidenceSpans: ['Pro $20 per month'] },
+            ],
+          },
+          usage: { promptTokens: 1, completionTokens: 1 },
+        };
+      }
+      throw new Error(`unexpected agent ${agent}`);
+    },
+  };
+  const runner = new Runner({
+    llm,
+    events: { emit: async () => {} },
+    fetchUrl: async () => { throw new Error('no fetch expected'); },
+    sleep: async () => {},
+  });
+  const run = {
+    id: 'run-confirm',
+    workflow: 'vendor_diligence',
+    goal: 'Audit',
+    sources: [],
+    steps: {
+      a1: {
+        status: 'completed',
+        output: {
+          keyPoints: [{ point: 'The Pro plan costs $20 per month.', support: [] }],
+          tensions: [],
+          gaps: [],
+        },
+      },
+    },
+    corpus: { 'https://x/': 'Pro $20 per month.' },
+    usage: { promptTokens: 0, completionTokens: 0, costUsd: 0 },
+  };
+  const output = await runner.executeStep(run, {
+    id: 'c1',
+    agent: 'critic',
+    title: 'Check',
+    dependsOn: ['a1'],
+    input: {},
+  });
+  assert.equal(output.verdicts[0].blindConfirm, 'partially_entailed');
+  assert.equal(output.verdicts[0].blindLabel, 'partially_entailed');
+  assert.notEqual(output.verdicts[0].status, 'supported_by_cited_evidence');
 });
 
 test('abandoned step execution writes nothing after scheduler timeout', async () => {
