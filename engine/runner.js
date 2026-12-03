@@ -557,7 +557,7 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         toolResults,
       });
       const definition = AGENTS.researcher;
-      // Round-3.1: hard 300s race per gap target. Round-3 gap calls hung
+      // Round-3.1: hard 420s race per gap target (r3.1d). Round-3 gap calls hung
       // past the analyst budget under load (analyst timeouts at 600s
       // with gap_research_failed only after full retry exhaustion);
       // the race records the failure and lets the analyst proceed.
@@ -570,7 +570,7 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         schema: definition.schema,
         tools: [],
         agent: 'researcher',
-        timeoutMs: 150_000,
+        timeoutMs: 240_000,
         context: {
           goal: run.goal || '',
           workflow: run.workflow,
@@ -582,7 +582,7 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         run,
         }),
         new Promise((_, reject) => {
-          gapTimer = setTimeout(() => reject(new Error('Gap research target timed out after 300000ms')), 300_000);
+          gapTimer = setTimeout(() => reject(new Error('Gap research target timed out after 420000ms')), 420_000);
           if (typeof gapTimer.unref === 'function') gapTimer.unref();
         }),
       ]).finally(() => clearTimeout(gapTimer));
@@ -848,7 +848,8 @@ async function executeStepWithDependencies(dependencies, run, step) {
         // upstream (r3.1b Cloudflare r1/r3 timeouts), so researcher and
         // analyst get 150s; the small planner call gets 90s.
         ...(agentName === 'planner' ? { timeoutMs: 90_000 } : {}),
-        ...(agentName === 'researcher' || agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
+        ...(agentName === 'researcher' ? { timeoutMs: 240_000 } : {}),
+        ...(agentName === 'analyst' ? { timeoutMs: 150_000 } : {}),
         context: {
           goal: run.goal || '',
           workflow: run.workflow,

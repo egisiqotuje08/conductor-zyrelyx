@@ -12,7 +12,10 @@ const AGENT_STEP_TIMEOUT_MS = Object.freeze({
   // normalization; 300s bounds a stalled planner (round-3.1: planner
   // burned the 900s default under VPS load before failing the run).
   planner: 300_000,
-  researcher: 420_000,
+  // Researcher budget 600s (r3.1d): slow-upstream generations on
+  // large pages legitimately exceed 420s; killing them loses whole
+  // sources (Cloudflare plans/status timeouts in r3.1b/c reps).
+  researcher: 600_000,
   // Analyst budget covers synthesis + coverage-diff + the gap-research
   // pass (targeted re-extraction) that runs inside the analyst step.
   analyst: 600_000,
