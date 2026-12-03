@@ -4,6 +4,13 @@ const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
 const MAX_CONCURRENCY = 4;
+// Per-agent concurrency caps (r3.1e): researcher extractions are the
+// longest generations in the pipeline; running 3+ in parallel saturates
+// upstream account rotation and every call stalls (Cloudflare plans/
+// status researcher timeouts at 600s while a single identical call
+// finishes in ~80s). Two concurrent researchers keep parallelism
+// without the contention collapse.
+const AGENT_CONCURRENCY = Object.freeze({ researcher: 2 });
 const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // Per-agent step budgets: fast-tier researchers are capped tighter so a
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
@@ -411,6 +418,39 @@ class Scheduler {
     return levels;
   }
 
+  // Execute one batch honoring per-agent concurrency caps: steps whose
+  // agent is capped wait for a free slot; outcomes preserve batch order.
+  async _executeBatch(run, batch) {
+    const outcomes = new Array(batch.length);
+    const running = new Map();
+    let next = 0;
+    const launch = () => {
+      while (next < batch.length) {
+        const index = next;
+        const step = batch[index];
+        const cap = AGENT_CONCURRENCY[step.agent];
+        if (cap && (running.get(step.agent) || 0) >= cap) return;
+        next += 1;
+        running.set(step.agent, (running.get(step.agent) || 0) + 1);
+        this._executeOne(run, step)
+          .then((outcome) => { outcomes[index] = outcome; })
+          .catch((error) => { outcomes[index] = { ok: false, step, error }; })
+          .finally(() => {
+            running.set(step.agent, (running.get(step.agent) || 1) - 1);
+            launch();
+          });
+      }
+    };
+    launch();
+    // Note: Array.prototype.some skips holes in a sparse array, so
+    // completion is tracked by counting settled outcomes explicitly.
+    while (outcomes.filter((o) => o !== undefined).length < batch.length) {
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    return outcomes;
+  }
+
   async _executeSteps(run, steps) {
     // Crash-resume: steps already completed with a persisted output are
     // never re-executed (exactly-once effect for finished steps).
@@ -428,9 +468,7 @@ class Scheduler {
 
       await this._persist(run, { steps: run.steps });
 
-      const outcomes = await Promise.all(
-        batch.map((step) => this._executeOne(run, step))
-      );
+      const outcomes = await this._executeBatch(run, batch);
 
       await this._persist(run, {
         steps: run.steps,

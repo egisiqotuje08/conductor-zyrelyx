@@ -496,7 +496,9 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
   });
 
   const newFindings = [];
-  await Promise.all(targets.map(async (target, index) => {
+  // Gap targets run at most 2 concurrently (r3.1e): three parallel
+  // extractions saturate upstream rotation and stall together.
+  const runTarget = async (target, index) => {
     let stepId = `gr${index + 1}`;
     let suffix = 1;
     while (run.steps && hasOwn(run.steps, stepId)) {
@@ -636,7 +638,11 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
         error: errorMessage(error),
       });
     }
-  }));
+  };
+  for (let i = 0; i < targets.length; i += 2) {
+    // eslint-disable-next-line no-await-in-loop
+    await Promise.all(targets.slice(i, i + 2).map((target, j) => runTarget(target, i + j)));
+  }
 
   return { ran: true, targets, newFindings, thinTopicsBefore: before.thinTopics };
 }

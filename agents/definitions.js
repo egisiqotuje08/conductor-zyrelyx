@@ -46,7 +46,12 @@ const AGENTS = {
       properties: {
         findings: {
           type: 'array',
-          minItems: 1,
+          // minItems 0 (r3.1e): an empty extraction is a valid outcome
+          // for a thin page slice; forcing >=1 made the structured
+          // router burn repair loops (and tier fallbacks) whenever the
+          // model returned no findings, timing out whole sources.
+          // Coverage-diff + gap-research handle thin sources instead.
+          minItems: 0,
           items: {
             type: 'object',
             required: ['claim', 'sourceUrl', 'evidence'],
