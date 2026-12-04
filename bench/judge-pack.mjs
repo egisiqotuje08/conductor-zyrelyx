@@ -68,7 +68,7 @@ Labeler agreement: ${results.labelerAgreement ? `${results.labelerAgreement.agre
 \`\`\`
 ${testTail}
 \`\`\`
-59 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
+69 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
 
 ## Crash-resume live evidence (bench/evidence/crash-resume-live.log)
 \`\`\`

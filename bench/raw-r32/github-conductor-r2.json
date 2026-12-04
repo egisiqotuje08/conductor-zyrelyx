@@ -1,0 +1,2607 @@
+{
+  "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+  "wallMs": 787184,
+  "run": {
+    "id": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+    "workflow": "vendor_diligence",
+    "goal": "Audit GitHub as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://github.com/pricing",
+      "https://github.com/security",
+      "https://www.githubstatus.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-03T19:04:52.324Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research GitHub pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://github.com/pricing",
+            "task": "Extract atomic claims on plan pricing, included features, usage limits, and relevant terms. Record exact page wording, available context, and any date or qualification; do not infer unstated terms."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research GitHub security and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://github.com/security",
+            "task": "Extract atomic claims on security, compliance, privacy, and data handling. Record exact page wording, available context, and any date or qualification; distinguish specific commitments from general assurances."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Research GitHub service availability claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.githubstatus.com/",
+            "task": "Extract available claims or evidence on uptime, service availability, incidents, and status reporting. Record the page context and time sensitivity; do not treat historical status as an uptime SLA."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build vendor diligence claim ledger",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Group sourced atomic claims by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, qualify time-sensitive evidence, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review evidence and diligence conclusions",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Check the claim ledger and proposed conclusions for unsupported assertions, conflation of status history with SLA, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections or caveats."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft GitHub vendor diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing using the reviewed evidence: summarize claims by topic, flag contradictions and limits, and clearly identify unsupported claims and evidence gaps. Attribute claims to the supplied pages and avoid treating them as verified beyond the cited evidence."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for clear review with headings and a compact claim ledger, separating sourced claims, contradictions, and evidence gaps. Preserve qualifications and do not add new claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:04:52.328Z",
+        "finishedAt": "2026-12-03T19:05:12.775Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research GitHub pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://github.com/pricing",
+                "task": "Extract atomic claims on plan pricing, included features, usage limits, and relevant terms. Record exact page wording, available context, and any date or qualification; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research GitHub security and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://github.com/security",
+                "task": "Extract atomic claims on security, compliance, privacy, and data handling. Record exact page wording, available context, and any date or qualification; distinguish specific commitments from general assurances."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research GitHub service availability claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.githubstatus.com/",
+                "task": "Extract available claims or evidence on uptime, service availability, incidents, and status reporting. Record the page context and time sensitivity; do not treat historical status as an uptime SLA."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor diligence claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Group sourced atomic claims by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, qualify time-sensitive evidence, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence and diligence conclusions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and proposed conclusions for unsupported assertions, conflation of status history with SLA, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections or caveats."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft GitHub vendor diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing using the reviewed evidence: summarize claims by topic, flag contradictions and limits, and clearly identify unsupported claims and evidence gaps. Attribute claims to the supplied pages and avoid treating them as verified beyond the cited evidence."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review with headings and a compact claim ledger, separating sourced claims, contradictions, and evidence gaps. Preserve qualifications and do not add new claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:05:12.788Z",
+        "finishedAt": "2026-12-03T19:06:56.039Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub Free marks AI-detected secrets in push protection as unavailable.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "unavailable",
+              "evidenceVerified": true,
+              "entailmentScore": 0.111,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan, then assigns alerts to Copilot to fix.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.583,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Fix maintainability and reliability issues in pull requests",
+              "evidenceVerified": true,
+              "entailmentScore": 0.556,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Quality enforces standards with rulesets.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "enforce standards with rulesets.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Secret Protection detects exposed credentials with AI.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Detect exposed credentials with AI",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:05:12.789Z",
+        "finishedAt": "2026-12-03T19:05:28.894Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub’s API stays secure with ISO, SOC 2, and GDPR.",
+              "sourceUrl": "https://github.com/security",
+              "evidence": "GitHub’s API stays secure with ISO, SOC 2, and GDPR.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub offers enterprise-grade, built-in application security.",
+              "sourceUrl": "https://github.com/security",
+              "evidence": "Get enterprise-grade, built-in application security.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:05:28.894Z",
+        "finishedAt": "2026-12-03T19:07:32.990Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub Status labels its incident-history section Past Incidents.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Past Incidents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "The GitHub Status page displayed All Systems Operational.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "All Systems Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status displays uptime over the past 90 days.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Uptime over the past 90 days.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "The Dec 3, 2026 Disruption with some GitHub services incident was resolved.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 3 , 2026 Disruption with some GitHub services Resolved",
+              "evidenceVerified": true,
+              "entailmentScore": 0.875,
+              "numericOk": true
+            },
+            {
+              "claim": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 3 , 11:53 UTC Update - Copilot AI Model Providers is experiencing degraded performance.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Some email, web, and mobile notifications may arrive more than an hour late.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Some notifications, including email, web and mobile notifications, may arrive more than an hour late.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "The Webhooks and Actions incident was resolved at 20:51 UTC on Dec 2.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 2 , 20:51 UTC Incident with Webhooks and Actions Resolved",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:07:33.002Z",
+        "finishedAt": "2026-12-03T19:13:41.237Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "GitHub Free's AI-detected-secret push-protection availability is not established by the cited “unavailable” text.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Security assigns alerts to Copilot to fix.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Quality enforces standards with rulesets.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Secret Protection detects exposed credentials with AI.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub's API “stays secure” with ISO, SOC 2, and GDPR.",
+              "support": [
+                "https://github.com/security"
+              ]
+            },
+            {
+              "point": "GitHub offers “enterprise-grade, built-in application security.”",
+              "support": [
+                "https://github.com/security"
+              ]
+            },
+            {
+              "point": "GitHub Status's incident-history section is labeled “Past Incidents.”",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status displayed “All Systems Operational.”",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status displays uptime over the past 90 days.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub's Dec 3, 2026 “Disruption with some GitHub services” incident was marked resolved.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "Some GitHub notifications, including email, web, and mobile notifications, may arrive more than an hour late.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status's Dec 2, 20:51 UTC Webhooks and Actions resolution is unverified.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The GitHub Status site is protected by reCAPTCHA.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status subscribers agree to its Privacy Policy.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub webhook notifications cover incident creation, updates, resolutions and component-status changes.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status lists regional status URLs for Australia, EU, Japan and US.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status directs users to its support site.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Service-component operational states.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "GitHub Status displayed “All Systems Operational,” while a Dec 3, 11:53 UTC update described Copilot AI Model Providers as degraded; the findings do not establish whether their times or scopes overlap (https://www.githubstatus.com/)."
+          ],
+          "gaps": [
+            "Pricing: supplied findings contain no monetary prices or billing terms; the GitHub Free “unavailable” text does not establish a price.",
+            "SLA/uptime: supplied findings show an uptime view covering the past 90 days but provide no uptime value or SLA commitment.",
+            "Security/compliance: supplied findings provide no certification scope or supporting documentation for the ISO, SOC 2, and GDPR API-security language.",
+            "Data handling: no supplied finding addresses GitHub data collection, storage, retention, processing, sharing, or deletion.",
+            "Support: no supplied finding addresses support channels, response times, or service terms.",
+            "Integrations/limits: no integration, plan-quota, rate-limit, or capacity-limit claims appear in the supplied findings; product-functionality claims do appear."
+          ],
+          "coverage": {
+            "findingsTotal": 22,
+            "represented": 19,
+            "autoAdded": 7,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://github.com/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://github.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://www.githubstatus.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 8,
+              "thinTopicsBefore": [
+                "data_handling",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 2,
+                "findings": 1,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 4,
+                "findings": 3,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 7,
+                "findings": 8,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 5,
+                "substance": false
+              }
+            },
+            "thinTopics": []
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:13:41.242Z",
+        "finishedAt": "2026-12-03T19:15:43.177Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "GitHub Free's AI-detected-secret push-protection availability is not established by the cited “unavailable” text.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.875,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Security assigns alerts to Copilot to fix.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Fix maintainability and reliability issues in pull requests"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.556,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.889,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Quality enforces standards with rulesets.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Secret Protection detects exposed credentials with AI.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Detect exposed credentials with AI"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub's API “stays secure” with ISO, SOC 2, and GDPR.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence directly states that GitHub’s API stays secure with ISO, SOC 2, and GDPR.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "GitHub’s API stays secure with ISO, SOC 2, and GDPR."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub offers “enterprise-grade, built-in application security.”",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence offers enterprise-grade, built-in application security, but does not identify GitHub as the provider. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.71 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.638,
+              "evidenceSpans": [
+                "Get enterprise-grade, built-in application security."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status's incident-history section is labeled “Past Incidents.”",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status displayed “All Systems Operational.”",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives the exact status text, but does not identify it as a display by GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.50 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "All Systems Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status displays uptime over the past 90 days.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence mentions uptime over the past 90 days, but does not establish that GitHub Status displays it. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.57 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "Uptime over the past 90 days."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub's Dec 3, 2026 “Disruption with some GitHub services” incident was marked resolved.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives the date, incident description, and resolved status, but does not identify the incident as GitHub's. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "Dec 3 , 2026 Disruption with some GitHub services Resolved"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Dec 3 , 11:53 UTC Update - Copilot AI Model Providers is experiencing degraded performance."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": [
+                {
+                  "sentence": "Operational Copilot AI Model Providers Operational Operational Degraded Performance Partial Outage Major Outage Maintenance Major outage Partial outage No downtime recorded on this day.",
+                  "coverage": 0.545,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Dec 3 , 11:57 UTC Monitoring - The degradation affecting Copilot AI Model Providers has been mitigated.",
+                  "coverage": 0.636,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "Dec 3 , 11:49 UTC Update - Copilot AI Model Providers is experiencing degraded availability.",
+                  "coverage": 0.818,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Some GitHub notifications, including email, web, and mobile notifications, may arrive more than an hour late.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence supports the notification types and possible delay, but does not identify these as GitHub notifications. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "Some notifications, including email, web and mobile notifications, may arrive more than an hour late."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.917,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status's Dec 2, 20:51 UTC Webhooks and Actions resolution is unverified.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Claim numbers missing from evidence: 20, 51. Blind entailment: The evidence timestamps the Webhooks and Actions incident as resolved at 22:24 UTC, conflicting with the claimed 20:51 UTC resolution; it also does not say the resolution is unverified.]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Dec 2 , 22:24 UTC Incident with Webhooks and Actions Resolved - This incident has been resolved."
+              ],
+              "spanMatch": true,
+              "blindLabel": "contradicted",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence indicates incident updates and maintenance-status messages are available in Slack, but does not identify GitHub Status as the provider. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.624,
+              "evidenceSpans": [
+                "Get incident updates and maintenance status messages in Slack.",
+                "creates an incident, updates an incident, resolves an incident or changes a component status"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "The GitHub Status site is protected by reCAPTCHA.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence says an unnamed “this site” is protected by reCAPTCHA, but does not establish that the site is GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "This site is protected by reCAPTCHA"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status subscribers agree to its Privacy Policy.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence says subscribing entails agreement with “our” Privacy Policy, but does not identify the speaker or policy as belonging to GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.50 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.628,
+              "evidenceSpans": [
+                "By subscribing you agree to our Privacy Policy"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub webhook notifications cover incident creation, updates, resolutions and component-status changes.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence lists the four stated incident and component-status actions, but does not establish that they are covered by GitHub webhook notifications. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.45 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "creates an incident, updates an incident, resolves an incident or changes a component status"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.455,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status lists regional status URLs for Australia, EU, Japan and US.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives regional status URLs for Australia, EU, Japan, and the US. Supported gate failed (claim-evidence overlap 0.44 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Australia: au.githubstatus.com - EU: eu.githubstatus.com - Japan: jp.githubstatus.com - US: us.githubstatus.com"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.444,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status directs users to its support site.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Service-component operational states.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:15:43.187Z",
+        "finishedAt": "2026-12-03T19:17:24.663Z",
+        "abandoned": false,
+        "output": {
+          "title": "GitHub vendor diligence: public claims and evidence gaps",
+          "summary": "The reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.",
+          "sections": [
+            {
+              "heading": "Pricing and plan entitlements",
+              "body": "Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported, so no plan entitlement should be inferred from the reviewed material. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost.",
+              "citations": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "GitHub's security page states that its API “stays secure” with ISO, SOC 2, and GDPR; this is supported as public-page wording, not independent verification of scope, controls, or supporting documentation. “Enterprise-grade, built-in application security” is only partially supported because the cited text does not identify GitHub as provider. Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities.",
+              "citations": [
+                "https://github.com/security",
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status evidence",
+              "body": "Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but these points are only partially supported: the review does not establish that GitHub Status displayed them. No numeric uptime, measurement method, contractual SLA, or service credits are established. A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is also only partially attributable. The over-one-hour email/web/mobile notification-delay wording is partial because it does not establish that these are GitHub notifications.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Incident-log consistency",
+              "body": "The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident's timing or scope. The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are also contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” Request an authoritative, timestamped incident history.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and support gaps",
+              "body": "No supported finding in the supplied packet describes data collection, storage, retention, processing, sharing, or deletion. The status-subscription phrase saying subscribers agree to “our Privacy Policy” is only partially supported: the extract does not identify the policy owner or provide substantive data terms. The claim that Status directs users to a support site is unsupported; no evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request privacy/DPA, subprocessor, retention, and support documentation.",
+              "citations": [
+                "https://www.githubstatus.com/",
+                "https://github.com/pricing",
+                "https://github.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?",
+            "Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?",
+            "What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?",
+            "What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?",
+            "Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:17:24.676Z",
+        "finishedAt": "2026-12-03T19:17:57.699Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# GitHub vendor diligence briefing\n\n## Overall assessment\n\nThe reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.\n\n## Claim ledger\n\n### Supported or partially supported claims\n\n| Area | Claim and assessment | Citation |\n|---|---|---|\n| Security and compliance | GitHub’s security page states that its API “stays secure” with ISO, SOC 2, and GDPR. This is supported as public-page wording only—not independent verification of scope, controls, or supporting documentation. | [GitHub security](https://github.com/security) |\n| Security and compliance | “Enterprise-grade, built-in application security” is only partially supported: the cited text does not identify GitHub as the provider. | [GitHub security](https://github.com/security), [GitHub pricing](https://github.com/pricing) |\n| Status | Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but support is partial: the review does not establish that GitHub Status displayed these statements. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is only partially attributable. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | The over-one-hour email/web/mobile notification-delay wording is only partially supported because it does not establish that these are GitHub notifications. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | The status-subscription phrase says subscribers agree to “our Privacy Policy.” This is only partially supported: the extract does not identify the policy owner or provide substantive data terms. | [GitHub Status](https://www.githubstatus.com/) |\n\n### Contradictions\n\n| Area | Claim and review finding | Citation |\n|---|---|---|\n| Pricing / product security | Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities. | [GitHub pricing](https://github.com/pricing) |\n| Incident log | The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident’s timing or scope. | [GitHub Status](https://www.githubstatus.com/) |\n| Incident log | The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” | [GitHub Status](https://www.githubstatus.com/) |\n\nRequest an authoritative, timestamped incident history.\n\n### Evidence gaps and unsupported claims\n\n| Area | Gap / assessment | Citation(s) |\n|---|---|---|\n| Pricing and plan entitlements | Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported; no plan entitlement should be inferred. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost. | [GitHub pricing](https://github.com/pricing) |\n| SLA / uptime | No numeric uptime, measurement method, contractual SLA, or service credits are established. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | No supported finding describes data collection, storage, retention, processing, sharing, or deletion. Request privacy/DPA, subprocessor, and retention documentation. | [GitHub Status](https://www.githubstatus.com/), [GitHub pricing](https://github.com/pricing), [GitHub security](https://github.com/security) |\n| Support | The claim that Status directs users to a support site is unsupported. No evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request support documentation. | [GitHub Status](https://www.githubstatus.com/) |\n\n## Open questions\n\n1. What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?\n2. Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?\n3. What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?\n4. What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?\n5. Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:09:42.631Z",
+        "finishedAt": "2026-12-03T19:10:16.906Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-03T19:10:16.906Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://github.com/pricing"
+        }
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:09:42.633Z",
+        "finishedAt": "2026-12-03T19:10:24.339Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-03T19:10:24.339Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://github.com/security"
+        }
+      },
+      "gr3": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T19:10:24.343Z",
+        "finishedAt": "2026-12-03T19:13:41.227Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-03T19:13:41.227Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "SMS notification subscribers may be subject to message and data rates.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Message and data rates may apply.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "The GitHub Status site is protected by reCAPTCHA.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "This site is protected by reCAPTCHA",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status subscribers agree to its Privacy Policy.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "By subscribing you agree to our Privacy Policy",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status directs users to its support site.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Visit our support site",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page lists service-component operational states.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Git Operations ? Operational Webhooks ? Operational API Requests ? Operational",
+              "evidenceVerified": false,
+              "entailmentScore": 0.143,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status lists regional status URLs for Australia, EU, Japan, and US.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Australia: au.githubstatus.com - EU: eu.githubstatus.com - Japan: jp.githubstatus.com - US: us.githubstatus.com",
+              "evidenceVerified": true,
+              "entailmentScore": 0.444,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Get incident updates and maintenance status messages in Slack.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub webhook notifications cover incident creation, updates, resolutions, and component-status changes.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "creates an incident, updates an incident, resolves an incident or changes a component status",
+              "evidenceVerified": true,
+              "entailmentScore": 0.455,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://www.githubstatus.com/"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 153114,
+      "costUsd": 1.1933133999999999
+    },
+    "result": {
+      "title": "GitHub vendor diligence: public claims and evidence gaps",
+      "summary": "The reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.",
+      "sections": [
+        {
+          "heading": "Pricing and plan entitlements",
+          "body": "Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported, so no plan entitlement should be inferred from the reviewed material. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost.",
+          "citations": [
+            "https://github.com/pricing"
+          ]
+        },
+        {
+          "heading": "Security and compliance",
+          "body": "GitHub's security page states that its API “stays secure” with ISO, SOC 2, and GDPR; this is supported as public-page wording, not independent verification of scope, controls, or supporting documentation. “Enterprise-grade, built-in application security” is only partially supported because the cited text does not identify GitHub as provider. Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities.",
+          "citations": [
+            "https://github.com/security",
+            "https://github.com/pricing"
+          ]
+        },
+        {
+          "heading": "SLA, uptime, and status evidence",
+          "body": "Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but these points are only partially supported: the review does not establish that GitHub Status displayed them. No numeric uptime, measurement method, contractual SLA, or service credits are established. A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is also only partially attributable. The over-one-hour email/web/mobile notification-delay wording is partial because it does not establish that these are GitHub notifications.",
+          "citations": [
+            "https://www.githubstatus.com/"
+          ]
+        },
+        {
+          "heading": "Incident-log consistency",
+          "body": "The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident's timing or scope. The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are also contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” Request an authoritative, timestamped incident history.",
+          "citations": [
+            "https://www.githubstatus.com/"
+          ]
+        },
+        {
+          "heading": "Data handling and support gaps",
+          "body": "No supported finding in the supplied packet describes data collection, storage, retention, processing, sharing, or deletion. The status-subscription phrase saying subscribers agree to “our Privacy Policy” is only partially supported: the extract does not identify the policy owner or provide substantive data terms. The claim that Status directs users to a support site is unsupported; no evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request privacy/DPA, subprocessor, retention, and support documentation.",
+          "citations": [
+            "https://www.githubstatus.com/",
+            "https://github.com/pricing",
+            "https://github.com/security"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?",
+        "Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?",
+        "What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?",
+        "What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?",
+        "Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+      ],
+      "markdown": "# GitHub vendor diligence briefing\n\n## Overall assessment\n\nThe reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.\n\n## Claim ledger\n\n### Supported or partially supported claims\n\n| Area | Claim and assessment | Citation |\n|---|---|---|\n| Security and compliance | GitHub’s security page states that its API “stays secure” with ISO, SOC 2, and GDPR. This is supported as public-page wording only—not independent verification of scope, controls, or supporting documentation. | [GitHub security](https://github.com/security) |\n| Security and compliance | “Enterprise-grade, built-in application security” is only partially supported: the cited text does not identify GitHub as the provider. | [GitHub security](https://github.com/security), [GitHub pricing](https://github.com/pricing) |\n| Status | Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but support is partial: the review does not establish that GitHub Status displayed these statements. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is only partially attributable. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | The over-one-hour email/web/mobile notification-delay wording is only partially supported because it does not establish that these are GitHub notifications. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | The status-subscription phrase says subscribers agree to “our Privacy Policy.” This is only partially supported: the extract does not identify the policy owner or provide substantive data terms. | [GitHub Status](https://www.githubstatus.com/) |\n\n### Contradictions\n\n| Area | Claim and review finding | Citation |\n|---|---|---|\n| Pricing / product security | Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities. | [GitHub pricing](https://github.com/pricing) |\n| Incident log | The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident’s timing or scope. | [GitHub Status](https://www.githubstatus.com/) |\n| Incident log | The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” | [GitHub Status](https://www.githubstatus.com/) |\n\nRequest an authoritative, timestamped incident history.\n\n### Evidence gaps and unsupported claims\n\n| Area | Gap / assessment | Citation(s) |\n|---|---|---|\n| Pricing and plan entitlements | Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported; no plan entitlement should be inferred. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost. | [GitHub pricing](https://github.com/pricing) |\n| SLA / uptime | No numeric uptime, measurement method, contractual SLA, or service credits are established. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | No supported finding describes data collection, storage, retention, processing, sharing, or deletion. Request privacy/DPA, subprocessor, and retention documentation. | [GitHub Status](https://www.githubstatus.com/), [GitHub pricing](https://github.com/pricing), [GitHub security](https://github.com/security) |\n| Support | The claim that Status directs users to a support site is unsupported. No evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request support documentation. | [GitHub Status](https://www.githubstatus.com/) |\n\n## Open questions\n\n1. What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?\n2. Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?\n3. What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?\n4. What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?\n5. Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-03T19:04:52.328Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:12.774Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research GitHub pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://github.com/pricing",
+                "task": "Extract atomic claims on plan pricing, included features, usage limits, and relevant terms. Record exact page wording, available context, and any date or qualification; do not infer unstated terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research GitHub security and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://github.com/security",
+                "task": "Extract atomic claims on security, compliance, privacy, and data handling. Record exact page wording, available context, and any date or qualification; distinguish specific commitments from general assurances."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research GitHub service availability claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.githubstatus.com/",
+                "task": "Extract available claims or evidence on uptime, service availability, incidents, and status reporting. Record the page context and time sensitivity; do not treat historical status as an uptime SLA."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor diligence claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Group sourced atomic claims by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, qualify time-sensitive evidence, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review evidence and diligence conclusions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and proposed conclusions for unsupported assertions, conflation of status history with SLA, missing qualifications, overlooked contradictions, and evidence gaps. Return corrections or caveats."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft GitHub vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing using the reviewed evidence: summarize claims by topic, flag contradictions and limits, and clearly identify unsupported claims and evidence gaps. Attribute claims to the supplied pages and avoid treating them as verified beyond the cited evidence."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review with headings and a compact claim ledger, separating sourced claims, contradictions, and evidence gaps. Preserve qualifications and do not add new claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1381
+        },
+        "costUsd": 0.0008286,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:12.788Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research GitHub pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:12.789Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research GitHub security and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:12.790Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research GitHub pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://github.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:12.790Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research GitHub security and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://github.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:13.438Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research GitHub pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://github.com/pricing"
+        },
+        "result": {
+          "url": "https://github.com/pricing",
+          "finalUrl": "https://github.com/pricing",
+          "status": 200,
+          "title": "GitHub plans and pricing · GitHub",
+          "textLength": 8000,
+          "textPreview": "Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:13.447Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research GitHub security and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://github.com/security"
+        },
+        "result": {
+          "url": "https://github.com/security",
+          "finalUrl": "https://github.com/security",
+          "status": 200,
+          "title": "GitHub Security · GitHub",
+          "textLength": 8000,
+          "textPreview": "Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:28.892Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research GitHub security and data-handling claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub’s API stays secure with ISO, SOC 2, and GDPR.",
+              "sourceUrl": "https://github.com/security",
+              "evidence": "GitHub’s API stays secure with ISO, SOC 2, and GDPR.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub offers enterprise-grade, built-in application security.",
+              "sourceUrl": "https://github.com/security",
+              "evidence": "Get enterprise-grade, built-in application security.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 6862
+        },
+        "costUsd": 0.06862,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:28.894Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research GitHub service availability claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:28.895Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research GitHub service availability claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.githubstatus.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:05:29.236Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research GitHub service availability claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.githubstatus.com/"
+        },
+        "result": {
+          "url": "https://www.githubstatus.com/",
+          "finalUrl": "https://www.githubstatus.com/",
+          "status": 200,
+          "title": "GitHub Status",
+          "textLength": 8000,
+          "textPreview": "Help Community Status GitHub.com Subscribe to Updates Subscribe x Get email notifications whenever GitHub creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever GitHub creates or resolves an incident. Country code: Afghanistan (+93) Albania (+35"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:06:56.037Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research GitHub pricing claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub Free marks AI-detected secrets in push protection as unavailable.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "unavailable",
+              "evidenceVerified": true,
+              "entailmentScore": 0.111,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan, then assigns alerts to Copilot to fix.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.583,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Fix maintainability and reliability issues in pull requests",
+              "evidenceVerified": true,
+              "entailmentScore": 0.556,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Code Quality enforces standards with rulesets.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "enforce standards with rulesets.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Secret Protection detects exposed credentials with AI.",
+              "sourceUrl": "https://github.com/pricing",
+              "evidence": "Detect exposed credentials with AI",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 20144
+        },
+        "costUsd": 0.20143999999999998,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:07:32.989Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research GitHub service availability claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "GitHub Status labels its incident-history section Past Incidents.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Past Incidents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "The GitHub Status page displayed All Systems Operational.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "All Systems Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status displays uptime over the past 90 days.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Uptime over the past 90 days.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "The Dec 3, 2026 Disruption with some GitHub services incident was resolved.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 3 , 2026 Disruption with some GitHub services Resolved",
+              "evidenceVerified": true,
+              "entailmentScore": 0.875,
+              "numericOk": true
+            },
+            {
+              "claim": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 3 , 11:53 UTC Update - Copilot AI Model Providers is experiencing degraded performance.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Some email, web, and mobile notifications may arrive more than an hour late.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Some notifications, including email, web and mobile notifications, may arrive more than an hour late.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "The Webhooks and Actions incident was resolved at 20:51 UTC on Dec 2.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Dec 2 , 20:51 UTC Incident with Webhooks and Actions Resolved",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 22175
+        },
+        "costUsd": 0.22175,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:07:33.002Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor diligence claim ledger",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:09:42.629Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor diligence claim ledger",
+        "targets": [
+          {
+            "url": "https://github.com/pricing",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "support"
+            ]
+          },
+          {
+            "url": "https://github.com/security",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "support"
+            ]
+          },
+          {
+            "url": "https://www.githubstatus.com/",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "data_handling",
+              "support"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "data_handling",
+          "support"
+        ]
+      },
+      {
+        "ts": "2026-12-03T19:09:42.631Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/pricing",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T19:09:42.633Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T19:10:16.906Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/pricing",
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://github.com/pricing"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:10:16.908Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/pricing",
+        "url": "https://github.com/pricing",
+        "newFindings": 0
+      },
+      {
+        "ts": "2026-12-03T19:10:24.339Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/security",
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://github.com/security"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:10:24.341Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://github.com/security",
+        "url": "https://github.com/security",
+        "newFindings": 0
+      },
+      {
+        "ts": "2026-12-03T19:10:24.343Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.githubstatus.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T19:13:41.227Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.githubstatus.com/",
+        "output": {
+          "findings": [
+            {
+              "claim": "SMS notification subscribers may be subject to message and data rates.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Message and data rates may apply.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "The GitHub Status site is protected by reCAPTCHA.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "This site is protected by reCAPTCHA",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status subscribers agree to its Privacy Policy.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "By subscribing you agree to our Privacy Policy",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status directs users to its support site.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Visit our support site",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page lists service-component operational states.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Git Operations ? Operational Webhooks ? Operational API Requests ? Operational",
+              "evidenceVerified": false,
+              "entailmentScore": 0.143,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status lists regional status URLs for Australia, EU, Japan, and US.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Australia: au.githubstatus.com - EU: eu.githubstatus.com - Japan: jp.githubstatus.com - US: us.githubstatus.com",
+              "evidenceVerified": true,
+              "entailmentScore": 0.444,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "Get incident updates and maintenance status messages in Slack.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "GitHub webhook notifications cover incident creation, updates, resolutions, and component-status changes.",
+              "sourceUrl": "https://www.githubstatus.com/",
+              "evidence": "creates an incident, updates an incident, resolves an incident or changes a component status",
+              "evidenceVerified": true,
+              "entailmentScore": 0.455,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://www.githubstatus.com/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:13:41.229Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "gap_research_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.githubstatus.com/",
+        "url": "https://www.githubstatus.com/",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-03T19:13:41.235Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor diligence claim ledger",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "GitHub Free's AI-detected-secret push-protection availability is not established by the cited “unavailable” text.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Security assigns alerts to Copilot to fix.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Code Quality enforces standards with rulesets.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub Secret Protection detects exposed credentials with AI.",
+              "support": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "point": "GitHub's API “stays secure” with ISO, SOC 2, and GDPR.",
+              "support": [
+                "https://github.com/security"
+              ]
+            },
+            {
+              "point": "GitHub offers “enterprise-grade, built-in application security.”",
+              "support": [
+                "https://github.com/security"
+              ]
+            },
+            {
+              "point": "GitHub Status's incident-history section is labeled “Past Incidents.”",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status displayed “All Systems Operational.”",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status displays uptime over the past 90 days.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub's Dec 3, 2026 “Disruption with some GitHub services” incident was marked resolved.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "Some GitHub notifications, including email, web, and mobile notifications, may arrive more than an hour late.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status's Dec 2, 20:51 UTC Webhooks and Actions resolution is unverified.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "point": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The GitHub Status site is protected by reCAPTCHA.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status subscribers agree to its Privacy Policy.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub webhook notifications cover incident creation, updates, resolutions and component-status changes.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status lists regional status URLs for Australia, EU, Japan and US.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "GitHub Status directs users to its support site.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Service-component operational states.",
+              "support": [
+                "https://www.githubstatus.com/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "GitHub Status displayed “All Systems Operational,” while a Dec 3, 11:53 UTC update described Copilot AI Model Providers as degraded; the findings do not establish whether their times or scopes overlap (https://www.githubstatus.com/)."
+          ],
+          "gaps": [
+            "Pricing: supplied findings contain no monetary prices or billing terms; the GitHub Free “unavailable” text does not establish a price.",
+            "SLA/uptime: supplied findings show an uptime view covering the past 90 days but provide no uptime value or SLA commitment.",
+            "Security/compliance: supplied findings provide no certification scope or supporting documentation for the ISO, SOC 2, and GDPR API-security language.",
+            "Data handling: no supplied finding addresses GitHub data collection, storage, retention, processing, sharing, or deletion.",
+            "Support: no supplied finding addresses support channels, response times, or service terms.",
+            "Integrations/limits: no integration, plan-quota, rate-limit, or capacity-limit claims appear in the supplied findings; product-functionality claims do appear."
+          ],
+          "coverage": {
+            "findingsTotal": 22,
+            "represented": 19,
+            "autoAdded": 7,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://github.com/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://github.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://www.githubstatus.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 8,
+              "thinTopicsBefore": [
+                "data_handling",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 2,
+                "findings": 1,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 4,
+                "findings": 3,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 7,
+                "findings": 8,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 5,
+                "substance": false
+              }
+            },
+            "thinTopics": []
+          }
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 22584
+        },
+        "costUsd": 0.013550399999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:13:41.242Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence and diligence conclusions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:15:43.174Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review evidence and diligence conclusions",
+        "output": {
+          "verdicts": [
+            {
+              "point": "GitHub Free's AI-detected-secret push-protection availability is not established by the cited “unavailable” text.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Code Security finds vulnerabilities with CodeQL and AI Scan.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.875,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Security assigns alerts to Copilot to fix.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Quality fixes maintainability and reliability issues in pull requests.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Fix maintainability and reliability issues in pull requests"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.556,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.889,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Code Quality enforces standards with rulesets.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub Secret Protection detects exposed credentials with AI.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Detect exposed credentials with AI"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"t",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "GitHub's API “stays secure” with ISO, SOC 2, and GDPR.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence directly states that GitHub’s API stays secure with ISO, SOC 2, and GDPR.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "GitHub’s API stays secure with ISO, SOC 2, and GDPR."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub offers “enterprise-grade, built-in application security.”",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence offers enterprise-grade, built-in application security, but does not identify GitHub as the provider. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.71 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.638,
+              "evidenceSpans": [
+                "Get enterprise-grade, built-in application security."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status's incident-history section is labeled “Past Incidents.”",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status displayed “All Systems Operational.”",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives the exact status text, but does not identify it as a display by GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.50 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "All Systems Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status displays uptime over the past 90 days.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence mentions uptime over the past 90 days, but does not establish that GitHub Status displays it. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.57 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "Uptime over the past 90 days."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub's Dec 3, 2026 “Disruption with some GitHub services” incident was marked resolved.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives the date, incident description, and resolved status, but does not identify the incident as GitHub's. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "Dec 3 , 2026 Disruption with some GitHub services Resolved"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Copilot AI Model Providers was experiencing degraded performance at 11:53 UTC on Dec 3.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Dec 3 , 11:53 UTC Update - Copilot AI Model Providers is experiencing degraded performance."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": [
+                {
+                  "sentence": "Operational Copilot AI Model Providers Operational Operational Degraded Performance Partial Outage Major Outage Maintenance Major outage Partial outage No downtime recorded on this day.",
+                  "coverage": 0.545,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Dec 3 , 11:57 UTC Monitoring - The degradation affecting Copilot AI Model Providers has been mitigated.",
+                  "coverage": 0.636,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "Dec 3 , 11:49 UTC Update - Copilot AI Model Providers is experiencing degraded availability.",
+                  "coverage": 0.818,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Some GitHub notifications, including email, web, and mobile notifications, may arrive more than an hour late.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence supports the notification types and possible delay, but does not identify these as GitHub notifications. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "Some notifications, including email, web and mobile notifications, may arrive more than an hour late."
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.917,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status's Dec 2, 20:51 UTC Webhooks and Actions resolution is unverified.",
+              "status": "contradicted",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Claim numbers missing from evidence: 20, 51. Blind entailment: The evidence timestamps the Webhooks and Actions incident as resolved at 22:24 UTC, conflicting with the claimed 20:51 UTC resolution; it also does not say the resolution is unverified.]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Dec 2 , 22:24 UTC Incident with Webhooks and Actions Resolved - This incident has been resolved."
+              ],
+              "spanMatch": true,
+              "blindLabel": "contradicted",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status offers incident updates and maintenance-status messages in Slack.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence indicates incident updates and maintenance-status messages are available in Slack, but does not identify GitHub Status as the provider. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed); downgraded to partially_supported.]",
+              "entailmentScore": 0.624,
+              "evidenceSpans": [
+                "Get incident updates and maintenance status messages in Slack.",
+                "creates an incident, updates an incident, resolves an incident or changes a component status"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "The GitHub Status site is protected by reCAPTCHA.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence says an unnamed “this site” is protected by reCAPTCHA, but does not establish that the site is GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "This site is protected by reCAPTCHA"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status subscribers agree to its Privacy Policy.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence says subscribing entails agreement with “our” Privacy Policy, but does not identify the speaker or policy as belonging to GitHub Status. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.50 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.628,
+              "evidenceSpans": [
+                "By subscribing you agree to our Privacy Policy"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub webhook notifications cover incident creation, updates, resolutions and component-status changes.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence lists the four stated incident and component-status actions, but does not establish that they are covered by GitHub webhook notifications. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.45 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "creates an incident, updates an incident, resolves an incident or changes a component status"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.455,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status lists regional status URLs for Australia, EU, Japan and US.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Blind entailment: The evidence gives regional status URLs for Australia, EU, Japan, and the US. Supported gate failed (claim-evidence overlap 0.44 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Australia: au.githubstatus.com - EU: eu.githubstatus.com - Japan: jp.githubstatus.com - US: us.githubstatus.com"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.444,
+              "falsifications": []
+            },
+            {
+              "point": "GitHub Status directs users to its support site.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Service-component operational states.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt is supplied; the URL alone does not establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 5289
+        },
+        "costUsd": 0.0031733999999999994,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:15:43.187Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft GitHub vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:17:24.660Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft GitHub vendor diligence briefing",
+        "output": {
+          "title": "GitHub vendor diligence: public claims and evidence gaps",
+          "summary": "The reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.",
+          "sections": [
+            {
+              "heading": "Pricing and plan entitlements",
+              "body": "Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported, so no plan entitlement should be inferred from the reviewed material. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost.",
+              "citations": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "GitHub's security page states that its API “stays secure” with ISO, SOC 2, and GDPR; this is supported as public-page wording, not independent verification of scope, controls, or supporting documentation. “Enterprise-grade, built-in application security” is only partially supported because the cited text does not identify GitHub as provider. Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities.",
+              "citations": [
+                "https://github.com/security",
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status evidence",
+              "body": "Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but these points are only partially supported: the review does not establish that GitHub Status displayed them. No numeric uptime, measurement method, contractual SLA, or service credits are established. A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is also only partially attributable. The over-one-hour email/web/mobile notification-delay wording is partial because it does not establish that these are GitHub notifications.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Incident-log consistency",
+              "body": "The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident's timing or scope. The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are also contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” Request an authoritative, timestamped incident history.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and support gaps",
+              "body": "No supported finding in the supplied packet describes data collection, storage, retention, processing, sharing, or deletion. The status-subscription phrase saying subscribers agree to “our Privacy Policy” is only partially supported: the extract does not identify the policy owner or provide substantive data terms. The claim that Status directs users to a support site is unsupported; no evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request privacy/DPA, subprocessor, retention, and support documentation.",
+              "citations": [
+                "https://www.githubstatus.com/",
+                "https://github.com/pricing",
+                "https://github.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?",
+            "Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?",
+            "What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?",
+            "What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?",
+            "Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 22699
+        },
+        "costUsd": 0.22699000000000003,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:17:24.676Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T19:17:57.696Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "output": {
+          "markdown": "# GitHub vendor diligence briefing\n\n## Overall assessment\n\nThe reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.\n\n## Claim ledger\n\n### Supported or partially supported claims\n\n| Area | Claim and assessment | Citation |\n|---|---|---|\n| Security and compliance | GitHub’s security page states that its API “stays secure” with ISO, SOC 2, and GDPR. This is supported as public-page wording only—not independent verification of scope, controls, or supporting documentation. | [GitHub security](https://github.com/security) |\n| Security and compliance | “Enterprise-grade, built-in application security” is only partially supported: the cited text does not identify GitHub as the provider. | [GitHub security](https://github.com/security), [GitHub pricing](https://github.com/pricing) |\n| Status | Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but support is partial: the review does not establish that GitHub Status displayed these statements. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is only partially attributable. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | The over-one-hour email/web/mobile notification-delay wording is only partially supported because it does not establish that these are GitHub notifications. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | The status-subscription phrase says subscribers agree to “our Privacy Policy.” This is only partially supported: the extract does not identify the policy owner or provide substantive data terms. | [GitHub Status](https://www.githubstatus.com/) |\n\n### Contradictions\n\n| Area | Claim and review finding | Citation |\n|---|---|---|\n| Pricing / product security | Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities. | [GitHub pricing](https://github.com/pricing) |\n| Incident log | The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident’s timing or scope. | [GitHub Status](https://www.githubstatus.com/) |\n| Incident log | The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” | [GitHub Status](https://www.githubstatus.com/) |\n\nRequest an authoritative, timestamped incident history.\n\n### Evidence gaps and unsupported claims\n\n| Area | Gap / assessment | Citation(s) |\n|---|---|---|\n| Pricing and plan entitlements | Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported; no plan entitlement should be inferred. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost. | [GitHub pricing](https://github.com/pricing) |\n| SLA / uptime | No numeric uptime, measurement method, contractual SLA, or service credits are established. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | No supported finding describes data collection, storage, retention, processing, sharing, or deletion. Request privacy/DPA, subprocessor, and retention documentation. | [GitHub Status](https://www.githubstatus.com/), [GitHub pricing](https://github.com/pricing), [GitHub security](https://github.com/security) |\n| Support | The claim that Status directs users to a support site is unsupported. No evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request support documentation. | [GitHub Status](https://www.githubstatus.com/) |\n\n## Open questions\n\n1. What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?\n2. Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?\n3. What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?\n4. What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?\n5. Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 6685
+        },
+        "costUsd": 0.004011,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T19:17:57.710Z",
+        "runId": "bf718cd2-3bc0-46e0-8036-6250d6fb66cb",
+        "type": "run_completed",
+        "result": {
+          "title": "GitHub vendor diligence: public claims and evidence gaps",
+          "summary": "The reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.",
+          "sections": [
+            {
+              "heading": "Pricing and plan entitlements",
+              "body": "Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported, so no plan entitlement should be inferred from the reviewed material. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost.",
+              "citations": [
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "GitHub's security page states that its API “stays secure” with ISO, SOC 2, and GDPR; this is supported as public-page wording, not independent verification of scope, controls, or supporting documentation. “Enterprise-grade, built-in application security” is only partially supported because the cited text does not identify GitHub as provider. Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities.",
+              "citations": [
+                "https://github.com/security",
+                "https://github.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status evidence",
+              "body": "Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but these points are only partially supported: the review does not establish that GitHub Status displayed them. No numeric uptime, measurement method, contractual SLA, or service credits are established. A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is also only partially attributable. The over-one-hour email/web/mobile notification-delay wording is partial because it does not establish that these are GitHub notifications.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Incident-log consistency",
+              "body": "The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident's timing or scope. The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are also contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” Request an authoritative, timestamped incident history.",
+              "citations": [
+                "https://www.githubstatus.com/"
+              ]
+            },
+            {
+              "heading": "Data handling and support gaps",
+              "body": "No supported finding in the supplied packet describes data collection, storage, retention, processing, sharing, or deletion. The status-subscription phrase saying subscribers agree to “our Privacy Policy” is only partially supported: the extract does not identify the policy owner or provide substantive data terms. The claim that Status directs users to a support site is unsupported; no evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request privacy/DPA, subprocessor, retention, and support documentation.",
+              "citations": [
+                "https://www.githubstatus.com/",
+                "https://github.com/pricing",
+                "https://github.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?",
+            "Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?",
+            "What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?",
+            "What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?",
+            "Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+          ],
+          "markdown": "# GitHub vendor diligence briefing\n\n## Overall assessment\n\nThe reviewed material includes one supported API security/compliance statement and status-related text, but establishes no price, contractual SLA, uptime figure, or data-handling terms. Several product-security and incident claims are contradicted or only partially supported; obtain primary documentation before relying on them.\n\n## Claim ledger\n\n### Supported or partially supported claims\n\n| Area | Claim and assessment | Citation |\n|---|---|---|\n| Security and compliance | GitHub’s security page states that its API “stays secure” with ISO, SOC 2, and GDPR. This is supported as public-page wording only—not independent verification of scope, controls, or supporting documentation. | [GitHub security](https://github.com/security) |\n| Security and compliance | “Enterprise-grade, built-in application security” is only partially supported: the cited text does not identify GitHub as the provider. | [GitHub security](https://github.com/security), [GitHub pricing](https://github.com/pricing) |\n| Status | Reviewed text includes “All Systems Operational” and “Uptime over the past 90 days,” but support is partial: the review does not establish that GitHub Status displayed these statements. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | A Dec. 3, 2026 “Disruption with some GitHub services — Resolved” entry is only partially attributable. | [GitHub Status](https://www.githubstatus.com/) |\n| Status | The over-one-hour email/web/mobile notification-delay wording is only partially supported because it does not establish that these are GitHub notifications. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | The status-subscription phrase says subscribers agree to “our Privacy Policy.” This is only partially supported: the extract does not identify the policy owner or provide substantive data terms. | [GitHub Status](https://www.githubstatus.com/) |\n\n### Contradictions\n\n| Area | Claim and review finding | Citation |\n|---|---|---|\n| Pricing / product security | Pricing-page claims about Code Security/CodeQL/AI Scan, Copilot alert fixes, Code Quality/rulesets, and AI secret detection are rated contradicted; do not treat them as verified capabilities. | [GitHub pricing](https://github.com/pricing) |\n| Incident log | The claim that Copilot AI Model Providers was degraded at Dec. 3, 11:53 UTC is rated contradicted. The review cites conflicting status text, including an operational-state listing and entries at 11:49 and 11:57 (mitigation), so this packet cannot settle the incident’s timing or scope. | [GitHub Status](https://www.githubstatus.com/) |\n| Incident log | The alleged Dec. 2, 20:51 UTC Webhooks/Actions resolution and “unverified” characterization are contradicted: reviewed text instead timestamps resolution at 22:24 UTC and does not support “unverified.” | [GitHub Status](https://www.githubstatus.com/) |\n\nRequest an authoritative, timestamped incident history.\n\n### Evidence gaps and unsupported claims\n\n| Area | Gap / assessment | Citation(s) |\n|---|---|---|\n| Pricing and plan entitlements | Supplied findings establish no monetary prices or billing terms. The review marks the GitHub Free AI-detected-secret push-protection availability point unsupported; no plan entitlement should be inferred. Obtain current plan, feature-entitlement, usage-limit, and billing documentation before estimating cost. | [GitHub pricing](https://github.com/pricing) |\n| SLA / uptime | No numeric uptime, measurement method, contractual SLA, or service credits are established. | [GitHub Status](https://www.githubstatus.com/) |\n| Data handling | No supported finding describes data collection, storage, retention, processing, sharing, or deletion. Request privacy/DPA, subprocessor, and retention documentation. | [GitHub Status](https://www.githubstatus.com/), [GitHub pricing](https://github.com/pricing), [GitHub security](https://github.com/security) |\n| Support | The claim that Status directs users to a support site is unsupported. No evidence establishes support coverage, response targets, escalation paths, or contractual service terms. Request support documentation. | [GitHub Status](https://www.githubstatus.com/) |\n\n## Open questions\n\n1. What are the current per-plan prices, billing terms, feature entitlements—including Free-tier push protection—and usage limits?\n2. Is there a contractual SLA specifying scope, measurement windows, exclusions, uptime values, and service credits?\n3. What do the ISO and SOC 2 coverage include, and what audit evidence and GDPR role/data terms are available?\n4. What data does GitHub or Copilot collect and process, where and for how long, including model-training use, subprocessors, retention, and deletion?\n5. Can GitHub provide an authoritative incident timeline and support hours, escalation paths, and response commitments that resolve the status-page discrepancies?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 153114,
+          "costUsd": 1.1933133999999999
+        }
+      }
+    ],
+    "corpus": {
+      "https://github.com/security": "Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert GitHub Security Advanced Security Secret Protection Code Security Supply Chain Security Plans & pricing More GitHub Security GitHub Security Request a demo See plans & pricing Get enterprise-grade, built-in application security. Find out how platform security strengthens your workflow. GitHub’s API stays secure with ISO, SOC 2, and GDPR. Logos <path id=\"Vector\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M41.8954 18.5498L41.8879 18.7086L41.8803 18.8635L41.8576 19.0223L41.8274 19.181L41.7896 19.3322L41.7556 19.4758L41.7065 19.627L41.6498 19.7593L41.5855 19.9029L41.5213 20.0352L41.4457 20.1675L41.3625 20.2922L41.2756 20.4131L41.1811 20.5341L41.0866 20.6437L40.9808 20.7495L40.8712 20.8591L40.7654 20.9498L40.6406 21.0443L40.5197 21.1312L40.3987 21.2068L40.2665 21.2862L40.1304 21.3504L39.9943 21.4147L39.8507 21.4752L39.7071 21.5243L39.5559 21.5583L39.4047 21.5923L39.246 21.6226L39.0872 21.6415L38.9285 21.649L38.7698 21.6566H38.6942L38.611 21.649L38.5392 21.6339L38.4674 21.6188L38.3956 21.6037L38.3238 21.581L38.252 21.5583L38.1877 21.5281L38.0517 21.4638L37.9269 21.3845L37.8136 21.2975L37.7077 21.1993L37.6132 21.0897L37.5263 20.9763L37.4507 20.8478L37.3827 20.7193L37.3336 20.5832L37.2958 20.4471L37.2844 20.3715L37.2769 20.3035L37.2693 20.2241V20.0163L37.2844 19.9029L37.3071 19.7933L37.3373 19.6988L37.3676 19.6156L37.4054 19.5401L37.4394 19.472L37.4734 19.4153L37.549 19.2906L37.617 19.1697L37.6473 19.1054L37.6624 19.0298L37.6775 18.9467L37.6851 18.856L37.6775 18.7917L37.6699 18.7161L37.6473 18.6557L37.6246 18.5914L37.5943 18.5271L37.5566 18.4667L37.5188 18.41L37.4734 18.3608L37.4205 18.3193L37.3638 18.2739L37.3071 18.2399L37.2504 18.2097L37.1862 18.187L37.1106 18.1643L37.0501 18.1568L36.9745 18.1492L36.8536 18.1568L36.7402 18.1719L36.6306 18.2021L36.5247 18.2399L36.4227 18.289L36.3282 18.3457L36.2375 18.4138L36.1581 18.4818L36.0825 18.5687L36.0221 18.6557L35.9616 18.7464L35.9125 18.8484L35.8747 18.9542L35.8482 19.0638L35.8331 19.1772L35.8255 19.2982V27.3372L35.8331 27.3939L35.8482 27.4392L35.8709 27.477L35.9011 27.5148L35.9351 27.5488L35.9767 27.5791L36.0221 27.5942L36.0599 27.6093L36.8536 27.8436L36.8989 27.8587L36.9481 27.8814L36.9934 27.9041L37.0312 27.9419L37.069 27.9797L37.103 28.0099L37.1181 28.0628L37.1257 28.112V28.815L37.103 28.8641L37.0803 28.9095L37.0501 28.9435L37.0047 28.9813L36.9632 29.0039L36.914 29.0266H31.6756L31.6227 29.0039L31.5812 28.9813L31.5358 28.9435L31.5056 28.9057L31.4753 28.8641L31.4602 28.815L31.4527 28.7583V25.1299L31.1654 25.4247L30.8479 25.7422L30.504 26.0824L30.1374 26.4377L29.7481 26.7854L29.3512 27.1444L28.9431 27.5035L28.5311 27.8399L28.3232 28.0062L28.1153 28.1611L27.9075 28.3199L27.7034 28.4635L27.5031 28.6071L27.299 28.7356L27.0987 28.8565L26.9059 28.9699L26.7169 29.072L26.528 29.1665L26.3503 29.2421L26.1765 29.3101L26.0026 29.3592L25.8401 29.4008L25.6889 29.4235L25.5377 29.431L25.3865 29.4235L25.2429 29.4083L25.1144 29.3857L24.9897 29.3517L24.8763 29.3101L24.7667 29.2647L24.6647 29.208L24.5702 29.1476L24.487 29.0795L24.4076 29.0077L24.3321 28.9359L24.264 28.8603L24.1317 28.694L24.0108 28.5239L23.8899 28.3501L23.7765 28.1838L23.716 28.112L23.6517 28.0364L23.5875 27.9608L23.5195 27.9003L23.4514 27.8361L23.3683 27.7832L23.2927 27.734L23.2058 27.6887L23.1113 27.6547L23.0092 27.632L22.9034 27.6169L22.79 27.6093L22.688 27.6169L22.5935 27.632L22.499 27.6547L22.4121 27.6925L22.3289 27.734L22.2496 27.7832L22.1702 27.8361L22.087 27.9003L21.7658 28.1838L21.3878 28.5239L21.2896 28.6071L21.1762 28.694L21.0628 28.7734L20.9305 28.8603L20.7944 28.9359L20.6508 29.0115L20.4996 29.0795L20.3333 29.1476L20.1519 29.208L19.9592 29.2685L19.7551 29.3101L19.5396 29.3554L19.3053 29.3895L19.0596 29.4121L18.7951 29.4272L18.5116 29.4348L18.2017 29.4272L17.8918 29.397L17.5894 29.3517L17.2946 29.2874L16.9998 29.2118L16.7126 29.1135L16.4329 29.0077L16.1608 28.8868L15.8924 28.7432L15.6316 28.592L15.3822 28.4295L15.1365 28.2405L14.8984 28.0515L14.6716 27.8399L14.4449 27.6244L14.237 27.3977L14.0367 27.152L13.8477 26.895L13.6701 26.638L13.5038 26.3658L13.345 26.0786L13.1939 25.7838L13.0653 25.4814L12.9406 25.1791L12.8348 24.8616L12.7403 24.5328L12.6534 24.2002L12.5891 23.8638L12.54 23.5237L12.4946 23.1722L12.472 22.8131L12.4644 22.4541L12.472 22.095L12.4946 21.7359L12.54 21.3882L12.5891 21.0481L12.6534 20.7079L12.7403 20.3753L12.8348 20.0541L12.9406 19.7404L13.0653 19.4305L13.1939 19.1281L13.345 18.8371L13.5038 18.5498L13.6701 18.2777L13.8477 18.0131L14.0367 17.7637L14.237 17.518L14.4449 17.2837L14.6716 17.0683L14.8984 16.8604L15.1365 16.6601L15.3822 16.4787L15.6316 16.3086L15.8924 16.1574L16.157 16.0138L16.4329 15.8928L16.7126 15.7794L16.9998 15.685L17.2946 15.6094L17.5894 15.5489L17.8918 15.5073L18.2017 15.4771L18.5116 15.462L18.7611 15.4695L19.003 15.4846L19.2222 15.5073L19.4414 15.53L19.6417 15.564L19.8344 15.6018L20.0159 15.6509L20.1935 15.6925L20.356 15.7492L20.511 15.8097L20.6622 15.8664L20.802 15.9306L20.9305 15.9949L21.059 16.0667L21.1724 16.1309L21.2896 16.2028L21.6788 16.4673L21.9963 16.7016L22.1399 16.7961L22.2684 16.8679L22.3327 16.8982L22.4007 16.9171L22.4574 16.9246L22.5217 16.9322H22.5935L22.6653 16.9171L22.7295 16.8982L22.7862 16.8755L22.8467 16.8453L22.8958 16.7999L22.9374 16.7583L22.9828 16.7054L23.0206 16.6563L23.0546 16.592L23.0848 16.5278L23.1151 16.456L23.1642 16.3048L23.202 16.1347L23.2171 16.0818L23.2473 16.0327L23.2776 15.9911L23.3116 15.9533L23.3532 15.9231L23.4099 15.9004L23.4703 15.8853L23.527 15.8777H27.8092L27.8583 15.8853L27.9075 15.9004L27.9528 15.9231L27.9944 15.9571L28.0246 15.9911L28.0549 16.0327L28.07 16.0818V16.8377L28.0473 16.8793L28.0171 16.9246L27.9793 16.9587L27.9377 16.9889L27.8924 17.0191L27.8508 17.0342L27.8092 17.0494L27.0079 17.2837L26.9664 17.2988L26.921 17.3177L26.8794 17.3479L26.8454 17.3782L26.8152 17.4122L26.7925 17.4538L26.7774 17.4991L26.7698 17.5483V24.6537L26.7774 24.7407L26.7925 24.8276L26.8152 24.9032L26.8492 24.9825L26.887 25.0581L26.9361 25.1262L26.9928 25.1904L27.0495 25.2509L27.1176 25.3076L27.1894 25.3567L27.265 25.3983L27.3481 25.4361L27.4237 25.4625L27.5106 25.4852L27.5976 25.5003H27.7714L27.8583 25.4852L27.949 25.4625L28.0511 25.4323L28.1531 25.3983L28.259 25.3567L28.3724 25.3076L28.4857 25.2509L28.7201 25.1186L28.9733 24.9788L29.2227 24.8049L29.4835 24.6273L29.7481 24.4383L30.0164 24.238L",
+      "https://github.com/pricing": "Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert {\"payload\":{\"contentfulRawJsonResponse\":{\"sys\":{\"type\":\"Array\"},\"total\":1,\"skip\":0,\"limit\":100,\"items\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"pricing-brand-20261013-page\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T10:25:59.583Z\",\"updatedAt\":\"2026-11-09T13:16:28.938Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":41,\"revision\":10,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"containerPage\"}},\"locale\":\"en-US\"},\"fields\":{\"title\":\"GitHub plans and pricing\",\"path\":\"/pricing\",\"template\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Entry\",\"id\":\"pricing-brand-20261013-template\"}},\"settings\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Entry\",\"id\":\"pricing-brand-20261013-settings\"}},\"seo\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Entry\",\"id\":\"pricing-brand-20261013-seo\"}}}}],\"includes\":{\"Entry\":[{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"2RJfEt7en93Le6wOUP0Li0\",\"type\":\"Entry\",\"createdAt\":\"2026-10-21T19:53:24.228Z\",\"updatedAt\":\"2026-11-09T13:16:40.968Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":27,\"revision\":6,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"primerComponentCard\"}},\"locale\":\"en-US\"},\"fields\":{\"title\":\"/pricing add ons card: github code security\",\"href\":\"/security/plans\",\"align\":\"start\",\"headingRich\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"GitHub Code Security\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"headingLevel\":\"h3\",\"iconColor\":\"default\",\"iconBackground\":true,\"icon\":\"shield\",\"ctaText\":\"See pricing\",\"description\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Find vulnerabilities with CodeQL and AI Scan, then assign alerts to Copilot to fix.\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"variant\":\"default\",\"labelVariant\":\"token\"}},{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"2rTDlRQSacuuGl02ZdATpv\",\"type\":\"Entry\",\"createdAt\":\"2026-10-21T19:53:24.214Z\",\"updatedAt\":\"2026-11-09T13:16:40.456Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":27,\"revision\":6,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"primerComponentCard\"}},\"locale\":\"en-US\"},\"fields\":{\"title\":\"/pricing add ons card: github code quality\",\"href\":\"/features/code-quality\",\"align\":\"start\",\"headingRich\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"GitHub Code Quality\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"headingLevel\":\"h3\",\"iconColor\":\"default\",\"iconBackground\":true,\"icon\":\"code-review\",\"ctaText\":\"Learn more\",\"description\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Fix maintainability and reliability issues in pull requests, and enforce standards with rulesets.\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"variant\":\"default\",\"labelVariant\":\"token\"}},{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"3g0IVbtH1QzOOs1xfLkukl\",\"type\":\"Entry\",\"createdAt\":\"2026-10-21T19:53:24.255Z\",\"updatedAt\":\"2026-11-09T13:16:41.577Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":27,\"revision\":6,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"primerComponentCard\"}},\"locale\":\"en-US\"},\"fields\":{\"title\":\"/pricing add ons card: github secret protection\",\"href\":\"/security/plans\",\"align\":\"start\",\"headingRich\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"GitHub Secret Protection\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"headingLevel\":\"h3\",\"iconColor\":\"default\",\"iconBackground\":true,\"icon\":\"shield-lock\",\"ctaText\":\"See pricing\",\"description\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Detect exposed credentials with AI, and block secrets before they're pushed.\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"variant\":\"default\",\"labelVariant\":\"token\"}},{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"5hUD3Mx9JTFtS7WENPxSXt\",\"type\":\"Entry\",\"createdAt\":\"2026-10-20T12:42:31.138Z\",\"updatedAt\":\"2026-11-09T13:16:31.709Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":27,\"revision\":6,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"link\"}},\"locale\":\"en-US\"},\"fields\":{\"text\":\"Compare plans\",\"href\":\"#compare-plans\",\"openInNewTab\":false,\"variant\":\"secondary\"}},{\"metadata\":{\"tags\":[],\"concepts\":[]},\"sys\":{\"space\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"Space\",\"id\":\"8aevphvgewt8\"}},\"id\":\"Tfr9HmjSYTimzrp8kByYn\",\"type\":\"Entry\",\"createdAt\":\"2026-10-23T13:33:32.184Z\",\"updatedAt\":\"2026-11-09T13:17:31.811Z\",\"environment\":{\"sys\":{\"id\":\"master\",\"type\":\"Link\",\"linkType\":\"Environment\"}},\"publishedVersion\":33,\"revision\":7,\"contentType\":{\"sys\":{\"type\":\"Link\",\"linkType\":\"ContentType\",\"id\":\"comparisonRowGitHub\"}},\"locale\":\"en-US\"},\"fields\":{\"internalTitle\":\"/pricing comparison table github secret protection row: AI-detected secrets in push protection\",\"heading\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"AI-detected secrets in push protection\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"description\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Use AI to block unstructured secrets at push before they reach your repository.\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"freeStatus\":\"unavailable\",\"teamStatus\":\"none\",\"teamContent\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Usage-based\",\"nodeType\":\"text\"}],\"nodeType\":\"paragraph\"}],\"nodeType\":\"document\"},\"enterpriseStatus\":\"none\",\"enterpriseContent\":{\"data\":{},\"content\":[{\"data\":{},\"content\":[{\"data\":{},\"marks\":[],\"value\":\"Usage-based\",\"nodeTy",
+      "https://www.githubstatus.com/": "Help Community Status GitHub.com Subscribe to Updates Subscribe x Get email notifications whenever GitHub creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever GitHub creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua and Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia/Cocos/Christmas Island (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bolivia (+591) Bosnia and Herzegovina (+387) Botswana (+267) Brazil (+55) Brunei (+673) Bulgaria (+359) Burkina Faso (+226) Burundi (+257) Cambodia (+855) Cameroon (+237) Canada (+1) Cape Verde (+238) Cayman Islands (+1) Central Africa (+236) Chad (+235) Chile (+56) China (+86) Colombia (+57) Comoros (+269) Congo (+242) Congo, Dem Rep (+243) Costa Rica (+506) Croatia (+385) Cyprus (+357) Czech Republic (+420) Denmark (+45) Djibouti (+253) Dominica (+1) Dominican Republic (+1) Egypt (+20) El Salvador (+503) Equatorial Guinea (+240) Estonia (+372) Ethiopia (+251) Faroe Islands (+298) Fiji (+679) Finland/Aland Islands (+358) France (+33) French Guiana (+594) French Polynesia (+689) Gabon (+241) Gambia (+220) Georgia (+995) Germany (+49) Ghana (+233) Gibraltar (+350) Greece (+30) Greenland (+299) Grenada (+1) Guadeloupe (+590) Guam (+1) Guatemala (+502) Guinea (+224) Guyana (+592) Haiti (+509) Honduras (+504) Hong Kong (+852) Hungary (+36) Iceland (+354) India (+91) Indonesia (+62) Iraq (+964) Ireland (+353) Israel (+972) Italy (+39) Jamaica (+1) Japan (+81) Jordan (+962) Kenya (+254) Korea, Republic of (+82) Kosovo (+383) Kuwait (+965) Kyrgyzstan (+996) Laos (+856) Latvia (+371) Lebanon (+961) Lesotho (+266) Liberia (+231) Libya (+218) Liechtenstein (+423) Lithuania (+370) Luxembourg (+352) Macao (+853) Macedonia (+389) Madagascar (+261) Malawi (+265) Malaysia (+60) Maldives (+960) Mali (+223) Malta (+356) Martinique (+596) Mauritania (+222) Mauritius (+230) Mexico (+52) Monaco (+377) Mongolia (+976) Montenegro (+382) Montserrat (+1) Morocco/Western Sahara (+212) Mozambique (+258) Namibia (+264) Nepal (+977) Netherlands (+31) New Zealand (+64) Nicaragua (+505) Niger (+227) Nigeria (+234) Norway (+47) Oman (+968) Pakistan (+92) Palestinian Territory (+970) Panama (+507) Paraguay (+595) Peru (+51) Philippines (+63) Poland (+48) Portugal (+351) Puerto Rico (+1) Qatar (+974) Reunion/Mayotte (+262) Romania (+40) Russia/Kazakhstan (+7) Rwanda (+250) Samoa (+685) San Marino (+378) Saudi Arabia (+966) Senegal (+221) Serbia (+381) Seychelles (+248) Sierra Leone (+232) Singapore (+65) Slovakia (+421) Slovenia (+386) South Africa (+27) Spain (+34) Sri Lanka (+94) St Kitts and Nevis (+1) St Lucia (+1) St Vincent Grenadines (+1) Sudan (+249) Suriname (+597) Swaziland (+268) Sweden (+46) Switzerland (+41) Taiwan (+886) Tajikistan (+992) Tanzania (+255) Thailand (+66) Togo (+228) Tonga (+676) Trinidad and Tobago (+1) Tunisia (+216) Turkey (+90) Turks and Caicos Islands (+1) Uganda (+256) Ukraine (+380) United Arab Emirates (+971) United Kingdom (+44) United States (+1) Uruguay (+598) Uzbekistan (+998) Venezuela (+58) Vietnam (+84) Virgin Islands, British (+1) Virgin Islands, U.S. (+1) Yemen (+967) Zambia (+260) Zimbabwe (+263) Phone number: Change number Enter OTP: Resend OTP in: 30 seconds Didn't receive the OTP? Resend OTP Message and data rates may apply. By subscribing you agree to our Privacy Policy , the Atlassian Terms of Service , and the Atlassian Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get incident updates and maintenance status messages in Slack. Subscribe via Slack By subscribing you acknowledge our Privacy Policy . In addition, you agree to the Atlassian Cloud Terms of Service and acknowledge Atlassian's Privacy Policy . Get webhook notifications whenever GitHub creates an incident, updates an incident, resolves an incident or changes a component status. Webhook URL: The URL we should send the webhooks to Email address: We'll send you email if your endpoint fails By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Visit our support site . Get the Atom Feed or RSS Feed . All Systems Operational About This Site Check GitHub Enterprise Cloud status by region: - Australia: au.githubstatus.com - EU: eu.githubstatus.com - Japan: jp.githubstatus.com - US: us.githubstatus.com Uptime over the past 90 days. View historical uptime. Git Operations ? Operational Webhooks ? Operational Visit www.githubstatus.com for more information Operational API Requests ? Operational Issues ? Operational Pull Requests ? Operational Actions ? Operational Packages ? Operational Pages ? Operational Copilot Operational Codespaces ? Operational Copilot AI Model Providers Operational Operational Degraded Performance Partial Outage Major Outage Maintenance Major outage Partial outage No downtime recorded on this day. No data exists for this day. had a major outage. had a partial outage. Related No incidents or maintenance related to this downtime. Past Incidents Dec 3 , 2026 Disruption with some GitHub services Resolved - This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available. Dec 3 , 11:57 UTC Monitoring - The degradation affecting Copilot AI Model Providers has been mitigated. We are monitoring to ensure stability. Dec 3 , 11:56 UTC Update - Error rates affecting MAI Code 2 have declined significantly and are now near normal. We’re continuing to monitor for sustained recovery. Dec 3 , 11:53 UTC Update - Copilot AI Model Providers is experiencing degraded performance. We are continuing to investigate. Dec 3 , 11:49 UTC Update - Copilot AI Model Providers is experiencing degraded availability. We are continuing to investigate. Dec 3 , 11:43 UTC Update - We are investigating elevated error rates affecting GitHub Copilot requests using the MAI Code 2 model. Initial findings suggest that high volumes of uncached input tokens are contributing to capacity constraints and request failures. Our engineering team is actively working on mitigations to reduce the impact and restore service reliability. We will provide further updates as our investigation progresses. Dec 3 , 11:39 UTC Investigating - We are investigating reports of degraded availability for Copilot AI Model Providers Dec 3 , 11:29 UTC Dec 2 , 2026 Disruption with some GitHub services Resolved - This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available. Dec 2 , 23:06 UTC Update - We are continuing to process the backlog and will provide another update within 30 minutes. Dec 2 , 22:51 UTC Update - We are investigating delays in notification delivery. Some notifications, including email, web and mobile notifications, may arrive more than an hour late. We are working to process the backlog and will provide another update within 30 minutes. Dec 2 , 22:25 UTC Investigating - We are investigating reports of impacted performance for some GitHub services. Dec 2 , 22:24 UTC Incident with Webhooks and Actions Resolved - This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available. Dec 2 , 20:51 UTC Update - Notifications are now recovering and we are processing the backlog of delayed notific"
+    },
+    "finishedAt": "2026-12-03T19:17:57.706Z"
+  }
+}
