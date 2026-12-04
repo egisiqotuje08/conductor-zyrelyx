@@ -1,0 +1,1888 @@
+{
+  "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+  "wallMs": 540655,
+  "run": {
+    "id": "a77695f6-61df-4730-902f-87dde55593a7",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Datadog as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.datadoghq.com/pricing/",
+      "https://www.datadoghq.com/security/",
+      "https://status.datadoghq.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-04T08:13:39.404Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract Datadog pricing, limits, and commercial terms",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.datadoghq.com/pricing/",
+            "task": "Extract atomic claims from the page about product and plan names, list prices, billing units, included usage, add-ons, overages, minimums, caps, fair-use or other commercial limits, discounts, and conditions that affect pricing. Preserve exact qualifiers, currencies, units, tier boundaries, and page date or update context when available. Separate explicit claims from examples or estimates and record any missing details."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract Datadog security, compliance, and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.datadoghq.com/security/",
+            "task": "Extract atomic claims about security controls, certifications, compliance attestations, encryption, access control, vulnerability management, data retention, deletion, privacy, data residency, customer-data use, subprocessors, incident response, auditability, and support or assurance processes. Preserve scope, qualifiers, geography, product coverage, and stated dates or standards. Distinguish company-wide claims from product-specific claims and record absent evidence."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract Datadog status, uptime, and SLA claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.datadoghq.com/",
+            "task": "Extract atomic claims and available metrics about platform availability, uptime history, incident communication, service components, status methodology, maintenance notices, and any SLA or service-credit references. Record the measurement period, component scope, metric values, dates, links or labels exposed by the page, and limitations. Do not infer contractual SLA terms unless they are explicitly present."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build and assess the Datadog vendor claim ledger",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "researcherStepIds": [
+              "r1",
+              "r2",
+              "r3"
+            ],
+            "task": "Consolidate all researcher findings into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits. For every claim, include topic, atomic wording, evidence source, exact supporting excerpt or page datum, qualifiers, scope, effective date or observation period, and assessment as directly evidenced, qualified, ambiguous, unsupported, or contradicted. Identify cross-page contradictions and apparent inconsistencies, explain whether they are true conflicts or differences in scope, and list material topics with no fetched evidence as explicit gaps. Never promote an unsupported vendor claim to fact."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Challenge evidence, classifications, and contradictions",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the claim ledger against the researcher outputs. Check source fidelity, exactness of wording, preservation of qualifiers, topic grouping, support classifications, and whether claimed contradictions are genuinely supported by comparable evidence. Flag likely overstatements, inferred facts, stale or context-dependent figures, missing caveats, and gaps that were not disclosed. Require unsupported claims to be labeled as such rather than stated as fact, and specify corrections needed before drafting."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Datadog vendor diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Using only claims accepted by the critic, draft a concise diligence briefing covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. Clearly distinguish verified facts from qualified statements, ambiguities, contradictions, and evidence gaps. Include citations or source references for each material claim, preserve important commercial and contractual qualifiers, and avoid extrapolating beyond the fetched pages."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Finalize the diligence briefing and evidence tables",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for executive and diligence use. Apply consistent headings, concise prose, and tables for the claim ledger, contradictions, and evidence gaps. Preserve source URLs, claim classifications, qualifiers, dates, scope notes, and evidence-status labels. Ensure unsupported claims are never presented as facts and that the final output contains no unsupported external information."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:13:39.439Z",
+        "finishedAt": "2026-12-04T08:13:56.049Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Datadog pricing, limits, and commercial terms",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/pricing/",
+                "task": "Extract atomic claims from the page about product and plan names, list prices, billing units, included usage, add-ons, overages, minimums, caps, fair-use or other commercial limits, discounts, and conditions that affect pricing. Preserve exact qualifiers, currencies, units, tier boundaries, and page date or update context when available. Separate explicit claims from examples or estimates and record any missing details."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Datadog security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/security/",
+                "task": "Extract atomic claims about security controls, certifications, compliance attestations, encryption, access control, vulnerability management, data retention, deletion, privacy, data residency, customer-data use, subprocessors, incident response, auditability, and support or assurance processes. Preserve scope, qualifiers, geography, product coverage, and stated dates or standards. Distinguish company-wide claims from product-specific claims and record absent evidence."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Datadog status, uptime, and SLA claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.datadoghq.com/",
+                "task": "Extract atomic claims and available metrics about platform availability, uptime history, incident communication, service components, status methodology, maintenance notices, and any SLA or service-credit references. Record the measurement period, component scope, metric values, dates, links or labels exposed by the page, and limitations. Do not infer contractual SLA terms unless they are explicitly present."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build and assess the Datadog vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "researcherStepIds": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "task": "Consolidate all researcher findings into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits. For every claim, include topic, atomic wording, evidence source, exact supporting excerpt or page datum, qualifiers, scope, effective date or observation period, and assessment as directly evidenced, qualified, ambiguous, unsupported, or contradicted. Identify cross-page contradictions and apparent inconsistencies, explain whether they are true conflicts or differences in scope, and list material topics with no fetched evidence as explicit gaps. Never promote an unsupported vendor claim to fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge evidence, classifications, and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger against the researcher outputs. Check source fidelity, exactness of wording, preservation of qualifiers, topic grouping, support classifications, and whether claimed contradictions are genuinely supported by comparable evidence. Flag likely overstatements, inferred facts, stale or context-dependent figures, missing caveats, and gaps that were not disclosed. Require unsupported claims to be labeled as such rather than stated as fact, and specify corrections needed before drafting."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Datadog vendor diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Using only claims accepted by the critic, draft a concise diligence briefing covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. Clearly distinguish verified facts from qualified statements, ambiguities, contradictions, and evidence gaps. Include citations or source references for each material claim, preserve important commercial and contractual qualifiers, and avoid extrapolating beyond the fetched pages."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize the diligence briefing and evidence tables",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for executive and diligence use. Apply consistent headings, concise prose, and tables for the claim ledger, contradictions, and evidence gaps. Preserve source URLs, claim classifications, qualifiers, dates, scope notes, and evidence-status labels. Ensure unsupported claims are never presented as facts and that the final output contains no unsupported external information."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:13:56.081Z",
+        "finishedAt": "2026-12-04T08:14:04.825Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog offers a free trial.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Free Trial",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:13:56.084Z",
+        "finishedAt": "2026-12-04T08:16:47.617Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog reports current and historical uptime figures plus corresponding incident and resolution notes for its services.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Current and historical uptime figures, along with corresponding incident and resolution notes for our services",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog embeds its security and compliance commitment throughout its business.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Our commitment to security and compliance is embedded in every part of our business.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog has a dedicated team ensuring the company meets global privacy requirements.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "has a team dedicated to ensuring that the company meets its global privacy requirements",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.9,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog supports multi-factor authentication for user accounts.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports multi-factor authentication for user accounts.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog includes Admin, Standard, and Read-Only roles and supports custom roles.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog provides API and application key controls supporting scoped access, lifecycle management, and least privilege.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "controls designed to support scoped access, key lifecycle management, and least-privilege practices",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog Audit Trail helps customers monitor user and system activity within their organization",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:14:04.826Z",
+        "finishedAt": "2026-12-04T08:14:07.321Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:16:47.631Z",
+        "finishedAt": "2026-12-04T08:19:31.674Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Datadog offers a free trial.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ]
+            },
+            {
+              "point": "Datadog provides corresponding incident and resolution notes for its services.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to ensuring the company meets its global privacy requirements.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog includes Admin, Standard, and Read-Only default roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports custom roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog provides API and application key controls designed to support scoped access, key lifecycle management, and least-privilege practices.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: No fetched evidence provides Datadog plan prices, billing units, usage charges, overage rates, discounts, or free-trial terms.",
+            "SLA/uptime: No fetched evidence states a contractual SLA, uptime target, measurement period, service credit, or numerical uptime value.",
+            "Data handling: No fetched evidence specifies retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers.",
+            "Support: No fetched evidence states Datadog support channels, hours, response times, escalation paths, or support entitlements.",
+            "Limits: No fetched evidence states Datadog quotas, usage limits, rate limits, telemetry caps, or plan-specific limits.",
+            "Integrations/products: No fetched evidence enumerates Datadog products, integrations, supported platforms, regions, or compatibility requirements.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 12,
+            "represented": 11,
+            "autoAdded": 3,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.datadoghq.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": []
+                },
+                {
+                  "url": "https://status.datadoghq.com/",
+                  "reason": "no findings from this source",
+                  "topics": []
+                }
+              ],
+              "newFindings": 3,
+              "thinTopicsBefore": []
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 1,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:19:31.686Z",
+        "finishedAt": "2026-12-04T08:21:16.788Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Datadog offers a free trial.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a pricing-page URL and no quoted text stating that a free trial is offered or describing its terms. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides corresponding incident and resolution notes for its services.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence about incident or resolution notes. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog provides incident information and corresponding resolution notes for its services. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog has a team dedicated to ensuring the company meets its global privacy requirements.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence describing such a team or its responsibility for global privacy requirements. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page identifies a dedicated privacy team responsible for helping Datadog meet global privacy requirements. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.638,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence establishing SAML-based single sign-on or identity-provider integration. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog supports SAML-based single sign-on through customer identity providers. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence stating that user-account multi-factor authentication is supported. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog supports multi-factor authentication for user accounts. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog includes Admin, Standard, and Read-Only default roles.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence listing Admin, Standard, and Read-Only as default roles. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page lists Admin, Standard, and Read-Only as Datadog's default roles. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.64,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports custom roles.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence stating that custom roles are supported. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides API and application key controls designed to support scoped access, key lifecycle management, and least-privilege practices.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence establishing the specified key controls or their intended functions. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page describes API and application key scoping and lifecycle controls, including managing, rotating, or revoking keys, to support least-privilege access. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence describing Audit Trail's monitoring function. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing proactive, automatic detection of private API or application keys. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not state that Datadog proactively or automatically detects private API or application keys.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing the existence, contents, or provenance of such a password database. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not establish that Datadog maintains a database of hashed passwords from third-party breaches.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing either configurable session-duration or idle-timeout controls. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not state that Datadog web access supports configurable maximum session duration and idle session timeout.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:21:16.804Z",
+        "finishedAt": "2026-12-04T08:21:44.424Z",
+        "abandoned": false,
+        "output": {
+          "title": "Datadog Vendor Diligence Briefing",
+          "summary": "Public-page review found no fully supported commercial or contractual claims. The trust page yields qualified indications around incidents, privacy governance, SSO, MFA, roles, and key controls; pricing, SLA, data handling, support, and limits remain unverified. Several proposed claims were contradicted or unsupported and require primary-document confirmation.",
+          "sections": [
+            {
+              "heading": "Pricing and Trial Terms",
+              "body": "The critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability should therefore be treated as unresolved rather than verified facts.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.",
+              "citations": [
+                "https://status.datadoghq.com/",
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "The critic found several trust-page indications only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API/application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads, not verified facts. Claims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.",
+              "citations": [
+                "https://www.datadoghq.com/trust/",
+                "https://www.datadoghq.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling and Support",
+              "body": "Data-handling evidence is insufficient: the supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations. Support is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.",
+              "citations": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Limits and Overall Assessment",
+              "body": "No fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no point survived as fully supported; therefore, this record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/",
+                "https://www.datadoghq.com/security/",
+                "https://www.datadoghq.com/status.datadoghq.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any?",
+            "What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service?",
+            "What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers?",
+            "What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply?",
+            "What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:21:44.459Z",
+        "finishedAt": "2026-12-04T08:22:37.515Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Datadog Vendor Diligence Briefing\n\n## Executive assessment\n\n**Overall evidence status: no fully supported commercial or contractual claim.**\n\nThe supplied public-page review produced only qualified trust-page leads concerning incident and resolution notes, privacy governance, SAML SSO, MFA, default roles, and scoped API and application-key controls. These are partially supported indications, not verified facts, because no supporting verbatim passages were captured.\n\nPricing, contractual uptime and SLA terms, data-handling obligations, support coverage, operating limits, and compliance-certification scope remain unverified. The current record is therefore insufficient to qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Partially supported statements should be treated as leads requiring direct quotations or contractual confirmation; contradicted and unsupported assertions should be excluded from reliance.\n\n## Scope and evidence-status labels\n\n- **Review date:** Not provided in the supplied record.\n- **Evidence scope:** Supplied public-page review and captured material only.\n- **Supported:** Fully established by the supplied evidence. No substantive claim received this status.\n- **Partially supported / qualified lead:** A source indication exists, but no supporting verbatim passage was captured; not a verified fact.\n- **Contradicted:** The critic found the assertion contrary to the supplied evidence.\n- **Unsupported / unresolved:** The supplied evidence did not establish the proposition.\n\n## Diligence findings\n\n### Pricing and trial terms\n\nThe critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability must therefore be treated as unresolved rather than verified facts.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/)\n\n### SLA and uptime\n\nNo fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.\n\nSources: [Datadog status page](https://status.datadoghq.com/), [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Security and compliance\n\nSeveral trust-page indications are only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API or application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads rather than verified facts.\n\nClaims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.\n\nSources: [Datadog trust page](https://www.datadoghq.com/trust/), [Datadog security page](https://www.datadoghq.com/security/)\n\n### Data handling and support\n\nData-handling evidence is insufficient. The supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations.\n\nSupport is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.\n\nSource: [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Limits and overall assessment\n\nNo fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no substantive point survived as fully supported. This record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/), [Datadog security](https://www.datadoghq.com/security/), [Datadog status page](https://status.datadoghq.com/)\n\n## Claim ledger\n\n| Area | Proposed claim or diligence proposition | Evidence status | Finding and limitation | Evidence |\n|---|---|---|---|---|\n| Pricing | Datadog offers a free trial. | **Contradicted per critic** | The supplied pricing-page capture provided no usable quotation establishing the claim. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Pricing | Current plan prices, billing units, usage or overage charges, discounts, contractual commitments, and trial terms are established. | **Unsupported / unresolved** | No values or terms were established by the supplied evidence. | [Pricing](https://www.datadoghq.com/pricing/) |\n| SLA / uptime | Datadog has a contractual SLA or uptime commitment. | **Unsupported / unresolved** | No source established an uptime target, measurement period, exclusions, service credits, remedies, maintenance treatment, or numerical availability. | [Status page](https://status.datadoghq.com/), [Trust page](https://www.datadoghq.com/trust/) |\n| SLA / uptime | A status or incident channel establishes an availability commitment. | **Unsupported / unresolved** | Operational status information does not establish a contractual SLA or uptime target. | [Status page](https://status.datadoghq.com/) |\n| Incidents | Datadog provides incident and resolution notes. | **Partially supported / qualified lead** | The trust-page assertion was not captured verbatim and is not SLA evidence. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports SAML SSO through customer identity providers. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports MFA. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog provides Admin, Standard, and Read-Only default roles. | **Partially supported / qualified lead** | The roles are indicated on the trust page, but the supporting passage was not captured verbatim. | [Trust page](https://www.datadoghq.com/trust/) |\n| Key management | Datadog provides API or application-key scoping and lifecycle controls aimed at least privilege. | **Partially supported / qualified lead** | The trust-page indication was not supported by a captured verbatim passage. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog supports custom roles. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Auditability | Audit Trail monitors organization activity. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Compliance | Datadog holds specific compliance certifications with an established scope. | **Unsupported / unresolved** | No specific certification or scope was established by the supplied evidence. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Privacy governance | A dedicated team helps Datadog meet global privacy requirements. | **Partially supported / qualified lead** | The trust-page indication was not captured verbatim and does not resolve specific data-handling obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Data handling | Retention, deletion, storage location, residency, subprocessors, customer-data use, and cross-border-transfer terms are established. | **Unsupported / unresolved** | The supplied pages do not specify these obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Support | Support channels, hours, response times, escalation paths, severity tiers, and plan entitlements are established. | **Unsupported / unresolved** | No supplied evidence addresses these support terms. | [Trust page](https://www.datadoghq.com/trust/) |\n| Limits | Quotas, usage limits, rate limits, telemetry caps, and plan-specific limits are established. | **Unsupported / unresolved** | No fetched evidence states these operating constraints. | [Pricing](https://www.datadoghq.com/pricing/), [Security](https://www.datadoghq.com/security/) |\n\n## Contradictions and exclusions\n\n| Contradicted assertion | Basis in the supplied review | Required disposition | Evidence |\n|---|---|---|---|\n| Datadog offers a free trial. | The critic contradicted the claim because the supplied pricing-page capture provided no usable quotation establishing it. | Exclude from reliance unless confirmed through primary commercial documentation. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Datadog supports custom roles. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Audit Trail monitors organization activity. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n\n## Evidence gaps and open questions\n\n| ID | Open question | Evidence needed | Status |\n|---|---|---|---|\n| DQ-01 | What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any? | Current pricing documentation or quotation, billing definitions, commercial terms, and trial terms. | **Open** |\n| DQ-02 | What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service? | Executed agreement and applicable SLA or service terms. | **Open** |\n| DQ-03 | What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers? | DPA and applicable security and privacy documentation. | **Open** |\n| DQ-04 | What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply? | Support policy, service terms, and plan entitlement details. | **Open** |\n| DQ-05 | What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available? | Plan documentation, quota and rate-limit schedules, and available compliance certifications and audit reports. | **Open** |\n\n## Final assessment\n\nNo substantive commercial, contractual, security, data-handling, support, or operating-limit claim is fully supported by the supplied record. Diligence should remain open until the qualified trust-page leads are supported with direct quotations and the open commercial and contractual questions are resolved through applicable primary documentation.\n\n## Source index\n\n- [Datadog pricing](https://www.datadoghq.com/pricing/)\n- [Datadog security](https://www.datadoghq.com/security/)\n- [Datadog trust](https://www.datadoghq.com/trust/)\n- [Datadog status page](https://status.datadoghq.com/)\n- Additional status citation preserved verbatim from the supplied record: `https://www.datadoghq.com/status.datadoghq.com/`"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:17:44.616Z",
+        "finishedAt": "2026-12-04T08:19:31.656Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-04T08:19:31.656Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "session controls for web access, including maximum session duration and idle session timeout",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "Datadog proactively and automatically detects if one of your private Datadog API or application keys",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [],
+          "sourceUrl": "https://www.datadoghq.com/security/"
+        }
+      },
+      "gr2": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T08:17:44.623Z",
+        "finishedAt": "2026-12-04T08:17:45.029Z",
+        "error": "Gap research: no fetched text for https://status.datadoghq.com/",
+        "gapPass": true
+      }
+    },
+    "usage": {
+      "promptTokens": 40992,
+      "completionTokens": 34649,
+      "costUsd": 0.2701209
+    },
+    "result": {
+      "title": "Datadog Vendor Diligence Briefing",
+      "summary": "Public-page review found no fully supported commercial or contractual claims. The trust page yields qualified indications around incidents, privacy governance, SSO, MFA, roles, and key controls; pricing, SLA, data handling, support, and limits remain unverified. Several proposed claims were contradicted or unsupported and require primary-document confirmation.",
+      "sections": [
+        {
+          "heading": "Pricing and Trial Terms",
+          "body": "The critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability should therefore be treated as unresolved rather than verified facts.",
+          "citations": [
+            "https://www.datadoghq.com/pricing/"
+          ]
+        },
+        {
+          "heading": "SLA and Uptime",
+          "body": "No fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.",
+          "citations": [
+            "https://status.datadoghq.com/",
+            "https://www.datadoghq.com/trust/"
+          ]
+        },
+        {
+          "heading": "Security and Compliance",
+          "body": "The critic found several trust-page indications only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API/application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads, not verified facts. Claims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.",
+          "citations": [
+            "https://www.datadoghq.com/trust/",
+            "https://www.datadoghq.com/security/"
+          ]
+        },
+        {
+          "heading": "Data Handling and Support",
+          "body": "Data-handling evidence is insufficient: the supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations. Support is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.",
+          "citations": [
+            "https://www.datadoghq.com/trust/"
+          ]
+        },
+        {
+          "heading": "Limits and Overall Assessment",
+          "body": "No fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no point survived as fully supported; therefore, this record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.",
+          "citations": [
+            "https://www.datadoghq.com/pricing/",
+            "https://www.datadoghq.com/security/",
+            "https://www.datadoghq.com/status.datadoghq.com/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any?",
+        "What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service?",
+        "What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers?",
+        "What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply?",
+        "What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available?"
+      ],
+      "markdown": "# Datadog Vendor Diligence Briefing\n\n## Executive assessment\n\n**Overall evidence status: no fully supported commercial or contractual claim.**\n\nThe supplied public-page review produced only qualified trust-page leads concerning incident and resolution notes, privacy governance, SAML SSO, MFA, default roles, and scoped API and application-key controls. These are partially supported indications, not verified facts, because no supporting verbatim passages were captured.\n\nPricing, contractual uptime and SLA terms, data-handling obligations, support coverage, operating limits, and compliance-certification scope remain unverified. The current record is therefore insufficient to qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Partially supported statements should be treated as leads requiring direct quotations or contractual confirmation; contradicted and unsupported assertions should be excluded from reliance.\n\n## Scope and evidence-status labels\n\n- **Review date:** Not provided in the supplied record.\n- **Evidence scope:** Supplied public-page review and captured material only.\n- **Supported:** Fully established by the supplied evidence. No substantive claim received this status.\n- **Partially supported / qualified lead:** A source indication exists, but no supporting verbatim passage was captured; not a verified fact.\n- **Contradicted:** The critic found the assertion contrary to the supplied evidence.\n- **Unsupported / unresolved:** The supplied evidence did not establish the proposition.\n\n## Diligence findings\n\n### Pricing and trial terms\n\nThe critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability must therefore be treated as unresolved rather than verified facts.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/)\n\n### SLA and uptime\n\nNo fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.\n\nSources: [Datadog status page](https://status.datadoghq.com/), [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Security and compliance\n\nSeveral trust-page indications are only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API or application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads rather than verified facts.\n\nClaims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.\n\nSources: [Datadog trust page](https://www.datadoghq.com/trust/), [Datadog security page](https://www.datadoghq.com/security/)\n\n### Data handling and support\n\nData-handling evidence is insufficient. The supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations.\n\nSupport is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.\n\nSource: [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Limits and overall assessment\n\nNo fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no substantive point survived as fully supported. This record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/), [Datadog security](https://www.datadoghq.com/security/), [Datadog status page](https://status.datadoghq.com/)\n\n## Claim ledger\n\n| Area | Proposed claim or diligence proposition | Evidence status | Finding and limitation | Evidence |\n|---|---|---|---|---|\n| Pricing | Datadog offers a free trial. | **Contradicted per critic** | The supplied pricing-page capture provided no usable quotation establishing the claim. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Pricing | Current plan prices, billing units, usage or overage charges, discounts, contractual commitments, and trial terms are established. | **Unsupported / unresolved** | No values or terms were established by the supplied evidence. | [Pricing](https://www.datadoghq.com/pricing/) |\n| SLA / uptime | Datadog has a contractual SLA or uptime commitment. | **Unsupported / unresolved** | No source established an uptime target, measurement period, exclusions, service credits, remedies, maintenance treatment, or numerical availability. | [Status page](https://status.datadoghq.com/), [Trust page](https://www.datadoghq.com/trust/) |\n| SLA / uptime | A status or incident channel establishes an availability commitment. | **Unsupported / unresolved** | Operational status information does not establish a contractual SLA or uptime target. | [Status page](https://status.datadoghq.com/) |\n| Incidents | Datadog provides incident and resolution notes. | **Partially supported / qualified lead** | The trust-page assertion was not captured verbatim and is not SLA evidence. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports SAML SSO through customer identity providers. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports MFA. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog provides Admin, Standard, and Read-Only default roles. | **Partially supported / qualified lead** | The roles are indicated on the trust page, but the supporting passage was not captured verbatim. | [Trust page](https://www.datadoghq.com/trust/) |\n| Key management | Datadog provides API or application-key scoping and lifecycle controls aimed at least privilege. | **Partially supported / qualified lead** | The trust-page indication was not supported by a captured verbatim passage. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog supports custom roles. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Auditability | Audit Trail monitors organization activity. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Compliance | Datadog holds specific compliance certifications with an established scope. | **Unsupported / unresolved** | No specific certification or scope was established by the supplied evidence. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Privacy governance | A dedicated team helps Datadog meet global privacy requirements. | **Partially supported / qualified lead** | The trust-page indication was not captured verbatim and does not resolve specific data-handling obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Data handling | Retention, deletion, storage location, residency, subprocessors, customer-data use, and cross-border-transfer terms are established. | **Unsupported / unresolved** | The supplied pages do not specify these obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Support | Support channels, hours, response times, escalation paths, severity tiers, and plan entitlements are established. | **Unsupported / unresolved** | No supplied evidence addresses these support terms. | [Trust page](https://www.datadoghq.com/trust/) |\n| Limits | Quotas, usage limits, rate limits, telemetry caps, and plan-specific limits are established. | **Unsupported / unresolved** | No fetched evidence states these operating constraints. | [Pricing](https://www.datadoghq.com/pricing/), [Security](https://www.datadoghq.com/security/) |\n\n## Contradictions and exclusions\n\n| Contradicted assertion | Basis in the supplied review | Required disposition | Evidence |\n|---|---|---|---|\n| Datadog offers a free trial. | The critic contradicted the claim because the supplied pricing-page capture provided no usable quotation establishing it. | Exclude from reliance unless confirmed through primary commercial documentation. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Datadog supports custom roles. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Audit Trail monitors organization activity. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n\n## Evidence gaps and open questions\n\n| ID | Open question | Evidence needed | Status |\n|---|---|---|---|\n| DQ-01 | What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any? | Current pricing documentation or quotation, billing definitions, commercial terms, and trial terms. | **Open** |\n| DQ-02 | What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service? | Executed agreement and applicable SLA or service terms. | **Open** |\n| DQ-03 | What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers? | DPA and applicable security and privacy documentation. | **Open** |\n| DQ-04 | What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply? | Support policy, service terms, and plan entitlement details. | **Open** |\n| DQ-05 | What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available? | Plan documentation, quota and rate-limit schedules, and available compliance certifications and audit reports. | **Open** |\n\n## Final assessment\n\nNo substantive commercial, contractual, security, data-handling, support, or operating-limit claim is fully supported by the supplied record. Diligence should remain open until the qualified trust-page leads are supported with direct quotations and the open commercial and contractual questions are resolved through applicable primary documentation.\n\n## Source index\n\n- [Datadog pricing](https://www.datadoghq.com/pricing/)\n- [Datadog security](https://www.datadoghq.com/security/)\n- [Datadog trust](https://www.datadoghq.com/trust/)\n- [Datadog status page](https://status.datadoghq.com/)\n- Additional status citation preserved verbatim from the supplied record: `https://www.datadoghq.com/status.datadoghq.com/`"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-04T08:13:39.439Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.045Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Datadog pricing, limits, and commercial terms",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/pricing/",
+                "task": "Extract atomic claims from the page about product and plan names, list prices, billing units, included usage, add-ons, overages, minimums, caps, fair-use or other commercial limits, discounts, and conditions that affect pricing. Preserve exact qualifiers, currencies, units, tier boundaries, and page date or update context when available. Separate explicit claims from examples or estimates and record any missing details."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Datadog security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/security/",
+                "task": "Extract atomic claims about security controls, certifications, compliance attestations, encryption, access control, vulnerability management, data retention, deletion, privacy, data residency, customer-data use, subprocessors, incident response, auditability, and support or assurance processes. Preserve scope, qualifiers, geography, product coverage, and stated dates or standards. Distinguish company-wide claims from product-specific claims and record absent evidence."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Datadog status, uptime, and SLA claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.datadoghq.com/",
+                "task": "Extract atomic claims and available metrics about platform availability, uptime history, incident communication, service components, status methodology, maintenance notices, and any SLA or service-credit references. Record the measurement period, component scope, metric values, dates, links or labels exposed by the page, and limitations. Do not infer contractual SLA terms unless they are explicitly present."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build and assess the Datadog vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "researcherStepIds": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "task": "Consolidate all researcher findings into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits. For every claim, include topic, atomic wording, evidence source, exact supporting excerpt or page datum, qualifiers, scope, effective date or observation period, and assessment as directly evidenced, qualified, ambiguous, unsupported, or contradicted. Identify cross-page contradictions and apparent inconsistencies, explain whether they are true conflicts or differences in scope, and list material topics with no fetched evidence as explicit gaps. Never promote an unsupported vendor claim to fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge evidence, classifications, and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the claim ledger against the researcher outputs. Check source fidelity, exactness of wording, preservation of qualifiers, topic grouping, support classifications, and whether claimed contradictions are genuinely supported by comparable evidence. Flag likely overstatements, inferred facts, stale or context-dependent figures, missing caveats, and gaps that were not disclosed. Require unsupported claims to be labeled as such rather than stated as fact, and specify corrections needed before drafting."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Datadog vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Using only claims accepted by the critic, draft a concise diligence briefing covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. Clearly distinguish verified facts from qualified statements, ambiguities, contradictions, and evidence gaps. Include citations or source references for each material claim, preserve important commercial and contractual qualifiers, and avoid extrapolating beyond the fetched pages."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize the diligence briefing and evidence tables",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for executive and diligence use. Apply consistent headings, concise prose, and tables for the claim ledger, contradictions, and evidence gaps. Preserve source URLs, claim classifications, qualifiers, dates, scope notes, and evidence-status labels. Ensure unsupported claims are never presented as facts and that the final output contains no unsupported external information."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2076,
+          "completionTokens": 1457
+        },
+        "costUsd": 0.0011856,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.081Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Datadog pricing, limits, and commercial terms",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.084Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Datadog security, compliance, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.087Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Datadog pricing, limits, and commercial terms",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/pricing/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.091Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Datadog security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/security/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.460Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Datadog security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/security/"
+        },
+        "result": {
+          "url": "https://www.datadoghq.com/security/",
+          "finalUrl": "https://www.datadoghq.com/trust/",
+          "status": 200,
+          "title": "Trust Hub | Datadog",
+          "textLength": 8000,
+          "textPreview": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuri"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:13:56.692Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Datadog pricing, limits, and commercial terms",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/pricing/"
+        },
+        "result": {
+          "url": "https://www.datadoghq.com/pricing/",
+          "finalUrl": "https://www.datadoghq.com/pricing/",
+          "status": 200,
+          "title": "Pricing | Datadog",
+          "textLength": 8000,
+          "textPreview": "\" lang=en itemscope itemtype=http://schema.org/Article> Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Product { this.openCategory = category; const productMenu = document.querySelector('.product-menu'); window.DD_RUM.onReady(function() { if (productMenu.classList.contains('show')) { window.DD_RUM.addAction(`Product Category ${category} Hover`) } }) }, 160); },"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:14:04.817Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Datadog pricing, limits, and commercial terms",
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog offers a free trial.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Free Trial",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5137,
+          "completionTokens": 469
+        },
+        "costUsd": 0.0175325,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:14:04.826Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Datadog status, uptime, and SLA claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:14:04.830Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Datadog status, uptime, and SLA claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.datadoghq.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:14:05.010Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Datadog status, uptime, and SLA claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.datadoghq.com/"
+        },
+        "result": {
+          "url": "https://status.datadoghq.com/",
+          "finalUrl": "https://status.datadoghq.com/",
+          "status": 200,
+          "title": "Datadog US1 Status",
+          "textLength": 0
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:14:07.316Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Datadog status, uptime, and SLA claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 3815,
+          "completionTokens": 114
+        },
+        "costUsd": 0.010677500000000001,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:16:47.613Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Datadog security, compliance, and data-handling claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog reports current and historical uptime figures plus corresponding incident and resolution notes for its services.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Current and historical uptime figures, along with corresponding incident and resolution notes for our services",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog embeds its security and compliance commitment throughout its business.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Our commitment to security and compliance is embedded in every part of our business.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog has a dedicated team ensuring the company meets global privacy requirements.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "has a team dedicated to ensuring that the company meets its global privacy requirements",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.9,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog supports multi-factor authentication for user accounts.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports multi-factor authentication for user accounts.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog includes Admin, Standard, and Read-Only roles and supports custom roles.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog provides API and application key controls supporting scoped access, lifecycle management, and least privilege.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "controls designed to support scoped access, key lifecycle management, and least-privilege practices",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog Audit Trail helps customers monitor user and system activity within their organization",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5432,
+          "completionTokens": 6972
+        },
+        "costUsd": 0.08330000000000001,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:16:47.631Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build and assess the Datadog vendor claim ledger",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:17:44.609Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build and assess the Datadog vendor claim ledger",
+        "targets": [
+          {
+            "url": "https://www.datadoghq.com/security/",
+            "reason": "no findings from this source",
+            "topics": []
+          },
+          {
+            "url": "https://status.datadoghq.com/",
+            "reason": "no findings from this source",
+            "topics": []
+          }
+        ],
+        "thinTopics": []
+      },
+      {
+        "ts": "2026-12-04T08:17:44.617Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T08:17:44.623Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://status.datadoghq.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T08:17:45.029Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "gap_research_failed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://status.datadoghq.com/",
+        "url": "https://status.datadoghq.com/",
+        "error": "Gap research: no fetched text for https://status.datadoghq.com/"
+      },
+      {
+        "ts": "2026-12-04T08:19:31.656Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "session controls for web access, including maximum session duration and idle session timeout",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "Datadog proactively and automatically detects if one of your private Datadog API or application keys",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "sourceUrl": "https://www.datadoghq.com/security/",
+              "evidence": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [],
+          "sourceUrl": "https://www.datadoghq.com/security/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:19:31.661Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "url": "https://www.datadoghq.com/security/",
+        "newFindings": 3
+      },
+      {
+        "ts": "2026-12-04T08:19:31.668Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build and assess the Datadog vendor claim ledger",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Datadog offers a free trial.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ]
+            },
+            {
+              "point": "Datadog provides corresponding incident and resolution notes for its services.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to ensuring the company meets its global privacy requirements.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog includes Admin, Standard, and Read-Only default roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports custom roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog provides API and application key controls designed to support scoped access, key lifecycle management, and least-privilege practices.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "support": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: No fetched evidence provides Datadog plan prices, billing units, usage charges, overage rates, discounts, or free-trial terms.",
+            "SLA/uptime: No fetched evidence states a contractual SLA, uptime target, measurement period, service credit, or numerical uptime value.",
+            "Data handling: No fetched evidence specifies retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers.",
+            "Support: No fetched evidence states Datadog support channels, hours, response times, escalation paths, or support entitlements.",
+            "Limits: No fetched evidence states Datadog quotas, usage limits, rate limits, telemetry caps, or plan-specific limits.",
+            "Integrations/products: No fetched evidence enumerates Datadog products, integrations, supported platforms, regions, or compatibility requirements.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 12,
+            "represented": 11,
+            "autoAdded": 3,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.datadoghq.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": []
+                },
+                {
+                  "url": "https://status.datadoghq.com/",
+                  "reason": "no findings from this source",
+                  "topics": []
+                }
+              ],
+              "newFindings": 3,
+              "thinTopicsBefore": []
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 1,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 4536,
+          "completionTokens": 3614
+        },
+        "costUsd": 0.0028487999999999994,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:19:31.686Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge evidence, classifications, and contradictions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:21:16.781Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge evidence, classifications, and contradictions",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Datadog offers a free trial.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a pricing-page URL and no quoted text stating that a free trial is offered or describing its terms. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides corresponding incident and resolution notes for its services.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence about incident or resolution notes. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog provides incident information and corresponding resolution notes for its services. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog has a team dedicated to ensuring the company meets its global privacy requirements.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence describing such a team or its responsibility for global privacy requirements. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page identifies a dedicated privacy team responsible for helping Datadog meet global privacy requirements. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.638,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on through customers' identity providers.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence establishing SAML-based single sign-on or identity-provider integration. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog supports SAML-based single sign-on through customer identity providers. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence stating that user-account multi-factor authentication is supported. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page states that Datadog supports multi-factor authentication for user accounts. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog includes Admin, Standard, and Read-Only default roles.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence listing Admin, Standard, and Read-Only as default roles. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page lists Admin, Standard, and Read-Only as Datadog's default roles. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.64,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog supports custom roles.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence stating that custom roles are supported. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides API and application key controls designed to support scoped access, key lifecycle management, and least-privilege practices.",
+              "status": "partially_supported",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence establishing the specified key controls or their intended functions. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The trust page describes API and application key scoping and lifecycle controls, including managing, rotating, or revoking keys, to support least-privilege access. Supported gate failed (confirm-blind label is not_entailed, not entailed; claim-evidence overlap 0.00 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "not_entailed",
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog Audit Trail helps customers monitor user and system activity within their organization.",
+              "status": "contradicted",
+              "reason": "The cited material contains only a trust-page URL and no quoted evidence describing Audit Trail's monitoring function. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Datadog proactively and automatically detects private Datadog API or application keys.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing proactive, automatic detection of private API or application keys. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not state that Datadog proactively or automatically detects private API or application keys.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing the existence, contents, or provenance of such a password database. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not establish that Datadog maintains a database of hashed passwords from third-party breaches.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Datadog web access supports configurable maximum session duration and idle session timeout.",
+              "status": "unsupported",
+              "reason": "The cited material contains only a security-page URL and no quoted evidence establishing either configurable session-duration or idle-timeout controls. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence is only a URL and does not state that Datadog web access supports configurable maximum session duration and idle session timeout.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [
+                "https://www.datadoghq.com/security/"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 3400,
+          "completionTokens": 1889
+        },
+        "costUsd": 0.0016433999999999997,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:21:16.804Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Datadog vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:21:44.415Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Datadog vendor diligence briefing",
+        "output": {
+          "title": "Datadog Vendor Diligence Briefing",
+          "summary": "Public-page review found no fully supported commercial or contractual claims. The trust page yields qualified indications around incidents, privacy governance, SSO, MFA, roles, and key controls; pricing, SLA, data handling, support, and limits remain unverified. Several proposed claims were contradicted or unsupported and require primary-document confirmation.",
+          "sections": [
+            {
+              "heading": "Pricing and Trial Terms",
+              "body": "The critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability should therefore be treated as unresolved rather than verified facts.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.",
+              "citations": [
+                "https://status.datadoghq.com/",
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "The critic found several trust-page indications only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API/application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads, not verified facts. Claims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.",
+              "citations": [
+                "https://www.datadoghq.com/trust/",
+                "https://www.datadoghq.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling and Support",
+              "body": "Data-handling evidence is insufficient: the supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations. Support is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.",
+              "citations": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Limits and Overall Assessment",
+              "body": "No fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no point survived as fully supported; therefore, this record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/",
+                "https://www.datadoghq.com/security/",
+                "https://www.datadoghq.com/status.datadoghq.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any?",
+            "What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service?",
+            "What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers?",
+            "What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply?",
+            "What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 7145,
+          "completionTokens": 3871
+        },
+        "costUsd": 0.0565725,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:21:44.459Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize the diligence briefing and evidence tables",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T08:22:37.501Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize the diligence briefing and evidence tables",
+        "output": {
+          "markdown": "# Datadog Vendor Diligence Briefing\n\n## Executive assessment\n\n**Overall evidence status: no fully supported commercial or contractual claim.**\n\nThe supplied public-page review produced only qualified trust-page leads concerning incident and resolution notes, privacy governance, SAML SSO, MFA, default roles, and scoped API and application-key controls. These are partially supported indications, not verified facts, because no supporting verbatim passages were captured.\n\nPricing, contractual uptime and SLA terms, data-handling obligations, support coverage, operating limits, and compliance-certification scope remain unverified. The current record is therefore insufficient to qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Partially supported statements should be treated as leads requiring direct quotations or contractual confirmation; contradicted and unsupported assertions should be excluded from reliance.\n\n## Scope and evidence-status labels\n\n- **Review date:** Not provided in the supplied record.\n- **Evidence scope:** Supplied public-page review and captured material only.\n- **Supported:** Fully established by the supplied evidence. No substantive claim received this status.\n- **Partially supported / qualified lead:** A source indication exists, but no supporting verbatim passage was captured; not a verified fact.\n- **Contradicted:** The critic found the assertion contrary to the supplied evidence.\n- **Unsupported / unresolved:** The supplied evidence did not establish the proposition.\n\n## Diligence findings\n\n### Pricing and trial terms\n\nThe critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability must therefore be treated as unresolved rather than verified facts.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/)\n\n### SLA and uptime\n\nNo fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.\n\nSources: [Datadog status page](https://status.datadoghq.com/), [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Security and compliance\n\nSeveral trust-page indications are only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API or application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads rather than verified facts.\n\nClaims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.\n\nSources: [Datadog trust page](https://www.datadoghq.com/trust/), [Datadog security page](https://www.datadoghq.com/security/)\n\n### Data handling and support\n\nData-handling evidence is insufficient. The supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations.\n\nSupport is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.\n\nSource: [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Limits and overall assessment\n\nNo fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no substantive point survived as fully supported. This record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/), [Datadog security](https://www.datadoghq.com/security/), [Datadog status page](https://status.datadoghq.com/)\n\n## Claim ledger\n\n| Area | Proposed claim or diligence proposition | Evidence status | Finding and limitation | Evidence |\n|---|---|---|---|---|\n| Pricing | Datadog offers a free trial. | **Contradicted per critic** | The supplied pricing-page capture provided no usable quotation establishing the claim. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Pricing | Current plan prices, billing units, usage or overage charges, discounts, contractual commitments, and trial terms are established. | **Unsupported / unresolved** | No values or terms were established by the supplied evidence. | [Pricing](https://www.datadoghq.com/pricing/) |\n| SLA / uptime | Datadog has a contractual SLA or uptime commitment. | **Unsupported / unresolved** | No source established an uptime target, measurement period, exclusions, service credits, remedies, maintenance treatment, or numerical availability. | [Status page](https://status.datadoghq.com/), [Trust page](https://www.datadoghq.com/trust/) |\n| SLA / uptime | A status or incident channel establishes an availability commitment. | **Unsupported / unresolved** | Operational status information does not establish a contractual SLA or uptime target. | [Status page](https://status.datadoghq.com/) |\n| Incidents | Datadog provides incident and resolution notes. | **Partially supported / qualified lead** | The trust-page assertion was not captured verbatim and is not SLA evidence. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports SAML SSO through customer identity providers. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports MFA. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog provides Admin, Standard, and Read-Only default roles. | **Partially supported / qualified lead** | The roles are indicated on the trust page, but the supporting passage was not captured verbatim. | [Trust page](https://www.datadoghq.com/trust/) |\n| Key management | Datadog provides API or application-key scoping and lifecycle controls aimed at least privilege. | **Partially supported / qualified lead** | The trust-page indication was not supported by a captured verbatim passage. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog supports custom roles. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Auditability | Audit Trail monitors organization activity. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Compliance | Datadog holds specific compliance certifications with an established scope. | **Unsupported / unresolved** | No specific certification or scope was established by the supplied evidence. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Privacy governance | A dedicated team helps Datadog meet global privacy requirements. | **Partially supported / qualified lead** | The trust-page indication was not captured verbatim and does not resolve specific data-handling obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Data handling | Retention, deletion, storage location, residency, subprocessors, customer-data use, and cross-border-transfer terms are established. | **Unsupported / unresolved** | The supplied pages do not specify these obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Support | Support channels, hours, response times, escalation paths, severity tiers, and plan entitlements are established. | **Unsupported / unresolved** | No supplied evidence addresses these support terms. | [Trust page](https://www.datadoghq.com/trust/) |\n| Limits | Quotas, usage limits, rate limits, telemetry caps, and plan-specific limits are established. | **Unsupported / unresolved** | No fetched evidence states these operating constraints. | [Pricing](https://www.datadoghq.com/pricing/), [Security](https://www.datadoghq.com/security/) |\n\n## Contradictions and exclusions\n\n| Contradicted assertion | Basis in the supplied review | Required disposition | Evidence |\n|---|---|---|---|\n| Datadog offers a free trial. | The critic contradicted the claim because the supplied pricing-page capture provided no usable quotation establishing it. | Exclude from reliance unless confirmed through primary commercial documentation. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Datadog supports custom roles. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Audit Trail monitors organization activity. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n\n## Evidence gaps and open questions\n\n| ID | Open question | Evidence needed | Status |\n|---|---|---|---|\n| DQ-01 | What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any? | Current pricing documentation or quotation, billing definitions, commercial terms, and trial terms. | **Open** |\n| DQ-02 | What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service? | Executed agreement and applicable SLA or service terms. | **Open** |\n| DQ-03 | What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers? | DPA and applicable security and privacy documentation. | **Open** |\n| DQ-04 | What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply? | Support policy, service terms, and plan entitlement details. | **Open** |\n| DQ-05 | What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available? | Plan documentation, quota and rate-limit schedules, and available compliance certifications and audit reports. | **Open** |\n\n## Final assessment\n\nNo substantive commercial, contractual, security, data-handling, support, or operating-limit claim is fully supported by the supplied record. Diligence should remain open until the qualified trust-page leads are supported with direct quotations and the open commercial and contractual questions are resolved through applicable primary documentation.\n\n## Source index\n\n- [Datadog pricing](https://www.datadoghq.com/pricing/)\n- [Datadog security](https://www.datadoghq.com/security/)\n- [Datadog trust](https://www.datadoghq.com/trust/)\n- [Datadog status page](https://status.datadoghq.com/)\n- Additional status citation preserved verbatim from the supplied record: `https://www.datadoghq.com/status.datadoghq.com/`"
+        },
+        "usage": {
+          "promptTokens": 3902,
+          "completionTokens": 8588
+        },
+        "costUsd": 0.0057380999999999995,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T08:22:37.538Z",
+        "runId": "a77695f6-61df-4730-902f-87dde55593a7",
+        "type": "run_completed",
+        "result": {
+          "title": "Datadog Vendor Diligence Briefing",
+          "summary": "Public-page review found no fully supported commercial or contractual claims. The trust page yields qualified indications around incidents, privacy governance, SSO, MFA, roles, and key controls; pricing, SLA, data handling, support, and limits remain unverified. Several proposed claims were contradicted or unsupported and require primary-document confirmation.",
+          "sections": [
+            {
+              "heading": "Pricing and Trial Terms",
+              "body": "The critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability should therefore be treated as unresolved rather than verified facts.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.",
+              "citations": [
+                "https://status.datadoghq.com/",
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "The critic found several trust-page indications only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API/application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads, not verified facts. Claims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.",
+              "citations": [
+                "https://www.datadoghq.com/trust/",
+                "https://www.datadoghq.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling and Support",
+              "body": "Data-handling evidence is insufficient: the supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations. Support is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.",
+              "citations": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "heading": "Limits and Overall Assessment",
+              "body": "No fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no point survived as fully supported; therefore, this record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.",
+              "citations": [
+                "https://www.datadoghq.com/pricing/",
+                "https://www.datadoghq.com/security/",
+                "https://www.datadoghq.com/status.datadoghq.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any?",
+            "What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service?",
+            "What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers?",
+            "What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply?",
+            "What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available?"
+          ],
+          "markdown": "# Datadog Vendor Diligence Briefing\n\n## Executive assessment\n\n**Overall evidence status: no fully supported commercial or contractual claim.**\n\nThe supplied public-page review produced only qualified trust-page leads concerning incident and resolution notes, privacy governance, SAML SSO, MFA, default roles, and scoped API and application-key controls. These are partially supported indications, not verified facts, because no supporting verbatim passages were captured.\n\nPricing, contractual uptime and SLA terms, data-handling obligations, support coverage, operating limits, and compliance-certification scope remain unverified. The current record is therefore insufficient to qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Partially supported statements should be treated as leads requiring direct quotations or contractual confirmation; contradicted and unsupported assertions should be excluded from reliance.\n\n## Scope and evidence-status labels\n\n- **Review date:** Not provided in the supplied record.\n- **Evidence scope:** Supplied public-page review and captured material only.\n- **Supported:** Fully established by the supplied evidence. No substantive claim received this status.\n- **Partially supported / qualified lead:** A source indication exists, but no supporting verbatim passage was captured; not a verified fact.\n- **Contradicted:** The critic found the assertion contrary to the supplied evidence.\n- **Unsupported / unresolved:** The supplied evidence did not establish the proposition.\n\n## Diligence findings\n\n### Pricing and trial terms\n\nThe critic contradicted the claim that Datadog offers a free trial because the supplied pricing-page capture provided no usable quotation establishing it. No plan prices, billing units, usage or overage charges, discounts, contractual commitments, or trial terms were established. Pricing and trial availability must therefore be treated as unresolved rather than verified facts.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/)\n\n### SLA and uptime\n\nNo fetched source established a contractual SLA, uptime target, measurement period, service-credit remedy, maintenance treatment, or numerical availability. A status page was reviewed, but an incident or status channel does not establish an availability commitment. The separate trust-page assertion that Datadog provides incident and resolution notes is only partially supported because no verbatim passage was captured; it must not be treated as SLA evidence.\n\nSources: [Datadog status page](https://status.datadoghq.com/), [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Security and compliance\n\nSeveral trust-page indications are only partially supported: SAML SSO through customer identity providers; MFA; Admin, Standard, and Read-Only default roles; and API or application-key scoping and lifecycle controls aimed at least privilege. Because no verbatim passages were captured, these remain qualified leads rather than verified facts.\n\nClaims that Datadog supports custom roles and that Audit Trail monitors organization activity were contradicted. The supplied evidence did not establish specific compliance certifications or their scope.\n\nSources: [Datadog trust page](https://www.datadoghq.com/trust/), [Datadog security page](https://www.datadoghq.com/security/)\n\n### Data handling and support\n\nData-handling evidence is insufficient. The supplied pages do not specify retention, deletion, storage location, data residency, subprocessors, customer-data use, or cross-border transfers. A trust-page statement that a dedicated team helps meet global privacy requirements is only partially supported and does not resolve those obligations.\n\nSupport is also unverified: no evidence states channels, hours, response times, escalation paths, severity tiers, or plan entitlements.\n\nSource: [Datadog trust page](https://www.datadoghq.com/trust/)\n\n### Limits and overall assessment\n\nNo fetched evidence states quotas, usage limits, rate limits, telemetry caps, or plan-specific limits. Overall, no substantive point survived as fully supported. This record cannot qualify Datadog on price, contractual availability, data obligations, support coverage, or operating constraints. Treat partially supported statements as leads requiring direct quotations or contractual confirmation, and exclude contradicted or unsupported assertions from reliance.\n\nSources: [Datadog pricing](https://www.datadoghq.com/pricing/), [Datadog security](https://www.datadoghq.com/security/), [Datadog status page](https://status.datadoghq.com/)\n\n## Claim ledger\n\n| Area | Proposed claim or diligence proposition | Evidence status | Finding and limitation | Evidence |\n|---|---|---|---|---|\n| Pricing | Datadog offers a free trial. | **Contradicted per critic** | The supplied pricing-page capture provided no usable quotation establishing the claim. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Pricing | Current plan prices, billing units, usage or overage charges, discounts, contractual commitments, and trial terms are established. | **Unsupported / unresolved** | No values or terms were established by the supplied evidence. | [Pricing](https://www.datadoghq.com/pricing/) |\n| SLA / uptime | Datadog has a contractual SLA or uptime commitment. | **Unsupported / unresolved** | No source established an uptime target, measurement period, exclusions, service credits, remedies, maintenance treatment, or numerical availability. | [Status page](https://status.datadoghq.com/), [Trust page](https://www.datadoghq.com/trust/) |\n| SLA / uptime | A status or incident channel establishes an availability commitment. | **Unsupported / unresolved** | Operational status information does not establish a contractual SLA or uptime target. | [Status page](https://status.datadoghq.com/) |\n| Incidents | Datadog provides incident and resolution notes. | **Partially supported / qualified lead** | The trust-page assertion was not captured verbatim and is not SLA evidence. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports SAML SSO through customer identity providers. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Identity and access | Datadog supports MFA. | **Partially supported / qualified lead** | A trust-page indication was identified, but no verbatim supporting passage was captured. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog provides Admin, Standard, and Read-Only default roles. | **Partially supported / qualified lead** | The roles are indicated on the trust page, but the supporting passage was not captured verbatim. | [Trust page](https://www.datadoghq.com/trust/) |\n| Key management | Datadog provides API or application-key scoping and lifecycle controls aimed at least privilege. | **Partially supported / qualified lead** | The trust-page indication was not supported by a captured verbatim passage. | [Trust page](https://www.datadoghq.com/trust/) |\n| Authorization | Datadog supports custom roles. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Auditability | Audit Trail monitors organization activity. | **Contradicted** | The supplied evidence review contradicted the assertion. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Compliance | Datadog holds specific compliance certifications with an established scope. | **Unsupported / unresolved** | No specific certification or scope was established by the supplied evidence. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Privacy governance | A dedicated team helps Datadog meet global privacy requirements. | **Partially supported / qualified lead** | The trust-page indication was not captured verbatim and does not resolve specific data-handling obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Data handling | Retention, deletion, storage location, residency, subprocessors, customer-data use, and cross-border-transfer terms are established. | **Unsupported / unresolved** | The supplied pages do not specify these obligations. | [Trust page](https://www.datadoghq.com/trust/) |\n| Support | Support channels, hours, response times, escalation paths, severity tiers, and plan entitlements are established. | **Unsupported / unresolved** | No supplied evidence addresses these support terms. | [Trust page](https://www.datadoghq.com/trust/) |\n| Limits | Quotas, usage limits, rate limits, telemetry caps, and plan-specific limits are established. | **Unsupported / unresolved** | No fetched evidence states these operating constraints. | [Pricing](https://www.datadoghq.com/pricing/), [Security](https://www.datadoghq.com/security/) |\n\n## Contradictions and exclusions\n\n| Contradicted assertion | Basis in the supplied review | Required disposition | Evidence |\n|---|---|---|---|\n| Datadog offers a free trial. | The critic contradicted the claim because the supplied pricing-page capture provided no usable quotation establishing it. | Exclude from reliance unless confirmed through primary commercial documentation. | [Pricing](https://www.datadoghq.com/pricing/) |\n| Datadog supports custom roles. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n| Audit Trail monitors organization activity. | The supplied evidence review contradicted the assertion. | Exclude from reliance unless confirmed through primary product documentation. | [Trust page](https://www.datadoghq.com/trust/), [Security](https://www.datadoghq.com/security/) |\n\n## Evidence gaps and open questions\n\n| ID | Open question | Evidence needed | Status |\n|---|---|---|---|\n| DQ-01 | What are the current plan prices, billing units, overage rates, discounts, and free-trial terms, if any? | Current pricing documentation or quotation, billing definitions, commercial terms, and trial terms. | **Open** |\n| DQ-02 | What contractual uptime target, measurement period, exclusions, service credits, and remedies apply to each service? | Executed agreement and applicable SLA or service terms. | **Open** |\n| DQ-03 | What do the DPA and security materials state about retention, deletion, residency, subprocessors, data use, and international transfers? | DPA and applicable security and privacy documentation. | **Open** |\n| DQ-04 | What support channels, hours, severity-based response times, escalation paths, and plan entitlements apply? | Support policy, service terms, and plan entitlement details. | **Open** |\n| DQ-05 | What plan-specific quotas, telemetry caps, and rate limits apply, and which compliance certifications and audit reports are available? | Plan documentation, quota and rate-limit schedules, and available compliance certifications and audit reports. | **Open** |\n\n## Final assessment\n\nNo substantive commercial, contractual, security, data-handling, support, or operating-limit claim is fully supported by the supplied record. Diligence should remain open until the qualified trust-page leads are supported with direct quotations and the open commercial and contractual questions are resolved through applicable primary documentation.\n\n## Source index\n\n- [Datadog pricing](https://www.datadoghq.com/pricing/)\n- [Datadog security](https://www.datadoghq.com/security/)\n- [Datadog trust](https://www.datadoghq.com/trust/)\n- [Datadog status page](https://status.datadoghq.com/)\n- Additional status citation preserved verbatim from the supplied record: `https://www.datadoghq.com/status.datadoghq.com/`"
+        },
+        "usage": {
+          "promptTokens": 40992,
+          "completionTokens": 34649,
+          "costUsd": 0.2701209
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.datadoghq.com/pricing/": "\" lang=en itemscope itemtype=http://schema.org/Article> Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Product { this.openCategory = category; const productMenu = document.querySelector('.product-menu'); window.DD_RUM.onReady(function() { if (productMenu.classList.contains('show')) { window.DD_RUM.addAction(`Product Category ${category} Hover`) } }) }, 160); }, clearCategory() { clearTimeout(this.timeoutID); } }\" x-init=\" const menu = document.querySelector('.product-menu'); var observer = new MutationObserver(function(mutations) { mutations.forEach(function(mutation) { if (mutation.attributeName === 'class' && !mutation.target.classList.contains('show')) { openCategory = 'observability'; } }); }); observer.observe(menu, { attributes: true }); \"> The integrated platform for monitoring & security Observability Security Digital Experience Software Delivery Service Management AI Platform Capabilities View pricing Observability End-to-end, simplified visibility into your stack’s health & performance Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner ) 0%, %!s( ) 100%)\"> Infrastructure ) 0%, %!s( ) 100%)\"> Applications ) 0%, %!s( ) 100%)\"> Data ) 0%, %!s( ) 100%)\"> Logs Security Outpace AI-powered attacks with unified security and observability Code Security Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection SIEM Cloud SIEM Bits Security Analyst AI & Data Security AI Guard Sensitive Data Scanner Digital Experience Unify product and engineering insights around the journeys that matter most Digital Experience Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Build, test, secure and ship quality code faster Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Integrated, streamlined workflows for faster time-to-resolution Incident Response Incident Management Work Management Service Level Objectives Actions Workflow Automation Datadog Apps Event Management Context Graph Internal Developer Portal (IDP) Software Catalog AI Monitor and improve model performance. Pinpoint root causes and detect anomalies AI for Datadog Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Datadog for AI Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Built-in features & integrations that power the Datadog platform Built-in Features Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams Extensibility OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log Analysis & Correlation CNAPP Database Visibility Docs ' width=\"24px\" height=\"24px\" viewBox=\"0 0 27 14\" version=\"1.1\" xml:space=\"preserve\" x=\"0px\" y=\"0px\"> Looking for Datadog logos? You can find the logo assets on our press page. Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A",
+      "https://www.datadoghq.com/security/": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals. READ MORE Legal Datadog understands the importance of creating transparency for our customers, when it comes to legal matters. Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources. READ MORE Platform Safety Platform Security Bug Bounty Report Issues { dropdownWidth = $refs.dropdownBtn.offsetWidth; })\"> 0 ? 'min-width: ' + dropdownWidth + 'px' : ''\"> 0 ? ' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring. Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center . Admins of an organization can visit this page to review recommendations and take action on high priority security warnings and alerts. The Safety Center can be found in Organization Settings. Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly. Upon detecting security issues, like publicly exposed Datadog keys needing rotation (see Token Safety below), your assigned Security Contact will be notified. This proactive approach lets you quickly address and mitigate potential security risks. To configure Security Contacts for your organization you must have organization management permissions. Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository. If a valid key is detected, you’ll receive an email notification with instructions on how to secure your account. In the event of a confirmed key leak, Datadog immediately sends an email notification to the key creator/owner. By default, the key creator/owner receives the email notification. If the key creator is no longer part of your organization, then the administrators of your organization will be notified. To notify additional contacts about a key leak, configure Security Contacts. If you receive a leaked key notification, follow these the remediation steps outlined in the email as soon as possible to ensure the security of your account. Password Safety To protect your account from brute force and password-spraying attacks, Datadog automatically restricts the use of unsafe passwords, e.g. passwords that appear in third-party, non-Datadog data breaches. Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches. When you sign in, a hashed version of your password is checked against this list. This check follows guidelines established by the National Institute of Standards and Technology. Content Safety Many of Datadog’s products combine live data, rich Markdown text, and collaborative features that enable users to create meaningful content. As a proactive safety measure, Datadog protects you against potentially harmful links that may be found in user-generated content. If you try to access a potentially unsafe link, Datadog displays a warning that shows the full URL and gives you the option of continuing to that site or returning to the previous page. Platform Security Platform Security Datadog provides platform security controls that help customers manage access, protect accounts, apply least-privilege permissions, and monitor activity within their Datadog organizations. SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider. Customers can learn more about SAML configurations in Datadog’s SAML documentation . Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts. Customers can configure authentication methods and MFA settings within their Datadog organization to align with their internal access control requirements. Additional information is available in Datadog’s MFA documentation . Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management. Customers can use role-based access control to grant users only the permissions they need. Learn more about permissions and role configurations in Datadog’s RBAC documentation . Session Management Organization administrators can configure session controls for web access, including maximum session duration and idle session timeout. These settings help limit the lifespan of authenticated sessions and automatically sign users out after a defined period of inactivity. Additional details are available in Datadog’s organization settings documentation . Audit Trail Datadog Audit Trail helps customers monitor user and system activity within their organization, including who performed an action, what action was taken, and relevant context about the activity. Learn more about Datadog Audit Trail . API & Application Key Management Customers can manage API keys and application keys using controls designed to support scoped access, key lifecycle management, and least-privilege practices. Additional details are available in Datadog’s API and application key management documentation . Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page . Bug Bounty Program Datadog hosts its private Bug Bounty Program with HackerOne. If you’re an independent security expert or researcher and believe you’ve discovered a security-related issue on our platform, we appreciate you disclosing the issue to us responsibly and thank you for your time and expertise. ",
+      "https://www.datadoghq.com/trust/": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals. READ MORE Legal Datadog understands the importance of creating transparency for our customers, when it comes to legal matters. Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources. READ MORE Platform Safety Platform Security Bug Bounty Report Issues { dropdownWidth = $refs.dropdownBtn.offsetWidth; })\"> 0 ? 'min-width: ' + dropdownWidth + 'px' : ''\"> 0 ? ' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring. Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center . Admins of an organization can visit this page to review recommendations and take action on high priority security warnings and alerts. The Safety Center can be found in Organization Settings. Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly. Upon detecting security issues, like publicly exposed Datadog keys needing rotation (see Token Safety below), your assigned Security Contact will be notified. This proactive approach lets you quickly address and mitigate potential security risks. To configure Security Contacts for your organization you must have organization management permissions. Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository. If a valid key is detected, you’ll receive an email notification with instructions on how to secure your account. In the event of a confirmed key leak, Datadog immediately sends an email notification to the key creator/owner. By default, the key creator/owner receives the email notification. If the key creator is no longer part of your organization, then the administrators of your organization will be notified. To notify additional contacts about a key leak, configure Security Contacts. If you receive a leaked key notification, follow these the remediation steps outlined in the email as soon as possible to ensure the security of your account. Password Safety To protect your account from brute force and password-spraying attacks, Datadog automatically restricts the use of unsafe passwords, e.g. passwords that appear in third-party, non-Datadog data breaches. Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches. When you sign in, a hashed version of your password is checked against this list. This check follows guidelines established by the National Institute of Standards and Technology. Content Safety Many of Datadog’s products combine live data, rich Markdown text, and collaborative features that enable users to create meaningful content. As a proactive safety measure, Datadog protects you against potentially harmful links that may be found in user-generated content. If you try to access a potentially unsafe link, Datadog displays a warning that shows the full URL and gives you the option of continuing to that site or returning to the previous page. Platform Security Platform Security Datadog provides platform security controls that help customers manage access, protect accounts, apply least-privilege permissions, and monitor activity within their Datadog organizations. SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider. Customers can learn more about SAML configurations in Datadog’s SAML documentation . Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts. Customers can configure authentication methods and MFA settings within their Datadog organization to align with their internal access control requirements. Additional information is available in Datadog’s MFA documentation . Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management. Customers can use role-based access control to grant users only the permissions they need. Learn more about permissions and role configurations in Datadog’s RBAC documentation . Session Management Organization administrators can configure session controls for web access, including maximum session duration and idle session timeout. These settings help limit the lifespan of authenticated sessions and automatically sign users out after a defined period of inactivity. Additional details are available in Datadog’s organization settings documentation . Audit Trail Datadog Audit Trail helps customers monitor user and system activity within their organization, including who performed an action, what action was taken, and relevant context about the activity. Learn more about Datadog Audit Trail . API & Application Key Management Customers can manage API keys and application keys using controls designed to support scoped access, key lifecycle management, and least-privilege practices. Additional details are available in Datadog’s API and application key management documentation . Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page . Bug Bounty Program Datadog hosts its private Bug Bounty Program with HackerOne. If you’re an independent security expert or researcher and believe you’ve discovered a security-related issue on our platform, we appreciate you disclosing the issue to us responsibly and thank you for your time and expertise. "
+    },
+    "finishedAt": "2026-12-04T08:22:37.526Z"
+  }
+}

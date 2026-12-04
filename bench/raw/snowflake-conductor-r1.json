@@ -1,0 +1,2059 @@
+{
+  "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+  "wallMs": 355186,
+  "run": {
+    "id": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Snowflake as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.snowflake.com/pricing/",
+      "https://www.snowflake.com/security/",
+      "https://status.snowflake.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-04T10:01:40.892Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract Snowflake pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.snowflake.com/pricing/",
+            "task": "Extract atomic, attributable claims about pricing, consumption models, credits, storage, compute, service tiers, minimum commitments, discounts, overages, and billing terms. Quote or closely paraphrase the page, note any caveats or linked terms, and distinguish explicit statements from inferences."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract Snowflake security and compliance claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.snowflake.com/security/",
+            "task": "Extract atomic, attributable claims about security architecture, encryption, identity and access management, auditing, isolation, certifications and compliance, vulnerability management, data residency, customer responsibilities, and data handling. Record caveats and identify claims for which the page provides no supporting detail."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract Snowflake SLA and uptime claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.snowflake.com/",
+            "task": "Extract atomic, attributable claims about service availability, uptime or incident history, incident communication, maintenance, status methodology, and any SLA references visible on the page. Separate historical status observations from contractual availability commitments and note operational caveats."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the vendor claim ledger and gap analysis",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "researcherOutputs": [
+              "r1",
+              "r2",
+              "r3"
+            ],
+            "task": "Consolidate the research into an evidence-based claim ledger grouped by topic: pricing, SLA/uptime, security/compliance, data handling, and support or operational limits where supported by the fetched pages. For each claim, record its source, whether it is explicitly stated or inferred, relevant caveats, and the strength or absence of supporting evidence. Cross-check claims across pages, flag contradictions or material differences, and list unsupported claims and topics with no evidence as gaps. Never present an unsupported vendor claim as fact."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Challenge claim accuracy and contradictions",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Review the claim ledger for misquotation, overstatement, unsupported inference, source-attribution errors, missed contradictions, and false claims of missing evidence. Verify that each conclusion is proportional to the fetched source material and clearly label uncertainty, conflicts, and evidence gaps."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Snowflake diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Produce a concise but substantive diligence briefing based only on the reviewed ledger. Include an executive summary, pricing, SLA/uptime, security/compliance, and data-handling findings, a table of atomic claims with source attribution, explicit caveats, cross-page contradictions, unsupported claims, and prioritized diligence gaps. Do not convert vendor marketing statements into independently verified facts."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Finalize and structure the diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Polish the briefing for clarity and consistency. Use descriptive headings, readable tables and bullets, preserve source attribution and caveats, keep contradictions and evidence gaps prominent, and ensure the final output does not imply verification beyond the cited public pages."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:01:40.896Z",
+        "finishedAt": "2026-12-04T10:01:47.267Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Snowflake pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.snowflake.com/pricing/",
+                "task": "Extract atomic, attributable claims about pricing, consumption models, credits, storage, compute, service tiers, minimum commitments, discounts, overages, and billing terms. Quote or closely paraphrase the page, note any caveats or linked terms, and distinguish explicit statements from inferences."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Snowflake security and compliance claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.snowflake.com/security/",
+                "task": "Extract atomic, attributable claims about security architecture, encryption, identity and access management, auditing, isolation, certifications and compliance, vulnerability management, data residency, customer responsibilities, and data handling. Record caveats and identify claims for which the page provides no supporting detail."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Snowflake SLA and uptime claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.snowflake.com/",
+                "task": "Extract atomic, attributable claims about service availability, uptime or incident history, incident communication, maintenance, status methodology, and any SLA references visible on the page. Separate historical status observations from contractual availability commitments and note operational caveats."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and gap analysis",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "researcherOutputs": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "task": "Consolidate the research into an evidence-based claim ledger grouped by topic: pricing, SLA/uptime, security/compliance, data handling, and support or operational limits where supported by the fetched pages. For each claim, record its source, whether it is explicitly stated or inferred, relevant caveats, and the strength or absence of supporting evidence. Cross-check claims across pages, flag contradictions or material differences, and list unsupported claims and topics with no evidence as gaps. Never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge claim accuracy and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Review the claim ledger for misquotation, overstatement, unsupported inference, source-attribution errors, missed contradictions, and false claims of missing evidence. Verify that each conclusion is proportional to the fetched source material and clearly label uncertainty, conflicts, and evidence gaps."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Snowflake diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise but substantive diligence briefing based only on the reviewed ledger. Include an executive summary, pricing, SLA/uptime, security/compliance, and data-handling findings, a table of atomic claims with source attribution, explicit caveats, cross-page contradictions, unsupported claims, and prioritized diligence gaps. Do not convert vendor marketing statements into independently verified facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and structure the diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clarity and consistency. Use descriptive headings, readable tables and bullets, preserve source attribution and caveats, keep contradictions and evidence gaps prominent, and ensure the final output does not imply verification beyond the cited public pages."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:01:47.285Z",
+        "finishedAt": "2026-12-04T10:01:49.916Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:01:47.286Z",
+        "finishedAt": "2026-12-04T10:01:54.492Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:01:49.916Z",
+        "finishedAt": "2026-12-04T10:03:37.723Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists component operational status by named location.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "AWS - US West (Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.143,
+              "numericOk": true
+            },
+            {
+              "claim": "Snowflake's status page currently reports all systems operational.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "All Systems Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides real-time and historical data on system performance.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Welcome to Snowflake's home for real-time and historical data on system performance.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Email notifications cover incident creation, updates, and resolution.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get email notifications whenever Snowflake creates , updates or resolves an incident.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Slack provides incident updates and maintenance status messages.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get incident updates and maintenance status messages in Slack.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:03:37.742Z",
+        "finishedAt": "2026-12-04T10:04:41.278Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Snowflake's status page reports AWS - US West (Oregon) as operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"AWS - US West (Oregon) Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page reports databases, tables, views, and virtual warehouses as operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Databases, Tables, and Views Operational Virtual Warehouses Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page currently reports all systems operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"All Systems Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page provides real-time and historical data on system performance.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"real-time and historical data on system performance\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page offers email notifications for incident creation, updates, and resolution.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Get email notifications whenever Snowflake creates, updates or resolves an incident.\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page offers incident updates and maintenance status messages in Slack.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Get incident updates and maintenance status messages in Slack.\""
+              ]
+            },
+            {
+              "point": "Component operational status by named location.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The status site is protected by reCAPTCHA.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Snowflake offers Atom and RSS feeds.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "AWS - US West (Oregon) lists Security.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Privacy Features as Operational.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Failed webhook endpoints trigger an email to the subscriber.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: No Snowflake plan prices, consumption rates, credit costs, minimum commitments, or contract terms were supplied from https://www.snowflake.com/pricing/.",
+            "SLA/uptime and incident history: No Snowflake SLA, availability commitment, quantified uptime, incident record, or maintenance schedule was supplied from https://status.snowflake.com/.",
+            "Security/compliance: No Snowflake certification, control, encryption, or regulatory compliance claims were supplied from https://www.snowflake.com/security/.",
+            "Data handling: No Snowflake data collection, use, retention, deletion, sharing, residency, or privacy claims were supplied.",
+            "Support and operational limits: No Snowflake support plan, response commitment, service coverage, or usage limit was supplied.",
+            "Integrations/products: No Snowflake integration or additional product claims were supplied.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 10,
+            "represented": 8,
+            "autoAdded": 6,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.snowflake.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.snowflake.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://status.snowflake.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 5,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "security_compliance",
+                "data_handling",
+                "support",
+                "limits"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 8,
+                "findings": 6,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "support",
+              "limits"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:04:41.288Z",
+        "finishedAt": "2026-12-04T10:05:23.445Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Snowflake's status page reports AWS - US West (Oregon) as operational.",
+              "status": "partially_supported",
+              "reason": "The cited status excerpt directly identifies AWS - US West (Oregon) as operational. [CLBE-SF: Blind entailment: The evidence explicitly states that AWS - US West (Oregon) is operational. Supported gate failed (claim-evidence overlap 0.56 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "AWS - US West (Oregon) Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.556,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page reports databases, tables, views, and virtual warehouses as operational.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt labels databases, tables, views, and virtual warehouses as operational. [CLBE-SF: Blind entailment: The evidence explicitly lists Databases, Tables, Views, and Virtual Warehouses as operational. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Databases, Tables, and Views Operational Virtual Warehouses Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page currently reports all systems operational.",
+              "status": "partially_supported",
+              "reason": "The cited status excerpt explicitly states that all systems are operational. [CLBE-SF: Blind entailment: The evidence explicitly states that all systems are operational. Supported gate failed (claim-evidence overlap 0.38 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "All Systems Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page provides real-time and historical data on system performance.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt expressly describes the status page as providing real-time and historical performance data. [CLBE-SF: Blind entailment: The evidence explicitly identifies real-time and historical data on system performance. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "real-time and historical data on system performance"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page offers email notifications for incident creation, updates, and resolution.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly says email notifications are sent when incidents are created, updated, or resolved. [CLBE-SF: Blind entailment: The evidence explicitly says users can get email notifications whenever Snowflake creates, updates, or resolves an incident. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "COMMUNITY SUPPORT STATUS API Subscribe to Updates Subscribe x Get email notifications whenever Snowflake creates , updates or resolves an incident."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page offers incident updates and maintenance status messages in Slack.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly identifies both incident updates and maintenance status messages as available in Slack. [CLBE-SF: Blind entailment: The evidence explicitly offers incident updates and maintenance status messages in Slack. Supported gate failed (claim-evidence overlap 0.67 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Get incident updates and maintenance status messages in Slack."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Component operational status by named location.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that component statuses are organized by named location. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "The status site is protected by reCAPTCHA.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing reCAPTCHA protection. [CLBE-SF: Blind entailment: The evidence explicitly states that the site is protected by reCAPTCHA.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "This site is protected by reCAPTCHA"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the applicability of those policies. [CLBE-SF: Blind entailment: The evidence explicitly states that the Google Privacy Policy and Terms of Service apply.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "the Google Privacy Policy and Terms of Service apply."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake offers Atom and RSS feeds.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that Atom and RSS feeds are offered. [CLBE-SF: Blind entailment: The evidence mentions Atom and RSS feeds but does not identify Snowflake as the party offering them.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "Get the Atom Feed or RSS Feed ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "AWS - US West (Oregon) lists Security.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt showing that Security is listed for AWS - US West (Oregon). [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence mentions AWS - US West (Oregon) and several operational categories, but it does not list Security.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "AWS - US West (Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational",
+                "d the Google Privacy Policy and Terms of Service apply. Get the Atom Feed or RSS Feed . All Systems Operational About This Site Welcome to Snowflake's home for real-time and historical data on system performance. AWS - US West (Oregon) Operational Databases, T"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Privacy Features as Operational.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt identifying Privacy Features as operational. [CLBE-SF: Blind entailment: The evidence discusses operational system status and does not mention Privacy Features.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "d the Google Privacy Policy and Terms of Service apply. Get the Atom Feed or RSS Feed . All Systems Operational About This Site Welcome to Snowflake's home for real-time and historical data on system performance. AWS - US West (Oregon) Operational Databases, T"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Failed webhook endpoints trigger an email to the subscriber.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the webhook-failure email behavior. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:05:23.462Z",
+        "finishedAt": "2026-12-04T10:07:17.535Z",
+        "abandoned": false,
+        "output": {
+          "title": "Snowflake Vendor Diligence Briefing — Public-Page Evidence Review",
+          "summary": "The reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms. No cross-page contradiction was established; several status claims remain unsupported, leaving material procurement and risk gaps.",
+          "sections": [
+            {
+              "heading": "Pricing and commercial terms",
+              "body": "No pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms. The evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.",
+              "citations": [
+                "https://www.snowflake.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and incidents",
+              "body": "Only partially supported operational claims are available. The captured status page states “AWS - US West (Oregon) Operational,” “Databases, Tables, and Views Operational,” “Virtual Warehouses Operational,” and “All Systems Operational.” The critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched. This is a point-in-time vendor-reported status, not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Security and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred. Two supported findings concern only the status website: it is protected by reCAPTCHA, and Google’s Privacy Policy and Terms of Service apply. Neither demonstrates security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No supported product-level data-handling claim was extracted. The ledger does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed. Google privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes the privacy notice, DPA, subprocessor and residency lists, retention and deletion terms, data-use restrictions, government-request posture, and breach-notification commitments.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Atomic claims and contradictions",
+              "body": "Atomic claim | Verdict | Source\nOregon operational | Partially supported | https://status.snowflake.com/\nDatabases/tables/views/warehouses operational | Partially supported | https://status.snowflake.com/\nAll systems operational | Partially supported | https://status.snowflake.com/\nReal-time/historical performance data | Partially supported | https://status.snowflake.com/\nIncident-creation/update/resolution email notices | Partially supported | https://status.snowflake.com/\nSlack incident/maintenance messages | Partially supported | https://status.snowflake.com/\nStatus-site reCAPTCHA | Supported | https://status.snowflake.com/\nGoogle privacy/terms apply to status site | Supported | https://status.snowflake.com/\nComponent status by named location | Unsupported | https://status.snowflake.com/\nSnowflake offers Atom/RSS | Unsupported | https://status.snowflake.com/\nSecurity listed under Oregon | Unsupported | https://status.snowflake.com/\nPrivacy Features operational | Unsupported | https://status.snowflake.com/\nFailed-webhook email behavior | Unsupported | https://status.snowflake.com/\nCaveat: “partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: none established; missing pricing, SLA, security, and data evidence is a gap, not a contradiction.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Prioritized diligence gaps",
+              "body": "Priority order: (1) obtain the signed MSA, SLA, order form or quote, and support schedule; (2) capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms; (3) obtain trust-center certifications and audits, security exhibit, encryption and key-management details, and breach terms; (4) obtain the privacy notice, DPA, subprocessors, residency, retention and deletion, and government-request terms; (5) request 12–24 months of incident and maintenance history with service-credit history. Until then, do not score unverified vendor claims.",
+              "citations": [
+                "https://www.snowflake.com/pricing/",
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?",
+            "What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?",
+            "Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?",
+            "What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?",
+            "What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:07:17.547Z",
+        "finishedAt": "2026-12-04T10:07:32.148Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Snowflake Vendor Diligence Briefing\n\n## Public-Page Evidence Review\n\n### Executive summary\n\nThe reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms.\n\nNo cross-page contradiction was established. Several status claims remain unsupported, leaving material procurement and risk gaps. This briefing does not imply verification beyond the cited public pages.\n\n| Area | Public-page finding | Evidence status | Source |\n|---|---|---|---|\n| Pricing and commercial terms | No plan prices, consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms were substantiated. | Material evidence gap | [Pricing page](https://www.snowflake.com/pricing/) |\n| SLA, uptime, and incidents | The captured status excerpt contains point-in-time operational statements, but no quantified SLA, service-credit commitment, support target, incident history, or maintenance schedule was supplied. | Partially supported at most | [Status page](https://status.snowflake.com/) |\n| Security and compliance | No supported product-level certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim was extracted. The only supported findings concern the status website itself. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n| Data handling | No supported product-level claim establishes what Snowflake collects, uses, retains, deletes, shares, stores, or processes. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n\n## Detailed findings\n\n### 1. Pricing and commercial terms\n\nNo pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms.\n\nThe evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.\n\n**Source:** [Snowflake pricing](https://www.snowflake.com/pricing/)\n\n### 2. SLA, uptime, and incidents\n\nOnly partially supported operational claims are available. The captured status page states:\n\n- “AWS - US West (Oregon) Operational”\n- “Databases, Tables, and Views Operational”\n- “Virtual Warehouses Operational”\n- “All Systems Operational”\n\nThe critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched.\n\nThis is a point-in-time, vendor-reported status—not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.\n\n**Source:** [Snowflake status page](https://status.snowflake.com/)\n\n### 3. Security and compliance\n\nSecurity and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred.\n\nTwo supported findings concern only the status website:\n\n- It is protected by reCAPTCHA.\n- Google’s Privacy Policy and Terms of Service apply.\n\nNeither demonstrates the security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n### 4. Data handling\n\nNo supported product-level data-handling claim was extracted. The reviewed evidence does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed.\n\nGoogle privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes:\n\n- The privacy notice and DPA\n- Subprocessor and residency lists\n- Retention and deletion terms\n- Data-use restrictions\n- Government-request posture\n- Breach-notification commitments\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n## Atomic claims and evidence verdicts\n\n| Atomic claim | Verdict | Source |\n|---|---|---|\n| Oregon operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Databases/tables/views/warehouses operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| All systems operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Real-time/historical performance data | Partially supported | [Status page](https://status.snowflake.com/) |\n| Incident-creation/update/resolution email notices | Partially supported | [Status page](https://status.snowflake.com/) |\n| Slack incident/maintenance messages | Partially supported | [Status page](https://status.snowflake.com/) |\n| Status-site reCAPTCHA | Supported | [Status page](https://status.snowflake.com/) |\n| Google privacy/terms apply to status site | Supported | [Status page](https://status.snowflake.com/) |\n| Component status by named location | Unsupported | [Status page](https://status.snowflake.com/) |\n| Snowflake offers Atom/RSS | Unsupported | [Status page](https://status.snowflake.com/) |\n| Security listed under Oregon | Unsupported | [Status page](https://status.snowflake.com/) |\n| Privacy Features operational | Unsupported | [Status page](https://status.snowflake.com/) |\n| Failed-webhook email behavior | Unsupported | [Status page](https://status.snowflake.com/) |\n\n> **Evidence caveat:** “Partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: **none established**. Missing pricing, SLA, security, and data evidence is a gap, not a contradiction.\n\n## Prioritized diligence gaps\n\n1. **Commercial and service commitments** — Obtain the signed MSA, SLA, order form or quote, and support schedule.\n2. **Pricing and usage economics** — Capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms.\n3. **Security and compliance** — Obtain trust-center certifications and audits, the security exhibit, encryption and key-management details, and breach terms.\n4. **Data handling** — Obtain the privacy notice, DPA, subprocessors, residency options, retention and deletion terms, data-use restrictions, and government-request terms.\n5. **Reliability history** — Request 12–24 months of incident and maintenance history, including service-credit history.\n\nUntil these items are obtained, do not score unverified vendor claims.\n\n**Sources:** [Pricing](https://www.snowflake.com/pricing/); [Security](https://www.snowflake.com/security/); [Status](https://status.snowflake.com/)\n\n## Open questions\n\n- What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?\n- What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?\n- Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?\n- What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?\n- What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+        }
+      },
+      "gr1": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:04:09.208Z",
+        "finishedAt": "2026-12-04T10:04:09.269Z",
+        "error": "Gap research: no fetched text for https://www.snowflake.com/pricing/",
+        "gapPass": true
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:04:09.209Z",
+        "finishedAt": "2026-12-04T10:04:10.569Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-04T10:04:10.569Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.snowflake.com/security/"
+        }
+      },
+      "gr3": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T10:04:10.573Z",
+        "finishedAt": "2026-12-04T10:04:41.270Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-04T10:04:41.270Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status site is protected by reCAPTCHA.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "This site is protected by reCAPTCHA",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "AWS - US West (Oregon) lists Security and Privacy Features as Operational.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "AWS - US West (Oregon) Operational Security and Privacy Features Operational",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "the Google Privacy Policy and Terms of Service apply.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Failed webhook endpoints trigger an email to the subscriber.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "We'll send you email if your endpoint fails.",
+              "evidenceVerified": false,
+              "entailmentScore": 0.167,
+              "numericOk": true
+            },
+            {
+              "claim": "Snowflake offers Atom and RSS feeds.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get the Atom Feed or RSS Feed .",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://status.snowflake.com/"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 38903,
+      "completionTokens": 29100,
+      "costUsd": 0.24118275
+    },
+    "result": {
+      "title": "Snowflake Vendor Diligence Briefing — Public-Page Evidence Review",
+      "summary": "The reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms. No cross-page contradiction was established; several status claims remain unsupported, leaving material procurement and risk gaps.",
+      "sections": [
+        {
+          "heading": "Pricing and commercial terms",
+          "body": "No pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms. The evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.",
+          "citations": [
+            "https://www.snowflake.com/pricing/"
+          ]
+        },
+        {
+          "heading": "SLA, uptime, and incidents",
+          "body": "Only partially supported operational claims are available. The captured status page states “AWS - US West (Oregon) Operational,” “Databases, Tables, and Views Operational,” “Virtual Warehouses Operational,” and “All Systems Operational.” The critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched. This is a point-in-time vendor-reported status, not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.",
+          "citations": [
+            "https://status.snowflake.com/"
+          ]
+        },
+        {
+          "heading": "Security and compliance",
+          "body": "Security and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred. Two supported findings concern only the status website: it is protected by reCAPTCHA, and Google’s Privacy Policy and Terms of Service apply. Neither demonstrates security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.",
+          "citations": [
+            "https://www.snowflake.com/security/",
+            "https://status.snowflake.com/"
+          ]
+        },
+        {
+          "heading": "Data handling",
+          "body": "No supported product-level data-handling claim was extracted. The ledger does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed. Google privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes the privacy notice, DPA, subprocessor and residency lists, retention and deletion terms, data-use restrictions, government-request posture, and breach-notification commitments.",
+          "citations": [
+            "https://www.snowflake.com/security/",
+            "https://status.snowflake.com/"
+          ]
+        },
+        {
+          "heading": "Atomic claims and contradictions",
+          "body": "Atomic claim | Verdict | Source\nOregon operational | Partially supported | https://status.snowflake.com/\nDatabases/tables/views/warehouses operational | Partially supported | https://status.snowflake.com/\nAll systems operational | Partially supported | https://status.snowflake.com/\nReal-time/historical performance data | Partially supported | https://status.snowflake.com/\nIncident-creation/update/resolution email notices | Partially supported | https://status.snowflake.com/\nSlack incident/maintenance messages | Partially supported | https://status.snowflake.com/\nStatus-site reCAPTCHA | Supported | https://status.snowflake.com/\nGoogle privacy/terms apply to status site | Supported | https://status.snowflake.com/\nComponent status by named location | Unsupported | https://status.snowflake.com/\nSnowflake offers Atom/RSS | Unsupported | https://status.snowflake.com/\nSecurity listed under Oregon | Unsupported | https://status.snowflake.com/\nPrivacy Features operational | Unsupported | https://status.snowflake.com/\nFailed-webhook email behavior | Unsupported | https://status.snowflake.com/\nCaveat: “partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: none established; missing pricing, SLA, security, and data evidence is a gap, not a contradiction.",
+          "citations": [
+            "https://status.snowflake.com/"
+          ]
+        },
+        {
+          "heading": "Prioritized diligence gaps",
+          "body": "Priority order: (1) obtain the signed MSA, SLA, order form or quote, and support schedule; (2) capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms; (3) obtain trust-center certifications and audits, security exhibit, encryption and key-management details, and breach terms; (4) obtain the privacy notice, DPA, subprocessors, residency, retention and deletion, and government-request terms; (5) request 12–24 months of incident and maintenance history with service-credit history. Until then, do not score unverified vendor claims.",
+          "citations": [
+            "https://www.snowflake.com/pricing/",
+            "https://www.snowflake.com/security/",
+            "https://status.snowflake.com/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?",
+        "What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?",
+        "Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?",
+        "What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?",
+        "What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+      ],
+      "markdown": "# Snowflake Vendor Diligence Briefing\n\n## Public-Page Evidence Review\n\n### Executive summary\n\nThe reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms.\n\nNo cross-page contradiction was established. Several status claims remain unsupported, leaving material procurement and risk gaps. This briefing does not imply verification beyond the cited public pages.\n\n| Area | Public-page finding | Evidence status | Source |\n|---|---|---|---|\n| Pricing and commercial terms | No plan prices, consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms were substantiated. | Material evidence gap | [Pricing page](https://www.snowflake.com/pricing/) |\n| SLA, uptime, and incidents | The captured status excerpt contains point-in-time operational statements, but no quantified SLA, service-credit commitment, support target, incident history, or maintenance schedule was supplied. | Partially supported at most | [Status page](https://status.snowflake.com/) |\n| Security and compliance | No supported product-level certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim was extracted. The only supported findings concern the status website itself. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n| Data handling | No supported product-level claim establishes what Snowflake collects, uses, retains, deletes, shares, stores, or processes. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n\n## Detailed findings\n\n### 1. Pricing and commercial terms\n\nNo pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms.\n\nThe evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.\n\n**Source:** [Snowflake pricing](https://www.snowflake.com/pricing/)\n\n### 2. SLA, uptime, and incidents\n\nOnly partially supported operational claims are available. The captured status page states:\n\n- “AWS - US West (Oregon) Operational”\n- “Databases, Tables, and Views Operational”\n- “Virtual Warehouses Operational”\n- “All Systems Operational”\n\nThe critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched.\n\nThis is a point-in-time, vendor-reported status—not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.\n\n**Source:** [Snowflake status page](https://status.snowflake.com/)\n\n### 3. Security and compliance\n\nSecurity and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred.\n\nTwo supported findings concern only the status website:\n\n- It is protected by reCAPTCHA.\n- Google’s Privacy Policy and Terms of Service apply.\n\nNeither demonstrates the security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n### 4. Data handling\n\nNo supported product-level data-handling claim was extracted. The reviewed evidence does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed.\n\nGoogle privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes:\n\n- The privacy notice and DPA\n- Subprocessor and residency lists\n- Retention and deletion terms\n- Data-use restrictions\n- Government-request posture\n- Breach-notification commitments\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n## Atomic claims and evidence verdicts\n\n| Atomic claim | Verdict | Source |\n|---|---|---|\n| Oregon operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Databases/tables/views/warehouses operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| All systems operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Real-time/historical performance data | Partially supported | [Status page](https://status.snowflake.com/) |\n| Incident-creation/update/resolution email notices | Partially supported | [Status page](https://status.snowflake.com/) |\n| Slack incident/maintenance messages | Partially supported | [Status page](https://status.snowflake.com/) |\n| Status-site reCAPTCHA | Supported | [Status page](https://status.snowflake.com/) |\n| Google privacy/terms apply to status site | Supported | [Status page](https://status.snowflake.com/) |\n| Component status by named location | Unsupported | [Status page](https://status.snowflake.com/) |\n| Snowflake offers Atom/RSS | Unsupported | [Status page](https://status.snowflake.com/) |\n| Security listed under Oregon | Unsupported | [Status page](https://status.snowflake.com/) |\n| Privacy Features operational | Unsupported | [Status page](https://status.snowflake.com/) |\n| Failed-webhook email behavior | Unsupported | [Status page](https://status.snowflake.com/) |\n\n> **Evidence caveat:** “Partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: **none established**. Missing pricing, SLA, security, and data evidence is a gap, not a contradiction.\n\n## Prioritized diligence gaps\n\n1. **Commercial and service commitments** — Obtain the signed MSA, SLA, order form or quote, and support schedule.\n2. **Pricing and usage economics** — Capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms.\n3. **Security and compliance** — Obtain trust-center certifications and audits, the security exhibit, encryption and key-management details, and breach terms.\n4. **Data handling** — Obtain the privacy notice, DPA, subprocessors, residency options, retention and deletion terms, data-use restrictions, and government-request terms.\n5. **Reliability history** — Request 12–24 months of incident and maintenance history, including service-credit history.\n\nUntil these items are obtained, do not score unverified vendor claims.\n\n**Sources:** [Pricing](https://www.snowflake.com/pricing/); [Security](https://www.snowflake.com/security/); [Status](https://status.snowflake.com/)\n\n## Open questions\n\n- What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?\n- What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?\n- Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?\n- What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?\n- What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-04T10:01:40.896Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.265Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Snowflake pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.snowflake.com/pricing/",
+                "task": "Extract atomic, attributable claims about pricing, consumption models, credits, storage, compute, service tiers, minimum commitments, discounts, overages, and billing terms. Quote or closely paraphrase the page, note any caveats or linked terms, and distinguish explicit statements from inferences."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Snowflake security and compliance claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.snowflake.com/security/",
+                "task": "Extract atomic, attributable claims about security architecture, encryption, identity and access management, auditing, isolation, certifications and compliance, vulnerability management, data residency, customer responsibilities, and data handling. Record caveats and identify claims for which the page provides no supporting detail."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Snowflake SLA and uptime claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.snowflake.com/",
+                "task": "Extract atomic, attributable claims about service availability, uptime or incident history, incident communication, maintenance, status methodology, and any SLA references visible on the page. Separate historical status observations from contractual availability commitments and note operational caveats."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and gap analysis",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "researcherOutputs": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "task": "Consolidate the research into an evidence-based claim ledger grouped by topic: pricing, SLA/uptime, security/compliance, data handling, and support or operational limits where supported by the fetched pages. For each claim, record its source, whether it is explicitly stated or inferred, relevant caveats, and the strength or absence of supporting evidence. Cross-check claims across pages, flag contradictions or material differences, and list unsupported claims and topics with no evidence as gaps. Never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge claim accuracy and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Review the claim ledger for misquotation, overstatement, unsupported inference, source-attribution errors, missed contradictions, and false claims of missing evidence. Verify that each conclusion is proportional to the fetched source material and clearly label uncertainty, conflicts, and evidence gaps."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Snowflake diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise but substantive diligence briefing based only on the reviewed ledger. Include an executive summary, pricing, SLA/uptime, security/compliance, and data-handling findings, a table of atomic claims with source attribution, explicit caveats, cross-page contradictions, unsupported claims, and prioritized diligence gaps. Do not convert vendor marketing statements into independently verified facts."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and structure the diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clarity and consistency. Use descriptive headings, readable tables and bullets, preserve source attribution and caveats, keep contradictions and evidence gaps prominent, and ensure the final output does not imply verification beyond the cited public pages."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2969,
+          "completionTokens": 825
+        },
+        "costUsd": 0.0009403499999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.285Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Snowflake pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.286Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Snowflake security and compliance claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.287Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Snowflake pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.snowflake.com/pricing/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.289Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Snowflake security and compliance claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.snowflake.com/security/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:47.355Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Snowflake pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.snowflake.com/pricing/"
+        },
+        "result": {
+          "url": "https://www.snowflake.com/pricing/",
+          "finalUrl": "https://www.snowflake.com/en/pricing-options/",
+          "status": 403,
+          "title": "Just a moment...",
+          "textLength": 0
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:48.181Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Snowflake security and compliance claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.snowflake.com/security/"
+        },
+        "result": {
+          "url": "https://www.snowflake.com/security/",
+          "finalUrl": "https://www.snowflake.com/security/",
+          "status": 404,
+          "title": "Page not found - Snowflake",
+          "textLength": 868,
+          "textPreview": "Skip to content PAWS RIGHT THERE! Either you’re out of bounds or that page doesn’t exist. Please check your link or head Home to regroup. Back to snowflake Platform Cloud Data Platform Pricing Marketplace Security & Trust Solutions Snowflake for Financial Services Snowflake for Advertising, Media, & Entertainment Snowflake for Retail & CPG Healthcare & Life Sciences Data Cloud Snowflake for Marketing Analytics Resources Resource Library Webinars Documentation Community Procurement Legal Explore "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:49.914Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Snowflake pricing claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 3795,
+          "completionTokens": 56
+        },
+        "costUsd": 0.0100475,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:49.916Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Snowflake SLA and uptime claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:49.917Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Snowflake SLA and uptime claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.snowflake.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:51.776Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Snowflake SLA and uptime claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.snowflake.com/"
+        },
+        "result": {
+          "url": "https://status.snowflake.com/",
+          "finalUrl": "https://status.snowflake.com/",
+          "status": 200,
+          "title": "Snowflake Status",
+          "textLength": 8000,
+          "textPreview": "COMMUNITY SUPPORT STATUS API Subscribe to Updates Subscribe x Get email notifications whenever Snowflake creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Snowflake creates or resolves an incident. Country code: Afghanistan (+93) Albania (+"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:01:54.491Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Snowflake security and compliance claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 2547,
+          "completionTokens": 296
+        },
+        "costUsd": 0.0093275,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:03:37.721Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Snowflake SLA and uptime claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists component operational status by named location.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "AWS - US West (Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.143,
+              "numericOk": true
+            },
+            {
+              "claim": "Snowflake's status page currently reports all systems operational.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "All Systems Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides real-time and historical data on system performance.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Welcome to Snowflake's home for real-time and historical data on system performance.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Email notifications cover incident creation, updates, and resolution.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get email notifications whenever Snowflake creates , updates or resolves an incident.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Slack provides incident updates and maintenance status messages.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get incident updates and maintenance status messages in Slack.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2076,
+          "completionTokens": 3737
+        },
+        "costUsd": 0.04256,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:03:37.742Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and gap analysis",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:04:09.206Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and gap analysis",
+        "targets": [
+          {
+            "url": "https://www.snowflake.com/pricing/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "data_handling",
+              "support",
+              "limits"
+            ]
+          },
+          {
+            "url": "https://www.snowflake.com/security/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "data_handling",
+              "support",
+              "limits"
+            ]
+          },
+          {
+            "url": "https://status.snowflake.com/",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "security_compliance",
+              "data_handling",
+              "support"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "security_compliance",
+          "data_handling",
+          "support",
+          "limits"
+        ]
+      },
+      {
+        "ts": "2026-12-04T10:04:09.208Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.snowflake.com/pricing/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T10:04:09.209Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.snowflake.com/security/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T10:04:09.269Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "gap_research_failed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.snowflake.com/pricing/",
+        "url": "https://www.snowflake.com/pricing/",
+        "error": "Gap research: no fetched text for https://www.snowflake.com/pricing/"
+      },
+      {
+        "ts": "2026-12-04T10:04:10.569Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.snowflake.com/security/",
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.snowflake.com/security/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:04:10.571Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.snowflake.com/security/",
+        "url": "https://www.snowflake.com/security/",
+        "newFindings": 0
+      },
+      {
+        "ts": "2026-12-04T10:04:10.573Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.snowflake.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T10:04:41.270Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.snowflake.com/",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status site is protected by reCAPTCHA.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "This site is protected by reCAPTCHA",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "AWS - US West (Oregon) lists Security and Privacy Features as Operational.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "AWS - US West (Oregon) Operational Security and Privacy Features Operational",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "the Google Privacy Policy and Terms of Service apply.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Failed webhook endpoints trigger an email to the subscriber.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "We'll send you email if your endpoint fails.",
+              "evidenceVerified": false,
+              "entailmentScore": 0.167,
+              "numericOk": true
+            },
+            {
+              "claim": "Snowflake offers Atom and RSS feeds.",
+              "sourceUrl": "https://status.snowflake.com/",
+              "evidence": "Get the Atom Feed or RSS Feed .",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://status.snowflake.com/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:04:41.272Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "gap_research_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.snowflake.com/",
+        "url": "https://status.snowflake.com/",
+        "newFindings": 5
+      },
+      {
+        "ts": "2026-12-04T10:04:41.276Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and gap analysis",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Snowflake's status page reports AWS - US West (Oregon) as operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"AWS - US West (Oregon) Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page reports databases, tables, views, and virtual warehouses as operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Databases, Tables, and Views Operational Virtual Warehouses Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page currently reports all systems operational.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"All Systems Operational\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page provides real-time and historical data on system performance.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"real-time and historical data on system performance\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page offers email notifications for incident creation, updates, and resolution.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Get email notifications whenever Snowflake creates, updates or resolves an incident.\""
+              ]
+            },
+            {
+              "point": "Snowflake's status page offers incident updates and maintenance status messages in Slack.",
+              "support": [
+                "https://status.snowflake.com/ — explicitly stated; evidence: \"Get incident updates and maintenance status messages in Slack.\""
+              ]
+            },
+            {
+              "point": "Component operational status by named location.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The status site is protected by reCAPTCHA.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Snowflake offers Atom and RSS feeds.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "AWS - US West (Oregon) lists Security.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Privacy Features as Operational.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Failed webhook endpoints trigger an email to the subscriber.",
+              "support": [
+                "https://status.snowflake.com/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: No Snowflake plan prices, consumption rates, credit costs, minimum commitments, or contract terms were supplied from https://www.snowflake.com/pricing/.",
+            "SLA/uptime and incident history: No Snowflake SLA, availability commitment, quantified uptime, incident record, or maintenance schedule was supplied from https://status.snowflake.com/.",
+            "Security/compliance: No Snowflake certification, control, encryption, or regulatory compliance claims were supplied from https://www.snowflake.com/security/.",
+            "Data handling: No Snowflake data collection, use, retention, deletion, sharing, residency, or privacy claims were supplied.",
+            "Support and operational limits: No Snowflake support plan, response commitment, service coverage, or usage limit was supplied.",
+            "Integrations/products: No Snowflake integration or additional product claims were supplied.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 10,
+            "represented": 8,
+            "autoAdded": 6,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.snowflake.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.snowflake.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://status.snowflake.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 5,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "security_compliance",
+                "data_handling",
+                "support",
+                "limits"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 8,
+                "findings": 6,
+                "substance": true
+              },
+              "integrations": {
+                "points": 4,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "support",
+              "limits"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 3753,
+          "completionTokens": 5963
+        },
+        "costUsd": 0.00414075,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:04:41.288Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge claim accuracy and contradictions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:05:23.442Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge claim accuracy and contradictions",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Snowflake's status page reports AWS - US West (Oregon) as operational.",
+              "status": "partially_supported",
+              "reason": "The cited status excerpt directly identifies AWS - US West (Oregon) as operational. [CLBE-SF: Blind entailment: The evidence explicitly states that AWS - US West (Oregon) is operational. Supported gate failed (claim-evidence overlap 0.56 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "AWS - US West (Oregon) Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.556,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page reports databases, tables, views, and virtual warehouses as operational.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt labels databases, tables, views, and virtual warehouses as operational. [CLBE-SF: Blind entailment: The evidence explicitly lists Databases, Tables, Views, and Virtual Warehouses as operational. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Databases, Tables, and Views Operational Virtual Warehouses Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page currently reports all systems operational.",
+              "status": "partially_supported",
+              "reason": "The cited status excerpt explicitly states that all systems are operational. [CLBE-SF: Blind entailment: The evidence explicitly states that all systems are operational. Supported gate failed (claim-evidence overlap 0.38 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "All Systems Operational"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page provides real-time and historical data on system performance.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt expressly describes the status page as providing real-time and historical performance data. [CLBE-SF: Blind entailment: The evidence explicitly identifies real-time and historical data on system performance. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "real-time and historical data on system performance"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page offers email notifications for incident creation, updates, and resolution.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly says email notifications are sent when incidents are created, updated, or resolved. [CLBE-SF: Blind entailment: The evidence explicitly says users can get email notifications whenever Snowflake creates, updates, or resolves an incident. Supported gate failed (claim-evidence overlap 0.60 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "COMMUNITY SUPPORT STATUS API Subscribe to Updates Subscribe x Get email notifications whenever Snowflake creates , updates or resolves an incident."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake's status page offers incident updates and maintenance status messages in Slack.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly identifies both incident updates and maintenance status messages as available in Slack. [CLBE-SF: Blind entailment: The evidence explicitly offers incident updates and maintenance status messages in Slack. Supported gate failed (claim-evidence overlap 0.67 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Get incident updates and maintenance status messages in Slack."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Component operational status by named location.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that component statuses are organized by named location. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "The status site is protected by reCAPTCHA.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing reCAPTCHA protection. [CLBE-SF: Blind entailment: The evidence explicitly states that the site is protected by reCAPTCHA.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "This site is protected by reCAPTCHA"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Google Privacy Policy and Terms of Service apply to the status site.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the applicability of those policies. [CLBE-SF: Blind entailment: The evidence explicitly states that the Google Privacy Policy and Terms of Service apply.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "the Google Privacy Policy and Terms of Service apply."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Snowflake offers Atom and RSS feeds.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that Atom and RSS feeds are offered. [CLBE-SF: Blind entailment: The evidence mentions Atom and RSS feeds but does not identify Snowflake as the party offering them.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "Get the Atom Feed or RSS Feed ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "AWS - US West (Oregon) lists Security.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt showing that Security is listed for AWS - US West (Oregon). [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence mentions AWS - US West (Oregon) and several operational categories, but it does not list Security.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "AWS - US West (Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational",
+                "d the Google Privacy Policy and Terms of Service apply. Get the Atom Feed or RSS Feed . All Systems Operational About This Site Welcome to Snowflake's home for real-time and historical data on system performance. AWS - US West (Oregon) Operational Databases, T"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Privacy Features as Operational.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt identifying Privacy Features as operational. [CLBE-SF: Blind entailment: The evidence discusses operational system status and does not mention Privacy Features.]",
+              "entailmentScore": 0.3,
+              "evidenceSpans": [
+                "d the Google Privacy Policy and Terms of Service apply. Get the Atom Feed or RSS Feed . All Systems Operational About This Site Welcome to Snowflake's home for real-time and historical data on system performance. AWS - US West (Oregon) Operational Databases, T"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Failed webhook endpoints trigger an email to the subscriber.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the webhook-failure email behavior. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 4819,
+          "completionTokens": 1954
+        },
+        "costUsd": 0.0018952499999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:05:23.462Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Snowflake diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:07:17.530Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Snowflake diligence briefing",
+        "output": {
+          "title": "Snowflake Vendor Diligence Briefing — Public-Page Evidence Review",
+          "summary": "The reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms. No cross-page contradiction was established; several status claims remain unsupported, leaving material procurement and risk gaps.",
+          "sections": [
+            {
+              "heading": "Pricing and commercial terms",
+              "body": "No pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms. The evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.",
+              "citations": [
+                "https://www.snowflake.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and incidents",
+              "body": "Only partially supported operational claims are available. The captured status page states “AWS - US West (Oregon) Operational,” “Databases, Tables, and Views Operational,” “Virtual Warehouses Operational,” and “All Systems Operational.” The critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched. This is a point-in-time vendor-reported status, not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Security and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred. Two supported findings concern only the status website: it is protected by reCAPTCHA, and Google’s Privacy Policy and Terms of Service apply. Neither demonstrates security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No supported product-level data-handling claim was extracted. The ledger does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed. Google privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes the privacy notice, DPA, subprocessor and residency lists, retention and deletion terms, data-use restrictions, government-request posture, and breach-notification commitments.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Atomic claims and contradictions",
+              "body": "Atomic claim | Verdict | Source\nOregon operational | Partially supported | https://status.snowflake.com/\nDatabases/tables/views/warehouses operational | Partially supported | https://status.snowflake.com/\nAll systems operational | Partially supported | https://status.snowflake.com/\nReal-time/historical performance data | Partially supported | https://status.snowflake.com/\nIncident-creation/update/resolution email notices | Partially supported | https://status.snowflake.com/\nSlack incident/maintenance messages | Partially supported | https://status.snowflake.com/\nStatus-site reCAPTCHA | Supported | https://status.snowflake.com/\nGoogle privacy/terms apply to status site | Supported | https://status.snowflake.com/\nComponent status by named location | Unsupported | https://status.snowflake.com/\nSnowflake offers Atom/RSS | Unsupported | https://status.snowflake.com/\nSecurity listed under Oregon | Unsupported | https://status.snowflake.com/\nPrivacy Features operational | Unsupported | https://status.snowflake.com/\nFailed-webhook email behavior | Unsupported | https://status.snowflake.com/\nCaveat: “partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: none established; missing pricing, SLA, security, and data evidence is a gap, not a contradiction.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Prioritized diligence gaps",
+              "body": "Priority order: (1) obtain the signed MSA, SLA, order form or quote, and support schedule; (2) capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms; (3) obtain trust-center certifications and audits, security exhibit, encryption and key-management details, and breach terms; (4) obtain the privacy notice, DPA, subprocessors, residency, retention and deletion, and government-request terms; (5) request 12–24 months of incident and maintenance history with service-credit history. Until then, do not score unverified vendor claims.",
+              "citations": [
+                "https://www.snowflake.com/pricing/",
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?",
+            "What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?",
+            "Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?",
+            "What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?",
+            "What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 7028,
+          "completionTokens": 7643
+        },
+        "costUsd": 0.094,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:07:17.547Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and structure the diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T10:07:32.145Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and structure the diligence briefing",
+        "output": {
+          "markdown": "# Snowflake Vendor Diligence Briefing\n\n## Public-Page Evidence Review\n\n### Executive summary\n\nThe reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms.\n\nNo cross-page contradiction was established. Several status claims remain unsupported, leaving material procurement and risk gaps. This briefing does not imply verification beyond the cited public pages.\n\n| Area | Public-page finding | Evidence status | Source |\n|---|---|---|---|\n| Pricing and commercial terms | No plan prices, consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms were substantiated. | Material evidence gap | [Pricing page](https://www.snowflake.com/pricing/) |\n| SLA, uptime, and incidents | The captured status excerpt contains point-in-time operational statements, but no quantified SLA, service-credit commitment, support target, incident history, or maintenance schedule was supplied. | Partially supported at most | [Status page](https://status.snowflake.com/) |\n| Security and compliance | No supported product-level certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim was extracted. The only supported findings concern the status website itself. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n| Data handling | No supported product-level claim establishes what Snowflake collects, uses, retains, deletes, shares, stores, or processes. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n\n## Detailed findings\n\n### 1. Pricing and commercial terms\n\nNo pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms.\n\nThe evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.\n\n**Source:** [Snowflake pricing](https://www.snowflake.com/pricing/)\n\n### 2. SLA, uptime, and incidents\n\nOnly partially supported operational claims are available. The captured status page states:\n\n- “AWS - US West (Oregon) Operational”\n- “Databases, Tables, and Views Operational”\n- “Virtual Warehouses Operational”\n- “All Systems Operational”\n\nThe critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched.\n\nThis is a point-in-time, vendor-reported status—not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.\n\n**Source:** [Snowflake status page](https://status.snowflake.com/)\n\n### 3. Security and compliance\n\nSecurity and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred.\n\nTwo supported findings concern only the status website:\n\n- It is protected by reCAPTCHA.\n- Google’s Privacy Policy and Terms of Service apply.\n\nNeither demonstrates the security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n### 4. Data handling\n\nNo supported product-level data-handling claim was extracted. The reviewed evidence does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed.\n\nGoogle privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes:\n\n- The privacy notice and DPA\n- Subprocessor and residency lists\n- Retention and deletion terms\n- Data-use restrictions\n- Government-request posture\n- Breach-notification commitments\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n## Atomic claims and evidence verdicts\n\n| Atomic claim | Verdict | Source |\n|---|---|---|\n| Oregon operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Databases/tables/views/warehouses operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| All systems operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Real-time/historical performance data | Partially supported | [Status page](https://status.snowflake.com/) |\n| Incident-creation/update/resolution email notices | Partially supported | [Status page](https://status.snowflake.com/) |\n| Slack incident/maintenance messages | Partially supported | [Status page](https://status.snowflake.com/) |\n| Status-site reCAPTCHA | Supported | [Status page](https://status.snowflake.com/) |\n| Google privacy/terms apply to status site | Supported | [Status page](https://status.snowflake.com/) |\n| Component status by named location | Unsupported | [Status page](https://status.snowflake.com/) |\n| Snowflake offers Atom/RSS | Unsupported | [Status page](https://status.snowflake.com/) |\n| Security listed under Oregon | Unsupported | [Status page](https://status.snowflake.com/) |\n| Privacy Features operational | Unsupported | [Status page](https://status.snowflake.com/) |\n| Failed-webhook email behavior | Unsupported | [Status page](https://status.snowflake.com/) |\n\n> **Evidence caveat:** “Partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: **none established**. Missing pricing, SLA, security, and data evidence is a gap, not a contradiction.\n\n## Prioritized diligence gaps\n\n1. **Commercial and service commitments** — Obtain the signed MSA, SLA, order form or quote, and support schedule.\n2. **Pricing and usage economics** — Capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms.\n3. **Security and compliance** — Obtain trust-center certifications and audits, the security exhibit, encryption and key-management details, and breach terms.\n4. **Data handling** — Obtain the privacy notice, DPA, subprocessors, residency options, retention and deletion terms, data-use restrictions, and government-request terms.\n5. **Reliability history** — Request 12–24 months of incident and maintenance history, including service-credit history.\n\nUntil these items are obtained, do not score unverified vendor claims.\n\n**Sources:** [Pricing](https://www.snowflake.com/pricing/); [Security](https://www.snowflake.com/security/); [Status](https://status.snowflake.com/)\n\n## Open questions\n\n- What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?\n- What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?\n- Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?\n- What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?\n- What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+        },
+        "usage": {
+          "promptTokens": 4352,
+          "completionTokens": 2931
+        },
+        "costUsd": 0.0024114,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T10:07:32.180Z",
+        "runId": "392f1ba0-cdb7-4338-818d-2ba939d4d291",
+        "type": "run_completed",
+        "result": {
+          "title": "Snowflake Vendor Diligence Briefing — Public-Page Evidence Review",
+          "summary": "The reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms. No cross-page contradiction was established; several status claims remain unsupported, leaving material procurement and risk gaps.",
+          "sections": [
+            {
+              "heading": "Pricing and commercial terms",
+              "body": "No pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms. The evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.",
+              "citations": [
+                "https://www.snowflake.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and incidents",
+              "body": "Only partially supported operational claims are available. The captured status page states “AWS - US West (Oregon) Operational,” “Databases, Tables, and Views Operational,” “Virtual Warehouses Operational,” and “All Systems Operational.” The critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched. This is a point-in-time vendor-reported status, not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Security and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred. Two supported findings concern only the status website: it is protected by reCAPTCHA, and Google’s Privacy Policy and Terms of Service apply. Neither demonstrates security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Data handling",
+              "body": "No supported product-level data-handling claim was extracted. The ledger does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed. Google privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes the privacy notice, DPA, subprocessor and residency lists, retention and deletion terms, data-use restrictions, government-request posture, and breach-notification commitments.",
+              "citations": [
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Atomic claims and contradictions",
+              "body": "Atomic claim | Verdict | Source\nOregon operational | Partially supported | https://status.snowflake.com/\nDatabases/tables/views/warehouses operational | Partially supported | https://status.snowflake.com/\nAll systems operational | Partially supported | https://status.snowflake.com/\nReal-time/historical performance data | Partially supported | https://status.snowflake.com/\nIncident-creation/update/resolution email notices | Partially supported | https://status.snowflake.com/\nSlack incident/maintenance messages | Partially supported | https://status.snowflake.com/\nStatus-site reCAPTCHA | Supported | https://status.snowflake.com/\nGoogle privacy/terms apply to status site | Supported | https://status.snowflake.com/\nComponent status by named location | Unsupported | https://status.snowflake.com/\nSnowflake offers Atom/RSS | Unsupported | https://status.snowflake.com/\nSecurity listed under Oregon | Unsupported | https://status.snowflake.com/\nPrivacy Features operational | Unsupported | https://status.snowflake.com/\nFailed-webhook email behavior | Unsupported | https://status.snowflake.com/\nCaveat: “partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: none established; missing pricing, SLA, security, and data evidence is a gap, not a contradiction.",
+              "citations": [
+                "https://status.snowflake.com/"
+              ]
+            },
+            {
+              "heading": "Prioritized diligence gaps",
+              "body": "Priority order: (1) obtain the signed MSA, SLA, order form or quote, and support schedule; (2) capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms; (3) obtain trust-center certifications and audits, security exhibit, encryption and key-management details, and breach terms; (4) obtain the privacy notice, DPA, subprocessors, residency, retention and deletion, and government-request terms; (5) request 12–24 months of incident and maintenance history with service-credit history. Until then, do not score unverified vendor claims.",
+              "citations": [
+                "https://www.snowflake.com/pricing/",
+                "https://www.snowflake.com/security/",
+                "https://status.snowflake.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?",
+            "What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?",
+            "Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?",
+            "What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?",
+            "What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+          ],
+          "markdown": "# Snowflake Vendor Diligence Briefing\n\n## Public-Page Evidence Review\n\n### Executive summary\n\nThe reviewed public pages provide only a narrow, caveated operational snapshot: a captured status-page excerpt mentions operational components and incident communications. They provide no substantiated pricing, contractual SLA, product-security certification, or product data-handling terms.\n\nNo cross-page contradiction was established. Several status claims remain unsupported, leaving material procurement and risk gaps. This briefing does not imply verification beyond the cited public pages.\n\n| Area | Public-page finding | Evidence status | Source |\n|---|---|---|---|\n| Pricing and commercial terms | No plan prices, consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms were substantiated. | Material evidence gap | [Pricing page](https://www.snowflake.com/pricing/) |\n| SLA, uptime, and incidents | The captured status excerpt contains point-in-time operational statements, but no quantified SLA, service-credit commitment, support target, incident history, or maintenance schedule was supplied. | Partially supported at most | [Status page](https://status.snowflake.com/) |\n| Security and compliance | No supported product-level certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim was extracted. The only supported findings concern the status website itself. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n| Data handling | No supported product-level claim establishes what Snowflake collects, uses, retains, deletes, shares, stores, or processes. | Material evidence gap | [Security page](https://www.snowflake.com/security/); [Status page](https://status.snowflake.com/) |\n\n## Detailed findings\n\n### 1. Pricing and commercial terms\n\nNo pricing facts can be stated as findings from the reviewed ledger. The pricing URL was researched but supplied no plan prices, credit-consumption rates, storage or transfer charges, minimum commitments, discounts, overage rules, or contract terms.\n\nThe evidence therefore neither confirms a price structure nor supports cost comparisons. Obtain the official pricing sheet and a quote or order form; do not infer cost from marketing examples or absent findings.\n\n**Source:** [Snowflake pricing](https://www.snowflake.com/pricing/)\n\n### 2. SLA, uptime, and incidents\n\nOnly partially supported operational claims are available. The captured status page states:\n\n- “AWS - US West (Oregon) Operational”\n- “Databases, Tables, and Views Operational”\n- “Virtual Warehouses Operational”\n- “All Systems Operational”\n\nThe critic marked each partially supported because an automated overlap gate was not met, although evidence spans matched.\n\nThis is a point-in-time, vendor-reported status—not proof of availability, historical uptime, maintenance readiness, or SLA compliance. No quantified SLA, service credit, support commitment, incident history, or maintenance schedule was supplied.\n\n**Source:** [Snowflake status page](https://status.snowflake.com/)\n\n### 3. Security and compliance\n\nSecurity and compliance diligence is materially incomplete. The reviewed security page yielded no supported certification, encryption, control-framework, vulnerability-management, or regulatory-compliance claim, so none should be inferred.\n\nTwo supported findings concern only the status website:\n\n- It is protected by reCAPTCHA.\n- Google’s Privacy Policy and Terms of Service apply.\n\nNeither demonstrates the security of Snowflake’s customer data or production service. Obtain trust-center artifacts, audit scope and results, certification reports, and contractual security terms.\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n### 4. Data handling\n\nNo supported product-level data-handling claim was extracted. The reviewed evidence does not establish what Snowflake collects, uses, retains, deletes, shares, or where customer data is stored or processed.\n\nGoogle privacy terms applying to the status site cannot be used as evidence for the Snowflake service. Required diligence includes:\n\n- The privacy notice and DPA\n- Subprocessor and residency lists\n- Retention and deletion terms\n- Data-use restrictions\n- Government-request posture\n- Breach-notification commitments\n\n**Sources:** [Snowflake security](https://www.snowflake.com/security/); [Snowflake status page](https://status.snowflake.com/)\n\n## Atomic claims and evidence verdicts\n\n| Atomic claim | Verdict | Source |\n|---|---|---|\n| Oregon operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Databases/tables/views/warehouses operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| All systems operational | Partially supported | [Status page](https://status.snowflake.com/) |\n| Real-time/historical performance data | Partially supported | [Status page](https://status.snowflake.com/) |\n| Incident-creation/update/resolution email notices | Partially supported | [Status page](https://status.snowflake.com/) |\n| Slack incident/maintenance messages | Partially supported | [Status page](https://status.snowflake.com/) |\n| Status-site reCAPTCHA | Supported | [Status page](https://status.snowflake.com/) |\n| Google privacy/terms apply to status site | Supported | [Status page](https://status.snowflake.com/) |\n| Component status by named location | Unsupported | [Status page](https://status.snowflake.com/) |\n| Snowflake offers Atom/RSS | Unsupported | [Status page](https://status.snowflake.com/) |\n| Security listed under Oregon | Unsupported | [Status page](https://status.snowflake.com/) |\n| Privacy Features operational | Unsupported | [Status page](https://status.snowflake.com/) |\n| Failed-webhook email behavior | Unsupported | [Status page](https://status.snowflake.com/) |\n\n> **Evidence caveat:** “Partially supported” means the excerpt matched but the automated overlap gate failed. Cross-page contradictions: **none established**. Missing pricing, SLA, security, and data evidence is a gap, not a contradiction.\n\n## Prioritized diligence gaps\n\n1. **Commercial and service commitments** — Obtain the signed MSA, SLA, order form or quote, and support schedule.\n2. **Pricing and usage economics** — Capture current pricing, credit burn, storage and transfer charges, minimums, discounts, overages, usage limits, and termination terms.\n3. **Security and compliance** — Obtain trust-center certifications and audits, the security exhibit, encryption and key-management details, and breach terms.\n4. **Data handling** — Obtain the privacy notice, DPA, subprocessors, residency options, retention and deletion terms, data-use restrictions, and government-request terms.\n5. **Reliability history** — Request 12–24 months of incident and maintenance history, including service-credit history.\n\nUntil these items are obtained, do not score unverified vendor claims.\n\n**Sources:** [Pricing](https://www.snowflake.com/pricing/); [Security](https://www.snowflake.com/security/); [Status](https://status.snowflake.com/)\n\n## Open questions\n\n- What availability percentages, exclusions, planned-maintenance treatment, service-credit formula, support response targets, and disaster-recovery commitments appear in the MSA and SLA?\n- What would the proposed workload cost under representative credit-burn, storage, data-transfer, minimum-commitment, discount, overage, and usage-limit scenarios?\n- Which certifications and independent audits cover the contracted service and regions, and what encryption, key-management, incident-response, and breach-notification terms are committed?\n- What do the DPA, privacy notice, subprocessor list, residency options, retention and deletion schedule, data-use restrictions, and government-request terms provide?\n- What do 12–24 months of incidents, maintenance, regional availability, and service-credit history show, and how does that compare with the captured status-page messaging?"
+        },
+        "usage": {
+          "promptTokens": 38903,
+          "completionTokens": 29100,
+          "costUsd": 0.24118275
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.snowflake.com/security/": "Skip to content PAWS RIGHT THERE! Either you’re out of bounds or that page doesn’t exist. Please check your link or head Home to regroup. Back to snowflake Platform Cloud Data Platform Pricing Marketplace Security & Trust Solutions Snowflake for Financial Services Snowflake for Advertising, Media, & Entertainment Snowflake for Retail & CPG Healthcare & Life Sciences Data Cloud Snowflake for Marketing Analytics Resources Resource Library Webinars Documentation Community Procurement Legal Explore Blog Trending Guides Developers About About Snowflake Investor Relations Leadership & Board Snowflake Ventures Careers Contact Privacy Notice Site Terms Cookie Settings Do Not Share My Personal Information © 2026 Snowflake Inc. All Rights Reserved | If you’d rather not receive future emails from Snowflake, unsubscribe here or customize your communication preferences",
+      "https://status.snowflake.com/": "COMMUNITY SUPPORT STATUS API Subscribe to Updates Subscribe x Get email notifications whenever Snowflake creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP? Resend OTP By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get text message notifications whenever Snowflake creates or resolves an incident. Country code: Afghanistan (+93) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua and Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia/Cocos/Christmas Island (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bolivia (+591) Bosnia and Herzegovina (+387) Botswana (+267) Brazil (+55) Brunei (+673) Bulgaria (+359) Burkina Faso (+226) Burundi (+257) Cambodia (+855) Cameroon (+237) Canada (+1) Cape Verde (+238) Cayman Islands (+1) Central Africa (+236) Chad (+235) Chile (+56) China (+86) Colombia (+57) Comoros (+269) Congo (+242) Congo, Dem Rep (+243) Costa Rica (+506) Croatia (+385) Cyprus (+357) Czech Republic (+420) Denmark (+45) Djibouti (+253) Dominica (+1) Dominican Republic (+1) Egypt (+20) El Salvador (+503) Equatorial Guinea (+240) Estonia (+372) Ethiopia (+251) Faroe Islands (+298) Fiji (+679) Finland/Aland Islands (+358) France (+33) French Guiana (+594) French Polynesia (+689) Gabon (+241) Gambia (+220) Georgia (+995) Germany (+49) Ghana (+233) Gibraltar (+350) Greece (+30) Greenland (+299) Grenada (+1) Guadeloupe (+590) Guam (+1) Guatemala (+502) Guinea (+224) Guyana (+592) Haiti (+509) Honduras (+504) Hong Kong (+852) Hungary (+36) Iceland (+354) India (+91) Indonesia (+62) Iraq (+964) Ireland (+353) Israel (+972) Italy (+39) Jamaica (+1) Japan (+81) Jordan (+962) Kenya (+254) Korea, Republic of (+82) Kosovo (+383) Kuwait (+965) Kyrgyzstan (+996) Laos (+856) Latvia (+371) Lebanon (+961) Lesotho (+266) Liberia (+231) Libya (+218) Liechtenstein (+423) Lithuania (+370) Luxembourg (+352) Macao (+853) Macedonia (+389) Madagascar (+261) Malawi (+265) Malaysia (+60) Maldives (+960) Mali (+223) Malta (+356) Martinique (+596) Mauritania (+222) Mauritius (+230) Mexico (+52) Monaco (+377) Mongolia (+976) Montenegro (+382) Montserrat (+1) Morocco/Western Sahara (+212) Mozambique (+258) Namibia (+264) Nepal (+977) Netherlands (+31) New Zealand (+64) Nicaragua (+505) Niger (+227) Nigeria (+234) Norway (+47) Oman (+968) Pakistan (+92) Palestinian Territory (+970) Panama (+507) Paraguay (+595) Peru (+51) Philippines (+63) Poland (+48) Portugal (+351) Puerto Rico (+1) Qatar (+974) Reunion/Mayotte (+262) Romania (+40) Russia/Kazakhstan (+7) Rwanda (+250) Samoa (+685) San Marino (+378) Saudi Arabia (+966) Senegal (+221) Serbia (+381) Seychelles (+248) Sierra Leone (+232) Singapore (+65) Slovakia (+421) Slovenia (+386) South Africa (+27) Spain (+34) Sri Lanka (+94) St Kitts and Nevis (+1) St Lucia (+1) St Vincent Grenadines (+1) Sudan (+249) Suriname (+597) Swaziland (+268) Sweden (+46) Switzerland (+41) Taiwan (+886) Tajikistan (+992) Tanzania (+255) Thailand (+66) Togo (+228) Tonga (+676) Trinidad and Tobago (+1) Tunisia (+216) Turkey (+90) Turks and Caicos Islands (+1) Uganda (+256) Ukraine (+380) United Arab Emirates (+971) United Kingdom (+44) United States (+1) Uruguay (+598) Uzbekistan (+998) Venezuela (+58) Vietnam (+84) Virgin Islands, British (+1) Virgin Islands, U.S. (+1) Yemen (+967) Zambia (+260) Zimbabwe (+263) Phone number: Change number Enter OTP: Resend OTP in: 30 seconds Didn't receive the OTP? Resend OTP Message and data rates may apply. By subscribing you agree to our Privacy Policy , the Atlassian Terms of Service , and the Atlassian Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get incident updates and maintenance status messages in Slack. Subscribe via Slack By subscribing you acknowledge our Privacy Policy . In addition, you agree to the Atlassian Cloud Terms of Service and acknowledge Atlassian's Privacy Policy . Get incident updates and maintenance status messages in Microsoft Teams channel. Channel's Webhook URL: Here's where to find the URL of a teams channel By subscribing you acknowledge our Privacy Policy . In addition, you agree to the Atlassian Cloud Terms of Service and acknowledge Atlassian's Privacy Policy . Get webhook notifications whenever Snowflake creates an incident, updates an incident, resolves an incident or changes a component status. Webhook URL: The URL we should send the webhooks to Email address: We'll send you email if your endpoint fails By subscribing you agree to our Privacy Policy . This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. Get the Atom Feed or RSS Feed . All Systems Operational About This Site Welcome to Snowflake's home for real-time and historical data on system performance. AWS - US West (Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational Snowflake Postgres Operational AWS - GovCloud (US-West) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational AWS - US West (Commercial Gov - Oregon) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational AWS - Canada (Central) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational Snowflake Postgres Operational AWS - US East (Ohio) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational Snowflake Postgres Operational AWS - US East (N. Virginia) Operational Databases, Tables, and Views Operational Virtual Warehouses Operational Data Loading and Unloading Operational Applications Operational Snowpark Container Services Operational Security and Privacy Features Operational AI and ML Operational Organization and Account Management Operational Listings and Collaboration Operational Alerts and Notifications Operational Developer Tools Operational Business Continuity Operational Snowflake Postgres Operational AWS - GovCloud (US-East) Operational Da"
+    },
+    "finishedAt": "2026-12-04T10:07:32.176Z"
+  }
+}

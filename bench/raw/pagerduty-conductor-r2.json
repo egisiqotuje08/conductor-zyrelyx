@@ -1,0 +1,2797 @@
+{
+  "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+  "wallMs": 1591794,
+  "run": {
+    "id": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+    "workflow": "vendor_diligence",
+    "goal": "Audit PagerDuty as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.pagerduty.com/pricing/",
+      "https://www.pagerduty.com/security/",
+      "https://status.pagerduty.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-04T09:03:22.440Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract PagerDuty pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.pagerduty.com/pricing/",
+            "task": "Extract atomic pricing claims from the page, including plan names, prices, billing units, user or service limits, included features, overages, discounts, and material caveats. Preserve exact figures and qualifiers, identify whether any figures are illustrative or require contacting sales, and note the page title and retrieval date."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract PagerDuty security, compliance, and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.pagerduty.com/security/",
+            "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications or attestations, encryption, access controls, data residency or processing, subprocessors, retention, incident response, and qualifications. Preserve exact wording where material, distinguish PagerDuty claims from independently verified facts, and note missing or ambiguous details."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.pagerduty.com/",
+            "task": "Extract atomic availability, SLA, uptime, service-status, incident, maintenance, and historical-performance claims. Identify any stated service commitments, reporting periods, metrics, exclusions, and incident patterns, while distinguishing historical observations from contractual guarantees. Record the page title and retrieval date."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the vendor claim ledger and evidence gaps",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "sourceUrl": "https://www.pagerduty.com/pricing/",
+            "task": "Combine evidence from all researcher steps into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits where evidence exists. For each claim, record the source URL, exact supporting text or faithful excerpt, page date or retrieval date when available, applicability, and confidence. Flag cross-page contradictions, potentially inconsistent terminology, unsupported inferences, and topics with no evidence as explicit gaps. Do not present unverified vendor statements as independently established facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Audit evidence quality and contradictions",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Critique the claim ledger against the cited source material. Verify that atomic claims are faithfully represented, figures and qualifiers are not overstated, contractual promises are not confused with historical observations, and security or compliance assertions are not treated as independent verification. Identify missed caveats, apparent or direct contradictions, weak evidence, and remaining diligence gaps; provide precise corrections and confidence ratings."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the PagerDuty diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise but complete diligence briefing based only on the validated ledger and critic corrections. Organize findings by pricing, SLA and uptime, security and compliance, data handling, support, and limits. Include an executive assessment, an evidence-backed claim table or list with source URLs, clearly labeled contradictions, unsupported claims, and evidence gaps, plus material diligence questions. Qualify all vendor assertions as claims unless independently substantiated."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Finalize and consistency-check the briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Polish the briefing for clarity, consistency, and auditability. Ensure every factual finding has a traceable source citation, pricing figures and commitments retain their qualifiers, contradictions and gaps are visibly labeled, and no unsupported vendor claim is worded as established fact. Produce a clean final document without adding new claims or sources."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:03:22.514Z",
+        "finishedAt": "2026-12-04T09:03:30.557Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract PagerDuty pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/pricing/",
+                "task": "Extract atomic pricing claims from the page, including plan names, prices, billing units, user or service limits, included features, overages, discounts, and material caveats. Preserve exact figures and qualifiers, identify whether any figures are illustrative or require contacting sales, and note the page title and retrieval date."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract PagerDuty security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/security/",
+                "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications or attestations, encryption, access controls, data residency or processing, subprocessors, retention, incident response, and qualifications. Preserve exact wording where material, distinguish PagerDuty claims from independently verified facts, and note missing or ambiguous details."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.pagerduty.com/",
+                "task": "Extract atomic availability, SLA, uptime, service-status, incident, maintenance, and historical-performance claims. Identify any stated service commitments, reporting periods, metrics, exclusions, and incident patterns, while distinguishing historical observations from contractual guarantees. Record the page title and retrieval date."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and evidence gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/pricing/",
+                "task": "Combine evidence from all researcher steps into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits where evidence exists. For each claim, record the source URL, exact supporting text or faithful excerpt, page date or retrieval date when available, applicability, and confidence. Flag cross-page contradictions, potentially inconsistent terminology, unsupported inferences, and topics with no evidence as explicit gaps. Do not present unverified vendor statements as independently established facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Audit evidence quality and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Critique the claim ledger against the cited source material. Verify that atomic claims are faithfully represented, figures and qualifiers are not overstated, contractual promises are not confused with historical observations, and security or compliance assertions are not treated as independent verification. Identify missed caveats, apparent or direct contradictions, weak evidence, and remaining diligence gaps; provide precise corrections and confidence ratings."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the PagerDuty diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise but complete diligence briefing based only on the validated ledger and critic corrections. Organize findings by pricing, SLA and uptime, security and compliance, data handling, support, and limits. Include an executive assessment, an evidence-backed claim table or list with source URLs, clearly labeled contradictions, unsupported claims, and evidence gaps, plus material diligence questions. Qualify all vendor assertions as claims unless independently substantiated."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and consistency-check the briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clarity, consistency, and auditability. Ensure every factual finding has a traceable source citation, pricing figures and commitments retain their qualifiers, contradictions and gaps are visibly labeled, and no unsupported vendor claim is worded as established fact. Produce a clean final document without adding new claims or sources."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "failed",
+        "error": "Step \"r1\" exceeded its timeout of 600000ms",
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:03:30.585Z",
+        "finishedAt": "2026-12-04T09:13:30.585Z",
+        "abandoned": true
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:03:30.592Z",
+        "finishedAt": "2026-12-04T09:09:14.706Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "PagerDuty states it achieved FedRAMP® Authorization at the Low baseline.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has achieved FedRAMP® Authorization at the Low baseline",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states it completed SOC 2 Type II examinations for its various Services.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has successfully completed SOC 2 Type II examinations for our various Services.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states its data centers comply with SOC 2, ISO 27001, and PCI DSS.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states physical access is strictly controlled both at the perimeter and at building ingress points.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Physical access is strictly controlled both at the perimeter and at building ingress points",
+              "evidenceVerified": true,
+              "entailmentScore": 0.818,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during the on-boarding process and annually.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states it maintains multiple monitoring systems to detect and alert on incidents.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states affected customers receive notices of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "security incident which involves customer data without undue delay, and per legal and contractual requirements",
+              "evidenceVerified": true,
+              "entailmentScore": 0.467,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:09:14.706Z",
+        "finishedAt": "2026-12-04T09:09:17.886Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:13:30.617Z",
+        "finishedAt": "2026-12-04T09:22:55.212Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "PagerDuty achieved FedRAMP® Authorization at the Low baseline.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty has achieved FedRAMP® Authorization at the Low baseline”",
+                "Evidence verified: true; confidence basis: entailment score 0.857; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty has successfully completed SOC 2 Type II examinations for its various Services.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty has successfully completed SOC 2 Type II examinations for our various Services.”",
+                "Evidence verified: true; confidence basis: entailment score 0.889; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty's various Services; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty’s data centers comply within SOC 2, ISO 27001, and PCI DSS security frameworks.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS”",
+                "Evidence verified: true; confidence basis: entailment score 0.6; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty data centers; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty strictly controls physical access at the perimeter and at building ingress points.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “Physical access is strictly controlled both at the perimeter and at building ingress points”",
+                "Evidence verified: true; confidence basis: entailment score 0.818; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: physical perimeter and building ingress points; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during on-boarding and annually thereafter.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter”",
+                "Evidence verified: true; confidence basis: entailment score 0.571; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty employees and contractors; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty maintains multiple monitoring systems to detect and alert on incidents.”",
+                "Evidence verified: true; confidence basis: entailment score 0.889; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty incident detection; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty notifies affected customers of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “security incident which involves customer data without undue delay, and per legal and contractual requirements”",
+                "Evidence verified: true; confidence basis: entailment score 0.467; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: affected customers involving customer data; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty has achieved ISO 27001 certification.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty uses state-of-the-art certified data centers.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Only authorized personnel have access to PagerDuty's data centers.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty publishes Incident Response.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Essential has a $12,000 platform fee per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Starter has a $2,800 platform fee per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty directs questions to support@pagerduty.com.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Ultimate uses custom pricing.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Plus costs $48,000 per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Free includes 5 users, one on-call schedule and one escalation policy.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty offers 750+ integrations.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Free costs $0 per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "SOC 2 appears both as Type II examinations for “various Services” and as data-center compliance; the quoted framework excerpt does not resolve the scope relationship."
+          ],
+          "gaps": [
+            "Pricing: No supplied evidence states plan prices, billing units, discounts, overages, trial terms, or refund terms from https://www.pagerduty.com/pricing/.",
+            "SLA/uptime: No supplied evidence states uptime commitments, service credits, measurement methods, SLA exclusions, or remedies.",
+            "Support and limits: No supplied evidence identifies support channels, coverage hours, response or resolution targets, escalation paths, paid support plans, or notification, user, API, event, and concurrency limits.",
+            "Status/incidents/maintenance: No supplied evidence from https://status.pagerduty.com/ identifies component uptime, incident history, maintenance notices, or public incident communications.",
+            "Data handling: No supplied evidence specifies retention, residency, encryption, subprocessors, customer-data use, deletion, or breach-notification timing beyond “without undue delay.”",
+            "Integrations/products: No supplied evidence enumerates products, integrations, supported platforms, or product-specific limits.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Data handling."
+          ],
+          "coverage": {
+            "findingsTotal": 23,
+            "represented": 22,
+            "autoAdded": 14,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.pagerduty.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://status.pagerduty.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://www.pagerduty.com/security/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "pricing",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 16,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "data_handling",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 7,
+                "findings": 8,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 5,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 5,
+                "findings": 7,
+                "substance": true
+              },
+              "integrations": {
+                "points": 3,
+                "findings": 4,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "data_handling",
+              "limits"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:22:55.255Z",
+        "finishedAt": "2026-12-04T09:24:30.216Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "PagerDuty achieved FedRAMP® Authorization at the Low baseline.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states that PagerDuty has achieved FedRAMP Authorization at the Low baseline. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty achieved FedRAMP Authorization at the Low baseline.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has achieved FedRAMP® Authorization at the Low baseline"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty has successfully completed SOC 2 Type II examinations for its various Services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states successful completion of SOC 2 Type II examinations for PagerDuty's various Services. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty successfully completed SOC 2 Type II examinations for its various Services.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has successfully completed SOC 2 Type II examinations for our various Services."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty’s data centers comply within SOC 2, ISO 27001, and PCI DSS security frameworks.",
+              "status": "partially_supported",
+              "reason": "The excerpt names SOC 2, ISO 27001, and PCI DSS in a compliance statement, but it does not identify the subject as PagerDuty's data centers. [CLBE-SF: Blind entailment: The evidence establishes compliance with SOC 2, ISO 27001, and PCI DSS, but it does not specify that this compliance applies to PagerDuty's data centers. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.73 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.727,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty strictly controls physical access at the perimeter and at building ingress points.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly makes the same claim about strict physical-access control at both locations. [CLBE-SF: Blind entailment: The evidence directly states that physical access is strictly controlled at both the perimeter and building ingress points.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Physical access is strictly controlled both at the perimeter and at building ingress points"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during on-boarding and annually thereafter.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes mandatory onboarding and annual security training, but it does not state that all employees and contractors are covered. [CLBE-SF: Blind entailment: The evidence establishes mandatory onboarding and annual training, but it does not state that all employees and contractors are required to attend. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.57 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.626,
+              "evidenceSpans": [
+                "attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states that PagerDuty maintains multiple monitoring systems for detecting and alerting on incidents. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty maintains multiple monitoring systems to detect and alert on incidents.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty maintains multiple monitoring systems to detect and alert on incidents."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty notifies affected customers of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "status": "partially_supported",
+              "reason": "The excerpt supports the customer-data, without-undue-delay, and legal/contractual qualifiers, but it does not explicitly state that affected customers are notified. [CLBE-SF: Blind entailment: The evidence supports notification without undue delay and under legal and contractual requirements for incidents involving customer data, but it does not explicitly state that affected customers are notified. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.54 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "security incident which involves customer data without undue delay, and per legal and contractual requirements"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.538,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty has achieved ISO 27001 certification.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing ISO 27001 certification. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that PagerDuty has achieved ISO 27001 certification.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has achieved FedRAMP® Authorization at the Low baseline",
+                "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS",
+                "PagerDuty has achieved ISO 27001 certification."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty uses state-of-the-art certified data centers.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing the technology, certification, or data-center claims. [CLBE-SF: Blind entailment: The evidence states the claim verbatim.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "PagerDuty uses state-of-the-art certified data centers."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing tracking, monitoring, or inclusion in a SOC 2 report. [CLBE-SF: Blind entailment: The evidence explicitly states that training is tracked and monitored and that compliance is represented within PagerDuty’s SOC 2 report.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "Training is tracked and monitored and compliance is represented within PagerDuty’s SOC 2 report."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Only authorized personnel have access to PagerDuty's data centers.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing exclusive access by authorized personnel. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that only authorized personnel have access to the data centers, in the stated PagerDuty context.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty uses state-of-the-art certified data centers.",
+                "Only authorized personnel have access to the data centers."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty publishes Incident Response.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no evidence excerpt showing that PagerDuty publishes an Incident Response document. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "PagerDuty will notify affected customers of any security incident which involves customer data without undue delay, and per legal and contractual requirements.",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Essential has a $12,000 platform fee per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Essential fee or annual billing term. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$2,800 platform fee per year",
+                "$12,000 platform fee per year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.833,
+              "falsifications": [
+                {
+                  "sentence": "$2,800 platform fee per year Start Free Trial Includes: Signal Intelligence Events for ML-powered noise reduction GenAI agents and AI-powered features for incident response Chat experience in Slack and Microsoft Teams Multiple Incident Workflow Types Post-Incident Reviews Internal and external status pages Up to 3 custom incident types Stakeholders Essential For larger teams looking to innovate mo",
+                  "coverage": 0.667,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "1,000 5,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "16,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Starter has a $2,800 platform fee per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Starter fee or annual billing term. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$2,800 platform fee per year",
+                "$12,000 platform fee per year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.8,
+              "falsifications": [
+                {
+                  "sentence": "$12,000 platform fee per year Start Free Trial Everything in Starter, and more: 5× the Signal Intelligence Events, with room to grow 5× the AI Actions to keep pace as your team expands 2,000 Incident Workflows 2,000 Analytics API requests per day 2 Live Call Routing lines Ultimate For enterprise customers winning the market with resilience.",
+                  "coverage": 0.8,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "PagerDuty directs questions to support@pagerduty.com.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no excerpt providing the stated email address. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly directs readers with questions to support@pagerduty.com.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "please feel free to reach out to support@pagerduty.com with any questions.",
+                "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Ultimate uses custom pricing.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt identifying Ultimate as custom priced. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Ultimate For enterprise customers winning the market with resilience. Custom Pricing"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Custom Pricing Start Free Trial Everything in Essential, and more: 60× the Signal Intelligence Events for every service you run 32× the AI Actions to automate across the enterprise Advanced Incident Workflows Incident Tasks, more custom incident types and more custom incident roles 100 public and 100 private status pages ServiceNow Integration — Bi-Directional Custom Field Sync & Actions Intune Su",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Plus costs $48,000 per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Plus annual cost. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$12,000 platform fee per year",
+                "$48,000 / year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "1,000 5,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "16,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "160,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Free includes 5 users, one on-call schedule and one escalation policy.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no excerpt stating the Free plan's user, schedule, or policy allowances. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "5 users 1 on-call schedule, 1 escalation policy"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month Start Free Trial Includes everything in Free plus: Enhanced chat experience Post-incident reviews Add-ons (purchased separately) AIOps , PagerDuty Advance , Runbook Automation , Status Pages , Live Call Routing Discover and Compare All Trusted by 70% of the Fortune 100 Feature comparison Choose one or more plans to compare ",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "PagerDuty offers 750+ integrations.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no excerpt stating the number of available integrations. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "750+ Integrations",
+                "750+ Integrations"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Limited time 5 + 5 bonus Buy more seats at 40 credits per seat 30 seat cap 25 No seat cap 50 No seat cap 500 No seat cap Signal Intelligence Events A Signal Intelligence Event is a data object submitted to PagerDuty’s events API (including via third-party integrations or email integrations) that is accepted (e.g.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating either monthly amount, the per-user basis, or annual-billing condition. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": [
+                {
+                  "sentence": "Incident Management: Free Professional PD Reliability Platform: Starter Essential Plus Ultimate Incident Management PD Reliability Platform Free Start Free Trial Professional $21 / user / mo Start Free Trial Starter $2,800 / year Start Free Trial Essential $12,000 / year Start Free Trial Plus $48,000 / year Start Free Trial Ultimate Custom Pricing Start Free Trial Seats include: Show all Detect an",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Free costs $0 per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Free plan's annual cost. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Book 1:1 time with a PagerDuty Expert Learn more ✕ Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence App",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free Products Products PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence Apply AIOps for fewer alerts, faster",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "$2,800 platform fee per year Start Free Trial Includes: Signal Intelligence Events for ML-powered noise reduction GenAI agents and AI-powered features for incident response Chat experience in Slack and Microsoft Teams Multiple Incident Workflow Types Post-Incident Reviews Internal and external status pages Up to 3 custom incident types Stakeholders Essential For larger teams looking to innovate mo",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:24:30.249Z",
+        "finishedAt": "2026-12-04T09:29:33.430Z",
+        "abandoned": false,
+        "output": {
+          "title": "PagerDuty Vendor Diligence Briefing",
+          "summary": "PagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. Treat this as an initial screen requiring documentary validation, not a procurement-ready assessment.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "Contradictions: Pricing is unresolved, not validated. The submitted ledger claims Essential $12,000/year, Starter $2,800/year, Plus $48,000/year, custom Ultimate pricing, Incident Management Professional at $25 monthly or $21/user/month with annual billing, Incident Management Free at $0/year with 5 users, one schedule and one policy, and 750+ integrations. Critic verdicts classify every one as contradicted, so none is treated as established price, allowance, or count. Obtain a dated written quote and plan definitions before budgeting.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "Unsupported claim: No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record. Evidence gap: The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment. The status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications; neither contractual SLA nor historical reliability can be concluded.",
+              "citations": [
+                "https://status.pagerduty.com/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Security evidence is vendor-sourced, not independently corroborated. PagerDuty claims FedRAMP Low authorization; SOC 2 Type II examinations for “various Services”; ISO 27001 certification; use of “state-of-the-art certified data centers”; authorized-personnel-only data-center access; strict perimeter and building-ingress controls; multiple incident-monitoring systems; and tracked training represented in its SOC 2 report. Scope caveat: an excerpt names SOC 2, ISO 27001 and PCI DSS but does not establish that all apply to data centers. Contradiction: the ledger claim that PagerDuty publishes Incident Response was marked contradicted.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "Partially supported claim: The vendor page refers to notification “without undue delay” and per legal and contractual requirements for a security incident involving customer data, but the critic found no explicit statement that affected customers are notified. Customer notification therefore remains unestablished as written. Evidence gaps: No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Support",
+              "body": "Supported vendor claim: PagerDuty’s security page directs questions to support@pagerduty.com. Partially supported claim: mandatory information-security training occurs during onboarding and annually, but the excerpt does not establish that all employees and contractors are covered. Evidence gaps: No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Limits and Evidence Gaps",
+              "body": "Unsupported/evidence gap: No validated user, notification, API, event, concurrency, or other product-specific limits were supplied. Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted. The record also lacks evidence on discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion. These gaps should be resolved through a quote, SLA, DPA, plan limits, and current compliance documentation.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/",
+                "https://www.pagerduty.com/security/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?",
+            "What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?",
+            "Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?",
+            "What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?",
+            "What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:29:33.451Z",
+        "finishedAt": "2026-12-04T09:29:49.746Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# PagerDuty Vendor Diligence Briefing\n\n## Executive Assessment\n\nPagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. This should therefore be treated as an initial screen requiring documentary validation, not a procurement-ready assessment.\n\nSources: [Pricing](https://www.pagerduty.com/pricing/), [Security](https://www.pagerduty.com/security/), and [Status Page](https://status.pagerduty.com/).\n\n## Pricing\n\n**Status: Contradictory and unresolved; pricing is not validated.**\n\n- **Submitted ledger claims:** Essential at $12,000/year; Starter at $2,800/year; Plus at $48,000/year; custom Ultimate pricing; Incident Management Professional at $25/month or $21/user/month with annual billing; Incident Management Free at $0/year with five users, one schedule, and one policy; and 750+ integrations.\n- **Critic verdict:** Every listed claim was classified as contradicted. None should be treated as an established price, allowance, or count.\n- **Required validation:** Obtain a dated written quote and corresponding plan definitions before budgeting.\n\nSource: [PagerDuty pricing](https://www.pagerduty.com/pricing/).\n\n## SLA and Uptime\n\n**Status: Unsupported claim and evidence gap.**\n\n- No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record.\n- The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment.\n- Status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications. Neither a contractual SLA nor historical reliability can be concluded from this record.\n\nSource: [PagerDuty status page](https://status.pagerduty.com/).\n\n## Security and Compliance\n\n**Evidence status: Vendor-sourced and not independently corroborated.**\n\nAccording to PagerDuty’s security page, the vendor claims:\n\n- FedRAMP Low authorization.\n- SOC 2 Type II examinations for “various Services.”\n- ISO 27001 certification.\n- Use of “state-of-the-art certified data centers.”\n- Data-center access limited to authorized personnel.\n- Strict perimeter and building-ingress controls.\n- Multiple incident-monitoring systems.\n- Tracked training represented in its SOC 2 report.\n\n**Scope caveat:** The supplied excerpt names SOC 2, ISO 27001, and PCI DSS, but does not establish that all three apply to data centers.\n\n**Contradiction:** The ledger claim that PagerDuty publishes an Incident Response document was marked contradicted.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Data Handling\n\n**Status: Partially supported vendor statement; customer notification remains unestablished as written.**\n\n- The vendor page refers to notification “without undue delay” and in accordance with legal and contractual requirements for a security incident involving customer data.\n- The critic found no explicit statement in the supplied excerpt that affected customers are notified. Customer notification therefore remains unestablished as written.\n- No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Support\n\n**Supported vendor claim:** PagerDuty’s security page directs questions to `support@pagerduty.com`.\n\n**Partially supported vendor claim:** Mandatory information-security training occurs during onboarding and annually. The excerpt does not establish that all employees and contractors are covered.\n\n**Evidence gaps:** No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Limits and Evidence Gaps\n\n**Status: Unsupported claims and unresolved evidence gaps.**\n\n- No validated user, notification, API, event, concurrency, or other product-specific limits were supplied.\n- Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted.\n- The record lacks evidence concerning discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion.\n- These gaps should be resolved through a written quote, SLA, DPA, plan-limit documentation, and current compliance documentation.\n\nSources: [PagerDuty pricing](https://www.pagerduty.com/pricing/) and [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Open Questions\n\n1. What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?\n2. What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?\n3. Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?\n4. What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?\n5. What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:16:43.043Z",
+        "finishedAt": "2026-12-04T09:21:28.404Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-04T09:21:28.404Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Starter has a $2,800 platform fee per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$2,800 platform fee per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Essential has a $12,000 platform fee per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$12,000 platform fee per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "Plus costs $48,000 per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$48,000 / year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Ultimate uses custom pricing.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "Ultimate For enterprise customers winning the market with resilience. Custom Pricing",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Free costs $0 per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$0 per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Free includes 5 users, one on-call schedule, and one escalation policy.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "5 users 1 on-call schedule, 1 escalation policy",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty offers 750+ integrations.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "750+ Integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "data_handling",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://www.pagerduty.com/pricing/"
+        }
+      },
+      "gr2": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:16:43.047Z",
+        "finishedAt": "2026-12-04T09:16:43.666Z",
+        "error": "Gap research: no fetched text for https://status.pagerduty.com/",
+        "gapPass": true
+      },
+      "gr3": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-04T09:21:28.418Z",
+        "finishedAt": "2026-12-04T09:22:55.166Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-04T09:22:55.166Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "PagerDuty has achieved ISO 27001 certification.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has achieved ISO 27001 certification.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Training is tracked and monitored and compliance is represented within PagerDuty’s SOC 2 report.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty uses state-of-the-art certified data centers.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty uses state-of-the-art certified data centers.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Only authorized personnel have access to PagerDuty's data centers.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Only authorized personnel have access to the data centers.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty directs questions to support@pagerduty.com.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "please feel free to reach out to support@pagerduty.com with any questions.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty classifies incident severity by customer impact and incident duration.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Incident severity is classified based on customer impact and duration of incident.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty publishes Incident Response and Security Incident Response documentation at response.pagerduty.com.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty offers 750+ integrations.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "750+ Integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "data_handling",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://www.pagerduty.com/security/"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 33263,
+      "completionTokens": 44378,
+      "costUsd": 0.31701904999999997
+    },
+    "result": {
+      "title": "PagerDuty Vendor Diligence Briefing",
+      "summary": "PagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. Treat this as an initial screen requiring documentary validation, not a procurement-ready assessment.",
+      "sections": [
+        {
+          "heading": "Pricing",
+          "body": "Contradictions: Pricing is unresolved, not validated. The submitted ledger claims Essential $12,000/year, Starter $2,800/year, Plus $48,000/year, custom Ultimate pricing, Incident Management Professional at $25 monthly or $21/user/month with annual billing, Incident Management Free at $0/year with 5 users, one schedule and one policy, and 750+ integrations. Critic verdicts classify every one as contradicted, so none is treated as established price, allowance, or count. Obtain a dated written quote and plan definitions before budgeting.",
+          "citations": [
+            "https://www.pagerduty.com/pricing/"
+          ]
+        },
+        {
+          "heading": "SLA and Uptime",
+          "body": "Unsupported claim: No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record. Evidence gap: The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment. The status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications; neither contractual SLA nor historical reliability can be concluded.",
+          "citations": [
+            "https://status.pagerduty.com/"
+          ]
+        },
+        {
+          "heading": "Security and Compliance",
+          "body": "Security evidence is vendor-sourced, not independently corroborated. PagerDuty claims FedRAMP Low authorization; SOC 2 Type II examinations for “various Services”; ISO 27001 certification; use of “state-of-the-art certified data centers”; authorized-personnel-only data-center access; strict perimeter and building-ingress controls; multiple incident-monitoring systems; and tracked training represented in its SOC 2 report. Scope caveat: an excerpt names SOC 2, ISO 27001 and PCI DSS but does not establish that all apply to data centers. Contradiction: the ledger claim that PagerDuty publishes Incident Response was marked contradicted.",
+          "citations": [
+            "https://www.pagerduty.com/security/"
+          ]
+        },
+        {
+          "heading": "Data Handling",
+          "body": "Partially supported claim: The vendor page refers to notification “without undue delay” and per legal and contractual requirements for a security incident involving customer data, but the critic found no explicit statement that affected customers are notified. Customer notification therefore remains unestablished as written. Evidence gaps: No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.",
+          "citations": [
+            "https://www.pagerduty.com/security/"
+          ]
+        },
+        {
+          "heading": "Support",
+          "body": "Supported vendor claim: PagerDuty’s security page directs questions to support@pagerduty.com. Partially supported claim: mandatory information-security training occurs during onboarding and annually, but the excerpt does not establish that all employees and contractors are covered. Evidence gaps: No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.",
+          "citations": [
+            "https://www.pagerduty.com/security/"
+          ]
+        },
+        {
+          "heading": "Limits and Evidence Gaps",
+          "body": "Unsupported/evidence gap: No validated user, notification, API, event, concurrency, or other product-specific limits were supplied. Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted. The record also lacks evidence on discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion. These gaps should be resolved through a quote, SLA, DPA, plan limits, and current compliance documentation.",
+          "citations": [
+            "https://www.pagerduty.com/pricing/",
+            "https://www.pagerduty.com/security/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?",
+        "What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?",
+        "Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?",
+        "What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?",
+        "What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+      ],
+      "markdown": "# PagerDuty Vendor Diligence Briefing\n\n## Executive Assessment\n\nPagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. This should therefore be treated as an initial screen requiring documentary validation, not a procurement-ready assessment.\n\nSources: [Pricing](https://www.pagerduty.com/pricing/), [Security](https://www.pagerduty.com/security/), and [Status Page](https://status.pagerduty.com/).\n\n## Pricing\n\n**Status: Contradictory and unresolved; pricing is not validated.**\n\n- **Submitted ledger claims:** Essential at $12,000/year; Starter at $2,800/year; Plus at $48,000/year; custom Ultimate pricing; Incident Management Professional at $25/month or $21/user/month with annual billing; Incident Management Free at $0/year with five users, one schedule, and one policy; and 750+ integrations.\n- **Critic verdict:** Every listed claim was classified as contradicted. None should be treated as an established price, allowance, or count.\n- **Required validation:** Obtain a dated written quote and corresponding plan definitions before budgeting.\n\nSource: [PagerDuty pricing](https://www.pagerduty.com/pricing/).\n\n## SLA and Uptime\n\n**Status: Unsupported claim and evidence gap.**\n\n- No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record.\n- The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment.\n- Status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications. Neither a contractual SLA nor historical reliability can be concluded from this record.\n\nSource: [PagerDuty status page](https://status.pagerduty.com/).\n\n## Security and Compliance\n\n**Evidence status: Vendor-sourced and not independently corroborated.**\n\nAccording to PagerDuty’s security page, the vendor claims:\n\n- FedRAMP Low authorization.\n- SOC 2 Type II examinations for “various Services.”\n- ISO 27001 certification.\n- Use of “state-of-the-art certified data centers.”\n- Data-center access limited to authorized personnel.\n- Strict perimeter and building-ingress controls.\n- Multiple incident-monitoring systems.\n- Tracked training represented in its SOC 2 report.\n\n**Scope caveat:** The supplied excerpt names SOC 2, ISO 27001, and PCI DSS, but does not establish that all three apply to data centers.\n\n**Contradiction:** The ledger claim that PagerDuty publishes an Incident Response document was marked contradicted.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Data Handling\n\n**Status: Partially supported vendor statement; customer notification remains unestablished as written.**\n\n- The vendor page refers to notification “without undue delay” and in accordance with legal and contractual requirements for a security incident involving customer data.\n- The critic found no explicit statement in the supplied excerpt that affected customers are notified. Customer notification therefore remains unestablished as written.\n- No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Support\n\n**Supported vendor claim:** PagerDuty’s security page directs questions to `support@pagerduty.com`.\n\n**Partially supported vendor claim:** Mandatory information-security training occurs during onboarding and annually. The excerpt does not establish that all employees and contractors are covered.\n\n**Evidence gaps:** No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Limits and Evidence Gaps\n\n**Status: Unsupported claims and unresolved evidence gaps.**\n\n- No validated user, notification, API, event, concurrency, or other product-specific limits were supplied.\n- Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted.\n- The record lacks evidence concerning discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion.\n- These gaps should be resolved through a written quote, SLA, DPA, plan-limit documentation, and current compliance documentation.\n\nSources: [PagerDuty pricing](https://www.pagerduty.com/pricing/) and [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Open Questions\n\n1. What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?\n2. What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?\n3. Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?\n4. What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?\n5. What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-04T09:03:22.514Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.550Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract PagerDuty pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/pricing/",
+                "task": "Extract atomic pricing claims from the page, including plan names, prices, billing units, user or service limits, included features, overages, discounts, and material caveats. Preserve exact figures and qualifiers, identify whether any figures are illustrative or require contacting sales, and note the page title and retrieval date."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract PagerDuty security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/security/",
+                "task": "Extract atomic security, compliance, privacy, and data-handling claims, including certifications or attestations, encryption, access controls, data residency or processing, subprocessors, retention, incident response, and qualifications. Preserve exact wording where material, distinguish PagerDuty claims from independently verified facts, and note missing or ambiguous details."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.pagerduty.com/",
+                "task": "Extract atomic availability, SLA, uptime, service-status, incident, maintenance, and historical-performance claims. Identify any stated service commitments, reporting periods, metrics, exclusions, and incident patterns, while distinguishing historical observations from contractual guarantees. Record the page title and retrieval date."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the vendor claim ledger and evidence gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "sourceUrl": "https://www.pagerduty.com/pricing/",
+                "task": "Combine evidence from all researcher steps into a claim ledger grouped by pricing, SLA and uptime, security and compliance, data handling, support, and limits where evidence exists. For each claim, record the source URL, exact supporting text or faithful excerpt, page date or retrieval date when available, applicability, and confidence. Flag cross-page contradictions, potentially inconsistent terminology, unsupported inferences, and topics with no evidence as explicit gaps. Do not present unverified vendor statements as independently established facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Audit evidence quality and contradictions",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Critique the claim ledger against the cited source material. Verify that atomic claims are faithfully represented, figures and qualifiers are not overstated, contractual promises are not confused with historical observations, and security or compliance assertions are not treated as independent verification. Identify missed caveats, apparent or direct contradictions, weak evidence, and remaining diligence gaps; provide precise corrections and confidence ratings."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the PagerDuty diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise but complete diligence briefing based only on the validated ledger and critic corrections. Organize findings by pricing, SLA and uptime, security and compliance, data handling, support, and limits. Include an executive assessment, an evidence-backed claim table or list with source URLs, clearly labeled contradictions, unsupported claims, and evidence gaps, plus material diligence questions. Qualify all vendor assertions as claims unless independently substantiated."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and consistency-check the briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for clarity, consistency, and auditability. Ensure every factual finding has a traceable source citation, pricing figures and commitments retain their qualifiers, contradictions and gaps are visibly labeled, and no unsupported vendor claim is worded as established fact. Produce a clean final document without adding new claims or sources."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2971,
+          "completionTokens": 962
+        },
+        "costUsd": 0.0010228499999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.585Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract PagerDuty pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.592Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract PagerDuty security, compliance, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.605Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract PagerDuty pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.pagerduty.com/pricing/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.611Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract PagerDuty security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.pagerduty.com/security/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:30.741Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract PagerDuty security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.pagerduty.com/security/"
+        },
+        "result": {
+          "url": "https://www.pagerduty.com/security/",
+          "finalUrl": "https://www.pagerduty.com/security/",
+          "status": 200,
+          "title": "Security at PagerDuty | PagerDuty",
+          "textLength": 6258,
+          "textPreview": "Meet us at AWS re:Invent. Book 1:1 time with a PagerDuty Expert Learn more Migrating from Opsgenie? Check our offer. Learn more Meet us at AWS re:Invent. Book 1:1 time with a PagerDuty Expert Learn more ✕ Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestrat"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:03:31.633Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract PagerDuty pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.pagerduty.com/pricing/"
+        },
+        "result": {
+          "url": "https://www.pagerduty.com/pricing/",
+          "finalUrl": "https://www.pagerduty.com/pricing/",
+          "status": 200,
+          "title": "Plans & Pricing | PagerDuty",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free Products Products PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence Apply AIOps for fewer alerts, faster resolution Automation Accelerate critical work at scale PD Labs AI innovation center for what's nex"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:09:14.686Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract PagerDuty security, compliance, and data-handling claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "PagerDuty states it achieved FedRAMP® Authorization at the Low baseline.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has achieved FedRAMP® Authorization at the Low baseline",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states it completed SOC 2 Type II examinations for its various Services.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has successfully completed SOC 2 Type II examinations for our various Services.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states its data centers comply with SOC 2, ISO 27001, and PCI DSS.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states physical access is strictly controlled both at the perimeter and at building ingress points.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Physical access is strictly controlled both at the perimeter and at building ingress points",
+              "evidenceVerified": true,
+              "entailmentScore": 0.818,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during the on-boarding process and annually.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states it maintains multiple monitoring systems to detect and alert on incidents.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty states affected customers receive notices of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "security incident which involves customer data without undue delay, and per legal and contractual requirements",
+              "evidenceVerified": true,
+              "entailmentScore": 0.467,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 4417,
+          "completionTokens": 8317
+        },
+        "costUsd": 0.0942125,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:09:14.706Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:09:14.712Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.pagerduty.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:09:15.257Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.pagerduty.com/"
+        },
+        "result": {
+          "url": "https://status.pagerduty.com/",
+          "finalUrl": "https://status.pagerduty.com/",
+          "status": 200,
+          "title": "PagerDuty Status Page",
+          "textLength": 0
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:09:17.882Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract PagerDuty SLA, uptime, and incident-history claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 3744,
+          "completionTokens": 163
+        },
+        "costUsd": 0.01099,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:13:30.617Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and evidence gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:16:43.036Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and evidence gaps",
+        "targets": [
+          {
+            "url": "https://www.pagerduty.com/pricing/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://status.pagerduty.com/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://www.pagerduty.com/security/",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "pricing",
+              "data_handling",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "data_handling",
+          "support",
+          "limits",
+          "status_incidents",
+          "integrations"
+        ]
+      },
+      {
+        "ts": "2026-12-04T09:16:43.043Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/pricing/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T09:16:43.047Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://status.pagerduty.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T09:16:43.666Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "gap_research_failed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://status.pagerduty.com/",
+        "url": "https://status.pagerduty.com/",
+        "error": "Gap research: no fetched text for https://status.pagerduty.com/"
+      },
+      {
+        "ts": "2026-12-04T09:21:28.404Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/pricing/",
+        "output": {
+          "findings": [
+            {
+              "claim": "Starter has a $2,800 platform fee per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$2,800 platform fee per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Essential has a $12,000 platform fee per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$12,000 platform fee per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "Plus costs $48,000 per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$48,000 / year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Ultimate uses custom pricing.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "Ultimate For enterprise customers winning the market with resilience. Custom Pricing",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Free costs $0 per year.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "$0 per year",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Incident Management Free includes 5 users, one on-call schedule, and one escalation policy.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "5 users 1 on-call schedule, 1 escalation policy",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty offers 750+ integrations.",
+              "sourceUrl": "https://www.pagerduty.com/pricing/",
+              "evidence": "750+ Integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "data_handling",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://www.pagerduty.com/pricing/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:21:28.414Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/pricing/",
+        "url": "https://www.pagerduty.com/pricing/",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-04T09:21:28.418Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/security/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-04T09:22:55.166Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/security/",
+        "output": {
+          "findings": [
+            {
+              "claim": "PagerDuty has achieved ISO 27001 certification.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty has achieved ISO 27001 certification.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Training is tracked and monitored and compliance is represented within PagerDuty’s SOC 2 report.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty uses state-of-the-art certified data centers.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "PagerDuty uses state-of-the-art certified data centers.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Only authorized personnel have access to PagerDuty's data centers.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Only authorized personnel have access to the data centers.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty directs questions to support@pagerduty.com.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "please feel free to reach out to support@pagerduty.com with any questions.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty classifies incident severity by customer impact and incident duration.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Incident severity is classified based on customer impact and duration of incident.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty publishes Incident Response and Security Incident Response documentation at response.pagerduty.com.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com",
+              "evidenceVerified": true,
+              "entailmentScore": 0.857,
+              "numericOk": true
+            },
+            {
+              "claim": "PagerDuty offers 750+ integrations.",
+              "sourceUrl": "https://www.pagerduty.com/security/",
+              "evidence": "750+ Integrations",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "data_handling",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://www.pagerduty.com/security/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:22:55.174Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "gap_research_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.pagerduty.com/security/",
+        "url": "https://www.pagerduty.com/security/",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-04T09:22:55.199Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the vendor claim ledger and evidence gaps",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "PagerDuty achieved FedRAMP® Authorization at the Low baseline.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty has achieved FedRAMP® Authorization at the Low baseline”",
+                "Evidence verified: true; confidence basis: entailment score 0.857; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty has successfully completed SOC 2 Type II examinations for its various Services.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty has successfully completed SOC 2 Type II examinations for our various Services.”",
+                "Evidence verified: true; confidence basis: entailment score 0.889; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty's various Services; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty’s data centers comply within SOC 2, ISO 27001, and PCI DSS security frameworks.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS”",
+                "Evidence verified: true; confidence basis: entailment score 0.6; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty data centers; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty strictly controls physical access at the perimeter and at building ingress points.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “Physical access is strictly controlled both at the perimeter and at building ingress points”",
+                "Evidence verified: true; confidence basis: entailment score 0.818; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: physical perimeter and building ingress points; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during on-boarding and annually thereafter.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter”",
+                "Evidence verified: true; confidence basis: entailment score 0.571; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty employees and contractors; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “PagerDuty maintains multiple monitoring systems to detect and alert on incidents.”",
+                "Evidence verified: true; confidence basis: entailment score 0.889; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: PagerDuty incident detection; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty notifies affected customers of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "support": [
+                "Source URL: https://www.pagerduty.com/security/",
+                "Supporting text: “security incident which involves customer data without undue delay, and per legal and contractual requirements”",
+                "Evidence verified: true; confidence basis: entailment score 0.467; attribution: PagerDuty vendor page; independent corroboration: not supplied; applicability: affected customers involving customer data; page/retrieval date: not supplied"
+              ]
+            },
+            {
+              "point": "PagerDuty has achieved ISO 27001 certification.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty uses state-of-the-art certified data centers.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Only authorized personnel have access to PagerDuty's data centers.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty publishes Incident Response.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Essential has a $12,000 platform fee per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Starter has a $2,800 platform fee per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty directs questions to support@pagerduty.com.",
+              "support": [
+                "https://www.pagerduty.com/security/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Ultimate uses custom pricing.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Plus costs $48,000 per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Free includes 5 users, one on-call schedule and one escalation policy.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PagerDuty offers 750+ integrations.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Incident Management Free costs $0 per year.",
+              "support": [
+                "https://www.pagerduty.com/pricing/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "SOC 2 appears both as Type II examinations for “various Services” and as data-center compliance; the quoted framework excerpt does not resolve the scope relationship."
+          ],
+          "gaps": [
+            "Pricing: No supplied evidence states plan prices, billing units, discounts, overages, trial terms, or refund terms from https://www.pagerduty.com/pricing/.",
+            "SLA/uptime: No supplied evidence states uptime commitments, service credits, measurement methods, SLA exclusions, or remedies.",
+            "Support and limits: No supplied evidence identifies support channels, coverage hours, response or resolution targets, escalation paths, paid support plans, or notification, user, API, event, and concurrency limits.",
+            "Status/incidents/maintenance: No supplied evidence from https://status.pagerduty.com/ identifies component uptime, incident history, maintenance notices, or public incident communications.",
+            "Data handling: No supplied evidence specifies retention, residency, encryption, subprocessors, customer-data use, deletion, or breach-notification timing beyond “without undue delay.”",
+            "Integrations/products: No supplied evidence enumerates products, integrations, supported platforms, or product-specific limits.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Data handling."
+          ],
+          "coverage": {
+            "findingsTotal": 23,
+            "represented": 22,
+            "autoAdded": 14,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.pagerduty.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://status.pagerduty.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://www.pagerduty.com/security/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "pricing",
+                    "data_handling",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 16,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "data_handling",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 7,
+                "findings": 8,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 5,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 5,
+                "findings": 7,
+                "substance": true
+              },
+              "integrations": {
+                "points": 3,
+                "findings": 4,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "data_handling",
+              "limits"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 3850,
+          "completionTokens": 7282
+        },
+        "costUsd": 0.004946699999999999,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:22:55.255Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Audit evidence quality and contradictions",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:24:30.188Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Audit evidence quality and contradictions",
+        "output": {
+          "verdicts": [
+            {
+              "point": "PagerDuty achieved FedRAMP® Authorization at the Low baseline.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states that PagerDuty has achieved FedRAMP Authorization at the Low baseline. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty achieved FedRAMP Authorization at the Low baseline.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has achieved FedRAMP® Authorization at the Low baseline"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty has successfully completed SOC 2 Type II examinations for its various Services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states successful completion of SOC 2 Type II examinations for PagerDuty's various Services. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty successfully completed SOC 2 Type II examinations for its various Services.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has successfully completed SOC 2 Type II examinations for our various Services."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty’s data centers comply within SOC 2, ISO 27001, and PCI DSS security frameworks.",
+              "status": "partially_supported",
+              "reason": "The excerpt names SOC 2, ISO 27001, and PCI DSS in a compliance statement, but it does not identify the subject as PagerDuty's data centers. [CLBE-SF: Blind entailment: The evidence establishes compliance with SOC 2, ISO 27001, and PCI DSS, but it does not specify that this compliance applies to PagerDuty's data centers. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.73 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.727,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty strictly controls physical access at the perimeter and at building ingress points.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly makes the same claim about strict physical-access control at both locations. [CLBE-SF: Blind entailment: The evidence directly states that physical access is strictly controlled at both the perimeter and building ingress points.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Physical access is strictly controlled both at the perimeter and at building ingress points"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty requires all employees and contractors to attend mandatory Information Security Training during on-boarding and annually thereafter.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes mandatory onboarding and annual security training, but it does not state that all employees and contractors are covered. [CLBE-SF: Blind entailment: The evidence establishes mandatory onboarding and annual training, but it does not state that all employees and contractors are required to attend. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.57 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.626,
+              "evidenceSpans": [
+                "attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty maintains multiple monitoring systems to detect and alert on incidents.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited text directly states that PagerDuty maintains multiple monitoring systems for detecting and alerting on incidents. [CLBE-SF: Blind entailment: The evidence directly states that PagerDuty maintains multiple monitoring systems to detect and alert on incidents.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty maintains multiple monitoring systems to detect and alert on incidents."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty notifies affected customers of incidents involving customer data without undue delay and per legal and contractual requirements.",
+              "status": "partially_supported",
+              "reason": "The excerpt supports the customer-data, without-undue-delay, and legal/contractual qualifiers, but it does not explicitly state that affected customers are notified. [CLBE-SF: Blind entailment: The evidence supports notification without undue delay and under legal and contractual requirements for incidents involving customer data, but it does not explicitly state that affected customers are notified. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.54 < 0.75); downgraded to partially_supported.]",
+              "entailmentScore": 0.63,
+              "evidenceSpans": [
+                "security incident which involves customer data without undue delay, and per legal and contractual requirements"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.538,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty has achieved ISO 27001 certification.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing ISO 27001 certification. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that PagerDuty has achieved ISO 27001 certification.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty has achieved FedRAMP® Authorization at the Low baseline",
+                "comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS",
+                "PagerDuty has achieved ISO 27001 certification."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty uses state-of-the-art certified data centers.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing the technology, certification, or data-center claims. [CLBE-SF: Blind entailment: The evidence states the claim verbatim.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "PagerDuty uses state-of-the-art certified data centers."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "Security training is tracked and monitored, with compliance represented within PagerDuty’s SOC 2 report.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing tracking, monitoring, or inclusion in a SOC 2 report. [CLBE-SF: Blind entailment: The evidence explicitly states that training is tracked and monitored and that compliance is represented within PagerDuty’s SOC 2 report.]",
+              "entailmentScore": 1,
+              "evidenceSpans": [
+                "Training is tracked and monitored and compliance is represented within PagerDuty’s SOC 2 report."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Only authorized personnel have access to PagerDuty's data centers.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no evidence excerpt establishing exclusive access by authorized personnel. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that only authorized personnel have access to the data centers, in the stated PagerDuty context.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "PagerDuty uses state-of-the-art certified data centers.",
+                "Only authorized personnel have access to the data centers."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "PagerDuty publishes Incident Response.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no evidence excerpt showing that PagerDuty publishes an Incident Response document. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "PagerDuty will notify affected customers of any security incident which involves customer data without undue delay, and per legal and contractual requirements.",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Essential has a $12,000 platform fee per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Essential fee or annual billing term. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$2,800 platform fee per year",
+                "$12,000 platform fee per year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.833,
+              "falsifications": [
+                {
+                  "sentence": "$2,800 platform fee per year Start Free Trial Includes: Signal Intelligence Events for ML-powered noise reduction GenAI agents and AI-powered features for incident response Chat experience in Slack and Microsoft Teams Multiple Incident Workflow Types Post-Incident Reviews Internal and external status pages Up to 3 custom incident types Stakeholders Essential For larger teams looking to innovate mo",
+                  "coverage": 0.667,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "1,000 5,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "16,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Starter has a $2,800 platform fee per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Starter fee or annual billing term. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$2,800 platform fee per year",
+                "$12,000 platform fee per year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.8,
+              "falsifications": [
+                {
+                  "sentence": "$12,000 platform fee per year Start Free Trial Everything in Starter, and more: 5× the Signal Intelligence Events, with room to grow 5× the AI Actions to keep pace as your team expands 2,000 Incident Workflows 2,000 Analytics API requests per day 2 Live Call Routing lines Ultimate For enterprise customers winning the market with resilience.",
+                  "coverage": 0.8,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "PagerDuty directs questions to support@pagerduty.com.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The support entry contains only a URL and no excerpt providing the stated email address. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly directs readers with questions to support@pagerduty.com.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "please feel free to reach out to support@pagerduty.com with any questions.",
+                "Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com"
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Ultimate uses custom pricing.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt identifying Ultimate as custom priced. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Ultimate For enterprise customers winning the market with resilience. Custom Pricing"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Custom Pricing Start Free Trial Everything in Essential, and more: 60× the Signal Intelligence Events for every service you run 32× the AI Actions to automate across the enterprise Advanced Incident Workflows Incident Tasks, more custom incident types and more custom incident roles 100 public and 100 private status pages ServiceNow Integration — Bi-Directional Custom Field Sync & Actions Intune Su",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Plus costs $48,000 per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Plus annual cost. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "$12,000 platform fee per year",
+                "$48,000 / year"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "1,000 5,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "16,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "160,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year.",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Free includes 5 users, one on-call schedule and one escalation policy.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no excerpt stating the Free plan's user, schedule, or policy allowances. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "5 users 1 on-call schedule, 1 escalation policy"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month Start Free Trial Includes everything in Free plus: Enhanced chat experience Post-incident reviews Add-ons (purchased separately) AIOps , PagerDuty Advance , Runbook Automation , Status Pages , Live Call Routing Discover and Compare All Trusted by 70% of the Fortune 100 Feature comparison Choose one or more plans to compare ",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "PagerDuty offers 750+ integrations.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no excerpt stating the number of available integrations. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "750+ Integrations",
+                "750+ Integrations"
+              ],
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Limited time 5 + 5 bonus Buy more seats at 40 credits per seat 30 seat cap 25 No seat cap 50 No seat cap 500 No seat cap Signal Intelligence Events A Signal Intelligence Event is a data object submitted to PagerDuty’s events API (including via third-party integrations or email integrations) that is accepted (e.g.",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Professional costs $25 monthly or $21 per user monthly with annual billing.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating either monthly amount, the per-user basis, or annual-billing condition. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": [
+                {
+                  "sentence": "Incident Management: Free Professional PD Reliability Platform: Starter Essential Plus Ultimate Incident Management PD Reliability Platform Free Start Free Trial Professional $21 / user / mo Start Free Trial Starter $2,800 / year Start Free Trial Essential $12,000 / year Start Free Trial Plus $48,000 / year Start Free Trial Ultimate Custom Pricing Start Free Trial Seats include: Show all Detect an",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Incident Management Free costs $0 per year.",
+              "status": "contradicted",
+              "reason": "The support entry contains only a URL and no pricing excerpt stating the Free plan's annual cost. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Book 1:1 time with a PagerDuty Expert Learn more ✕ Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence App",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free Products Products PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence Apply AIOps for fewer alerts, faster",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                },
+                {
+                  "sentence": "$2,800 platform fee per year Start Free Trial Includes: Signal Intelligence Events for ML-powered noise reduction GenAI agents and AI-powered features for incident response Chat experience in Slack and Microsoft Teams Multiple Incident Workflow Types Post-Incident Reviews Internal and external status pages Up to 3 custom incident types Stakeholders Essential For larger teams looking to innovate mo",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5274,
+          "completionTokens": 7085
+        },
+        "costUsd": 0.0050421,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:24:30.249Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the PagerDuty diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:29:33.415Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the PagerDuty diligence briefing",
+        "output": {
+          "title": "PagerDuty Vendor Diligence Briefing",
+          "summary": "PagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. Treat this as an initial screen requiring documentary validation, not a procurement-ready assessment.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "Contradictions: Pricing is unresolved, not validated. The submitted ledger claims Essential $12,000/year, Starter $2,800/year, Plus $48,000/year, custom Ultimate pricing, Incident Management Professional at $25 monthly or $21/user/month with annual billing, Incident Management Free at $0/year with 5 users, one schedule and one policy, and 750+ integrations. Critic verdicts classify every one as contradicted, so none is treated as established price, allowance, or count. Obtain a dated written quote and plan definitions before budgeting.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "Unsupported claim: No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record. Evidence gap: The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment. The status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications; neither contractual SLA nor historical reliability can be concluded.",
+              "citations": [
+                "https://status.pagerduty.com/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Security evidence is vendor-sourced, not independently corroborated. PagerDuty claims FedRAMP Low authorization; SOC 2 Type II examinations for “various Services”; ISO 27001 certification; use of “state-of-the-art certified data centers”; authorized-personnel-only data-center access; strict perimeter and building-ingress controls; multiple incident-monitoring systems; and tracked training represented in its SOC 2 report. Scope caveat: an excerpt names SOC 2, ISO 27001 and PCI DSS but does not establish that all apply to data centers. Contradiction: the ledger claim that PagerDuty publishes Incident Response was marked contradicted.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "Partially supported claim: The vendor page refers to notification “without undue delay” and per legal and contractual requirements for a security incident involving customer data, but the critic found no explicit statement that affected customers are notified. Customer notification therefore remains unestablished as written. Evidence gaps: No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Support",
+              "body": "Supported vendor claim: PagerDuty’s security page directs questions to support@pagerduty.com. Partially supported claim: mandatory information-security training occurs during onboarding and annually, but the excerpt does not establish that all employees and contractors are covered. Evidence gaps: No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Limits and Evidence Gaps",
+              "body": "Unsupported/evidence gap: No validated user, notification, API, event, concurrency, or other product-specific limits were supplied. Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted. The record also lacks evidence on discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion. These gaps should be resolved through a quote, SLA, DPA, plan limits, and current compliance documentation.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/",
+                "https://www.pagerduty.com/security/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?",
+            "What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?",
+            "Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?",
+            "What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?",
+            "What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 2034,
+          "completionTokens": 5821
+        },
+        "costUsd": 0.06329499999999999,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:29:33.451Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and consistency-check the briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-04T09:29:49.732Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and consistency-check the briefing",
+        "output": {
+          "markdown": "# PagerDuty Vendor Diligence Briefing\n\n## Executive Assessment\n\nPagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. This should therefore be treated as an initial screen requiring documentary validation, not a procurement-ready assessment.\n\nSources: [Pricing](https://www.pagerduty.com/pricing/), [Security](https://www.pagerduty.com/security/), and [Status Page](https://status.pagerduty.com/).\n\n## Pricing\n\n**Status: Contradictory and unresolved; pricing is not validated.**\n\n- **Submitted ledger claims:** Essential at $12,000/year; Starter at $2,800/year; Plus at $48,000/year; custom Ultimate pricing; Incident Management Professional at $25/month or $21/user/month with annual billing; Incident Management Free at $0/year with five users, one schedule, and one policy; and 750+ integrations.\n- **Critic verdict:** Every listed claim was classified as contradicted. None should be treated as an established price, allowance, or count.\n- **Required validation:** Obtain a dated written quote and corresponding plan definitions before budgeting.\n\nSource: [PagerDuty pricing](https://www.pagerduty.com/pricing/).\n\n## SLA and Uptime\n\n**Status: Unsupported claim and evidence gap.**\n\n- No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record.\n- The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment.\n- Status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications. Neither a contractual SLA nor historical reliability can be concluded from this record.\n\nSource: [PagerDuty status page](https://status.pagerduty.com/).\n\n## Security and Compliance\n\n**Evidence status: Vendor-sourced and not independently corroborated.**\n\nAccording to PagerDuty’s security page, the vendor claims:\n\n- FedRAMP Low authorization.\n- SOC 2 Type II examinations for “various Services.”\n- ISO 27001 certification.\n- Use of “state-of-the-art certified data centers.”\n- Data-center access limited to authorized personnel.\n- Strict perimeter and building-ingress controls.\n- Multiple incident-monitoring systems.\n- Tracked training represented in its SOC 2 report.\n\n**Scope caveat:** The supplied excerpt names SOC 2, ISO 27001, and PCI DSS, but does not establish that all three apply to data centers.\n\n**Contradiction:** The ledger claim that PagerDuty publishes an Incident Response document was marked contradicted.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Data Handling\n\n**Status: Partially supported vendor statement; customer notification remains unestablished as written.**\n\n- The vendor page refers to notification “without undue delay” and in accordance with legal and contractual requirements for a security incident involving customer data.\n- The critic found no explicit statement in the supplied excerpt that affected customers are notified. Customer notification therefore remains unestablished as written.\n- No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Support\n\n**Supported vendor claim:** PagerDuty’s security page directs questions to `support@pagerduty.com`.\n\n**Partially supported vendor claim:** Mandatory information-security training occurs during onboarding and annually. The excerpt does not establish that all employees and contractors are covered.\n\n**Evidence gaps:** No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Limits and Evidence Gaps\n\n**Status: Unsupported claims and unresolved evidence gaps.**\n\n- No validated user, notification, API, event, concurrency, or other product-specific limits were supplied.\n- Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted.\n- The record lacks evidence concerning discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion.\n- These gaps should be resolved through a written quote, SLA, DPA, plan-limit documentation, and current compliance documentation.\n\nSources: [PagerDuty pricing](https://www.pagerduty.com/pricing/) and [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Open Questions\n\n1. What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?\n2. What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?\n3. Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?\n4. What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?\n5. What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+        },
+        "usage": {
+          "promptTokens": 3720,
+          "completionTokens": 3049
+        },
+        "costUsd": 0.0023874,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-04T09:29:49.778Z",
+        "runId": "0120ca99-25f1-4e0a-85cb-ee3666028803",
+        "type": "run_completed",
+        "result": {
+          "title": "PagerDuty Vendor Diligence Briefing",
+          "summary": "PagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. Treat this as an initial screen requiring documentary validation, not a procurement-ready assessment.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "Contradictions: Pricing is unresolved, not validated. The submitted ledger claims Essential $12,000/year, Starter $2,800/year, Plus $48,000/year, custom Ultimate pricing, Incident Management Professional at $25 monthly or $21/user/month with annual billing, Incident Management Free at $0/year with 5 users, one schedule and one policy, and 750+ integrations. Critic verdicts classify every one as contradicted, so none is treated as established price, allowance, or count. Obtain a dated written quote and plan definitions before budgeting.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "Unsupported claim: No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record. Evidence gap: The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment. The status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications; neither contractual SLA nor historical reliability can be concluded.",
+              "citations": [
+                "https://status.pagerduty.com/"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Security evidence is vendor-sourced, not independently corroborated. PagerDuty claims FedRAMP Low authorization; SOC 2 Type II examinations for “various Services”; ISO 27001 certification; use of “state-of-the-art certified data centers”; authorized-personnel-only data-center access; strict perimeter and building-ingress controls; multiple incident-monitoring systems; and tracked training represented in its SOC 2 report. Scope caveat: an excerpt names SOC 2, ISO 27001 and PCI DSS but does not establish that all apply to data centers. Contradiction: the ledger claim that PagerDuty publishes Incident Response was marked contradicted.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "Partially supported claim: The vendor page refers to notification “without undue delay” and per legal and contractual requirements for a security incident involving customer data, but the critic found no explicit statement that affected customers are notified. Customer notification therefore remains unestablished as written. Evidence gaps: No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Support",
+              "body": "Supported vendor claim: PagerDuty’s security page directs questions to support@pagerduty.com. Partially supported claim: mandatory information-security training occurs during onboarding and annually, but the excerpt does not establish that all employees and contractors are covered. Evidence gaps: No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.",
+              "citations": [
+                "https://www.pagerduty.com/security/"
+              ]
+            },
+            {
+              "heading": "Limits and Evidence Gaps",
+              "body": "Unsupported/evidence gap: No validated user, notification, API, event, concurrency, or other product-specific limits were supplied. Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted. The record also lacks evidence on discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion. These gaps should be resolved through a quote, SLA, DPA, plan limits, and current compliance documentation.",
+              "citations": [
+                "https://www.pagerduty.com/pricing/",
+                "https://www.pagerduty.com/security/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?",
+            "What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?",
+            "Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?",
+            "What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?",
+            "What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+          ],
+          "markdown": "# PagerDuty Vendor Diligence Briefing\n\n## Executive Assessment\n\nPagerDuty’s public pages support several vendor-stated security controls and certifications, but none was independently corroborated in this record. Pricing claims were marked contradictory, while SLA/uptime, data-handling detail, support commitments, and product limits remain unverified. This should therefore be treated as an initial screen requiring documentary validation, not a procurement-ready assessment.\n\nSources: [Pricing](https://www.pagerduty.com/pricing/), [Security](https://www.pagerduty.com/security/), and [Status Page](https://status.pagerduty.com/).\n\n## Pricing\n\n**Status: Contradictory and unresolved; pricing is not validated.**\n\n- **Submitted ledger claims:** Essential at $12,000/year; Starter at $2,800/year; Plus at $48,000/year; custom Ultimate pricing; Incident Management Professional at $25/month or $21/user/month with annual billing; Incident Management Free at $0/year with five users, one schedule, and one policy; and 750+ integrations.\n- **Critic verdict:** Every listed claim was classified as contradicted. None should be treated as an established price, allowance, or count.\n- **Required validation:** Obtain a dated written quote and corresponding plan definitions before budgeting.\n\nSource: [PagerDuty pricing](https://www.pagerduty.com/pricing/).\n\n## SLA and Uptime\n\n**Status: Unsupported claim and evidence gap.**\n\n- No SLA or uptime commitment appears in the validated ledger, so any specific availability percentage would be unsupported by this record.\n- The supplied material does not specify service credits, measurement methods or periods, exclusions, remedies, or maintenance treatment.\n- Status-page research yielded no supplied evidence of component uptime, incident history, maintenance notices, or public incident communications. Neither a contractual SLA nor historical reliability can be concluded from this record.\n\nSource: [PagerDuty status page](https://status.pagerduty.com/).\n\n## Security and Compliance\n\n**Evidence status: Vendor-sourced and not independently corroborated.**\n\nAccording to PagerDuty’s security page, the vendor claims:\n\n- FedRAMP Low authorization.\n- SOC 2 Type II examinations for “various Services.”\n- ISO 27001 certification.\n- Use of “state-of-the-art certified data centers.”\n- Data-center access limited to authorized personnel.\n- Strict perimeter and building-ingress controls.\n- Multiple incident-monitoring systems.\n- Tracked training represented in its SOC 2 report.\n\n**Scope caveat:** The supplied excerpt names SOC 2, ISO 27001, and PCI DSS, but does not establish that all three apply to data centers.\n\n**Contradiction:** The ledger claim that PagerDuty publishes an Incident Response document was marked contradicted.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Data Handling\n\n**Status: Partially supported vendor statement; customer notification remains unestablished as written.**\n\n- The vendor page refers to notification “without undue delay” and in accordance with legal and contractual requirements for a security incident involving customer data.\n- The critic found no explicit statement in the supplied excerpt that affected customers are notified. Customer notification therefore remains unestablished as written.\n- No supplied terms establish retention, residency, encryption, subprocessors, customer-data use, deletion, or a fixed breach-notification deadline.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Support\n\n**Supported vendor claim:** PagerDuty’s security page directs questions to `support@pagerduty.com`.\n\n**Partially supported vendor claim:** Mandatory information-security training occurs during onboarding and annually. The excerpt does not establish that all employees and contractors are covered.\n\n**Evidence gaps:** No supplied evidence identifies support hours, severity tiers, response or resolution targets, escalation paths, paid support, or incident-communication commitments.\n\nSource: [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Limits and Evidence Gaps\n\n**Status: Unsupported claims and unresolved evidence gaps.**\n\n- No validated user, notification, API, event, concurrency, or other product-specific limits were supplied.\n- Apparent plan allowances and integration counts cannot be relied upon because the corresponding ledger claims were marked contradicted.\n- The record lacks evidence concerning discounts, overages, trials, refunds, residency, encryption, subprocessors, retention, and deletion.\n- These gaps should be resolved through a written quote, SLA, DPA, plan-limit documentation, and current compliance documentation.\n\nSources: [PagerDuty pricing](https://www.pagerduty.com/pricing/) and [PagerDuty security](https://www.pagerduty.com/security/).\n\n## Open Questions\n\n1. What is PagerDuty’s current dated quote, including plan names, billing units, discounts, overages, trials, refunds, and contractual allowances?\n2. What uptime commitment, measurement method, exclusions, service credits, maintenance treatment, and historical component metrics apply?\n3. Can PagerDuty provide current FedRAMP authorization evidence, its SOC 2 Type II report, ISO 27001 certificate, PCI DSS scope, and incident-response documentation?\n4. What do the DPA and subprocessor materials establish about residency, encryption, retention, deletion, customer-data use, and breach-notification timing?\n5. What support hours, severity tiers, response and resolution targets, escalation procedures, API quotas, concurrency limits, and fair-use terms are contractually guaranteed?"
+        },
+        "usage": {
+          "promptTokens": 33263,
+          "completionTokens": 44378,
+          "costUsd": 0.31701904999999997
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.pagerduty.com/security/": "Meet us at AWS re:Invent. Book 1:1 time with a PagerDuty Expert Learn more Migrating from Opsgenie? Check our offer. Learn more Meet us at AWS re:Invent. Book 1:1 time with a PagerDuty Expert Learn more ✕ Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence Apply AIOps for fewer alerts, faster resolution Automation Accelerate critical work at scale PD Labs AI innovation center for what's next in reliability Monthly Drops Learn more about new Generally Available and Early Access features 750+ Integrations Request a Demo What's New Solutions Solution type Incident Management Transformation Operations Center Modernization Automation Standardization Customer Experience Operations Digital Operations Resiliency Scaled Service Ownership Remote-Location Operations Use case Security Incident Management LLMOps DataOps FinOps ComplianceOps CrisisOps See all use cases Industry Financial Services Healthcare Non Profit Government Education Retail AI Infrastructure Pricing Company Who We Are Thought Leadership Awards Careers Investor Relations Leadership Newsroom About us We're empowering teams with the time and efficiency to build the future. Our Impact See how we are building resilience and accelerating change. FY26 Impact Report Learn about our efforts around global employee engagement, sustainability, and more. Request a Demo Contact Us Resources Resources Library Developer Platform Blog Demos Webinars Events Ebooks Customer Stories TUI Zoom Spotify DraftKings Australian Bank Vodafone Fox Corporation See all customers Learning Template and Prompt Library PagerDuty University Community Ops Guides Knowledge Base PagerDuty / Security Security at PagerDuty PagerDuty is committed to maintaining the security and privacy of our customers' data. We implement industry-leading security practices and continuously monitor our systems to protect against threats. Reporting a Security Concern If you have a security-related concern or wish to disclose a vulnerability, please visit our responsible disclosure page for details on how to submit a report. FedRAMP® Low Authorized at the Low Baseline PagerDuty has achieved FedRAMP® Authorization at the Low baseline, demonstrating our commitment to meeting stringent federal security standards. This authorization allows U.S. government agencies and other regulated organizations to confidently leverage PD Reliability Platform for real-time incident response and automation. Read more about FedRAMP® Authorized Status SOC 2 Certification PagerDuty has successfully completed SOC 2 Type II examinations for our various Services. The SOC 2 report provides assurance that we have designed effective security controls as defined by the SOC 2 standards set forth by the American Institute of Certified Public Accountants (AICPA). Request a copy of PagerDuty's SOC 2 Type 2 Reports ISO 27001 PagerDuty has achieved ISO 27001 certification. The ISO 27001 certification provides assurance that we have implemented a comprehensive information security management system (ISMS) that meets the international standards set forth by the International Organization for Standardization (ISO). Request a copy of PagerDuty's ISO 27001 certificate Third-Party Hosting Providers PagerDuty uses state-of-the-art certified data centers. All data centers comply within leading security practices and frameworks, including SOC 2, ISO 27001, and PCI DSS. Physical access is strictly controlled both at the perimeter and at building ingress points by professional security staff utilizing video surveillance, intrusion detection systems, biometric locks, and other electronic means. Only authorized personnel have access to the data centers. Security Training All PagerDuty employees and contractors attend mandatory Information Security Training during the on-boarding process, as well as annual training thereafter. Training is tracked and monitored and compliance is represented within PagerDuty’s SOC 2 report. Incident Management PagerDuty maintains multiple monitoring systems to detect and alert on incidents. Incident severity is classified based on customer impact and duration of incident. Documentation on PagerDuty's Incident Response and Security Incident Response processes can be found at response.pagerduty.com . PagerDuty will notify affected customers of any security incident which involves customer data without undue delay, and per legal and contractual requirements. PagerDuty Advance Security FAQ Manage mission-critical tasks smarter and faster with generative AI for critical operations work. Request access to the PagerDuty Advance AI Disclosure for more details on how we’ve designed, built, and assessed our PagerDuty Advance GenAI features, including information on our security practices. Additional Information If you have any additional concerns, please feel free to reach out to support@pagerduty.com with any questions. Platform PD Reliability Platform Paige, PagerDuty’s SRE Agent PD Labs Incident Management Signal Intelligence Automation Business Operations Developer Platform Enterprise-Class Platform Digital Operations Management What's New Solutions Incident Management Transformation Operations Center Modernization Automation Standardization Customer Experience Operations Digital Operations Resiliency Scaled Service Ownership Remote-Location Operations Resources Resources Library Community Forum PagerDuty On Tour Customer Stories Integration Guides Automation Library Blog Watch Demo Request a Demo Use Cases Events Company About PagerDuty Thought Leadership Newsroom Events PagerDuty.org Investor Relations Leadership Suppliers Careers Awards Support System Status Help & Support Partner with PagerDuty Contact Us Legal Services FAQs Accessibility Ops Guides PagerDuty University Knowledge Base Change language English Française Deutsche 日本語 © 2026 PagerDuty, Inc. All rights reserved. Privacy policy Website Terms of Use California Privacy Notice Modern Slavery Act CCPA Cookie Settings",
+      "https://www.pagerduty.com/pricing/": "Products Solutions Pricing Company Resources English Deutsch Français 日本語 Contact Us Log In Start for Free Products Products PD Reliability Platform AI-first platform for resilience and prevention Paige, PagerDuty’s SRE Agent AI-assisted triage, detection, and resolution Incident Management End-to-end orchestration for rapid issue resolution Signal Intelligence Apply AIOps for fewer alerts, faster resolution Automation Accelerate critical work at scale PD Labs AI innovation center for what's next in reliability Monthly Drops Learn more about new Generally Available and Early Access features 750+ Integrations Request a Demo What's New Solutions Solution type Incident Management Transformation Operations Center Modernization Automation Standardization Customer Experience Operations Digital Operations Resiliency Scaled Service Ownership Remote-Location Operations Use case Security Incident Management LLMOps DataOps FinOps ComplianceOps CrisisOps See all use cases Industry Financial Services Healthcare Non Profit Government Education Retail AI Infrastructure Pricing Company Who We Are Thought Leadership Awards Careers Investor Relations Leadership Newsroom About us We're empowering teams with the time and efficiency to build the future. Our Impact See how we are building resilience and accelerating change. FY26 Impact Report Learn about our efforts around global employee engagement, sustainability, and more. Request a Demo Contact Us Resources Resources Library Developer Platform Blog Demos Webinars Events Ebooks Customer Stories TUI Zoom Spotify DraftKings Australian Bank Vodafone Fox Corporation See all customers Learning Template and Prompt Library PagerDuty University Community Ops Guides Knowledge Base Plans & Pricing PD Reliability Platform Our new flagship product. An AI-first platform for reliability including automated incident detection, investigation and remediation by blended teams of agents + humans. It learns from every incident to continuously improve developer and responder performance and prevent future disruptions before they happen. Starter For small teams running fast. $2,800 platform fee per year Start Free Trial Includes: Signal Intelligence Events for ML-powered noise reduction GenAI agents and AI-powered features for incident response Chat experience in Slack and Microsoft Teams Multiple Incident Workflow Types Post-Incident Reviews Internal and external status pages Up to 3 custom incident types Stakeholders Essential For larger teams looking to innovate more and firefight less. $12,000 platform fee per year Start Free Trial Everything in Starter, and more: 5× the Signal Intelligence Events, with room to grow 5× the AI Actions to keep pace as your team expands 2,000 Incident Workflows 2,000 Analytics API requests per day 2 Live Call Routing lines Ultimate For enterprise customers winning the market with resilience. Custom Pricing Start Free Trial Everything in Essential, and more: 60× the Signal Intelligence Events for every service you run 32× the AI Actions to automate across the enterprise Advanced Incident Workflows Incident Tasks, more custom incident types and more custom incident roles 100 public and 100 private status pages ServiceNow Integration — Bi-Directional Custom Field Sync & Actions Intune Support for Mobile App Management Discover and Compare All Sign by Jan 15, 2027 Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year when you sign by Jan 15, 2027. Contact Sales What’s included in each plan * Limit Starter $2,800 / year Essential $12,000 / year Plus $48,000 / year Ultimate Custom Pricing Seats Seats are specific to the PD Reliability Platform plans. They include stakeholder licenses and are calculated using the highest number of Seats used during the previous month. Limited time 5 + 5 bonus Buy more seats at 40 credits per seat 30 seat cap 25 No seat cap 50 No seat cap 500 No seat cap Signal Intelligence Events A Signal Intelligence Event is a data object submitted to PagerDuty’s events API (including via third-party integrations or email integrations) that is accepted (e.g. not invalid, rate-limited, or otherwise rejected) and processed by the Platform. 5,000 25,000 150,000 1,500,000 AI Actions AI Actions include workflow actions marked as premium in the Services and/or PagerDuty Advance actions. Some AI Actions leverage generative AI to generate results. AI Actions are consumed based on action type. You can view available action types and costs in the Platform’s Your Subscription page. 1,000 5,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year. Contact Sales for terms and conditions. 16,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year. Contact Sales for terms and conditions. 160,000 Limited Time Offer: Additional AI Actions are included on Essential, Plus and Ultimate for no credits for the first year. Contact Sales for terms and conditions. Need more? Buy credit packs anytime. Add Seats, Signal Intelligence Events, AI Actions and Live Call Routing lines without changing plans. Contact sales * The pricing page shows the current included amounts (across Seats, Signal Intelligence Events, AI Actions, and Live Call Routing Lines) for PD Reliability Plans as of November 3, 2026. If you purchased your plan before this date, your entitlements may differ. You can find the amounts that apply to your account on the Your Subscription page. Incident Management Monthly or annual options for teams testing PagerDuty. Free A single team trying on-call and incident response. $0 per year Start Free Trial Includes: 5 users 1 on-call schedule, 1 escalation policy Basic chat experience, limited email, push, SMS & phone notifications Professional Small teams looking to standardize incident management. Monthly Annually (16% Off) $25 $21 Save $48/user annually per user / month Start Free Trial Includes everything in Free plus: Enhanced chat experience Post-incident reviews Add-ons (purchased separately) AIOps , PagerDuty Advance , Runbook Automation , Status Pages , Live Call Routing Discover and Compare All Trusted by 70% of the Fortune 100 Feature comparison Choose one or more plans to compare side by side. Incident Management: Free Professional PD Reliability Platform: Starter Essential Plus Ultimate Incident Management PD Reliability Platform Free Start Free Trial Professional $21 / user / mo Start Free Trial Starter $2,800 / year Start Free Trial Essential $12,000 / year Start Free Trial Plus $48,000 / year Start Free Trial Ultimate Custom Pricing Start Free Trial Seats include: Show all Detect and Triage ( 17 ) Email and push notifications Worldwide push and email notifications. Our infrastructure sends millions of notifications every week via email and mobile push. Included Included Included Included Included Included SMS/Phone notifications Our infrastructure sends millions of notifications each week via SMS and phone. *Free plan accounts receive 100 free global SMS or phone notifications per month. 100/month Included Included Included Included Included On-call Scheduling Teams can manage their own on-call schedules and use custom rotation types to ensure the right person is always on call. 1 Included Included Included Included Included Escalation policies Escalation policies connect services to individual users and/or schedules to ensure the right people are notified at the right time. 1 Included Included Included Included Included Max users per escalation level Notify multiple users or schedules at any level of the escalation path to engage multiple team members or teams in incident resolution. 5 5 50 50 50 50 Alert Severity Alerts in PagerDuty can be dynamically generated with a severity field. These severity values can be directly provided from the triggering monitoring tool or set using event rules. Included Included Includ"
+    },
+    "finishedAt": "2026-12-04T09:29:49.755Z"
+  }
+}
