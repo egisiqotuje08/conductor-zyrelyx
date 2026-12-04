@@ -64,11 +64,12 @@ async function runBaseline(task) {
   const started = Date.now();
   const res = await fetchRetry(`${MULTOS}/chat/completions`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(process.env.MULTOS_KEY ? { Authorization: `Bearer ${process.env.MULTOS_KEY}` } : {}) },
     body: JSON.stringify({
       model: STRONG_MODEL,
+      stream: false,
       temperature: 0.2,
-      max_tokens: 1800,
+      max_tokens: 6000,
       messages: [
         {
           role: 'system',
@@ -85,7 +86,8 @@ async function runBaseline(task) {
   });
   if (!res.ok) throw new Error(`baseline HTTP ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  const content = data.choices?.[0]?.message?.content || '';
+  const msg = data.choices?.[0]?.message || {};
+  const content = msg.content || msg.reasoning_content || '';
   let parsed = null;
   try {
     const start = content.indexOf('{');
