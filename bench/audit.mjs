@@ -114,7 +114,10 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
     method: 'POST',
     // Transport timeout (r3.1 audit hardening): without it a hung
     // upstream connection stalls a labeler batch indefinitely.
-    signal: AbortSignal.timeout(90_000),
+    // r3.2: 300s — the adapter itself rotates accounts with long
+    // internal deadlines; a 90s client abort only spawns zombie
+    // adapter threads that keep hammering the upstream.
+    signal: AbortSignal.timeout(300_000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
