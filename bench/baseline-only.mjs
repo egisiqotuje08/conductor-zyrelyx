@@ -69,7 +69,7 @@ async function runBaseline(task) {
       model: STRONG_MODEL,
       stream: false,
       temperature: 0.2,
-      max_tokens: 6000,
+      max_tokens: 16000,
       messages: [
         {
           role: 'system',
@@ -87,7 +87,7 @@ async function runBaseline(task) {
   if (!res.ok) throw new Error(`baseline HTTP ${res.status}: ${await res.text()}`);
   const data = await res.json();
   const msg = data.choices?.[0]?.message || {};
-  const content = msg.content || msg.reasoning_content || '';
+  const content = msg.content || '';
   let parsed = null;
   try {
     const start = content.indexOf('{');

@@ -143,7 +143,7 @@ async function labelWith(labeler, claim, evidence, corpusExcerpt) {
       model,
       temperature: 0,
       stream: false,
-      max_tokens: 2000,
+      max_tokens: 4000,
       messages: [
         { role: 'system', content: prompt.system },
         { role: 'user', content: prompt.user },
