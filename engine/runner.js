@@ -312,8 +312,12 @@ function snapSpanToCorpus(span, pageText) {
 // span-only), batches run with bounded concurrency, and any pair whose
 // batched label is missing/invalid falls back to a dedicated per-pair
 // call. Deterministic scoring and the falsification hop stay per-verdict.
-const BLIND_BATCH_SIZE = 5;
-const BLIND_BATCH_CONCURRENCY = 3;
+// r4 latency: larger batches + wider fan-out (labels stay span-only
+// per pair; batching is transport, not semantics). Confirm-blind
+// below uses the same batched transport with a fresh independent
+// call, preserving the dual-check gate at a fraction of the latency.
+const BLIND_BATCH_SIZE = 8;
+const BLIND_BATCH_CONCURRENCY = 6;
 
 async function auditCriticVerdicts(dependencies, run, data) {
   if (!data || !Array.isArray(data.verdicts) || !data.verdicts.length) return;
@@ -441,8 +445,47 @@ async function auditCriticVerdicts(dependencies, run, data) {
     // leaves blindConfirm null and the gate fails closed (previously a
     // thrown confirm silently inherited the batch 'entailed').
     const toConfirm = prepared.filter((p) => p.blind && p.blind.label === 'entailed');
-    for (let i = 0; i < toConfirm.length; i += BLIND_BATCH_CONCURRENCY) {
-      await Promise.all(toConfirm.slice(i, i + BLIND_BATCH_CONCURRENCY).map(async (p) => {
+    // r4: confirmations run as fresh batched calls (independent of
+    // the first batch call; pairs still judged span-only), with
+    // per-pair fallback for any missing/invalid batched label.
+    const confirmBatches = [];
+    for (let i = 0; i < toConfirm.length; i += BLIND_BATCH_SIZE) {
+      confirmBatches.push(toConfirm.slice(i, i + BLIND_BATCH_SIZE));
+    }
+    const runConfirmBatch = async (batch) => {
+      let labels = null;
+      try {
+        const prompt = entailment.blindBatchPrompt(
+          batch.map((p) => ({ claim: p.verdict.point, evidence: p.blindEvidence || p.evidence })),
+        );
+        const response = await llm.completeStructured({
+          tier: 'fast',
+          system: prompt.system,
+          user: prompt.user,
+          schema: entailment.BATCH_BLIND_SCHEMA,
+          tools: [],
+          agent: 'critic',
+          context: blindContext,
+          run,
+        });
+        const parsed = response && hasOwn(response, 'data') ? response.data : response;
+        if (parsed && Array.isArray(parsed.labels)) labels = parsed.labels;
+      } catch {
+        labels = null;
+      }
+      const byIndex = new Map();
+      for (const entry of labels || []) {
+        if (entry && Number.isInteger(entry.index) && typeof entry.label === 'string' &&
+            entry.index >= 0 && entry.index < batch.length && !byIndex.has(entry.index)) {
+          byIndex.set(entry.index, entry);
+        }
+      }
+      await Promise.all(batch.map(async (p, index) => {
+        const batched = byIndex.get(index);
+        if (batched) {
+          p.blindConfirm = batched;
+          return;
+        }
         try {
           const confirm = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
           p.blindConfirm = confirm && typeof confirm.label === 'string' ? confirm : null;
@@ -450,6 +493,9 @@ async function auditCriticVerdicts(dependencies, run, data) {
           p.blindConfirm = null;
         }
       }));
+    };
+    for (let i = 0; i < confirmBatches.length; i += BLIND_BATCH_CONCURRENCY) {
+      await Promise.all(confirmBatches.slice(i, i + BLIND_BATCH_CONCURRENCY).map(runConfirmBatch));
     }
   }
 
@@ -575,7 +621,10 @@ async function runGapResearch(dependencies, run, analystData, metadata) {
       let gapTimer;
       const response = await Promise.race([
         dependencies.llm.completeStructured({
-        tier: definition.tier,
+        // r4 latency: gap extraction is a bounded re-read of one
+        // page; fast tier halves its wall time. Findings still pass
+        // deterministic span verification + CLBE-SF downstream.
+        tier: 'fast',
         system: prompt.system,
         user: prompt.user,
         schema: definition.schema,

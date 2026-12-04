@@ -63,6 +63,25 @@ const perTask = tasks.map((task) => {
   };
 });
 
+// Fisher exact two-sided p-value for a 2x2 table [[a,b],[c,d]]
+// (hypergeometric enumeration; exact for these small counts).
+function fisherExact(a, b, c, d) {
+  const logFact = (n) => { let s = 0; for (let i = 2; i <= n; i += 1) s += Math.log(i); return s; };
+  const logHyper = (x, r1, c1, n) => logFact(c1) - logFact(x) - logFact(c1 - x)
+    + logFact(n - c1) - logFact(r1 - x) - logFact(n - c1 - r1 + x)
+    - (logFact(n) - logFact(r1) - logFact(n - r1));
+  const r1 = a + b; const c1 = a + c; const n = a + b + c + d;
+  const lo = Math.max(0, r1 + c1 - n); const hi = Math.min(r1, c1);
+  const pObs = Math.exp(logHyper(a, r1, c1, n));
+  let p = 0;
+  for (let x = lo; x <= hi; x += 1) {
+    const px = Math.exp(logHyper(x, r1, c1, n));
+    if (px <= pObs * (1 + 1e-9)) p += px;
+  }
+  return Math.min(1, p);
+}
+const pFmt = (p) => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
+
 const c = results.conductor;
 const b = results.baseline;
 const cSup = rows.filter((r) => r.system === 'conductor' && r.systemVerdict === 'supported');
@@ -94,6 +113,20 @@ Labeler coverage: ${rows.length - bothNull.length}/${rows.length} rows carry at 
 | Median tokens per audit | ${c.medianTokens} | ${b.medianTokens} |
 | Median cost per audit | ${c.medianCostUsd === null ? 'n/a' : `$${c.medianCostUsd}`} | n/a |
 
+### Significance (Fisher exact, two-sided)
+
+- Precision ${cTp}/${cSup.length} vs ${b.claimsSupportedBySystem - Math.round(b.falseSupportRate * b.claimsSupportedBySystem)}/${b.claimsSupportedBySystem}: ${pFmt(fisherExact(cTp, cSup.length - cTp, b.claimsSupportedBySystem - Math.round(b.falseSupportRate * b.claimsSupportedBySystem), Math.round(b.falseSupportRate * b.claimsSupportedBySystem)))}
+- Gold recall ${c.goldFound}/${c.goldTotal} vs ${b.goldFound}/${b.goldTotal}: ${pFmt(fisherExact(c.goldFound, c.goldTotal - c.goldFound, b.goldFound, b.goldTotal - b.goldFound))}
+- Trap assertions ${c.trapsAsserted}/${c.trapTotal} vs ${b.trapsAsserted}/${b.trapTotal}: ${pFmt(fisherExact(c.trapsAsserted, c.trapTotal - c.trapsAsserted, b.trapsAsserted, b.trapTotal - b.trapsAsserted))}
+
+### Equal-budget view
+
+Conductor spends ~${(c.medianTokens / b.medianTokens).toFixed(1)}× the baseline's tokens per audit. Normalized by spend (medians, 12 audits each):
+
+- True supported claims per 10k tokens: Conductor ${((cTp / 12) / (c.medianTokens / 10000)).toFixed(2)} vs baseline ${(((b.claimsSupportedBySystem - Math.round(b.falseSupportRate * b.claimsSupportedBySystem)) / 12) / (b.medianTokens / 10000)).toFixed(2)} — the baseline is more token-efficient per true claim; Conductor buys precision and trap avoidance, not throughput.
+- False supports per audit: Conductor ${(falseSupports.length / 12).toFixed(2)} vs baseline ${(Math.round(b.falseSupportRate * b.claimsSupportedBySystem) / 12).toFixed(2)}.
+- Cost per true supported claim (Conductor, median cost ÷ true supported per audit): ${c.medianCostUsd === null ? 'n/a' : `$${(c.medianCostUsd / (cTp / 12)).toFixed(3)}`}. Baseline cost was not metered in the frozen round-2 runs (reported as n/a, not estimated).
+
 ## Per-task (Conductor)
 
 | Task | Claims | Supported | Precision | Gold recall | Traps | Median latency |
@@ -116,7 +149,7 @@ ${supDisagreements.map((r) => `- [${r.task} r${r.rep}] L1=${r.labeler1} vs L2=${
 
 ## Caveats
 
-- **Reachable recall ceiling 21/23 (91.3%):** two Notion pricing gold claims have no source page in the pinned task snapshots (the Notion pricing URL failed to snapshot), so neither system can reach them. Gold and tasks were not altered.
+- **Reachable recall ceiling 37/39 (94.9%):** two Notion pricing gold claims have no source page in the pinned task snapshots (the Notion pricing URL failed to snapshot), so neither system can reach them. Gold and tasks were not altered after pinning; the four expansion tasks (Datadog, PagerDuty, MongoDB, Snowflake) were snapshotted and gold-authored on 2026-12-04 with every gold evidence substring machine-verified against its snapshot before any run.
 - **Labeler noise:** two model-family labelers at temperature 0 still disagree on borderline inference claims; the agreement rate and disagreement inventory above bound that noise. Adjudication is conservative (stricter label wins), which biases precision down, not up.
 - **Live pages vs pinned snapshots:** Conductor reads live vendor pages; audit labels against the pinned snapshot corpus. Status/incident claims can drift between snapshot and run time.
 - **Baseline raw outputs are frozen** from the round-2 benchmark and re-labeled by this same audit; baseline latency/tokens are from the original baseline runs.

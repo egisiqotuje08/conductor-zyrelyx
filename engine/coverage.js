@@ -276,12 +276,35 @@ function isStronglyRepresented(finding, keyPoints) {
 function cleanEvidence(evidence) {
   const text = String(evidence || '');
   if (!/["']\s*:\s*\[|^\s*\{|"\w+"\s*:/.test(text)) return text;
+  // Pricing-matrix extraction (r4): JSON plan matrices (Cloudflare)
+  // bury prices as [0,"$20"] pairs beside plan slugs. Emit readable
+  // "Plan $price" lines so blind verifiers can entail pricing claims
+  // instead of seeing JSON debris. Deterministic, order-preserving.
+  const pricingLines = [];
+  const tokenRe = /"(free|pro|business|contract|enterprise|hobby|plus|team|starter|growth|scale|premium|standard|basic)"|"\$([\d.,]+)"|\$([\d.,]+)\s*\/?\s*(mo|month|yr|year|seat)?/gi;
+  let lastPlan = '';
+  for (const m of text.matchAll(tokenRe)) {
+    if (m[1]) { lastPlan = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(); continue; }
+    const amount = m[2] || m[3];
+    if (amount) pricingLines.push(lastPlan ? `${lastPlan} $${amount}` : `$${amount}`);
+  }
   const strings = [...text.matchAll(/"([^"\\]{2,120})"/g)]
     .map((m) => m[1].trim())
     .filter((s) => /[a-zA-Z]/.test(s) && !/^(slug|name|description|feature|values|free|pro|business|contract)$/i.test(s));
   const readable = strings.filter((s) => s.split(/\s+/).length >= 2 || /\d/.test(s));
-  if (!readable.length) return text;
-  return [...new Set(readable)].join('; ');
+  const parts = [...new Set([...pricingLines, ...readable])];
+  if (!parts.length) return text;
+  return parts.join('; ');
+}
+
+// Meta-points (r4): analyst hedges like "X claim is unverified" are
+// statements about the evidence, not diligence facts. Blind
+// entailment correctly refuses to support them, and they crowd out
+// factual points (Cloudflare r3.2: 0 supported claims). Such topics
+// belong in gaps (thinTopics), never in the claim ledger.
+const META_POINT_RE = /\b(unverified|unsupported|not (stated|supported|verified|listed)|no evidence|claim is|reported .* claim|is not (stated|supported))\b/i;
+function isMetaPoint(point) {
+  return typeof point === 'string' && META_POINT_RE.test(point);
 }
 
 // Merge analyst keyPoints with auto-added points for every unrepresented
@@ -294,7 +317,7 @@ function coverageDiff(findings, keyPoints, options = {}) {
   // (Linear Basic $10) could not be auto-added and gold was lost.
   const maxPoints = Number.isFinite(options.maxPoints) ? options.maxPoints : 32;
   const merged = (Array.isArray(keyPoints) ? keyPoints : [])
-    .filter((kp) => kp && typeof kp.point === 'string' && kp.point.trim() && !isFragmentClaim(kp.point))
+    .filter((kp) => kp && typeof kp.point === 'string' && kp.point.trim() && !isFragmentClaim(kp.point) && !isMetaPoint(kp.point))
     .map((kp) => ({
       // Strip reporting framing ("The security page states that...") from
       // every ledger point: framing tokens dilute lexical matching and
@@ -426,6 +449,7 @@ module.exports = {
   atomicize,
   classifyTopics,
   cleanEvidence,
+  isMetaPoint,
   coverageDiff,
   gapTargets,
   isFragmentClaim,

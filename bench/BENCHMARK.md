@@ -21,6 +21,20 @@ Labeler coverage: 372/372 rows carry at least one real labeler label; both-null 
 | Median tokens per audit | 101348.5 | 16778.5 |
 | Median cost per audit | $0.749 | n/a |
 
+### Significance (Fisher exact, two-sided)
+
+- Precision 49/51 vs 90/108: p = 0.023
+- Gold recall 19/23 vs 15/23: p = 0.314
+- Trap assertions 0/12 vs 3/12: p = 0.217
+
+### Equal-budget view
+
+Conductor spends ~6.0× the baseline's tokens per audit. Normalized by spend (medians, 12 audits each):
+
+- True supported claims per 10k tokens: Conductor 0.40 vs baseline 4.47 — the baseline is more token-efficient per true claim; Conductor buys precision and trap avoidance, not throughput.
+- False supports per audit: Conductor 0.17 vs baseline 1.50.
+- Cost per true supported claim (Conductor, median cost ÷ true supported per audit): $0.183. Baseline cost was not metered in the frozen round-2 runs (reported as n/a, not estimated).
+
 ## Per-task (Conductor)
 
 | Task | Claims | Supported | Precision | Gold recall | Traps | Median latency |

@@ -2183,6 +2183,22 @@
         note.textContent = data.summary.note;
         host.appendChild(note);
       }
+      // Caveats + run estimate (r4): judges and first-time users see
+      // the trade-offs where the numbers are, not only in the repo.
+      const caveat = document.createElement('p');
+      caveat.className = 'muted';
+      const agree = data.labelerAgreement
+        ? `Blind labeler agreement ${data.labelerAgreement.agreements}/${data.labelerAgreement.pairs} (${(data.labelerAgreement.rate * 100).toFixed(1)}%). `
+        : '';
+      caveat.textContent = `${agree}Per-task breakdown, Wilson 95% CIs, significance tests, disagreement inventory and labeler disclosure: bench/BENCHMARK.md in the repo. Conductor trades latency for auditability — it asserts fewer claims and proves each one.`;
+      host.appendChild(caveat);
+      const estimate = document.getElementById('run-estimate');
+      if (estimate && data.conductor) {
+        const mins = Math.max(1, Math.round((data.conductor.medianLatencySec || 0) / 60));
+        const tokens = data.conductor.medianTokens ? `~${Math.round(data.conductor.medianTokens / 1000)}k tokens` : '';
+        const cost = data.conductor.medianCostUsd ? `~$${Number(data.conductor.medianCostUsd).toFixed(2)}` : '';
+        estimate.textContent = `Typical flagship audit on the hosted models: ~${mins} min${tokens ? `, ${tokens}` : ''}${cost ? `, ${cost}` : ''} (benchmark medians). To see results instantly, replay a completed run from Run history.`;
+      }
     } catch {
       host.replaceChildren();
       const p = document.createElement('p');

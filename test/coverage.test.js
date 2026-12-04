@@ -259,6 +259,16 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
     async completeStructured({ schema, agent }) {
       if (agent === 'critic' && schema === entailment.BATCH_BLIND_SCHEMA) {
         batchCalls += 1;
+        if (batchCalls > 1) {
+          // r4 confirm batch: fresh independent call confirms both.
+          return {
+            data: { labels: [
+              { index: 0, label: 'entailed', confidence: 0.9, rationale: 'confirm yes' },
+              { index: 1, label: 'entailed', confidence: 0.9, rationale: 'confirm yes' },
+            ] },
+            usage: { promptTokens: 1, completionTokens: 1 },
+          };
+        }
         // Deliberately omit index 1 to force the per-pair fallback.
         return {
           data: { labels: [{ index: 0, label: 'entailed', confidence: 0.9, rationale: 'span states it' }] },
@@ -320,10 +330,11 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
     dependsOn: ['a1'],
     input: {},
   });
-  assert.equal(batchCalls, 1);
-  // 1 per-pair fallback (missing batch label) + 2 confirm calls (both
-  // verdicts batched/fallback 'entailed' require confirmation).
-  assert.equal(singleCalls, 3, 'missing batch label falls back per-pair; entailed labels get confirm calls');
+  // r4: 1 initial batch + 1 fresh confirm batch (both entailed
+  // verdicts require confirmation); 1 per-pair fallback for the
+  // deliberately missing initial batch label.
+  assert.equal(batchCalls, 2);
+  assert.equal(singleCalls, 1, 'missing batch label falls back per-pair');
   assert.equal(output.verdicts[0].blindLabel, 'entailed');
   assert.equal(output.verdicts[1].blindLabel, 'entailed');
   assert.equal(output.verdicts[0].blindConfirm, 'entailed');
@@ -331,11 +342,15 @@ test('batched blind entailment falls back per-pair on missing labels', async () 
 });
 
 test('confirm-blind downgrades a batched entailed the per-pair check rejects', async () => {
+  let batchCalls = 0;
   const llm = {
     async completeStructured({ schema, agent }) {
       if (agent === 'critic' && schema === entailment.BATCH_BLIND_SCHEMA) {
+        batchCalls += 1;
+        // r4: the confirm batch is a fresh independent call; it
+        // rejects what the first batch accepted.
         return {
-          data: { labels: [{ index: 0, label: 'entailed', confidence: 0.9, rationale: 'batch says yes' }] },
+          data: { labels: [{ index: 0, label: batchCalls > 1 ? 'partially_entailed' : 'entailed', confidence: 0.9, rationale: 'batch says yes' }] },
           usage: { promptTokens: 1, completionTokens: 1 },
         };
       }
@@ -439,4 +454,27 @@ test('abandoned step execution writes nothing after scheduler timeout', async ()
   assert.equal(run.steps.r1.status, 'failed', 'zombie must not overwrite the timeout failure');
   assert.equal(run.steps.r1.output, undefined);
   assert.ok(!events.some((e) => e.type === 'step_completed'));
+});
+
+test('r4: meta-points are filtered from the ledger, factual points kept', () => {
+  assert.equal(coverage.isMetaPoint("Cloudflare Free's $0/month price claim is unverified."), true);
+  assert.equal(coverage.isMetaPoint('Cloudflare Free plan costs $0.'), false);
+  const merged = coverage.coverageDiff(
+    [{ claim: 'Cloudflare Free plan costs $0.', evidence: 'Free $0', sourceUrl: 'https://x/', evidenceVerified: true }],
+    [
+      { point: "Cloudflare Free's $0/month price claim is unverified.", support: ['https://x/'] },
+      { point: 'Cloudflare Free plan costs $0.', support: ['https://x/'] },
+    ],
+  );
+  const points = (merged.keyPoints || merged.points || []).map((p) => p.point);
+  assert.ok(!points.some((p) => /unverified/i.test(p)), 'meta-point must not reach the ledger');
+  assert.ok(points.some((p) => p.includes('costs $0')), 'factual point must survive');
+});
+
+test('r4: cleanEvidence extracts plan pricing lines from JSON matrices', () => {
+  const blob = '{"plans":[{"slug":"free","price":[0,"$0"]},{"slug":"pro","price":[0,"$20"],"billing":"$25/mo billed monthly"},{"slug":"business","price":[0,"$250"]}]}';
+  const cleaned = coverage.cleanEvidence(blob);
+  assert.match(cleaned, /Free \$0/);
+  assert.match(cleaned, /Pro \$20/);
+  assert.match(cleaned, /Business \$250/);
 });
