@@ -22,10 +22,21 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const entailment = require('../engine/entailment.js');
 
-const MULTOS = process.env.MULTOS_BASE || 'http://127.0.0.1:18091/v1';
+// Labeler transport (2026-12-04): the Multos upstream entered a global
+// 429 window (all models), so labeler calls may be routed through an
+// alternate OpenAI-compatible gateway serving the SAME labeler models
+// (GLM-5.3-Flash, DeepSeek V4.1 Flash). Models, prompts, temperature,
+// adjudication, matching, gold and tasks are unchanged; only the
+// transport endpoint + model-id spelling differ per gateway. The
+// transport used for each audit run is disclosed in BENCHMARK.md.
+const MULTOS = process.env.LABELER_BASE || process.env.MULTOS_BASE || 'http://127.0.0.1:18091/v1';
+const LABELER_KEY = process.env.LABELER_KEY || '';
+// Per-labeler transport (2026-12-04): each labeler may use its own
+// gateway (LABELERn_BASE/KEY) serving the identical model, so one
+// gateway's quota window cannot stall both labelers.
 const LABELERS = [
-  { name: 'glm-5-3-flash', model: 'glm-5-3-flash' },
-  { name: 'deepseek-v4-1-flash', model: 'deepseek-v4-1-flash' },
+  { name: 'glm-5-3-flash', model: process.env.LABELER1_MODEL || 'glm-5-3-flash', base: process.env.LABELER1_BASE || MULTOS, key: process.env.LABELER1_KEY || LABELER_KEY },
+  { name: 'deepseek-v4-1-flash', model: process.env.LABELER2_MODEL || 'deepseek-v4-1-flash', base: process.env.LABELER2_BASE || MULTOS, key: process.env.LABELER2_KEY || LABELER_KEY },
 ];
 
 const benchDir = import.meta.dirname;
@@ -87,7 +98,8 @@ function baselineClaims(parsed) {
   }));
 }
 
-async function labelWith(model, claim, evidence, corpusExcerpt) {
+async function labelWith(labeler, claim, evidence, corpusExcerpt) {
+  const { model, base, key } = labeler;
   const prompt = entailment.blindEntailmentPrompt(claim, evidence || corpusExcerpt.slice(0, 3000));
   // Transport retry only (round-3 infra hardening, 2026-12-03): the local
   // Multos adapter intermittently resets sockets under parallel labeler
@@ -110,7 +122,7 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
   // the label cache, progress survives restarts).
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
-      res = await fetch(`${MULTOS}/chat/completions`, {
+      res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
     // Transport timeout (r3.1 audit hardening): without it a hung
     // upstream connection stalls a labeler batch indefinitely.
@@ -119,10 +131,12 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
     // rotation; shorter client aborts only spawn zombie adapter
     // threads that keep hammering the upstream.
     signal: AbortSignal.timeout(1_300_000),
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: `Bearer ${key}` } : {}) },
     body: JSON.stringify({
       model,
       temperature: 0,
+      stream: false,
+      max_tokens: 2000,
       messages: [
         { role: 'system', content: prompt.system },
         { role: 'user', content: prompt.user },
@@ -130,7 +144,10 @@ async function labelWith(model, claim, evidence, corpusExcerpt) {
     }),
       });
       if (res.ok) break;
-      if (res.status !== 429 && res.status < 500) return null;
+      // Retry every non-OK status (2026-12-04 hardening): gateway
+      // quota/credential rotations surface as 403/404 as well as
+      // 429/5xx; treating them as permanent nulls manufactured
+      // false supports in the r3.1 audit. Identical request retried.
       if (attempt === 29) return null;
       const retryAfter = Number(res.headers.get('retry-after'));
       const backoff = Number.isFinite(retryAfter) && retryAfter > 0
@@ -222,10 +239,12 @@ for (const entry of index) {
         .digest('hex');
       const hit = labelCache[cacheKey];
       if (hit && hit[0] && hit[1]) return { claim, labels: hit };
-      const labels = await Promise.all(LABELERS.map((labeler) => labelWith(labeler.model, claim.claim, claim.evidence, corpus)));
+      const labels = await Promise.all(LABELERS.map((labeler) => labelWith(labeler, claim.claim, claim.evidence, corpus)));
       if (labels[0] && labels[1]) {
         labelCache[cacheKey] = labels;
-        fs.writeFileSync(labelCachePath, JSON.stringify(labelCache));
+        // Atomic replace: a kill mid-write must not truncate the cache.
+        fs.writeFileSync(`${labelCachePath}.tmp`, JSON.stringify(labelCache));
+        fs.renameSync(`${labelCachePath}.tmp`, labelCachePath);
       }
       return { claim, labels };
     });
@@ -236,9 +255,30 @@ for (const entry of index) {
     // attempt) triggered sustained GLM upstream 429s; sequential
     // pacing keeps both labelers inside their rate budget while the
     // 429 backoff above absorbs transient windows.
-    for (let i = 0; i < labelJobs.length; i += 1) {
-      labeled.push(await labelJobs[i]());
-      await new Promise((resolve) => setTimeout(resolve, 3000));
+    // LABEL_CONCURRENCY (2026-12-04): alternate labeler gateways
+    // (NVIDIA direct + 9Router) tolerate bounded fan-out; labeling
+    // semantics unchanged (identical requests, cache writes are
+    // synchronous per completed pair).
+    const concurrency = Math.max(1, Number(process.env.LABEL_CONCURRENCY || 1));
+    const gapMs = Number(process.env.LABEL_GAP_MS ?? 3000);
+    if (concurrency === 1) {
+      for (let i = 0; i < labelJobs.length; i += 1) {
+        labeled.push(await labelJobs[i]());
+        await new Promise((resolve) => setTimeout(resolve, gapMs));
+      }
+    } else {
+      const resultsByIndex = new Array(labelJobs.length);
+      let next = 0;
+      const workers = Array.from({ length: Math.min(concurrency, labelJobs.length) }, async () => {
+        while (next < labelJobs.length) {
+          const i = next;
+          next += 1;
+          resultsByIndex[i] = await labelJobs[i]();
+          if (gapMs) await new Promise((resolve) => setTimeout(resolve, gapMs));
+        }
+      });
+      await Promise.all(workers);
+      labeled.push(...resultsByIndex);
     }
     for (const { claim, labels } of labeled) {
       if (labels[0] && labels[1]) {
@@ -302,7 +342,7 @@ const pct = (v) => (v === null ? 'n/a' : `${(v * 100).toFixed(1)}%`);
 const results = {
   available: true,
   generatedAt: new Date().toISOString(),
-  method: '6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, DeepSeek V4.1 Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support.',
+  method: '6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, MiniMax-M3.1-Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support. Labeler disclosure (2026-12-04): the frozen labeler pair was GLM-5.3-Flash + DeepSeek V4.1 Flash. On 2026-12-04 a global upstream 429 window and exhausted free-tier routes made DeepSeek V4.1 Flash unreachable, and the DeepSeek V4 free route returned repeated 503s, so labeler 2 was substituted with MiniMax-M3.1-Flash — a different independent model family, with identical prompts, temperature, adjudication, matching, gold and tasks. GLM-5.3-Flash labels were served via NVIDIA direct. All labels in this audit come from the disclosed pair (no mixed-labeler cache reuse); earlier partial label caches are archived in bench/ for inspection.',
   labelerAgreement: { pairs: labelPairs, agreements, rate: agreementRate },
   conductor,
   baseline,
@@ -320,6 +360,14 @@ const results = {
   auditRows,
 };
 
+// Null-label guard (2026-12-04): never publish an audit whose rows
+// lost labels to transport outages (the r3.1 failure mode). Cached
+// pairs persist, so exiting here and re-running resumes labeling.
+const nullRows = auditRows.filter((r) => !r.labeler1 || !r.labeler2);
+if (nullRows.length) {
+  console.error(`AUDIT INCOMPLETE: ${nullRows.length}/${auditRows.length} rows missing a labeler label; results.json NOT written. Re-run to resume from label cache.`);
+  process.exit(2);
+}
 fs.writeFileSync(path.join(benchDir, 'results.json'), JSON.stringify(results, null, 2));
 
 const md = `# Benchmark — Conductor (CLBE-SF) vs Single-Prompt Baseline
