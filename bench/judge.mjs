@@ -25,11 +25,12 @@ const system = [
 
 const res = await fetch(`${MULTOS}/chat/completions`, {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/json', ...(process.env.MULTOS_KEY ? { Authorization: `Bearer ${process.env.MULTOS_KEY}` } : {}) },
   body: JSON.stringify({
     model,
+    stream: false,
     temperature: 0.2,
-    max_tokens: 3000,
+    max_tokens: 8000,
     messages: [
       { role: 'system', content: system },
       { role: 'user', content: pack },
@@ -38,6 +39,7 @@ const res = await fetch(`${MULTOS}/chat/completions`, {
 });
 if (!res.ok) throw new Error(`judge HTTP ${res.status}: ${await res.text()}`);
 const data = await res.json();
+const _msg = data.choices?.[0]?.message || {}; if (!_msg.content && _msg.reasoning_content) _msg.content = _msg.reasoning_content;
 const content = data.choices?.[0]?.message?.content || '';
 fs.writeFileSync(path.join(import.meta.dirname, outfile), `# Independent judge: ${model}\n\n${content}\n`);
 console.log(content.slice(0, 2500));
