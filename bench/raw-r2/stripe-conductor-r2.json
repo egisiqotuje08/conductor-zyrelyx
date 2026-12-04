@@ -1,0 +1,1417 @@
+{
+  "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+  "wallMs": 601062,
+  "run": {
+    "id": "801a59b0-f526-4030-a36f-55072a25db89",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Stripe as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://stripe.com/pricing",
+      "https://stripe.com/security",
+      "https://status.stripe.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-02T23:01:35.186Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research Stripe pricing page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://stripe.com/pricing",
+            "task": "Extract atomic claims about pricing, fees, included features, and transaction or service limits. Record exact wording, relevant qualifiers, and evidence gaps; do not infer unsupported terms."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research Stripe security page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://stripe.com/security",
+            "task": "Extract atomic claims about security, compliance, and data handling. Record exact wording, relevant qualifiers, and evidence gaps; distinguish stated certifications or controls from implications."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Research Stripe status page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.stripe.com/",
+            "task": "Extract relevant claims about service availability, uptime, incidents, and status reporting. Record page scope, time period, exact wording, and evidence gaps; do not treat status-page information as an SLA unless stated."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build vendor claim ledger and identify gaps",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Using the researcher findings, create an atomic claim ledger grouped by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, distinguish sourced claims from unsupported claims, and list topics with no evidence as gaps."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review diligence analysis for evidentiary rigor",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Check the claim ledger and gap list for unsupported assertions, conflated concepts, missing qualifiers, and overlooked cross-page contradictions. Return corrections and cautions for the briefing."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft Stripe vendor diligence briefing",
+          "dependsOn": [
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing from the reviewed ledger and critique. Separate verified page claims, contradictions or limitations, and evidence gaps; never present an unsupported vendor claim as fact."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing with clear headings and a readable claim ledger, preserving source attribution, qualifiers, contradictions, and evidence gaps without adding claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:01:35.199Z",
+        "finishedAt": "2026-12-02T23:01:47.771Z",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Stripe pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/pricing",
+                "task": "Extract atomic claims about pricing, fees, included features, and transaction or service limits. Record exact wording, relevant qualifiers, and evidence gaps; do not infer unsupported terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Stripe security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/security",
+                "task": "Extract atomic claims about security, compliance, and data handling. Record exact wording, relevant qualifiers, and evidence gaps; distinguish stated certifications or controls from implications."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Stripe status page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.stripe.com/",
+                "task": "Extract relevant claims about service availability, uptime, incidents, and status reporting. Record page scope, time period, exact wording, and evidence gaps; do not treat status-page information as an SLA unless stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Using the researcher findings, create an atomic claim ledger grouped by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, distinguish sourced claims from unsupported claims, and list topics with no evidence as gaps."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis for evidentiary rigor",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and gap list for unsupported assertions, conflated concepts, missing qualifiers, and overlooked cross-page contradictions. Return corrections and cautions for the briefing."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Stripe vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing from the reviewed ledger and critique. Separate verified page claims, contradictions or limitations, and evidence gaps; never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing with clear headings and a readable claim ledger, preserving source attribution, qualifiers, contradictions, and evidence gaps without adding claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:01:47.793Z",
+        "finishedAt": "2026-12-02T23:02:07.130Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "The supplied fetch for Stripe’s Pricing & Fees page contains navigation and product-catalogue text but no explicit prices, fee terms, included pricing features, or transaction or service limits in the returned text.",
+              "sourceUrl": "https://stripe.com/en-hk/pricing",
+              "evidence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments",
+              "evidenceVerified": true,
+              "entailmentScore": 0.136,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "failed",
+        "error": "Step \"r2\" exceeded its timeout of 300000ms",
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:01:47.795Z",
+        "finishedAt": "2026-12-02T23:06:47.793Z"
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:01:47.797Z",
+        "finishedAt": "2026-12-02T23:02:03.902Z",
+        "output": {
+          "findings": [
+            {
+              "claim": "The fetched status-page text provides no verifiable availability, uptime, incident, scope, or reporting-period details; it contains only “Loading...”.",
+              "sourceUrl": "https://status.stripe.com/",
+              "evidence": "Loading...",
+              "evidenceVerified": true,
+              "entailmentScore": 0.059,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:06:47.805Z",
+        "finishedAt": "2026-12-02T23:07:42.379Z",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no explicit prices.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no explicit prices."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no fee terms.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no fee terms."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no transaction limits.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no transaction limits."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no service limits.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no service limits."
+              ]
+            },
+            {
+              "point": "The fetched status-page text contains only “Loading...”.",
+              "support": [
+                "https://status.stripe.com/ — returned text: “Loading...”."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable availability details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable availability details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable uptime details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable uptime details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable incident details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable incident details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable scope details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable scope details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable reporting-period details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable reporting-period details are provided."
+              ]
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: the returned text also contains no included pricing features. Prices, fee terms, included features, and transaction or service limits remain unverified from this fetch; it does not establish whether those details appear elsewhere.",
+            "SLA/uptime: the status-page fetch provides no verifiable availability, uptime, incident, scope, or reporting-period details. No separate SLA terms are included in the supplied findings.",
+            "Security/compliance: no security-page finding or fetched page text was supplied for https://stripe.com/security, so no security or compliance claim can be substantiated from these findings.",
+            "Data handling: no data-handling findings or source evidence were supplied, so Stripe-specific data-handling claims cannot be verified."
+          ]
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:07:42.385Z",
+        "finishedAt": "2026-12-02T23:10:47.568Z",
+        "output": {
+          "verdicts": [
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no explicit prices.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no explicit prices. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no explicit prices and identifies the Stripe pricing page. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no explicit prices."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no fee terms.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no fee terms. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no fee terms, matching the claim about the supplied fetch. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no fee terms."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no transaction limits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no transaction limits. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no transaction limits and identifies the Stripe Pricing & Fees page URL. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no transaction limits."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no service limits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no service limits. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no service limits. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no service limits."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text contains only “Loading...”.",
+              "status": "partially_supported",
+              "reason": "The cited span identifies the returned text as “Loading...”, supporting that it was the only returned text. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence gives the returned text as “Loading...”, with no other text shown. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — returned text: “Loading...”."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable availability details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable availability details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable availability details are provided, matching the claim. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable availability details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable uptime details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable uptime details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable uptime details are provided for the status page. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable uptime details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable incident details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable incident details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the finding states that no verifiable incident details are provided, matching the claim about the fetched status-page text. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable incident details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable scope details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable scope details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable scope details are provided for the status page. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable scope details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable reporting-period details.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says no verifiable reporting-period details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable reporting-period details are provided. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable reporting-period details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:10:47.576Z",
+        "finishedAt": "2026-12-02T23:11:18.876Z",
+        "output": {
+          "title": "Stripe vendor diligence: evidence gaps and fetch limitations",
+          "summary": "The evidence is narrow: one Hong Kong pricing-page fetch and a status-page fetch. It supports only that no prices, fees, or limits appeared in the pricing response; status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. No contradiction is established; these gaps are not negative findings.",
+          "sections": [
+            {
+              "heading": "Pricing: the fetch does not establish actual charges",
+              "body": "Reviewed findings support that the supplied fetch of Stripe’s Hong Kong pricing URL contains no explicit prices, fee terms, transaction limits, or service limits. This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL, so confirm the applicable regional and product schedule and account-specific terms.",
+              "citations": [
+                "https://stripe.com/en-hk/pricing",
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "Availability and SLA: inconclusive",
+              "body": "The status-page fetch is reported as returning “Loading...” and as lacking verifiable availability, uptime, incident, and scope details. The critic marked those points partially supported, so treat them as fetch limitations—not proof that the status service provides no such data. The review supports that no verifiable reporting-period details were present in the fetched text. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies.",
+              "citations": [
+                "https://status.stripe.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, and data handling: not assessed",
+              "body": "The supplied source list includes Stripe’s security page, but no reviewed verdicts or extracted findings substantiate controls, certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. These are evidence gaps, not evidence that safeguards or terms are absent. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms.",
+              "citations": [
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?",
+            "What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?",
+            "Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?",
+            "Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?",
+            "What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-02T23:11:18.887Z",
+        "finishedAt": "2026-12-02T23:11:31.470Z",
+        "output": {
+          "markdown": "# Stripe Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied evidence is narrow: one fetch of Stripe’s Hong Kong pricing page and one status-page fetch. The pricing fetch supports only that no prices, fees, or limits appeared in its returned text; the status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. **No contradiction is established; these evidence gaps are not negative findings.**\n\n## Claim ledger\n\n| Area | Finding from supplied review | Qualification and evidence gap | Sources |\n|---|---|---|---|\n| **Pricing** | The returned text from Stripe’s Hong Kong pricing URL contained no explicit prices, fee terms, transaction limits, or service limits. | This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL. Confirm the applicable regional and product schedule and account-specific terms. | [Hong Kong pricing page](https://stripe.com/en-hk/pricing); [pricing page](https://stripe.com/pricing) |\n| **Availability and SLA** | The status-page fetch was reported as returning “Loading...”. The review supports that no verifiable reporting-period details were present in the fetched text. | The critic marked the reported absence of verifiable availability, uptime, incident, and scope details as partially supported. Treat these as fetch limitations, not proof that the status service provides no such data. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies. | [Stripe status page](https://status.stripe.com/) |\n| **Security, compliance, and data handling** | Stripe’s security page appears in the supplied source list, but no reviewed verdicts or extracted findings substantiate the relevant controls or terms. | Evidence gaps—not evidence that safeguards or terms are absent. The supplied review does not substantiate certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms. | [Stripe security page](https://stripe.com/security) |\n\n## Open questions\n\n- What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?\n- What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?\n- Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?\n- Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?\n- What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 33677,
+      "costUsd": 0.21922300000000006
+    },
+    "result": {
+      "title": "Stripe vendor diligence: evidence gaps and fetch limitations",
+      "summary": "The evidence is narrow: one Hong Kong pricing-page fetch and a status-page fetch. It supports only that no prices, fees, or limits appeared in the pricing response; status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. No contradiction is established; these gaps are not negative findings.",
+      "sections": [
+        {
+          "heading": "Pricing: the fetch does not establish actual charges",
+          "body": "Reviewed findings support that the supplied fetch of Stripe’s Hong Kong pricing URL contains no explicit prices, fee terms, transaction limits, or service limits. This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL, so confirm the applicable regional and product schedule and account-specific terms.",
+          "citations": [
+            "https://stripe.com/en-hk/pricing",
+            "https://stripe.com/pricing"
+          ]
+        },
+        {
+          "heading": "Availability and SLA: inconclusive",
+          "body": "The status-page fetch is reported as returning “Loading...” and as lacking verifiable availability, uptime, incident, and scope details. The critic marked those points partially supported, so treat them as fetch limitations—not proof that the status service provides no such data. The review supports that no verifiable reporting-period details were present in the fetched text. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies.",
+          "citations": [
+            "https://status.stripe.com/"
+          ]
+        },
+        {
+          "heading": "Security, compliance, and data handling: not assessed",
+          "body": "The supplied source list includes Stripe’s security page, but no reviewed verdicts or extracted findings substantiate controls, certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. These are evidence gaps, not evidence that safeguards or terms are absent. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms.",
+          "citations": [
+            "https://stripe.com/security"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?",
+        "What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?",
+        "Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?",
+        "Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?",
+        "What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+      ],
+      "markdown": "# Stripe Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied evidence is narrow: one fetch of Stripe’s Hong Kong pricing page and one status-page fetch. The pricing fetch supports only that no prices, fees, or limits appeared in its returned text; the status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. **No contradiction is established; these evidence gaps are not negative findings.**\n\n## Claim ledger\n\n| Area | Finding from supplied review | Qualification and evidence gap | Sources |\n|---|---|---|---|\n| **Pricing** | The returned text from Stripe’s Hong Kong pricing URL contained no explicit prices, fee terms, transaction limits, or service limits. | This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL. Confirm the applicable regional and product schedule and account-specific terms. | [Hong Kong pricing page](https://stripe.com/en-hk/pricing); [pricing page](https://stripe.com/pricing) |\n| **Availability and SLA** | The status-page fetch was reported as returning “Loading...”. The review supports that no verifiable reporting-period details were present in the fetched text. | The critic marked the reported absence of verifiable availability, uptime, incident, and scope details as partially supported. Treat these as fetch limitations, not proof that the status service provides no such data. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies. | [Stripe status page](https://status.stripe.com/) |\n| **Security, compliance, and data handling** | Stripe’s security page appears in the supplied source list, but no reviewed verdicts or extracted findings substantiate the relevant controls or terms. | Evidence gaps—not evidence that safeguards or terms are absent. The supplied review does not substantiate certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms. | [Stripe security page](https://stripe.com/security) |\n\n## Open questions\n\n- What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?\n- What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?\n- Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?\n- Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?\n- What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-02T23:01:35.199Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.768Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Stripe pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/pricing",
+                "task": "Extract atomic claims about pricing, fees, included features, and transaction or service limits. Record exact wording, relevant qualifiers, and evidence gaps; do not infer unsupported terms."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Stripe security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/security",
+                "task": "Extract atomic claims about security, compliance, and data handling. Record exact wording, relevant qualifiers, and evidence gaps; distinguish stated certifications or controls from implications."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research Stripe status page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.stripe.com/",
+                "task": "Extract relevant claims about service availability, uptime, incidents, and status reporting. Record page scope, time period, exact wording, and evidence gaps; do not treat status-page information as an SLA unless stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build vendor claim ledger and identify gaps",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Using the researcher findings, create an atomic claim ledger grouped by pricing, SLA/uptime, security/compliance, and data handling. Compare sources for contradictions, distinguish sourced claims from unsupported claims, and list topics with no evidence as gaps."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis for evidentiary rigor",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and gap list for unsupported assertions, conflated concepts, missing qualifiers, and overlooked cross-page contradictions. Return corrections and cautions for the briefing."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft Stripe vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing from the reviewed ledger and critique. Separate verified page claims, contradictions or limitations, and evidence gaps; never present an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing with clear headings and a readable claim ledger, preserving source attribution, qualifiers, contradictions, and evidence gaps without adding claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1315
+        },
+        "costUsd": 0.01315,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.793Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.795Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.797Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.801Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.802Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:47.804Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:48.687Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "result": {
+          "url": "https://stripe.com/pricing",
+          "finalUrl": "https://stripe.com/en-hk/pricing",
+          "status": 200,
+          "title": "Pricing & Fees",
+          "textLength": 1130,
+          "textPreview": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:48.696Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:48.730Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "result": {
+          "url": "https://stripe.com/pricing",
+          "finalUrl": "https://stripe.com/en-hk/pricing",
+          "status": 200,
+          "title": "Pricing & Fees",
+          "textLength": 1130,
+          "textPreview": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:48.731Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:49.333Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "result": {
+          "url": "https://stripe.com/pricing",
+          "finalUrl": "https://stripe.com/en-hk/pricing",
+          "status": 200,
+          "title": "Pricing & Fees",
+          "textLength": 1130,
+          "textPreview": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:49.336Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:50.965Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "result": {
+          "url": "https://stripe.com/security",
+          "finalUrl": "https://docs.stripe.com/security",
+          "status": 200,
+          "title": "Security at Stripe | Stripe Documentation",
+          "textLength": 8000,
+          "textPreview": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Wor"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:50.967Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.017Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "result": {
+          "url": "https://stripe.com/security",
+          "finalUrl": "https://docs.stripe.com/security",
+          "status": 200,
+          "title": "Security at Stripe | Stripe Documentation",
+          "textLength": 8000,
+          "textPreview": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Wor"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.018Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.161Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "result": {
+          "url": "https://status.stripe.com/",
+          "finalUrl": "https://status.stripe.com/",
+          "status": 200,
+          "title": "Stripe system status",
+          "textLength": 10,
+          "textPreview": "Loading..."
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.218Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "result": {
+          "url": "https://status.stripe.com/",
+          "finalUrl": "https://status.stripe.com/",
+          "status": 200,
+          "title": "Stripe system status",
+          "textLength": 10,
+          "textPreview": "Loading..."
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.783Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "result": {
+          "url": "https://stripe.com/security",
+          "finalUrl": "https://docs.stripe.com/security",
+          "status": 200,
+          "title": "Security at Stripe | Stripe Documentation",
+          "textLength": 8000,
+          "textPreview": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Wor"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.791Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:01:51.809Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Stripe security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "result": {
+          "url": "https://status.stripe.com/",
+          "finalUrl": "https://status.stripe.com/",
+          "status": 200,
+          "title": "Stripe system status",
+          "textLength": 10,
+          "textPreview": "Loading..."
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:02:03.885Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research Stripe status page",
+        "output": {
+          "findings": [
+            {
+              "claim": "The fetched status-page text provides no verifiable availability, uptime, incident, scope, or reporting-period details; it contains only “Loading...”.",
+              "sourceUrl": "https://status.stripe.com/",
+              "evidence": "Loading...",
+              "evidenceVerified": true,
+              "entailmentScore": 0.059,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2776
+        },
+        "costUsd": 0.02776,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:02:07.123Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Stripe pricing page",
+        "output": {
+          "findings": [
+            {
+              "claim": "The supplied fetch for Stripe’s Pricing & Fees page contains navigation and product-catalogue text but no explicit prices, fee terms, included pricing features, or transaction or service limits in the returned text.",
+              "sourceUrl": "https://stripe.com/en-hk/pricing",
+              "evidence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments",
+              "evidenceVerified": true,
+              "entailmentScore": 0.136,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 4067
+        },
+        "costUsd": 0.040670000000000005,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:06:47.805Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify gaps",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:07:42.372Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build vendor claim ledger and identify gaps",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no explicit prices.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no explicit prices."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no fee terms.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no fee terms."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no transaction limits.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no transaction limits."
+              ]
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no service limits.",
+              "support": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no service limits."
+              ]
+            },
+            {
+              "point": "The fetched status-page text contains only “Loading...”.",
+              "support": [
+                "https://status.stripe.com/ — returned text: “Loading...”."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable availability details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable availability details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable uptime details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable uptime details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable incident details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable incident details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable scope details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable scope details are provided."
+              ]
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable reporting-period details.",
+              "support": [
+                "https://status.stripe.com/ — the finding states that no verifiable reporting-period details are provided."
+              ]
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: the returned text also contains no included pricing features. Prices, fee terms, included features, and transaction or service limits remain unverified from this fetch; it does not establish whether those details appear elsewhere.",
+            "SLA/uptime: the status-page fetch provides no verifiable availability, uptime, incident, scope, or reporting-period details. No separate SLA terms are included in the supplied findings.",
+            "Security/compliance: no security-page finding or fetched page text was supplied for https://stripe.com/security, so no security or compliance claim can be substantiated from these findings.",
+            "Data handling: no data-handling findings or source evidence were supplied, so Stripe-specific data-handling claims cannot be verified."
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 9702
+        },
+        "costUsd": 0.0058211999999999995,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:07:42.385Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis for evidentiary rigor",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:10:47.562Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis for evidentiary rigor",
+        "output": {
+          "verdicts": [
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no explicit prices.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no explicit prices. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no explicit prices and identifies the Stripe pricing page. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no explicit prices."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no fee terms.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no fee terms. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no fee terms, matching the claim about the supplied fetch. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no fee terms."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no transaction limits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no transaction limits. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no transaction limits and identifies the Stripe Pricing & Fees page URL. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no transaction limits."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The supplied fetch for Stripe’s Pricing & Fees page contains no service limits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says the returned text contains no service limits. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that the returned text contains no service limits. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://stripe.com/en-hk/pricing — the finding states that the returned text contains no service limits."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text contains only “Loading...”.",
+              "status": "partially_supported",
+              "reason": "The cited span identifies the returned text as “Loading...”, supporting that it was the only returned text. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence gives the returned text as “Loading...”, with no other text shown. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — returned text: “Loading...”."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable availability details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable availability details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable availability details are provided, matching the claim. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable availability details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable uptime details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable uptime details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable uptime details are provided for the status page. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable uptime details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable incident details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable incident details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says the finding states that no verifiable incident details are provided, matching the claim about the fetched status-page text. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable incident details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable scope details.",
+              "status": "partially_supported",
+              "reason": "The cited finding expressly says no verifiable scope details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable scope details are provided for the status page. Blind verifier said entailed but deterministic checks disagree; downgraded.]",
+              "entailmentScore": 0.5,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable scope details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "The fetched status-page text provides no verifiable reporting-period details.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited finding expressly says no verifiable reporting-period details are provided. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence explicitly states that no verifiable reporting-period details are provided. Span paraphrased but blind entailment and lexical overlap agree; accepted as supported.]",
+              "entailmentScore": 0.946,
+              "evidenceSpans": [
+                "https://status.stripe.com/ — the finding states that no verifiable reporting-period details are provided."
+              ],
+              "spanMatch": false,
+              "blindLabel": "entailed",
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 5830
+        },
+        "costUsd": 0.058300000000000005,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:10:47.576Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Stripe vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:11:18.870Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft Stripe vendor diligence briefing",
+        "output": {
+          "title": "Stripe vendor diligence: evidence gaps and fetch limitations",
+          "summary": "The evidence is narrow: one Hong Kong pricing-page fetch and a status-page fetch. It supports only that no prices, fees, or limits appeared in the pricing response; status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. No contradiction is established; these gaps are not negative findings.",
+          "sections": [
+            {
+              "heading": "Pricing: the fetch does not establish actual charges",
+              "body": "Reviewed findings support that the supplied fetch of Stripe’s Hong Kong pricing URL contains no explicit prices, fee terms, transaction limits, or service limits. This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL, so confirm the applicable regional and product schedule and account-specific terms.",
+              "citations": [
+                "https://stripe.com/en-hk/pricing",
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "Availability and SLA: inconclusive",
+              "body": "The status-page fetch is reported as returning “Loading...” and as lacking verifiable availability, uptime, incident, and scope details. The critic marked those points partially supported, so treat them as fetch limitations—not proof that the status service provides no such data. The review supports that no verifiable reporting-period details were present in the fetched text. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies.",
+              "citations": [
+                "https://status.stripe.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, and data handling: not assessed",
+              "body": "The supplied source list includes Stripe’s security page, but no reviewed verdicts or extracted findings substantiate controls, certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. These are evidence gaps, not evidence that safeguards or terms are absent. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms.",
+              "citations": [
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?",
+            "What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?",
+            "Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?",
+            "Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?",
+            "What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 7184
+        },
+        "costUsd": 0.07184,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:11:18.887Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-02T23:11:31.464Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "output": {
+          "markdown": "# Stripe Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied evidence is narrow: one fetch of Stripe’s Hong Kong pricing page and one status-page fetch. The pricing fetch supports only that no prices, fees, or limits appeared in its returned text; the status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. **No contradiction is established; these evidence gaps are not negative findings.**\n\n## Claim ledger\n\n| Area | Finding from supplied review | Qualification and evidence gap | Sources |\n|---|---|---|---|\n| **Pricing** | The returned text from Stripe’s Hong Kong pricing URL contained no explicit prices, fee terms, transaction limits, or service limits. | This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL. Confirm the applicable regional and product schedule and account-specific terms. | [Hong Kong pricing page](https://stripe.com/en-hk/pricing); [pricing page](https://stripe.com/pricing) |\n| **Availability and SLA** | The status-page fetch was reported as returning “Loading...”. The review supports that no verifiable reporting-period details were present in the fetched text. | The critic marked the reported absence of verifiable availability, uptime, incident, and scope details as partially supported. Treat these as fetch limitations, not proof that the status service provides no such data. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies. | [Stripe status page](https://status.stripe.com/) |\n| **Security, compliance, and data handling** | Stripe’s security page appears in the supplied source list, but no reviewed verdicts or extracted findings substantiate the relevant controls or terms. | Evidence gaps—not evidence that safeguards or terms are absent. The supplied review does not substantiate certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms. | [Stripe security page](https://stripe.com/security) |\n\n## Open questions\n\n- What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?\n- What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?\n- Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?\n- Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?\n- What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2803
+        },
+        "costUsd": 0.0016817999999999998,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-02T23:11:31.483Z",
+        "runId": "801a59b0-f526-4030-a36f-55072a25db89",
+        "type": "run_completed",
+        "result": {
+          "title": "Stripe vendor diligence: evidence gaps and fetch limitations",
+          "summary": "The evidence is narrow: one Hong Kong pricing-page fetch and a status-page fetch. It supports only that no prices, fees, or limits appeared in the pricing response; status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. No contradiction is established; these gaps are not negative findings.",
+          "sections": [
+            {
+              "heading": "Pricing: the fetch does not establish actual charges",
+              "body": "Reviewed findings support that the supplied fetch of Stripe’s Hong Kong pricing URL contains no explicit prices, fee terms, transaction limits, or service limits. This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL, so confirm the applicable regional and product schedule and account-specific terms.",
+              "citations": [
+                "https://stripe.com/en-hk/pricing",
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "Availability and SLA: inconclusive",
+              "body": "The status-page fetch is reported as returning “Loading...” and as lacking verifiable availability, uptime, incident, and scope details. The critic marked those points partially supported, so treat them as fetch limitations—not proof that the status service provides no such data. The review supports that no verifiable reporting-period details were present in the fetched text. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies.",
+              "citations": [
+                "https://status.stripe.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, and data handling: not assessed",
+              "body": "The supplied source list includes Stripe’s security page, but no reviewed verdicts or extracted findings substantiate controls, certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. These are evidence gaps, not evidence that safeguards or terms are absent. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms.",
+              "citations": [
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?",
+            "What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?",
+            "Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?",
+            "Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?",
+            "What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+          ],
+          "markdown": "# Stripe Vendor Diligence Briefing\n\n## Executive summary\n\nThe supplied evidence is narrow: one fetch of Stripe’s Hong Kong pricing page and one status-page fetch. The pricing fetch supports only that no prices, fees, or limits appeared in its returned text; the status findings are partly supported. No supplied verdicts substantiate contractual SLA, security/compliance, or data-handling terms. **No contradiction is established; these evidence gaps are not negative findings.**\n\n## Claim ledger\n\n| Area | Finding from supplied review | Qualification and evidence gap | Sources |\n|---|---|---|---|\n| **Pricing** | The returned text from Stripe’s Hong Kong pricing URL contained no explicit prices, fee terms, transaction limits, or service limits. | This describes the returned text only; it does not establish that Stripe has no charges or limits. The source list also includes a generic pricing URL. Confirm the applicable regional and product schedule and account-specific terms. | [Hong Kong pricing page](https://stripe.com/en-hk/pricing); [pricing page](https://stripe.com/pricing) |\n| **Availability and SLA** | The status-page fetch was reported as returning “Loading...”. The review supports that no verifiable reporting-period details were present in the fetched text. | The critic marked the reported absence of verifiable availability, uptime, incident, and scope details as partially supported. Treat these as fetch limitations, not proof that the status service provides no such data. This packet does not establish a contractual SLA, uptime target, exclusions, or remedies. | [Stripe status page](https://status.stripe.com/) |\n| **Security, compliance, and data handling** | Stripe’s security page appears in the supplied source list, but no reviewed verdicts or extracted findings substantiate the relevant controls or terms. | Evidence gaps—not evidence that safeguards or terms are absent. The supplied review does not substantiate certifications, compliance scope, data location, retention or deletion, subprocessors, or data use. Request applicable assurance reports, the DPA, a subprocessors list, and service-specific terms. | [Stripe security page](https://stripe.com/security) |\n\n## Open questions\n\n- What prices, fees, and transaction or service limits apply by country, product, payment method, volume, and negotiated plan?\n- What contractual uptime or service commitment applies to each product, including its measurement period, exclusions, remedies, and support commitments?\n- Can Stripe provide authoritative status reporting with covered service scope, historical incidents, reporting periods, and availability metrics?\n- Which security controls, certifications, and assurance reports cover the specific services being considered, and what is their compliance scope?\n- What terms govern data roles, location and transfers, subprocessors, retention and deletion, secondary use, and breach notification?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 33677,
+          "costUsd": 0.21922300000000006
+        }
+      }
+    ],
+    "corpus": {
+      "https://stripe.com/pricing": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue Metronome Usage-based billing Subscriptions Subscription management Invoicing One-time or recurring Tax Sales tax & VAT automation Revenue Recognition Accounting automation Stripe Sigma Custom reports Data Pipeline Data sync Money management Global Payouts Payouts to third parties Crypto Wallet, stablecoin issuing and card infrastructure Embedded Finance Connect Payments for platforms More Product roadmap See what's ahead Radar Fraud prevention Atlas Start-up incorporation <a class=\"RefreshedNavItem__link\" href=\"/en-hk/climate\" data-js-controller='AnalyticsButton' data-analytics-category='Navigation' data-analytics-action=",
+      "https://stripe.com/en-hk/pricing": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue Metronome Usage-based billing Subscriptions Subscription management Invoicing One-time or recurring Tax Sales tax & VAT automation Revenue Recognition Accounting automation Stripe Sigma Custom reports Data Pipeline Data sync Money management Global Payouts Payouts to third parties Crypto Wallet, stablecoin issuing and card infrastructure Embedded Finance Connect Payments for platforms More Product roadmap See what's ahead Radar Fraud prevention Atlas Start-up incorporation <a class=\"RefreshedNavItem__link\" href=\"/en-hk/climate\" data-js-controller='AnalyticsButton' data-analytics-category='Navigation' data-analytics-action=",
+      "https://stripe.com/security": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Workflows Batch jobs Stripe health alerts File uploads AI tools Agent plugins Model Context Protocol Agent skills Stripe Directory Extend Stripe Overview Build Stripe apps Use apps from Stripe Build extensions Custom objects Security and privacy Security Integration guide Python library PGP key Security logs and alerts Activity logs Stripebot web crawler Handling customer deletion requests Redact personal data Partners Partner ecosystem Partner certification Hong Kong English (United States) Home / Developer resources Security at Stripe Learn how Stripe handles security. Ask about this page Copy for LLM View as Markdown Set up agent Our users trust Stripe with their sensitive data and rely on us to be good custodians of their customers’ data as well. As a payments infrastructure company, our security posture continually evolves to meet the rigorous standards of the global financial industry. Standards and regulations compliance Stripe maintains its security practices with the following standards and regulations. PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 . This is the most stringent level of certification available in the payments industry. This audit includes both the Stripe Card Data Vault (CDV) and the secure software development of our integration code. We provide our users with features to automate some aspects of PCI compliance. We analyze the user’s integration method and dynamically inform them of which PCI validation form to use. If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries, we provide assistance in completing their PCI validation form ( Self-Assessment Questionnaire ) in the Dashboard. We publish a PCI Compliance Guide to help educate our users about PCI compliance and how Stripe can help. System and Organization Controls (SOC) reports Stripe’s systems, processes, and controls are regularly audited as part of our SOC 1 and SOC 2 compliance programs. SOC 1 and SOC 2 Type II reports are produced annually and can be provided upon request. The Auditing Standards Board of the American Institute of Certified Public Accountants ( AICPA ) developed the SOC 3 report, which is based on the AICPA Trust Services Criteria (TSC). Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality. View our recent SOC 3 report . EMVCo standard for card terminals Stripe Terminal is certified to the EMVCo Level 1 and 2 standards of EMV® Specifications for card and terminal security and interoperability. Terminal is also certified to the PCI Payment Application Data Security Standard (PA-DSS), the global security standard that aims to prevent payment applications developed for third parties from storing prohibited secure data. NIST Cybersecurity Framework Stripe’s suite of information security policies and their overarching design are aligned with the NIST Cybersecurity Framework . Our security practices meet the standards of our enterprise customers who must provide secure products like on-demand cloud computing and storage platforms (for example, DigitalOcean and Slack). Privacy and data protection The Stripe privacy practices comply with CBPR and PRP systems as evidenced by the CBPR and PRP certifications Stripe has obtained. See the status of our CBPR and PRP certifications. Stripe also complies with the EU-US Data Privacy Framework (EU-US DPF), the UK Extension to the EU-US DPF, and the Swiss-US Data Privacy Framework as set forth by the US Department of Commerce. See our certifications . We continuously implement evolving privacy and data protection processes, procedures, and best practices under all applicable privacy and data protection regimes. For more information, see the following Stripe resources: Privacy Policy Privacy Center Data Processing Agreement Stripe product security Security is one of Stripe’s guiding principles for all our product design and infrastructure decisions. We offer a range of features to help our users better protect their Stripe data. Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS . We recommend passkeys or hardware security keys because they’re resistant to phishing. SMS-based MFA is vulnerable to SIM-swapping and interception, so use it only as a last resort. We also support single sign-on through Security Assertion Markup Language (SAML) 2.0, allowing you to mandate sign-in requirements, configure access control, and instantly onboard team members through just-in-time (JIT) account provisioning. If you use SSO with SCIM, you can enforce authentication policies centrally through your identity provider. Stripe authenticates support requests. Send support requests from the Dashboard after you log in. Otherwise, we verify that you have access to the account before we respond. Requiring authentication minimizes the risk of sharing information with unauthorized people. Access restriction and auditing From the Dashboard, you can assign different detailed roles to enable least-privilege access for your employees, and create restricted API keys to reduce the security and reliability risk of API key exposure. You can also configure access policies for API keys to prevent use from unauthorized locations. You can also view audit logs of important account changes and activity in your security history . These audit logs contain records of sensitive account activity, such as logging in or changing bank account information. We monitor logins and note: If they’re from the same or usual devices If they’re from consistent IP addresses Failed attempts Users can export historical information from the logs. For time-sensitive activities, specifically logins from unknown IPs and devices, Stripe sends automatic email notifications to the user, so they don’t need to manually review the logs. HTTPS and HSTS for secure connections We mandate the use of HTTPS for all services using TLS (SSL), including our public website and the Dashboard . We regularly audit the details of our implementation, including the certificates we serve, the certificate authorities we use, and the ciphers we support. We use HSTS to make sure that browsers interact with Stripe only over HTTPS. Stripe is also on the HSTS preloaded lists for all modern major browsers. Our systems automatically block requests made using older, less secure versions of TLS, requiring use of at least TLS 1.2 . All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS). Stripe has dedicated PGP keys for you to encrypt email communications with Stripe, or verify signed messages you receive from us. The stripe.com domain, including the Dashboard and API subdomains, is on the top domains list for Chrome, providing extra protection against homoglyph attacks. This makes it harder to create fake pages that look like stripe.com in Chrome (for example, strípe . com , which renders as the punycode xn--strpe-1sa . com ), in turn making it harder for Stripe credentials to be phished. Proactive internet monitoring We proactively scan the internet for our merchants’ API keys. If we find a compromised key, we take appropriate action, advising the user to roll their API key. We use GitHub secret scanning to alert us when a user’s API keys have been leaked on GitHub. I",
+      "https://docs.stripe.com/security": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Workflows Batch jobs Stripe health alerts File uploads AI tools Agent plugins Model Context Protocol Agent skills Stripe Directory Extend Stripe Overview Build Stripe apps Use apps from Stripe Build extensions Custom objects Security and privacy Security Integration guide Python library PGP key Security logs and alerts Activity logs Stripebot web crawler Handling customer deletion requests Redact personal data Partners Partner ecosystem Partner certification Hong Kong English (United States) Home / Developer resources Security at Stripe Learn how Stripe handles security. Ask about this page Copy for LLM View as Markdown Set up agent Our users trust Stripe with their sensitive data and rely on us to be good custodians of their customers’ data as well. As a payments infrastructure company, our security posture continually evolves to meet the rigorous standards of the global financial industry. Standards and regulations compliance Stripe maintains its security practices with the following standards and regulations. PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 . This is the most stringent level of certification available in the payments industry. This audit includes both the Stripe Card Data Vault (CDV) and the secure software development of our integration code. We provide our users with features to automate some aspects of PCI compliance. We analyze the user’s integration method and dynamically inform them of which PCI validation form to use. If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries, we provide assistance in completing their PCI validation form ( Self-Assessment Questionnaire ) in the Dashboard. We publish a PCI Compliance Guide to help educate our users about PCI compliance and how Stripe can help. System and Organization Controls (SOC) reports Stripe’s systems, processes, and controls are regularly audited as part of our SOC 1 and SOC 2 compliance programs. SOC 1 and SOC 2 Type II reports are produced annually and can be provided upon request. The Auditing Standards Board of the American Institute of Certified Public Accountants ( AICPA ) developed the SOC 3 report, which is based on the AICPA Trust Services Criteria (TSC). Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality. View our recent SOC 3 report . EMVCo standard for card terminals Stripe Terminal is certified to the EMVCo Level 1 and 2 standards of EMV® Specifications for card and terminal security and interoperability. Terminal is also certified to the PCI Payment Application Data Security Standard (PA-DSS), the global security standard that aims to prevent payment applications developed for third parties from storing prohibited secure data. NIST Cybersecurity Framework Stripe’s suite of information security policies and their overarching design are aligned with the NIST Cybersecurity Framework . Our security practices meet the standards of our enterprise customers who must provide secure products like on-demand cloud computing and storage platforms (for example, DigitalOcean and Slack). Privacy and data protection The Stripe privacy practices comply with CBPR and PRP systems as evidenced by the CBPR and PRP certifications Stripe has obtained. See the status of our CBPR and PRP certifications. Stripe also complies with the EU-US Data Privacy Framework (EU-US DPF), the UK Extension to the EU-US DPF, and the Swiss-US Data Privacy Framework as set forth by the US Department of Commerce. See our certifications . We continuously implement evolving privacy and data protection processes, procedures, and best practices under all applicable privacy and data protection regimes. For more information, see the following Stripe resources: Privacy Policy Privacy Center Data Processing Agreement Stripe product security Security is one of Stripe’s guiding principles for all our product design and infrastructure decisions. We offer a range of features to help our users better protect their Stripe data. Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS . We recommend passkeys or hardware security keys because they’re resistant to phishing. SMS-based MFA is vulnerable to SIM-swapping and interception, so use it only as a last resort. We also support single sign-on through Security Assertion Markup Language (SAML) 2.0, allowing you to mandate sign-in requirements, configure access control, and instantly onboard team members through just-in-time (JIT) account provisioning. If you use SSO with SCIM, you can enforce authentication policies centrally through your identity provider. Stripe authenticates support requests. Send support requests from the Dashboard after you log in. Otherwise, we verify that you have access to the account before we respond. Requiring authentication minimizes the risk of sharing information with unauthorized people. Access restriction and auditing From the Dashboard, you can assign different detailed roles to enable least-privilege access for your employees, and create restricted API keys to reduce the security and reliability risk of API key exposure. You can also configure access policies for API keys to prevent use from unauthorized locations. You can also view audit logs of important account changes and activity in your security history . These audit logs contain records of sensitive account activity, such as logging in or changing bank account information. We monitor logins and note: If they’re from the same or usual devices If they’re from consistent IP addresses Failed attempts Users can export historical information from the logs. For time-sensitive activities, specifically logins from unknown IPs and devices, Stripe sends automatic email notifications to the user, so they don’t need to manually review the logs. HTTPS and HSTS for secure connections We mandate the use of HTTPS for all services using TLS (SSL), including our public website and the Dashboard . We regularly audit the details of our implementation, including the certificates we serve, the certificate authorities we use, and the ciphers we support. We use HSTS to make sure that browsers interact with Stripe only over HTTPS. Stripe is also on the HSTS preloaded lists for all modern major browsers. Our systems automatically block requests made using older, less secure versions of TLS, requiring use of at least TLS 1.2 . All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS). Stripe has dedicated PGP keys for you to encrypt email communications with Stripe, or verify signed messages you receive from us. The stripe.com domain, including the Dashboard and API subdomains, is on the top domains list for Chrome, providing extra protection against homoglyph attacks. This makes it harder to create fake pages that look like stripe.com in Chrome (for example, strípe . com , which renders as the punycode xn--strpe-1sa . com ), in turn making it harder for Stripe credentials to be phished. Proactive internet monitoring We proactively scan the internet for our merchants’ API keys. If we find a compromised key, we take appropriate action, advising the user to roll their API key. We use GitHub secret scanning to alert us when a user’s API keys have been leaked on GitHub. I",
+      "https://status.stripe.com/": "Loading..."
+    },
+    "finishedAt": "2026-12-02T23:11:31.477Z"
+  }
+}

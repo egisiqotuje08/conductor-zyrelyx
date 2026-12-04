@@ -316,8 +316,64 @@ function snapSpanToCorpus(span, pageText) {
 // per pair; batching is transport, not semantics). Confirm-blind
 // below uses the same batched transport with a fresh independent
 // call, preserving the dual-check gate at a fraction of the latency.
+
+// JSON pricing-matrix pages (Cloudflare plans) serialize feature rows
+// and plan tiers as RSC flight debris; span snapping often lands on a
+// fragment like ":[0,true]}" that no verifier can read. When a snapped
+// span is matrix debris, expand it to the enclosing feature row / tier
+// object (a verbatim substring of the page, so the span check still
+// passes) and let cleanEvidence render it readably.
+function expandMatrixSpan(span, pageText) {
+  if (!span || !pageText) return span;
+  const debris = /\[0,|":\[/.test(span);
+  // Researcher evidence sometimes arrives as a quoted-token list
+  // ('"Business" "Uptime SLA" "100%"') pointing at a matrix row.
+  const quoted = [...span.matchAll(/"([^"\\]{2,60})"/g)].map((m) => m[1]);
+  let at = -1;
+  if (!debris && quoted.length >= 2) {
+    for (const marker of ['"feature":[0,"', '"name":[0,"']) {
+      for (const q of quoted) {
+        const idx = pageText.indexOf(`${marker}${q}"`);
+        if (idx >= 0) { at = idx; break; }
+      }
+      if (at >= 0) break;
+    }
+    if (at < 0) return span;
+  }
+  if (!debris && at < 0) return span;
+  const probe = span.trim().slice(0, 60);
+  if (at < 0) at = probe ? pageText.indexOf(probe) : -1;
+  if (at < 0) {
+    const token = (span.match(/[\p{L}][\p{L}\p{N} ]{5,}/u) || [''])[0].trim();
+    if (token) at = pageText.indexOf(token);
+  }
+  if (at < 0) return span;
+  const starts = ['{"feature"', '{"slug"', '"feature"', '"slug"'];
+  let start = -1;
+  for (const marker of starts) {
+    const idx = pageText.lastIndexOf(marker, at);
+    if (idx > start && at - idx <= 1200) start = idx;
+  }
+  if (start < 0) return span;
+  if (pageText[start] !== '{') start = Math.max(0, start - 1);
+  let end = pageText.indexOf(']}]}', start);
+  end = end >= 0 ? end + 5 : -1;
+  if (end < 0 || end - start > 1600) {
+    const nextRow = Math.min(
+      ...['{"feature"', '{"slug"'].map((m) => { const i = pageText.indexOf(m, start + 10); return i < 0 ? Infinity : i; }),
+    );
+    end = Number.isFinite(nextRow) ? nextRow : Math.min(pageText.length, start + 1200);
+  }
+  const expanded = pageText.slice(start, end);
+  return expanded.length > span.length ? expanded : span;
+}
+
 const BLIND_BATCH_SIZE = 8;
 const BLIND_BATCH_CONCURRENCY = 6;
+const crypto = require('node:crypto');
+function entailmentKey(claim, evidence) {
+  return crypto.createHash('sha256').update(String(claim || '')).update('\n').update(String(evidence || '')).digest('hex');
+}
 
 async function auditCriticVerdicts(dependencies, run, data) {
   if (!data || !Array.isArray(data.verdicts) || !data.verdicts.length) return;
@@ -358,7 +414,7 @@ async function auditCriticVerdicts(dependencies, run, data) {
     // Snap paraphrased spans to the verbatim corpus sentence they refer to:
     // critics often reword excerpts, which would fail the verbatim span
     // check even when the underlying sentence exists in the fetched page.
-    const snappedSpans = evidenceSpans.map((span) => snapSpanToCorpus(span, pageText));
+    const snappedSpans = evidenceSpans.map((span) => expandMatrixSpan(snapSpanToCorpus(span, pageText), pageText));
     // Round-3.1: blind verifiers and downstream auditors read the
     // cleaned (human-readable) evidence; deterministic span checks keep
     // the verbatim snapped spans. JSON-blob evidence (Cloudflare plans
@@ -370,133 +426,105 @@ async function auditCriticVerdicts(dependencies, run, data) {
       cleanedSpans,
       evidence: snappedSpans.join('\n'),
       blindEvidence: cleanedSpans.join('\n'),
-      deterministic: entailment.deterministicScore(verdict.point, snappedSpans.join('\n'), pageText),
+      deterministic: entailment.deterministicScore(verdict.point, cleanedSpans.join('\n'), pageText, { spanEvidence: snappedSpans.join('\n') }),
       falsifications: entailment.falsificationCandidates(verdict.point, texts),
       blind: null,
     });
   }
 
   if (blindEnabled) {
-    const needingBlind = prepared.filter((p) => p.evidence);
-    const batches = [];
-    for (let i = 0; i < needingBlind.length; i += BLIND_BATCH_SIZE) {
-      batches.push(needingBlind.slice(i, i + BLIND_BATCH_SIZE));
-    }
-    const runBatch = async (batch) => {
-      let labels = null;
-      try {
-        const prompt = entailment.blindBatchPrompt(
-          batch.map((p) => ({ claim: p.verdict.point, evidence: p.blindEvidence || p.evidence })),
-        );
-        const response = await llm.completeStructured({
-          tier: 'fast',
-          system: prompt.system,
-          user: prompt.user,
-          schema: entailment.BATCH_BLIND_SCHEMA,
-          tools: [],
-          agent: 'critic',
-          context: blindContext,
-          run,
-        });
-        const parsed = response && hasOwn(response, 'data') ? response.data : response;
-        if (parsed && Array.isArray(parsed.labels)) labels = parsed.labels;
-      } catch {
-        labels = null;
-      }
-      const byIndex = new Map();
-      for (const entry of labels || []) {
-        // Stable pair IDs: first label per index wins; duplicates or
-        // out-of-range indexes are ignored and fall back per-pair below.
-        if (entry && Number.isInteger(entry.index) && typeof entry.label === 'string' &&
-            entry.index >= 0 && entry.index < batch.length && !byIndex.has(entry.index)) {
-          byIndex.set(entry.index, entry);
+    // r4 latency: bounded-concurrency pool (no chunk barrier: a slow
+    // batch never blocks queued batches) + per-phase entailment cache
+    // keyed by sha256(claim + evidence). Identical pairs inside one
+    // phase share one verifier slot, so duplicate claims cost one
+    // judgment and always receive the identical label. The batch and
+    // confirm phases use SEPARATE caches and fresh calls: confirm
+    // independence (dual-check gate) is never served from the batch
+    // cache. Labels remain span-only per pair; pooling/caching is
+    // transport, not semantics.
+    const runPool = async (items, limit, worker) => {
+      let next = 0;
+      const lanes = Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (next < items.length) {
+          const index = next; next += 1;
+          await worker(items[index], index);
         }
-      }
-      await Promise.all(batch.map(async (p, index) => {
-        const batched = byIndex.get(index);
-        if (batched) {
-          p.blind = batched;
-          return;
-        }
-        // Fallback: dedicated per-pair blind call (original behavior).
-        try {
-          p.blind = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
-        } catch {
-          p.blind = null;
-        }
-      }));
+      });
+      await Promise.all(lanes);
     };
-    for (let i = 0; i < batches.length; i += BLIND_BATCH_CONCURRENCY) {
-      await Promise.all(batches.slice(i, i + BLIND_BATCH_CONCURRENCY).map(runBatch));
-    }
+    const runBlindPhase = async (targets, assign) => {
+      const cache = new Map(); // key -> Promise<label|null>
+      const unique = [];
+      const seen = new Set();
+      for (const p of targets) {
+        const key = entailmentKey(p.verdict.point, p.blindEvidence || p.evidence);
+        p._phaseKey = key;
+        if (!seen.has(key)) { seen.add(key); unique.push(p); }
+      }
+      const batches = [];
+      for (let i = 0; i < unique.length; i += BLIND_BATCH_SIZE) {
+        batches.push(unique.slice(i, i + BLIND_BATCH_SIZE));
+      }
+      const singleCached = (p) => {
+        if (!cache.has(p._phaseKey)) {
+          cache.set(p._phaseKey, (async () => {
+            try { return await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence); }
+            catch { return null; }
+          })());
+        }
+        return cache.get(p._phaseKey);
+      };
+      await runPool(batches, BLIND_BATCH_CONCURRENCY, async (batch) => {
+        let labels = null;
+        try {
+          const prompt = entailment.blindBatchPrompt(
+            batch.map((p) => ({ claim: p.verdict.point, evidence: p.blindEvidence || p.evidence })),
+          );
+          const response = await llm.completeStructured({
+            tier: 'fast',
+            system: prompt.system,
+            user: prompt.user,
+            schema: entailment.BATCH_BLIND_SCHEMA,
+            tools: [],
+            agent: 'critic',
+            context: blindContext,
+            run,
+          });
+          const parsed = response && hasOwn(response, 'data') ? response.data : response;
+          if (parsed && Array.isArray(parsed.labels)) labels = parsed.labels;
+        } catch {
+          labels = null;
+        }
+        const byIndex = new Map();
+        for (const entry of labels || []) {
+          if (entry && Number.isInteger(entry.index) && typeof entry.label === 'string' &&
+              entry.index >= 0 && entry.index < batch.length && !byIndex.has(entry.index)) {
+            byIndex.set(entry.index, entry);
+          }
+        }
+        await runPool(batch, BLIND_BATCH_CONCURRENCY, async (p, index) => {
+          const batched = byIndex.get(index);
+          if (batched) {
+            cache.set(p._phaseKey, Promise.resolve(batched));
+            return;
+          }
+          await singleCached(p);
+        });
+      });
+      for (const p of targets) {
+        const label = cache.has(p._phaseKey) ? await cache.get(p._phaseKey) : null;
+        assign(p, label && typeof label.label === 'string' ? { ...label } : null);
+        delete p._phaseKey;
+      }
+    };
 
-    // Round-3.1 confirm-blind: round-3 audit showed the single batched
-    // blind verifier is more lenient than two independent labelers
-    // (34/121 supported claims adjudicated partially_entailed). Every
-    // batched 'entailed' now gets a dedicated per-pair confirmation;
-    // supported requires both to agree (stricter label wins), mirroring
-    // dual-labeler adjudication. Non-entailed batch labels are already
-    // conservative and need no confirmation.
-    //
-    // Round-final gate (r3.2): batch and confirm labels are kept
-    // separate and both are handed to combineVerdict, whose supported
-    // gate requires batch-entailed AND confirm-entailed AND numericOk
-    // AND overlap >= 0.75 AND non-fragment. A failed confirm call
-    // leaves blindConfirm null and the gate fails closed (previously a
-    // thrown confirm silently inherited the batch 'entailed').
+    await runBlindPhase(prepared.filter((p) => p.evidence), (p, label) => { p.blind = label; });
+
+    // Round-3.1 confirm-blind + r3.2 fail-closed gate: every batched
+    // 'entailed' gets a FRESH independent confirmation phase (own
+    // cache, own calls); supported requires both phases to agree.
     const toConfirm = prepared.filter((p) => p.blind && p.blind.label === 'entailed');
-    // r4: confirmations run as fresh batched calls (independent of
-    // the first batch call; pairs still judged span-only), with
-    // per-pair fallback for any missing/invalid batched label.
-    const confirmBatches = [];
-    for (let i = 0; i < toConfirm.length; i += BLIND_BATCH_SIZE) {
-      confirmBatches.push(toConfirm.slice(i, i + BLIND_BATCH_SIZE));
-    }
-    const runConfirmBatch = async (batch) => {
-      let labels = null;
-      try {
-        const prompt = entailment.blindBatchPrompt(
-          batch.map((p) => ({ claim: p.verdict.point, evidence: p.blindEvidence || p.evidence })),
-        );
-        const response = await llm.completeStructured({
-          tier: 'fast',
-          system: prompt.system,
-          user: prompt.user,
-          schema: entailment.BATCH_BLIND_SCHEMA,
-          tools: [],
-          agent: 'critic',
-          context: blindContext,
-          run,
-        });
-        const parsed = response && hasOwn(response, 'data') ? response.data : response;
-        if (parsed && Array.isArray(parsed.labels)) labels = parsed.labels;
-      } catch {
-        labels = null;
-      }
-      const byIndex = new Map();
-      for (const entry of labels || []) {
-        if (entry && Number.isInteger(entry.index) && typeof entry.label === 'string' &&
-            entry.index >= 0 && entry.index < batch.length && !byIndex.has(entry.index)) {
-          byIndex.set(entry.index, entry);
-        }
-      }
-      await Promise.all(batch.map(async (p, index) => {
-        const batched = byIndex.get(index);
-        if (batched) {
-          p.blindConfirm = batched;
-          return;
-        }
-        try {
-          const confirm = await verifyBlindSingle(p.verdict.point, p.blindEvidence || p.evidence);
-          p.blindConfirm = confirm && typeof confirm.label === 'string' ? confirm : null;
-        } catch {
-          p.blindConfirm = null;
-        }
-      }));
-    };
-    for (let i = 0; i < confirmBatches.length; i += BLIND_BATCH_CONCURRENCY) {
-      await Promise.all(confirmBatches.slice(i, i + BLIND_BATCH_CONCURRENCY).map(runConfirmBatch));
-    }
+    await runBlindPhase(toConfirm, (p, label) => { p.blindConfirm = label; });
   }
 
   for (const p of prepared) {
@@ -1087,5 +1115,5 @@ module.exports = {
   Runner,
   createRunner,
   executeStep,
-  _internals: { researcherUrls, runGapResearch, collectFindings },
+  _internals: { researcherUrls, runGapResearch, collectFindings, auditCriticVerdicts, entailmentKey, expandMatrixSpan },
 };

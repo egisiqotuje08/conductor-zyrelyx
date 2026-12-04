@@ -276,15 +276,41 @@ function isStronglyRepresented(finding, keyPoints) {
 function cleanEvidence(evidence) {
   const text = String(evidence || '');
   if (!/["']\s*:\s*\[|^\s*\{|"\w+"\s*:/.test(text)) return text;
-  // Pricing-matrix extraction (r4): JSON plan matrices (Cloudflare)
-  // bury prices as [0,"$20"] pairs beside plan slugs. Emit readable
-  // "Plan $price" lines so blind verifiers can entail pricing claims
-  // instead of seeing JSON debris. Deterministic, order-preserving.
+  // Pricing-matrix extraction: JSON/RSC plan matrices (Cloudflare)
+  // bury plan/feature facts as [0,"$20"] pairs and per-plan value maps.
+  // Emit readable lines so blind verifiers can entail pricing/SLA
+  // claims instead of seeing JSON debris. Deterministic,
+  // order-preserving, values copied verbatim (never inferred).
+  const planName = (slug) => slug.charAt(0).toUpperCase() + slug.slice(1).toLowerCase();
+  // Feature rows: "feature":[0,"Uptime SLA"],"values":[0,{"business":[0,"100%"],...}]
+  const featureLines = [];
+  const featureRe = /"feature"\s*:\s*(?:\[0,\s*)?"([^"]+)"\]?\s*,\s*"values"\s*:\s*(?:\[0,\s*)?\{([^}]+)\}/g;
+  for (const m of text.matchAll(featureRe)) {
+    const valueRe = /"(free|pro|business|contract|enterprise|hobby|plus|team|starter|growth|scale|premium|standard|basic)"\s*:\s*(?:\[0,\s*)?(?:"([^"]*)"|(true|false))/gi;
+    const byValue = new Map();
+    for (const v of m[2].matchAll(valueRe)) {
+      if (v[3] === 'false') continue;
+      const value = v[3] === 'true' ? 'included' : v[2];
+      if (!byValue.has(value)) byValue.set(value, []);
+      byValue.get(value).push(planName(v[1]));
+    }
+    const groups = [...byValue.entries()].map(([value, plans]) =>
+      `${plans.join(' and ')} ${plans.length > 1 ? 'plans' : 'plan'} ${value}`);
+    if (groups.length) featureLines.push(`${m[1]}: ${groups.join('; ')}`);
+  }
+  // Tier objects: "name":[0,"Pro"],...,"price":[0,"$20"],"billing":[0,"/mo billed annually..."]
+  const tierLines = [];
+  const tierRe = /"name"\s*:\s*(?:\[0,\s*)?"([^"]+)"\]?[^}]*?"price"\s*:\s*(?:\[0,\s*)?"([^"]*)"\]?(?:\s*,\s*"billing"\s*:\s*(?:\[0,\s*)?"([^"]*)")?/g;
+  for (const m of text.matchAll(tierRe)) {
+    const billing = m[3] ? (m[3].startsWith('/') ? m[3] : ` ${m[3]}`) : '';
+    tierLines.push(`${m[1]} plan ${m[2]}${billing}`.replace(/\s+/g, ' ').trim());
+  }
+  // Loose plan/price token walk (legacy fallback).
   const pricingLines = [];
   const tokenRe = /"(free|pro|business|contract|enterprise|hobby|plus|team|starter|growth|scale|premium|standard|basic)"|"\$([\d.,]+)"|\$([\d.,]+)\s*\/?\s*(mo|month|yr|year|seat)?/gi;
   let lastPlan = '';
   for (const m of text.matchAll(tokenRe)) {
-    if (m[1]) { lastPlan = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(); continue; }
+    if (m[1]) { lastPlan = planName(m[1]); continue; }
     const amount = m[2] || m[3];
     if (amount) pricingLines.push(lastPlan ? `${lastPlan} $${amount}` : `$${amount}`);
   }
@@ -292,7 +318,7 @@ function cleanEvidence(evidence) {
     .map((m) => m[1].trim())
     .filter((s) => /[a-zA-Z]/.test(s) && !/^(slug|name|description|feature|values|free|pro|business|contract)$/i.test(s));
   const readable = strings.filter((s) => s.split(/\s+/).length >= 2 || /\d/.test(s));
-  const parts = [...new Set([...pricingLines, ...readable])];
+  const parts = [...new Set([...featureLines, ...tierLines, ...pricingLines, ...readable])];
   if (!parts.length) return text;
   return parts.join('; ');
 }

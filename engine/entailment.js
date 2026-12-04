@@ -81,10 +81,15 @@ function hasNegation(text) {
 
 // Deterministic pre-score in [0,1]. This layer never calls a model; it is
 // the reproducible floor under the blind LLM verdict.
-function deterministicScore(claim, evidence, pageText) {
+function deterministicScore(claim, evidence, pageText, options = {}) {
   const overlap = lexicalOverlap(claim, evidence);
   const numeric = numericConsistency(claim, evidence);
-  const span = pageText ? spanMatch(evidence, pageText) : null;
+  // Overlap/numeric are measured on the evidence as presented to the
+  // blind verifier (cleaned rendering); the verbatim span check stays
+  // on the raw snapped span when the caller supplies it, so cleaning
+  // can never fabricate a verbatim match.
+  const spanEvidence = typeof options.spanEvidence === 'string' ? options.spanEvidence : evidence;
+  const span = pageText ? spanMatch(spanEvidence, pageText) : null;
   let score = overlap;
   if (!numeric.ok) score = Math.min(score, 0.3);
   if (span === false) score = Math.min(score, 0.4);

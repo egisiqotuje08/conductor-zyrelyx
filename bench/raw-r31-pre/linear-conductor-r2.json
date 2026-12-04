@@ -1,0 +1,2145 @@
+{
+  "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+  "wallMs": 450233,
+  "run": {
+    "id": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Linear as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://linear.app/pricing",
+      "https://linear.app/security"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-03T10:56:35.969Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research Linear pricing page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://linear.app/pricing",
+            "task": "Extract verifiable atomic claims on pricing, plans, limits, SLA or uptime, security, compliance, and data handling. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research Linear security page",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://linear.app/security",
+            "task": "Extract verifiable atomic claims on security, compliance, data handling, support, SLA or uptime, pricing, and limits where stated. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build claim ledger and assess evidence",
+          "dependsOn": [
+            "r1",
+            "r2"
+          ],
+          "input": {
+            "task": "Group sourced atomic claims by topic, preserve their evidence and qualifiers, compare pages for contradictions, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Review diligence analysis",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Check the claim ledger and gap analysis for unsupported assertions, missing caveats, misread evidence, and overlooked contradictions. Return corrections or confirm the analysis is evidence-bounded."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft vendor diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Write a concise diligence briefing on Linear using the reviewed evidence, organized by pricing, SLA/uptime, security/compliance, and data handling. Clearly distinguish sourced claims, contradictions, and evidence gaps."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format final diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the briefing for clear review, retaining source attribution, qualifiers, contradictions, and explicit evidence gaps without adding new claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:56:35.972Z",
+        "finishedAt": "2026-12-03T10:56:43.597Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Linear pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://linear.app/pricing",
+                "task": "Extract verifiable atomic claims on pricing, plans, limits, SLA or uptime, security, compliance, and data handling. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Linear security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://linear.app/security",
+                "task": "Extract verifiable atomic claims on security, compliance, data handling, support, SLA or uptime, pricing, and limits where stated. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and assess evidence",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {
+                "task": "Group sourced atomic claims by topic, preserve their evidence and qualifiers, compare pages for contradictions, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and gap analysis for unsupported assertions, missing caveats, misread evidence, and overlooked contradictions. Return corrections or confirm the analysis is evidence-bounded."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft vendor diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing on Linear using the reviewed evidence, organized by pricing, SLA/uptime, security/compliance, and data handling. Clearly distinguish sourced claims, contradictions, and evidence gaps."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review, retaining source attribution, qualifiers, contradictions, and explicit evidence gaps without adding new claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:56:43.610Z",
+        "finishedAt": "2026-12-03T10:57:03.974Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear's Free plan costs $0.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Free $0",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear's Enterprise plan has annual billing only.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom Annual billing only",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:56:43.611Z",
+        "finishedAt": "2026-12-03T10:57:29.830Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear undergoes SOC 2 audits.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II).",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear describes privacy and security measures to safeguard PHI.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear has achieved ISO/IEC 27001:2022 certification",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear is committed to compliance with GDPR.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear encrypts data in-transit with TLS 1.2.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "encrypts data in-transit with TLS 1.2.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "All data at-rest is secured using AES 256-bit encryption.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear lets users choose the European Union or United States for data storage.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "store your data in the European Union or the United States",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear audit logs track important workspace events over the last 3 months.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Audit logs automatically keep track of important workspace events over the last 3 months.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:57:29.833Z",
+        "finishedAt": "2026-12-03T11:00:17.272Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Linear's Free plan costs $0.",
+              "support": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "point": "Linear's Enterprise plan is Custom, with annual billing only.",
+              "support": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "point": "Linear undergoes SOC 2 Type II audits.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear describes privacy and security measures to safeguard PHI.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear is committed to compliance with GDPR.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear encrypts data in-transit with TLS 1.2.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear offers the ability to store data in the European Union or the United States.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear audit logs automatically keep track of important workspace events over the last 3 months.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear forces HTTPS on all connections.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium and more).",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear app approvals control which third-party applications have access to a workspace.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear supports authentication using Google SSO or email codes.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear Enterprise includes migration & onboarding support, priority support and account management.",
+              "support": [
+                "https://linear.app/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear admin controls restrict access to system-level privileges.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear IP restrictions limit workspace access to a private network.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear guest accounts provide limited workspace access.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "The data-location finding says users can choose a region, but its excerpt only refers to storing data in the European Union or the United States."
+          ],
+          "gaps": [
+            "No SLA or uptime claims were supplied.",
+            "No support terms or support-availability claims were supplied.",
+            "No plan or usage limits were supplied.",
+            "No status, incident-history, or maintenance claims were supplied.",
+            "No integration claims or product descriptions beyond the named plans were supplied.",
+            "The Enterprise price is labeled Custom; no numeric amount is supplied.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Status / incidents / maintenance."
+          ],
+          "coverage": {
+            "findingsTotal": 20,
+            "represented": 19,
+            "autoAdded": 9,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://linear.app/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://linear.app/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support",
+                    "limits"
+                  ]
+                }
+              ],
+              "newFindings": 10,
+              "thinTopicsBefore": [
+                "sla_uptime",
+                "support",
+                "limits",
+                "status_incidents"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 2,
+                "findings": 3,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 7,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "integrations": {
+                "points": 2,
+                "findings": 1,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "status_incidents"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T11:00:17.275Z",
+        "finishedAt": "2026-12-03T11:02:58.874Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Linear's Free plan costs $0.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0.]",
+              "evidenceSpans": [],
+              "entailmentScore": 0,
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear's Enterprise plan is Custom, with annual billing only.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish either the Custom price or annual-billing-only claim. [CLBE-SF: Blind entailment: The evidence supports that an Enterprise plan is Custom and annual billing only, but it does not establish that the plan belongs to Linear.]",
+              "evidenceSpans": [
+                "Enterprise Custom Annual billing only"
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear undergoes SOC 2 Type II audits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly says Linear undergoes regular SOC 2 Type II audits.]",
+              "evidenceSpans": [
+                "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II)."
+              ],
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear describes privacy and security measures to safeguard PHI.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence mentions privacy and security measures intended to safeguard PHI, but it does not identify Linear as the entity describing them.]",
+              "evidenceSpans": [
+                "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly states that Linear has achieved ISO/IEC 27001:2022 certification.]",
+              "evidenceSpans": [
+                "Linear has achieved ISO/IEC 27001:2022 certification"
+              ],
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear is committed to compliance with GDPR.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence states a commitment to comply with GDPR, but it does not identify Linear as the entity making that commitment.]",
+              "evidenceSpans": [
+                "Committed to compliance with Europe’s General Data Protection Regulation (GDPR)."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear encrypts data in-transit with TLS 1.2.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point or its specific TLS version. [CLBE-SF: Blind entailment: The evidence states that data in transit is encrypted with TLS 1.2, but does not identify Linear as the entity doing so.]",
+              "evidenceSpans": [
+                "encrypts data in-transit with TLS 1.2."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point, including its scope and encryption specification. [CLBE-SF: Blind entailment: The evidence states that all data at rest is secured using AES 256-bit encryption, but does not attribute this to Linear.]",
+              "evidenceSpans": [
+                "All data at-rest is secured using AES 256-bit encryption."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear offers the ability to store data in the European Union or the United States.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence mentions storing data in the European Union or the United States, but does not explicitly establish that Linear offers this capability.]",
+              "evidenceSpans": [
+                "store your data in the European Union or the United States"
+              ],
+              "entailmentScore": 0.626,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear audit logs automatically keep track of important workspace events over the last 3 months.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point or the three-month duration. [CLBE-SF: Blind entailment: The evidence gives the stated audit-log behavior and time period, but does not identify the audit logs as Linear's.]",
+              "evidenceSpans": [
+                "Audit logs automatically keep track of important workspace events over the last 3 months."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear forces HTTPS on all connections.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point or its all-connections scope. [CLBE-SF: Blind entailment: The evidence directly states that Linear forces HTTPS on all connections.]",
+              "evidenceSpans": [
+                "Linear forces HTTPS on all connections"
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium and more).",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point or the listed providers and scope. [CLBE-SF: Blind entailment: The evidence states the same SAML offering and identity providers; the punctuation difference is immaterial.]",
+              "evidenceSpans": [
+                "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more)."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear app approvals control which third-party applications have access to a workspace.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence says something controls which third-party applications can access a Linear workspace, but it does not identify that control as app approvals.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace."
+              ],
+              "entailmentScore": 0.636,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear supports authentication using Google SSO or email codes.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly lists Google SSO and email codes as authentication methods.]",
+              "evidenceSpans": [
+                "Authenticate into Linear using Google SSO or login via email with email codes."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear Enterprise includes migration & onboarding support, priority support and account management.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish these Enterprise offerings. [CLBE-SF: Blind entailment: The evidence lists all three support items, but does not state that Linear Enterprise includes them.]",
+              "evidenceSpans": [
+                "Migration & onboarding support Priority support Account management"
+              ],
+              "entailmentScore": 0.632,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear admin controls restrict access to system-level privileges.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence states the restriction on system-level privileges, but does not identify Linear admin controls as the actor.]",
+              "evidenceSpans": [
+                "Restrict access to system-level privileges."
+              ],
+              "entailmentScore": 0.63,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly says users can be provisioned and deprovisioned in Linear through an identity provider.]",
+              "evidenceSpans": [
+                "SCIM Provision and deprovision users in Linear through your identity provider."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear IP restrictions limit workspace access to a private network.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says workspace access can be restricted to a private network, but does not identify IP restrictions as the mechanism.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace.",
+                "Restrict workspace access to your private network."
+              ],
+              "entailmentScore": 0.644,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear guest accounts provide limited workspace access.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says invited contractors and others can have limited workspace access, but does not identify these accounts as guest accounts.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace.",
+                "Invite contractors, external stakeholders, or other members with limited workspace access."
+              ],
+              "entailmentScore": 0.642,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T11:02:58.883Z",
+        "finishedAt": "2026-12-03T11:03:51.262Z",
+        "abandoned": false,
+        "output": {
+          "title": "Linear vendor diligence: public-claims review",
+          "summary": "The reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.",
+          "sections": [
+            {
+              "heading": "Pricing and support",
+              "body": "Linear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads Enterprise: Custom, annual billing only, but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.",
+              "citations": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.",
+              "citations": [
+                "https://linear.app/pricing",
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Linear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Data handling and access controls",
+              "body": "Excerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?",
+            "What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?",
+            "Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?",
+            "Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-03T11:03:51.267Z",
+        "finishedAt": "2026-12-03T11:04:02.696Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Linear vendor diligence: public-claims review\n\n## Executive summary\n\nThe reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.\n\n## Pricing and support\n\nLinear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads “Enterprise: Custom, annual billing only,” but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n## SLA and uptime\n\nThe supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing); [Linear security page](https://linear.app/security)\n\n## Security and compliance\n\nLinear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Data handling and access controls\n\nExcerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Open questions\n\n- Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?\n- What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?\n- Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?\n- Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:58:50.766Z",
+        "finishedAt": "2026-12-03T11:00:17.262Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-03T11:00:17.262Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear Enterprise pricing is custom.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear Enterprise includes migration & onboarding support, priority support, and account management.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Migration & onboarding support Priority support Account management",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://linear.app/pricing"
+        }
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-03T10:58:50.768Z",
+        "finishedAt": "2026-12-03T10:59:37.791Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-03T10:59:37.791Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear forces HTTPS on all connections.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear forces HTTPS on all connections",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear app approvals control which third-party applications have access to a workspace.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Control which third-party applications have access to your Linear workspace.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear admin controls restrict access to system-level privileges.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Restrict access to system-level privileges.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear supports authentication using Google SSO or email codes.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Authenticate into Linear using Google SSO or login via email with email codes.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more).",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more).",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "SCIM Provision and deprovision users in Linear through your identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear IP restrictions limit workspace access to a private network.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Restrict workspace access to your private network.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear guest accounts provide limited workspace access.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Invite contractors, external stakeholders, or other members with limited workspace access.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://linear.app/security"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 0,
+      "completionTokens": 68033,
+      "costUsd": 0.48060820000000015
+    },
+    "result": {
+      "title": "Linear vendor diligence: public-claims review",
+      "summary": "The reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.",
+      "sections": [
+        {
+          "heading": "Pricing and support",
+          "body": "Linear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads Enterprise: Custom, annual billing only, but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.",
+          "citations": [
+            "https://linear.app/pricing"
+          ]
+        },
+        {
+          "heading": "SLA and uptime",
+          "body": "The supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.",
+          "citations": [
+            "https://linear.app/pricing",
+            "https://linear.app/security"
+          ]
+        },
+        {
+          "heading": "Security and compliance",
+          "body": "Linear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.",
+          "citations": [
+            "https://linear.app/security"
+          ]
+        },
+        {
+          "heading": "Data handling and access controls",
+          "body": "Excerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.",
+          "citations": [
+            "https://linear.app/security"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?",
+        "What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?",
+        "Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?",
+        "Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+      ],
+      "markdown": "# Linear vendor diligence: public-claims review\n\n## Executive summary\n\nThe reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.\n\n## Pricing and support\n\nLinear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads “Enterprise: Custom, annual billing only,” but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n## SLA and uptime\n\nThe supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing); [Linear security page](https://linear.app/security)\n\n## Security and compliance\n\nLinear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Data handling and access controls\n\nExcerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Open questions\n\n- Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?\n- What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?\n- Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?\n- Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-03T10:56:35.972Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:43.595Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research Linear pricing page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://linear.app/pricing",
+                "task": "Extract verifiable atomic claims on pricing, plans, limits, SLA or uptime, security, compliance, and data handling. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research Linear security page",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://linear.app/security",
+                "task": "Extract verifiable atomic claims on security, compliance, data handling, support, SLA or uptime, pricing, and limits where stated. Record supporting page text and relevant qualifiers; identify missing evidence and avoid inferring claims not stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build claim ledger and assess evidence",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {
+                "task": "Group sourced atomic claims by topic, preserve their evidence and qualifiers, compare pages for contradictions, and list unsupported claims and topics with no evidence. Do not present unsupported vendor claims as facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Review diligence analysis",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Check the claim ledger and gap analysis for unsupported assertions, missing caveats, misread evidence, and overlooked contradictions. Return corrections or confirm the analysis is evidence-bounded."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft vendor diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Write a concise diligence briefing on Linear using the reviewed evidence, organized by pricing, SLA/uptime, security/compliance, and data handling. Clearly distinguish sourced claims, contradictions, and evidence gaps."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format final diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the briefing for clear review, retaining source attribution, qualifiers, contradictions, and explicit evidence gaps without adding new claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 1340
+        },
+        "costUsd": 0.000804,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:43.610Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Linear pricing page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:43.611Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Linear security page",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:43.612Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Linear pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://linear.app/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:43.613Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Linear security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://linear.app/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:44.040Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Linear pricing page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://linear.app/pricing"
+        },
+        "result": {
+          "url": "https://linear.app/pricing",
+          "finalUrl": "https://linear.app/pricing",
+          "status": 200,
+          "title": "Pricing – Linear",
+          "textLength": 1282,
+          "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams an"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:56:44.203Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Linear security page",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://linear.app/security"
+        },
+        "result": {
+          "url": "https://linear.app/security",
+          "finalUrl": "https://linear.app/security",
+          "status": 200,
+          "title": "Security – Linear",
+          "textLength": 2902,
+          "textPreview": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified L"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:57:03.972Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research Linear pricing page",
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear's Free plan costs $0.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Free $0",
+              "evidenceVerified": true,
+              "entailmentScore": 0.25,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear's Enterprise plan has annual billing only.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom Annual billing only",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 4244
+        },
+        "costUsd": 0.04244,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T10:57:29.829Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research Linear security page",
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear undergoes SOC 2 audits.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II).",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear describes privacy and security measures to safeguard PHI.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear has achieved ISO/IEC 27001:2022 certification",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear is committed to compliance with GDPR.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Committed to compliance with Europe’s General Data Protection Regulation (GDPR).",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear encrypts data in-transit with TLS 1.2.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "encrypts data in-transit with TLS 1.2.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "All data at-rest is secured using AES 256-bit encryption.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear lets users choose the European Union or United States for data storage.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "store your data in the European Union or the United States",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear audit logs track important workspace events over the last 3 months.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Audit logs automatically keep track of important workspace events over the last 3 months.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 8163
+        },
+        "costUsd": 0.08163000000000001,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T10:57:29.833Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T10:58:50.764Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "targets": [
+          {
+            "url": "https://linear.app/pricing",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "support",
+              "limits"
+            ]
+          },
+          {
+            "url": "https://linear.app/security",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "support",
+              "limits"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "sla_uptime",
+          "support",
+          "limits",
+          "status_incidents"
+        ]
+      },
+      {
+        "ts": "2026-12-03T10:58:50.766Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/pricing",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T10:58:50.768Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-03T10:59:37.791Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/security",
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear forces HTTPS on all connections.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear forces HTTPS on all connections",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear app approvals control which third-party applications have access to a workspace.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Control which third-party applications have access to your Linear workspace.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear admin controls restrict access to system-level privileges.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Restrict access to system-level privileges.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear supports authentication using Google SSO or email codes.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Authenticate into Linear using Google SSO or login via email with email codes.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more).",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more).",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "SCIM Provision and deprovision users in Linear through your identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear IP restrictions limit workspace access to a private network.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Restrict workspace access to your private network.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear guest accounts provide limited workspace access.",
+              "sourceUrl": "https://linear.app/security",
+              "evidence": "Invite contractors, external stakeholders, or other members with limited workspace access.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://linear.app/security"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T10:59:37.793Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/security",
+        "url": "https://linear.app/security",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-03T11:00:17.262Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/pricing",
+        "output": {
+          "findings": [
+            {
+              "claim": "Linear Enterprise pricing is custom.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Linear Enterprise includes migration & onboarding support, priority support, and account management.",
+              "sourceUrl": "https://linear.app/pricing",
+              "evidence": "Migration & onboarding support Priority support Account management",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://linear.app/pricing"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T11:00:17.264Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://linear.app/pricing",
+        "url": "https://linear.app/pricing",
+        "newFindings": 2
+      },
+      {
+        "ts": "2026-12-03T11:00:17.269Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build claim ledger and assess evidence",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Linear's Free plan costs $0.",
+              "support": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "point": "Linear's Enterprise plan is Custom, with annual billing only.",
+              "support": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "point": "Linear undergoes SOC 2 Type II audits.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear describes privacy and security measures to safeguard PHI.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear is committed to compliance with GDPR.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear encrypts data in-transit with TLS 1.2.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear offers the ability to store data in the European Union or the United States.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear audit logs automatically keep track of important workspace events over the last 3 months.",
+              "support": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "point": "Linear forces HTTPS on all connections.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium and more).",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear app approvals control which third-party applications have access to a workspace.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear supports authentication using Google SSO or email codes.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear Enterprise includes migration & onboarding support, priority support and account management.",
+              "support": [
+                "https://linear.app/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear admin controls restrict access to system-level privileges.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear IP restrictions limit workspace access to a private network.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Linear guest accounts provide limited workspace access.",
+              "support": [
+                "https://linear.app/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "The data-location finding says users can choose a region, but its excerpt only refers to storing data in the European Union or the United States."
+          ],
+          "gaps": [
+            "No SLA or uptime claims were supplied.",
+            "No support terms or support-availability claims were supplied.",
+            "No plan or usage limits were supplied.",
+            "No status, incident-history, or maintenance claims were supplied.",
+            "No integration claims or product descriptions beyond the named plans were supplied.",
+            "The Enterprise price is labeled Custom; no numeric amount is supplied.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Status / incidents / maintenance."
+          ],
+          "coverage": {
+            "findingsTotal": 20,
+            "represented": 19,
+            "autoAdded": 9,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://linear.app/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://linear.app/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support",
+                    "limits"
+                  ]
+                }
+              ],
+              "newFindings": 10,
+              "thinTopicsBefore": [
+                "sla_uptime",
+                "support",
+                "limits",
+                "status_incidents"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 2,
+                "findings": 3,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 7,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "integrations": {
+                "points": 2,
+                "findings": 1,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "status_incidents"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 13859
+        },
+        "costUsd": 0.008315399999999999,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T11:00:17.275Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T11:02:58.872Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Review diligence analysis",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Linear's Free plan costs $0.",
+              "status": "unsupported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 0.]",
+              "evidenceSpans": [],
+              "entailmentScore": 0,
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear's Enterprise plan is Custom, with annual billing only.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish either the Custom price or annual-billing-only claim. [CLBE-SF: Blind entailment: The evidence supports that an Enterprise plan is Custom and annual billing only, but it does not establish that the plan belongs to Linear.]",
+              "evidenceSpans": [
+                "Enterprise Custom Annual billing only"
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear undergoes SOC 2 Type II audits.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly says Linear undergoes regular SOC 2 Type II audits.]",
+              "evidenceSpans": [
+                "Linear undergoes regular Service Organization Controls audits (SOC 2 Type II)."
+              ],
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear describes privacy and security measures to safeguard PHI.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence mentions privacy and security measures intended to safeguard PHI, but it does not identify Linear as the entity describing them.]",
+              "evidenceSpans": [
+                "Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear has achieved ISO/IEC 27001:2022 certification.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly states that Linear has achieved ISO/IEC 27001:2022 certification.]",
+              "evidenceSpans": [
+                "Linear has achieved ISO/IEC 27001:2022 certification"
+              ],
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear is committed to compliance with GDPR.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence states a commitment to comply with GDPR, but it does not identify Linear as the entity making that commitment.]",
+              "evidenceSpans": [
+                "Committed to compliance with Europe’s General Data Protection Regulation (GDPR)."
+              ],
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear encrypts data in-transit with TLS 1.2.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point or its specific TLS version. [CLBE-SF: Blind entailment: The evidence states that data in transit is encrypted with TLS 1.2, but does not identify Linear as the entity doing so.]",
+              "evidenceSpans": [
+                "encrypts data in-transit with TLS 1.2."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear secures all data at-rest using AES 256-bit encryption.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point, including its scope and encryption specification. [CLBE-SF: Blind entailment: The evidence states that all data at rest is secured using AES 256-bit encryption, but does not attribute this to Linear.]",
+              "evidenceSpans": [
+                "All data at-rest is secured using AES 256-bit encryption."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear offers the ability to store data in the European Union or the United States.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence mentions storing data in the European Union or the United States, but does not explicitly establish that Linear offers this capability.]",
+              "evidenceSpans": [
+                "store your data in the European Union or the United States"
+              ],
+              "entailmentScore": 0.626,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear audit logs automatically keep track of important workspace events over the last 3 months.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point or the three-month duration. [CLBE-SF: Blind entailment: The evidence gives the stated audit-log behavior and time period, but does not identify the audit logs as Linear's.]",
+              "evidenceSpans": [
+                "Audit logs automatically keep track of important workspace events over the last 3 months."
+              ],
+              "entailmentScore": 0.64,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear forces HTTPS on all connections.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point or its all-connections scope. [CLBE-SF: Blind entailment: The evidence directly states that Linear forces HTTPS on all connections.]",
+              "evidenceSpans": [
+                "Linear forces HTTPS on all connections"
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium and more).",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point or the listed providers and scope. [CLBE-SF: Blind entailment: The evidence states the same SAML offering and identity providers; the punctuation difference is immaterial.]",
+              "evidenceSpans": [
+                "Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more)."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear app approvals control which third-party applications have access to a workspace.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence says something controls which third-party applications can access a Linear workspace, but it does not identify that control as app approvals.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace."
+              ],
+              "entailmentScore": 0.636,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": "partially_entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear supports authentication using Google SSO or email codes.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly lists Google SSO and email codes as authentication methods.]",
+              "evidenceSpans": [
+                "Authenticate into Linear using Google SSO or login via email with email codes."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear Enterprise includes migration & onboarding support, priority support and account management.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish these Enterprise offerings. [CLBE-SF: Blind entailment: The evidence lists all three support items, but does not state that Linear Enterprise includes them.]",
+              "evidenceSpans": [
+                "Migration & onboarding support Priority support Account management"
+              ],
+              "entailmentScore": 0.632,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear admin controls restrict access to system-level privileges.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence states the restriction on system-level privileges, but does not identify Linear admin controls as the actor.]",
+              "evidenceSpans": [
+                "Restrict access to system-level privileges."
+              ],
+              "entailmentScore": 0.63,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear supports SCIM provisioning and deprovisioning through an identity provider.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Blind entailment: The evidence explicitly says users can be provisioned and deprovisioned in Linear through an identity provider.]",
+              "evidenceSpans": [
+                "SCIM Provision and deprovision users in Linear through your identity provider."
+              ],
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "falsifications": []
+            },
+            {
+              "point": "Linear IP restrictions limit workspace access to a private network.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says workspace access can be restricted to a private network, but does not identify IP restrictions as the mechanism.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace.",
+                "Restrict workspace access to your private network."
+              ],
+              "entailmentScore": 0.644,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            },
+            {
+              "point": "Linear guest accounts provide limited workspace access.",
+              "status": "partially_supported",
+              "reason": "No cited evidence excerpt was supplied to establish this point. [CLBE-SF: Evidence span not found verbatim in fetched page text. Blind entailment: The evidence says invited contractors and others can have limited workspace access, but does not identify these accounts as guest accounts.]",
+              "evidenceSpans": [
+                "Control which third-party applications have access to your Linear workspace.",
+                "Invite contractors, external stakeholders, or other members with limited workspace access."
+              ],
+              "entailmentScore": 0.642,
+              "spanMatch": false,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 3788
+        },
+        "costUsd": 0.0022727999999999997,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T11:02:58.883Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft vendor diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T11:03:51.260Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft vendor diligence briefing",
+        "output": {
+          "title": "Linear vendor diligence: public-claims review",
+          "summary": "The reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.",
+          "sections": [
+            {
+              "heading": "Pricing and support",
+              "body": "Linear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads Enterprise: Custom, annual billing only, but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.",
+              "citations": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.",
+              "citations": [
+                "https://linear.app/pricing",
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Linear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Data handling and access controls",
+              "body": "Excerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?",
+            "What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?",
+            "Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?",
+            "Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 12137
+        },
+        "costUsd": 0.12137,
+        "modelUsed": "multos/openai-gpt6-luna-standard",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T11:03:51.267Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-03T11:04:02.694Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format final diligence briefing",
+        "output": {
+          "markdown": "# Linear vendor diligence: public-claims review\n\n## Executive summary\n\nThe reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.\n\n## Pricing and support\n\nLinear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads “Enterprise: Custom, annual billing only,” but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n## SLA and uptime\n\nThe supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing); [Linear security page](https://linear.app/security)\n\n## Security and compliance\n\nLinear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Data handling and access controls\n\nExcerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Open questions\n\n- Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?\n- What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?\n- Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?\n- Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 2260
+        },
+        "costUsd": 0.0013559999999999998,
+        "modelUsed": "multos/deepseek-v4-1-flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-03T11:04:02.706Z",
+        "runId": "2a0df433-59cb-4a2c-9eef-d13f01e67ea3",
+        "type": "run_completed",
+        "result": {
+          "title": "Linear vendor diligence: public-claims review",
+          "summary": "The reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.",
+          "sections": [
+            {
+              "heading": "Pricing and support",
+              "body": "Linear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads Enterprise: Custom, annual billing only, but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.",
+              "citations": [
+                "https://linear.app/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and uptime",
+              "body": "The supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.",
+              "citations": [
+                "https://linear.app/pricing",
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Security and compliance",
+              "body": "Linear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            },
+            {
+              "heading": "Data handling and access controls",
+              "body": "Excerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.",
+              "citations": [
+                "https://linear.app/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?",
+            "What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?",
+            "Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?",
+            "Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+          ],
+          "markdown": "# Linear vendor diligence: public-claims review\n\n## Executive summary\n\nThe reviewed pages substantiate several security claims, but key pricing, SLA, compliance-attribution, and data-handling claims are not fully established by the supplied evidence. No direct contradiction was identified; the main concern is evidence gaps. Treat partially supported claims as requiring confirmation before procurement.\n\n## Pricing and support\n\nLinear’s Free-at-$0 claim is unsupported in the critic review: no matching evidence excerpt was supplied, so treat $0 as unverified. A snippet reads “Enterprise: Custom, annual billing only,” but the verdict is only partial because the excerpt does not firmly attribute those terms to Linear; no numeric Enterprise amount is supplied. Migration/onboarding, priority support, and account management are also only partial: the snippet lists them without confirming they are included in Linear Enterprise. No direct pricing contradiction was identified.\n\n**Source:** [Linear pricing page](https://linear.app/pricing)\n\n## SLA and uptime\n\nThe supplied review establishes no SLA, uptime target or guarantee, service credits, or status, incident, and maintenance claims. This is a gap in the reviewed evidence, not proof that Linear has no contractual commitments or public status history. Obtain current contractual terms and review status and incident records before relying on availability.\n\n**Sources:** [Linear pricing page](https://linear.app/pricing); [Linear security page](https://linear.app/security)\n\n## Security and compliance\n\nLinear’s security page states that it undergoes regular SOC 2 Type II audits and achieved ISO/IEC 27001:2022 certification. It also explicitly states that Linear forces HTTPS on all connections, offers SAML through most identity providers (naming Okta, OneLogin, LastPass, Auth0, and Bitium), supports Google SSO or email-code login, and supports SCIM provisioning and deprovisioning. These are substantiated page claims, not independently verified here. PHI-safeguard and GDPR-commitment excerpts are only partially supported because the reviewer could not confirm they are Linear-specific.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Data handling and access controls\n\nExcerpts mention TLS 1.2 in transit, AES-256 at rest, EU/US storage, and audit logs of important workspace events over the prior three months, but each claim is only partially supported: attribution to Linear was not confirmed. The storage wording also does not establish a user-selectable region; that is an evidence gap, not a contradiction. Other snippets mention third-party-app access control, private-network restrictions, system-privilege restrictions, and limited access for external collaborators, but the asserted labels app approvals, IP restrictions, admin controls, and guest accounts were not confirmed by the reviewer.\n\n**Source:** [Linear security page](https://linear.app/security)\n\n## Open questions\n\n- Can Linear provide current pricing and plan terms, including whether Free is $0, Enterprise billing cadence and price, plan limits, and included support?\n- What contractual SLA, uptime objective or credits, maintenance commitments, support response windows, and public incident history apply?\n- Can Linear provide evidence and scope for its SOC 2 and ISO claims, GDPR obligations, and any PHI or HIPAA commitments?\n- Which data regions are selectable and for which data types, and what are the encryption/key-management, retention, audit-log, subprocessor, and deletion terms?"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 68033,
+          "costUsd": 0.48060820000000015
+        }
+      }
+    ],
+    "corpus": {
+      "https://linear.app/pricing": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Pricing Free $0 Free for everyone Unlimited members 2 teams 250 issues Agent platform Linear Agent Loops Get started Get started Basic $10 per user/month $10 per user/month Billed yearly All Free features + 5 teams Unlimited issues Unlimited file uploads Admin roles Get started Get started Business $16 per user/month $16 per user/month Billed yearly All Basic features + Unlimited teams Private teams and guests Triage Intelligence Code Intelligence Linear Insights Linear Asks Zendesk and Intercom integrations Get started Get started Contact sales Enterprise Custom Annual billing only All Business features + Invoice/PO billing SAML and SCIM Granular admin controls Enterprise-grade security Advanced org modeling Migration & onboarding support Priority support Account management Contact sales Trusted by more than 50,000 companies Customer stories → Features Free Basic Business Enterprise Free Members Unlimited Unlimited Unlimited Unlimited File upload 10MB Unlimited Unlimited Unlimited Issues 250 issues Unlimited Unlimited Unlimited Teams 2 teams 5 teams Unlimited Unlimited Core Issues, projects, cycles, initiatives Included Included Included <path fill-rule=\"evenodd\" clip",
+      "https://linear.app/security": "Skip to content → Product Resources Customers Pricing Now Contact Docs Open app Log in Sign up Safe, secure, and private Everything in Linear is designed to keep your work safe and secure. Visit trust center ↗ SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits (SOC 2 Type II). Request SOC 2 ↗ HIPAA HIPAA compliance Privacy and security measures to ensure that Protected Health Information (PHI) is appropriately safeguarded. Request BAA → ISO ISO 27001 certified Linear has achieved ISO/IEC 27001:2022 certification for its information security management system. Request ISO ↗ Enterprise-grade security GDPR compliance Committed to compliance with Europe’s General Data Protection Regulation (GDPR). App approvals Control which third-party applications have access to your Linear workspace. Audit logs Audit logs automatically keep track of important workspace events over the last 3 months. Admin controls Restrict access to system-level privileges. Identity management Single sign-on (SSO) Authenticate into Linear using Google SSO or login via email with email codes. Passkeys Secure and fast login without having to rely on passwords. SAML Linear offers SAML via most identity providers (Okta, OneLogin, LastPass, Auth0, Bitium, and more). SCIM Provision and deprovision users in Linear through your identity provider. Domain claiming Add an extra layer of security and keep your teammates in the right workspace. Login restrictions Restrict login to specific methods for added security (Google SSO or email logins). IP restrictions Restrict workspace access to your private network. Privacy Private teams Create private teams for work that should only be accessed by certain workspace members. Guest accounts Invite contractors, external stakeholders, or other members with limited workspace access. Data encryption Linear forces HTTPS on all connections and encrypts data in-transit with TLS 1.2. All data at-rest is secured using AES 256-bit encryption. Multi-region hosting Choose to store your data in the European Union or the United States when creating a Linear workspace. Built for the future. Available today. Get started Contact sales Open app Download Product Intake Plan AI Build Pricing Security Features Asks Agents Cloud Coding Agent Customer Requests Insights Mobile Reviews Integrations Changelog Company About Customers Careers Now Method Quality Brand Resources Switch Download Documentation Docs Developers Enterprise Startups Status Legal Connect Contact us Community X (Twitter) GitHub YouTube Legal Privacy Terms Other Policies DPA AUP Privacy Terms Other Policies DPA AUP <path fill-rule=\"evenodd\" d=\"M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m.462-2c.85 0 1.538-.689 1.538-1.539V11a2 2 0 1 0-4 0v.461C6 12.311 6.689 13 7.538 13zM6.835 5.83a.75.75 0 0 1 .336 1.005c-.307.614-.82 1.184-1.527 1.386-.762.218-1.532-.048-2.174-.69A.75.75 0 0 1 4.53"
+    },
+    "finishedAt": "2026-12-03T11:04:02.704Z"
+  }
+}
