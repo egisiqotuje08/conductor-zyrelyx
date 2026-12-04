@@ -35,8 +35,10 @@ const LABELER_KEY = process.env.LABELER_KEY || '';
 // gateway (LABELERn_BASE/KEY) serving the identical model, so one
 // gateway's quota window cannot stall both labelers.
 const LABELERS = [
-  { name: 'glm-5-3-flash', model: process.env.LABELER1_MODEL || 'glm-5-3-flash', base: process.env.LABELER1_BASE || MULTOS, key: process.env.LABELER1_KEY || LABELER_KEY },
-  { name: 'deepseek-v4-1-flash', model: process.env.LABELER2_MODEL || 'deepseek-v4-1-flash', base: process.env.LABELER2_BASE || MULTOS, key: process.env.LABELER2_KEY || LABELER_KEY },
+  { name: 'glm-5-3-flash', model: process.env.LABELER1_MODEL || 'glm-5-3-flash', base: process.env.LABELER1_BASE || MULTOS, key: process.env.LABELER1_KEY || LABELER_KEY,
+    fallback: process.env.LABELER1_FALLBACK_BASE ? { base: process.env.LABELER1_FALLBACK_BASE, model: process.env.LABELER1_FALLBACK_MODEL || process.env.LABELER1_MODEL || 'glm-5-3-flash', key: process.env.LABELER1_FALLBACK_KEY || '' } : null },
+  { name: 'deepseek-v4-1-flash', model: process.env.LABELER2_MODEL || 'deepseek-v4-1-flash', base: process.env.LABELER2_BASE || MULTOS, key: process.env.LABELER2_KEY || LABELER_KEY,
+    fallback: process.env.LABELER2_FALLBACK_BASE ? { base: process.env.LABELER2_FALLBACK_BASE, model: process.env.LABELER2_FALLBACK_MODEL || process.env.LABELER2_MODEL || 'deepseek-v4-1-flash', key: process.env.LABELER2_FALLBACK_KEY || '' } : null },
 ];
 
 const benchDir = import.meta.dirname;
@@ -99,7 +101,11 @@ function baselineClaims(parsed) {
 }
 
 async function labelWith(labeler, claim, evidence, corpusExcerpt) {
-  const { model, base, key } = labeler;
+  // Dual-route transport (2026-12-04): attempts alternate between the
+  // primary gateway and a fallback gateway serving the identical
+  // model, so either gateway's quota window can serve the label.
+  const routes = [{ model: labeler.model, base: labeler.base, key: labeler.key }];
+  if (labeler.fallback) routes.push(labeler.fallback);
   const prompt = entailment.blindEntailmentPrompt(claim, evidence || corpusExcerpt.slice(0, 3000));
   // Transport retry only (round-3 infra hardening, 2026-12-03): the local
   // Multos adapter intermittently resets sockets under parallel labeler
@@ -121,6 +127,7 @@ async function labelWith(labeler, claim, evidence, corpusExcerpt) {
   // 2026-12-03 (short budgets exhausted mid-window; combined with
   // the label cache, progress survives restarts).
   for (let attempt = 0; attempt < 30; attempt += 1) {
+    const { model, base, key } = routes[attempt % routes.length];
     try {
       res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
@@ -342,7 +349,7 @@ const pct = (v) => (v === null ? 'n/a' : `${(v * 100).toFixed(1)}%`);
 const results = {
   available: true,
   generatedAt: new Date().toISOString(),
-  method: '6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, MiniMax-M3.1-Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support. Labeler disclosure (2026-12-04): the frozen labeler pair was GLM-5.3-Flash + DeepSeek V4.1 Flash. On 2026-12-04 a global upstream 429 window and exhausted free-tier routes made DeepSeek V4.1 Flash unreachable, and the DeepSeek V4 free route returned repeated 503s, so labeler 2 was substituted with MiniMax-M3.1-Flash — a different independent model family, with identical prompts, temperature, adjudication, matching, gold and tasks. GLM-5.3-Flash labels were served via NVIDIA direct. All labels in this audit come from the disclosed pair (no mixed-labeler cache reuse); earlier partial label caches are archived in bench/ for inspection.',
+  method: '6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, MiniMax-M3.1-Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support. Labeler disclosure (2026-12-04): the frozen labeler pair was GLM-5.3-Flash + DeepSeek V4.1 Flash. On 2026-12-04 a global upstream 429 window and exhausted free-tier routes made DeepSeek V4.1 Flash unreachable, and the DeepSeek V4 free route returned repeated 503s, so labeler 2 was substituted with MiniMax-M3.1-Flash — a different independent model family, with identical prompts, temperature, adjudication, matching, gold and tasks. GLM-5.3-Flash labels were served via NVIDIA direct and the Multos gateway (identical model; transport alternated as quota windows opened and closed). All labels in this audit come from the disclosed pair (no mixed-labeler cache reuse); earlier partial label caches are archived in bench/ for inspection.',
   labelerAgreement: { pairs: labelPairs, agreements, rate: agreementRate },
   conductor,
   baseline,
