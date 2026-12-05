@@ -23,6 +23,8 @@ export LABELER2_KEY=$(cat ~/.config/zyrelyx/audit-labeler2.key)
 export LABELER2_FALLBACK_BASE=https://integrate.api.nvidia.com/v1
 export LABELER2_FALLBACK_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 export LABELER2_FALLBACK_KEY=$(cat ~/.config/zyrelyx/nvidia.key)
+export LABEL_CONCURRENCY=3
+export LABEL_GAP_MS=500
 for attempt in 1 2 3; do
   echo "[$(date -u +%FT%TZ)] audit attempt $attempt"
   node bench/audit.mjs > bench/audit-r4.log 2>&1 && break

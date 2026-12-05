@@ -157,9 +157,12 @@ async function labelWith(labeler, claim, evidence, corpusExcerpt) {
       // false supports in the r3.1 audit. Identical request retried.
       if (attempt === 29) return null;
       const retryAfter = Number(res.headers.get('retry-after'));
-      const backoff = Number.isFinite(retryAfter) && retryAfter > 0
+      // r4 transport cap: backoff capped at 120s (was 600s) so one
+      // claim cannot stall the serial audit for an hour during
+      // intermittent 429 windows; identical request/model/prompt.
+      const backoff = Math.min(120000, Number.isFinite(retryAfter) && retryAfter > 0
         ? retryAfter * 1000
-        : Math.min(600000, 15000 * 2 ** attempt) + Math.floor(Math.random() * 5000);
+        : 15000 * 2 ** attempt) + Math.floor(Math.random() * 5000);
       await new Promise((resolve) => setTimeout(resolve, backoff));
     } catch (error) {
       if (attempt === 29) return null; // labeler unavailable: adjudication proceeds with remaining label(s)
