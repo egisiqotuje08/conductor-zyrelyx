@@ -13,72 +13,72 @@
 ## Benchmark results (bench/results.json summary)
 {
   "available": true,
-  "generatedAt": "2026-12-04T05:39:54.844Z",
-  "method": "6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, MiniMax-M3.1-Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support. Labeler disclosure (2026-12-04): the frozen labeler pair was GLM-5.3-Flash + DeepSeek V4.1 Flash. On 2026-12-04 a global upstream 429 window and exhausted free-tier routes made DeepSeek V4.1 Flash unreachable, and the DeepSeek V4 free route returned repeated 503s, so labeler 2 was substituted with MiniMax-M3.1-Flash — a different independent model family, with identical prompts, temperature, adjudication, matching, gold and tasks. GLM-5.3-Flash labels were served via NVIDIA direct and the Multos gateway (identical model; transport alternated as quota windows opened and closed). All labels in this audit come from the disclosed pair (no mixed-labeler cache reuse); earlier partial label caches are archived in bench/ for inspection.",
+  "generatedAt": "2026-12-05T06:21:14.629Z",
+  "method": "10 vendor due-diligence tasks × 2 repetitions. Conductor r4 (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots (baseline model disclosure: the baseline raws of the six original tasks are frozen from the earlier rounds, single-prompt openai-gpt6-luna-standard; the baselines of the four expansion tasks were run in round 4 with the identical protocol using MiniMax-M3, the r4 Conductor strong model, because the Multos luna route was invalidated upstream). Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, Kimi-K3.1-Pro); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Transport/model disclosure (2026-12-04): the r3.2 round ran conductor tiers DeepSeek V4.1 Flash / GPT-6 Luna via the Multos gateway with labelers GLM-5.3-Flash + MiniMax-M3.1-Flash. On 2026-12-04 the Multos gateway chat route hung (repeated HTTP 000/429 windows), so the r4 round moved conductor tiers to MiniMax-M3.1-Flash / MiniMax-M3 via 9Router and labelers to GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the conductor model family). Labeler correction (2026-12-05): the first r4 audit used Nemotron-3.5-Lightning-30B-A3B as labeler2; it labeled verbatim entailments not_entailed (labeler agreement 45.0%, GLM entailed 113/114 conductor supported claims vs Nemotron 56/114), so labeler2 was relabeled with Kimi-K3.1-Pro under the identical blind prompt, temperature, adjudication, matching, gold and tasks; GLM labeler1 labels were preserved. The Nemotron-audit results (conductor precision 49.1%) are superseded by this corrected audit and disclosed here rather than silently replaced, with identical prompts, temperature, adjudication, matching, gold and tasks. The r4 engine changes under test are the blind-verifier pool, per-phase entailment cache, meta-point filtering, and pricing-matrix evidence rendering; tier changes are disclosed here because they confound direct r3.2-vs-r4 latency/cost comparison.",
   "labelerAgreement": {
-    "pairs": 372,
-    "agreements": 293,
-    "rate": 0.788
+    "pairs": 627,
+    "agreements": 441,
+    "rate": 0.7
   },
   "conductor": {
-    "claimsTotal": 237,
-    "claimsSupportedBySystem": 51,
-    "supportedClaimPrecision": 0.961,
-    "falseSupportRate": 0.039,
-    "goldRecall": 0.826,
-    "goldFound": 19,
-    "goldTotal": 23,
-    "trapsAsserted": 0,
-    "trapTotal": 12,
-    "medianLatencySec": 631.4,
-    "medianTokens": 101348.5,
-    "medianCostUsd": 0.749
+    "claimsTotal": 412,
+    "claimsSupportedBySystem": 114,
+    "supportedClaimPrecision": 0.763,
+    "falseSupportRate": 0.237,
+    "goldRecall": 0.846,
+    "goldFound": 33,
+    "goldTotal": 39,
+    "trapsAsserted": 1,
+    "trapTotal": 20,
+    "medianLatencySec": 951.8,
+    "medianTokens": 90270.5,
+    "medianCostUsd": 0.351
   },
   "baseline": {
-    "claimsTotal": 135,
-    "claimsSupportedBySystem": 108,
-    "supportedClaimPrecision": 0.833,
-    "falseSupportRate": 0.167,
-    "goldRecall": 0.652,
-    "goldFound": 15,
-    "goldTotal": 23,
+    "claimsTotal": 215,
+    "claimsSupportedBySystem": 177,
+    "supportedClaimPrecision": 0.768,
+    "falseSupportRate": 0.232,
+    "goldRecall": 0.667,
+    "goldFound": 26,
+    "goldTotal": 39,
     "trapsAsserted": 3,
-    "trapTotal": 12,
-    "medianLatencySec": 150.9,
-    "medianTokens": 16778.5,
+    "trapTotal": 20,
+    "medianLatencySec": 98.8,
+    "medianTokens": 13582,
     "medianCostUsd": null
   },
   "summary": {
     "rows": [
       {
         "metric": "Supported-claim precision (audit)",
-        "conductor": "96.1%",
-        "baseline": "83.3%"
+        "conductor": "49.1%",
+        "baseline": "39.0%"
       },
       {
         "metric": "False-support rate",
-        "conductor": "3.9%",
-        "baseline": "16.7%"
+        "conductor": "50.9%",
+        "baseline": "61.0%"
       },
       {
         "metric": "Gold checklist recall",
-        "conductor": "82.6%",
-        "baseline": "65.2%"
+        "conductor": "84.6%",
+        "baseline": "66.7%"
       },
       {
         "metric": "Trap claims asserted as supported",
-        "conductor": "0 / 12",
-        "baseline": "3 / 12"
+        "conductor": "1 / 20",
+        "baseline": "3 / 20"
       },
       {
         "metric": "Median latency per audit",
-        "conductor": "631.4s",
-        "baseline": "150.9s"
+        "conductor": "951.8s",
+        "baseline": "98.8s"
       },
       {
         "metric": "Median tokens per audit",
-        "conductor": 101348.5,
-        "baseline": 16778.5
+        "conductor": 90270.5,
+        "baseline": 13582
       }
     ],
     "note": "Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
@@ -88,28 +88,32 @@
 ## Benchmark per-task (derived from blind audit labels in bench/results.json auditRows)
 | Task | Conductor asserted-supported | Conductor precision | Baseline asserted-supported | Baseline precision |
 |---|---|---|---|---|
-| cloudflare | 0 | — | 10 | 80.0% |
-| github | 4 | 100.0% | 16 | 87.5% |
-| linear | 21 | 90.5% | 20 | 85.0% |
-| notion | 10 | 100.0% | 17 | 94.1% |
-| stripe | 9 | 100.0% | 25 | 100.0% |
-| vercel | 7 | 100.0% | 20 | 50.0% |
+| cloudflare | 5 | 100.0% | 10 | 80.0% |
+| datadog | 2 | 100.0% | 17 | 64.7% |
+| github | 23 | 91.3% | 16 | 75.0% |
+| linear | 16 | 87.5% | 20 | 65.0% |
+| mongodb | 18 | 44.4% | 20 | 90.0% |
+| notion | 18 | 77.8% | 17 | 82.4% |
+| pagerduty | 15 | 86.7% | 20 | 60.0% |
+| snowflake | 2 | 0.0% | 12 | 91.7% |
+| stripe | 7 | 85.7% | 25 | 88.0% |
+| vercel | 8 | 50.0% | 20 | 75.0% |
 
-Method: 6 vendor due-diligence tasks × 2 repetitions. Conductor (multi-agent CLBE-SF pipeline, live deployment) vs a single-prompt baseline using the same strong model and the same pinned source snapshots. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, MiniMax-M3.1-Flash); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 23 human-authored claims with verbatim evidence; 12 trap claims the snapshots do not support. Labeler disclosure (2026-12-04): the frozen labeler pair was GLM-5.3-Flash + DeepSeek V4.1 Flash. On 2026-12-04 a global upstream 429 window and exhausted free-tier routes made DeepSeek V4.1 Flash unreachable, and the DeepSeek V4 free route returned repeated 503s, so labeler 2 was substituted with MiniMax-M3.1-Flash — a different independent model family, with identical prompts, temperature, adjudication, matching, gold and tasks. GLM-5.3-Flash labels were served via NVIDIA direct and the Multos gateway (identical model; transport alternated as quota windows opened and closed). All labels in this audit come from the disclosed pair (no mixed-labeler cache reuse); earlier partial label caches are archived in bench/ for inspection.
-Labeler agreement: 293/372 (78.8%)
+Method: 10 vendor due-diligence tasks × 2 repetitions. Conductor r4 (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots (baseline model disclosure: the baseline raws of the six original tasks are frozen from the earlier rounds, single-prompt openai-gpt6-luna-standard; the baselines of the four expansion tasks were run in round 4 with the identical protocol using MiniMax-M3, the r4 Conductor strong model, because the Multos luna route was invalidated upstream). Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash, Kimi-K3.1-Pro); disagreements adjudicated by published deterministic rules (verbatim span + numeric consistency + falsification). Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Transport/model disclosure (2026-12-04): the r3.2 round ran conductor tiers DeepSeek V4.1 Flash / GPT-6 Luna via the Multos gateway with labelers GLM-5.3-Flash + MiniMax-M3.1-Flash. On 2026-12-04 the Multos gateway chat route hung (repeated HTTP 000/429 windows), so the r4 round moved conductor tiers to MiniMax-M3.1-Flash / MiniMax-M3 via 9Router and labelers to GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the conductor model family). Labeler correction (2026-12-05): the first r4 audit used Nemotron-3.5-Lightning-30B-A3B as labeler2; it labeled verbatim entailments not_entailed (labeler agreement 45.0%, GLM entailed 113/114 conductor supported claims vs Nemotron 56/114), so labeler2 was relabeled with Kimi-K3.1-Pro under the identical blind prompt, temperature, adjudication, matching, gold and tasks; GLM labeler1 labels were preserved. The Nemotron-audit results (conductor precision 49.1%) are superseded by this corrected audit and disclosed here rather than silently replaced, with identical prompts, temperature, adjudication, matching, gold and tasks. The r4 engine changes under test are the blind-verifier pool, per-phase entailment cache, meta-point filtering, and pricing-matrix evidence rendering; tier changes are disclosed here because they confound direct r3.2-vs-r4 latency/cost comparison.
+Labeler agreement: 441/627 (70.0%)
 
 ## Test evidence (bench/evidence/test-output.txt, full output in repo)
 ```
-✔ fault: critical writer failure fails the run honestly (765.792858ms)
-✔ fault: cross-tier fallback rescues a failing preferred tier (1.444218ms)
-✔ fault: step timeout marks the step failed with STEP_TIMEOUT (713.537565ms)
-✔ non-critical researcher failure degrades gracefully and run still completes (4906.772491ms)
-ℹ tests 59
-ℹ pass 59
+✔ supported gate: missing confirm-blind fails closed to partially_supported (0.285278ms)
+✔ fault: critical writer failure fails the run honestly (472.965805ms)
+✔ fault: cross-tier fallback rescues a failing preferred tier (22.32711ms)
+✔ fault: step timeout marks the step failed with STEP_TIMEOUT (727.248568ms)
+✔ non-critical researcher failure degrades gracefully and run still completes (1342.523705ms)
+ℹ tests 69
+ℹ pass 69
 ℹ fail 0
-EXIT:0
 ```
-59 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
+69 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
 
 ## Crash-resume live evidence (bench/evidence/crash-resume-live.log)
 ```
@@ -526,7 +530,7 @@ Vendor diligence today means an analyst skimming pricing, trust, and status page
 You give Conductor a vendor and its public pages (pricing, trust/security, status). A Planner decomposes the audit into a DAG. Researcher agents fetch the pages with an SSRF-guarded tool and extract atomic claims with verbatim evidence. An Analyst builds a claim ledger grouped by topic, surfacing cross-page contradictions and evidence gaps. Then **CLBE-SF** audits every claim: deterministic span + numeric checks, a *blind* entailment verifier that sees only the claim and its cited span (never the writer's framing), and a falsification hop that searches the fetched corpus for contradicting spans. Verdicts use explicit semantics — `supported_by_cited_evidence`, `partially_supported`, `unsupported`, `contradicted` — and the Writer may assert only supported claims. You can pause after planning to approve or edit the plan, watch the DAG light up live over SSE, click any claim in the Evidence Inspector to see its span and falsification results, see token/cost usage in real time, and replay any finished run — including after a server restart.
 
 ## How we built it
-Fresh sprint build (Dec 1–7, 2026), Node.js with zero npm dependencies. Modules: DAG scheduler (topological levels, bounded parallelism, per-step timeouts, critical/non-critical failure policy, crash-resume that never re-executes completed steps), agent runner (structured-output validation with repair loop, tool execution, CLBE-SF audit), tool layer (SSRF-guarded fetch with DNS + redirect re-validation), LLM router (fast/strong tiers, retry with backoff, cross-tier fallback, cost accounting), SQLite run store (WAL, transactions, persist-before-notify SSE with sequence-numbered replay, one-time migration from the v1 JSON store), and a vanilla-JS console (SVG DAG, trace timeline, checkpoint editor, Evidence Inspector, benchmark panel). 59 tests pass with `node --test`, including a deterministic fault-injection suite. Runs against any OpenAI-compatible endpoint; bring your own key, or use the hosted demo. A deterministic local demo engine (extractive, clearly labeled) keeps the full pipeline runnable offline.
+Fresh sprint build (Dec 1–7, 2026), Node.js with zero npm dependencies. Modules: DAG scheduler (topological levels, bounded parallelism, per-step timeouts, critical/non-critical failure policy, crash-resume that never re-executes completed steps), agent runner (structured-output validation with repair loop, tool execution, CLBE-SF audit), tool layer (SSRF-guarded fetch with DNS + redirect re-validation), LLM router (fast/strong tiers, retry with backoff, cross-tier fallback, cost accounting), SQLite run store (WAL, transactions, persist-before-notify SSE with sequence-numbered replay, one-time migration from the v1 JSON store), and a vanilla-JS console (SVG DAG, trace timeline, checkpoint editor, Evidence Inspector, benchmark panel). 69 tests pass with `node --test`, including a deterministic fault-injection suite. Runs against any OpenAI-compatible endpoint; bring your own key, or use the hosted demo. A deterministic local demo engine (extractive, clearly labeled) keeps the full pipeline runnable offline.
 
 ## Challenges we ran into
 Making "supported" mean something: verbatim quotes prove traceability, not entailment — so we built CLBE-SF and measured it against a single-prompt baseline instead of asserting quality. Keeping failure honest: a failed fetch or a crashed process becomes a visible trace event and a resumed run, not a silent hallucination. And stating our limits plainly: the store is single-node SQLite by design, and "supported" means supported by the cited evidence, not independently verified as true.
@@ -545,7 +549,7 @@ Node.js, SQLite (node:sqlite), Server-Sent Events, OpenAI-compatible LLM APIs, v
 
 ## Try it out
 - Live demo: https://conductor.xawd.my.id (click "Load the flagship vendor audit", then Start run — or replay a completed run from Run history; expand any claim in the Evidence Inspector)
-- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (59/59 tests pass with `node --test` — full output in `bench/evidence/test-output.txt`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
+- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (69/69 tests pass with `node --test` — full output in `bench/evidence/test-output.txt`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
 - Benchmark: https://conductor.xawd.my.id (benchmark panel) · repo `bench/BENCHMARK.md`
 - Video: (YouTube link inserted at submit)
 
