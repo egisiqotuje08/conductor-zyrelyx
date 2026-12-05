@@ -4,7 +4,7 @@ cd /home/hatch/workspace/zyrelyx/build || exit 1
 LOG=bench/judge-r3-driver.log
 say() { echo "[$(TZ=Asia/Jakarta date '+%F %T WIB')] $*" >> "$LOG"; }
 say "A2: extended Multos loop start (until 21:30 WIB)"
-n=46
+n=158
 while [ "$(TZ=Asia/Jakarta date +%H%M)" -lt 2130 ]; do
   n=$((n+1))
   say "A2: Luna attempt $n"
