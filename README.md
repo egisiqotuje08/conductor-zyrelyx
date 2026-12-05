@@ -166,7 +166,7 @@ node --check public/app.js
 npm test
 ```
 
-50 tests across six suites (`node --test`):
+77 tests across seven suites (`node --test`):
 
 - `test/coverage.test.js` — coverage engine: topic classification, atomicize (compound splits, negation/quoted-name guards), coverage-diff auto-representation (framing strip, weak-match auto-add, cap-32 gap room), topic substance + gap-target selection, evidence cleanup, researcher URL scoping, plan normalization, gap-research pass integration, batched blind fallback + confirm-blind downgrade, timeout abandonment.
 

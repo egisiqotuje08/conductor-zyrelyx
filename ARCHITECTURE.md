@@ -74,13 +74,13 @@ Every claim that reaches the briefing passes three checks
 2. **Blind entailment** — a verifier model sees *only* the claim and its
    cited evidence span. It never sees the writer's framing, the source's
    identity, or the critic's prior opinion, which removes the most common
-   correlated-bias path. Pairs are batched five per verifier call (each
+   correlated-bias path. Pairs are batched eight per verifier call (each
    pair still judged span-only and independently, with per-pair fallback
    when a batched label is missing), which cuts verification latency
    without changing the semantics (the correlated-bias path in
-   LLM-as-judge setups). Every batched `entailed` then receives a
-   dedicated per-pair confirmation call; `supported` requires both
-   checks to agree (the stricter label wins), mirroring dual-labeler
+   LLM-as-judge setups). Every batched `entailed` then receives an
+   independent confirmation phase (fresh calls, separate cache);
+   `supported` requires both phases to agree, mirroring dual-labeler
    adjudication — round-3 audit showed a single batched verifier is
    systematically more lenient than two independent labelers. Evidence
    shown to verifiers is cleaned of raw JSON syntax (readable string
@@ -89,6 +89,17 @@ Every claim that reaches the briefing passes three checks
 3. **Falsification hop** — the fetched corpus is searched for spans that
    contradict the claim (conflicting numbers, negation flips). A hit
    downgrades the verdict to `contradicted`.
+
+**Fail-closed supported gate (final round).** `supported_by_cited_evidence`
+is granted only when *every* condition holds: batch-blind `entailed`,
+confirm-blind `entailed`, numeric consistency, claim↔evidence lexical
+overlap ≥ 0.85, the claim is not a fragment, and every snapped evidence
+span appears verbatim in the fetched page text. Anything else with an
+entailment signal degrades to `partially_supported`. The gate was set
+from the round-4 false-support diagnosis (`bench/diagnosis-false-support-r4.md`):
+all 27 false-supports were `partially_entailed` paraphrases, 19/27 in
+overlap [0.75, 0.85) under the old 0.75 gate, which also never required
+a verbatim span.
 
 Verdict semantics are explicit and deliberately narrow:
 `supported_by_cited_evidence` means the cited span literally entails the
