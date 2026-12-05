@@ -97,7 +97,7 @@ test('blindEntailmentPrompt hides framing and demands literal judgment', () => {
   assert.match(prompt.user, /EVIDENCE:\nEvidence Y/);
 });
 
-test('supported gate: dual-blind entailed + numericOk + overlap >= 0.75 passes', () => {
+test('supported gate: dual-blind entailed + numericOk + overlap >= 0.85 + verbatim span passes', () => {
   const combined = entailment.combineVerdict({
     deterministic: { score: 0.9, overlap: 0.9, numericOk: true, spanMatch: true, missingNumbers: [] },
     blind: { label: 'entailed', confidence: 0.9 },
@@ -131,7 +131,7 @@ test('supported gate: confirm-blind disagreement downgrades to partially_support
   assert.equal(combined.status, 'partially_supported');
 });
 
-test('supported gate: overlap below 0.75 downgrades despite dual entailed', () => {
+test('supported gate: overlap below 0.85 downgrades despite dual entailed', () => {
   const combined = entailment.combineVerdict({
     deterministic: { score: 0.7, overlap: 0.7, numericOk: true, spanMatch: true, missingNumbers: [] },
     blind: { label: 'entailed', confidence: 0.9 },
@@ -141,6 +141,94 @@ test('supported gate: overlap below 0.75 downgrades despite dual entailed', () =
   });
   assert.equal(combined.status, 'partially_supported');
   assert.match(combined.reasons.join(' '), /overlap/);
+});
+
+test('final gate: overlap 0.80 (r4 entity-prefix band) downgrades despite dual entailed', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.8, overlap: 0.8, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /overlap 0\.80 < 0\.85/);
+});
+
+test('final gate: overlap exactly 0.85 passes the overlap condition', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.85, overlap: 0.85, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'supported_by_cited_evidence');
+});
+
+test('final gate: non-verbatim span (spanMatch false) downgrades despite dual entailed', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.4, overlap: 0.95, numericOk: true, spanMatch: false, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.95 },
+    blindConfirm: { label: 'entailed', confidence: 0.95 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /not verbatim/);
+});
+
+test('final gate: unverifiable span (spanMatch null, no page text) fails closed', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.95, overlap: 0.95, numericOk: true, spanMatch: null, missingNumbers: [] },
+    blind: { label: 'entailed', confidence: 0.95 },
+    blindConfirm: { label: 'entailed', confidence: 0.95 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /not verbatim/);
+});
+
+test('final gate: batch-blind partially_entailed cannot be supported even with entailed confirm', () => {
+  const combined = entailment.combineVerdict({
+    deterministic: { score: 0.95, overlap: 0.95, numericOk: true, spanMatch: true, missingNumbers: [] },
+    blind: { label: 'partially_entailed', confidence: 0.9 },
+    blindConfirm: { label: 'entailed', confidence: 0.9 },
+    falsifications: [],
+    isFragment: false,
+  });
+  assert.equal(combined.status, 'partially_supported');
+  assert.match(combined.reasons.join(' '), /batch-blind/);
+});
+
+test('deterministicScore: multi-span evidence passes only when every snapped span is verbatim', () => {
+  const allVerbatim = entailment.deterministicScore(
+    'Pro plan costs $49 per month and support responds within 4 hours',
+    'The Pro plan costs $49 per month and includes 10 seats.\nSupport responds within 4 hours on business days.',
+    PAGE,
+    { spanSpans: ['The Pro plan costs $49 per month and includes 10 seats.', 'Support responds within 4 hours on business days.'] });
+  assert.equal(allVerbatim.spanMatch, true);
+  const oneParaphrased = entailment.deterministicScore(
+    'Pro plan costs $49 per month and support responds within 4 hours',
+    'The Pro plan costs $49 per month and includes 10 seats.\nSupport answers within four hours on weekdays.',
+    PAGE,
+    { spanSpans: ['The Pro plan costs $49 per month and includes 10 seats.', 'Support answers within four hours on weekdays.'] });
+  assert.equal(oneParaphrased.spanMatch, false);
+  const noSpans = entailment.deterministicScore(
+    'Pro plan costs $49 per month', '', PAGE, { spanSpans: [] });
+  assert.equal(noSpans.spanMatch, false);
+});
+
+test('auditClaim: entity-prefix paraphrase at overlap 0.75 is partially_supported under final gate', async () => {
+  const audit = await entailment.auditClaim({
+    claim: 'Acme status site is protected by reCAPTCHA.',
+    evidence: 'This site is protected by reCAPTCHA',
+    pageText: `${PAGE} This site is protected by reCAPTCHA`,
+    corpusTexts: [`${PAGE} This site is protected by reCAPTCHA`],
+    verifyBlind: async () => ({ label: 'entailed', confidence: 0.9, rationale: 'Verifier over-accepts prefix.' }),
+  });
+  assert.equal(audit.status, 'partially_supported');
 });
 
 test('supported gate: numeric mismatch and fragment claims cannot be supported', () => {

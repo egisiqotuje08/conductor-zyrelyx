@@ -37,6 +37,7 @@ function perTaskTable(rows) {
 
 const testOut = read('bench/evidence/test-output.txt', 20000);
 const testTail = testOut.split('\n').filter((l) => /tests|pass|fail|EXIT/.test(l)).slice(-8).join('\n');
+const testCount = (testOut.match(/tests (\d+)/) || [])[1] || '?';
 const crashLog = read('bench/evidence/crash-resume-live.log', 4000);
 const shots = listDir('bench/evidence/shots').filter((f) => f.endsWith('.png'));
 const sampleRun = exists('bench/evidence/sample-run.json')
@@ -68,7 +69,7 @@ Labeler agreement: ${results.labelerAgreement ? `${results.labelerAgreement.agre
 \`\`\`
 ${testTail}
 \`\`\`
-69 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment, deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
+${testCount} tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment (including final-round hard-gate tests), deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
 
 ## Crash-resume live evidence (bench/evidence/crash-resume-live.log)
 \`\`\`

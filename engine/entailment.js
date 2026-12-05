@@ -88,8 +88,20 @@ function deterministicScore(claim, evidence, pageText, options = {}) {
   // blind verifier (cleaned rendering); the verbatim span check stays
   // on the raw snapped span when the caller supplies it, so cleaning
   // can never fabricate a verbatim match.
-  const spanEvidence = typeof options.spanEvidence === 'string' ? options.spanEvidence : evidence;
-  const span = pageText ? spanMatch(spanEvidence, pageText) : null;
+  // Final-round span gate: when the caller supplies the snapped spans
+  // as an array, EVERY span must appear verbatim in the page text
+  // (a joined multi-span string is never verbatim as one substring,
+  // and a paraphrased span that failed snapping must fail here).
+  let span = null;
+  if (pageText) {
+    if (Array.isArray(options.spanSpans)) {
+      const spans = options.spanSpans.filter((s) => typeof s === 'string' && s.trim());
+      span = spans.length > 0 && spans.every((s) => spanMatch(s, pageText));
+    } else {
+      const spanEvidence = typeof options.spanEvidence === 'string' ? options.spanEvidence : evidence;
+      span = spanMatch(spanEvidence, pageText);
+    }
+  }
   let score = overlap;
   if (!numeric.ok) score = Math.min(score, 0.3);
   if (span === false) score = Math.min(score, 0.4);
@@ -221,15 +233,20 @@ function falsificationCandidates(claim, corpusTexts, limit = 3) {
   return candidates;
 }
 
-// Round-final supported gate (r3.2): `supported_by_cited_evidence` is
-// granted ONLY when every condition holds — (a) batch-blind entailed,
+// Final-round hard gate (fail-closed): `supported_by_cited_evidence` is
+// granted ONLY when EVERY condition holds — (a) batch-blind entailed,
 // (b) confirm-blind (independent per-pair call) entailed, (c) numeric
-// consistency, (d) claim↔evidence lexical overlap >= 0.75, (e) the claim
-// is not a fragment. Anything else with any entailment signal degrades
-// to partially_supported; contradicted signals and falsification hits
+// consistency, (d) claim↔evidence lexical overlap >= 0.85, (e) the claim
+// is not a fragment, (f) every snapped evidence span is verbatim in the
+// fetched page text (spanMatch === true; false or null fails closed).
+// Anything else with any entailment signal degrades to
+// partially_supported; contradicted signals and falsification hits
 // still win outright. The gate fails closed: a missing/failed confirm
 // call blocks supported instead of silently inheriting the batch label.
-const SUPPORTED_OVERLAP_MIN = 0.75;
+// Basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports
+// were partially_entailed paraphrases; 19/27 sat in overlap [0.75, 0.85)
+// (entity-prefix claims) and the old gate never required a verbatim span.
+const SUPPORTED_OVERLAP_MIN = 0.85;
 
 function labelOf(value) {
   if (!value) return null;
@@ -280,6 +297,7 @@ function combineVerdict({ deterministic, blind, blindConfirm, falsifications, is
   if (!det.numericOk) gateFailures.push('numeric consistency failed');
   if (overlap < SUPPORTED_OVERLAP_MIN) gateFailures.push(`claim-evidence overlap ${overlap.toFixed(2)} < ${SUPPORTED_OVERLAP_MIN}`);
   if (isFragment) gateFailures.push('claim is a fragment, not an independently verifiable proposition');
+  if (det.spanMatch !== true) gateFailures.push('evidence span not verbatim in fetched page text after snapping');
 
   if (!gateFailures.length) {
     return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.6 + 0.4 * confidence), reasons };

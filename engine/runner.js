@@ -426,7 +426,7 @@ async function auditCriticVerdicts(dependencies, run, data) {
       cleanedSpans,
       evidence: snappedSpans.join('\n'),
       blindEvidence: cleanedSpans.join('\n'),
-      deterministic: entailment.deterministicScore(verdict.point, cleanedSpans.join('\n'), pageText, { spanEvidence: snappedSpans.join('\n') }),
+      deterministic: entailment.deterministicScore(verdict.point, cleanedSpans.join('\n'), pageText, { spanSpans: snappedSpans }),
       falsifications: entailment.falsificationCandidates(verdict.point, texts),
       blind: null,
     });
