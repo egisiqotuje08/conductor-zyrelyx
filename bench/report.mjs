@@ -89,6 +89,29 @@ const cTp = cSup.filter((r) => r.finalLabel === 'entailed').length;
 const falseSupports = cSup.filter((r) => r.finalLabel !== 'entailed');
 const disagreements = rows.filter((r) => r.labeler1 && r.labeler2 && r.labeler1 !== r.labeler2);
 const supDisagreements = disagreements.filter((r) => r.system === 'conductor' && r.systemVerdict === 'supported');
+const nAudits = index.length;
+// Sensitivity variant (GLM+MiniMax) computed from its own results file when present.
+let sens = null;
+try { sens = JSON.parse(fs.readFileSync(path.join(benchDir, 'results-minimax-l2.json'), 'utf8')); } catch { sens = null; }
+function pairCell(res, sys) {
+  if (!res) return 'n/a';
+  const sup = (res.auditRows || []).filter((r) => r.system === sys && r.systemVerdict === 'supported');
+  const ok = sup.filter((r) => r.finalLabel === 'entailed').length;
+  return sup.length ? `${pct(ok / sup.length)} (${ok}/${sup.length})` : 'n/a';
+}
+function glmAloneCell(sys) {
+  const sup = rows.filter((r) => r.system === sys && r.systemVerdict === 'supported');
+  const ok = sup.filter((r) => r.labeler1 === 'entailed').length;
+  return sup.length ? `${pct(ok / sup.length)} (${ok}/${sup.length} entailed)` : 'n/a';
+}
+const kimiPartialOnSup = cSup.filter((r) => r.labeler1 === 'entailed' && r.labeler2 === 'partially_entailed').length;
+const trapHits = [];
+for (const [taskId, tg] of Object.entries(gold.tasks)) {
+  for (const trap of tg.traps) {
+    const hit = rows.find((r) => r.task === taskId && r.system === 'conductor' && r.systemVerdict === 'supported' && matches(r.claim, trap.claim));
+    if (hit) trapHits.push({ task: taskId, trap: trap.claim, claim: hit.claim, finalLabel: hit.finalLabel });
+  }
+}
 
 const md = `# Benchmark — Conductor (CLBE-SF) vs Single-Prompt Baseline
 
@@ -121,11 +144,11 @@ Labeler coverage: ${rows.length - bothNull.length}/${rows.length} rows carry at 
 
 ### Equal-budget view
 
-Conductor spends ~${(c.medianTokens / b.medianTokens).toFixed(1)}× the baseline's tokens per audit. Normalized by spend (medians, 12 audits each):
+Conductor spends ~${(c.medianTokens / b.medianTokens).toFixed(1)}× the baseline's tokens per audit. Normalized by spend (medians, ${nAudits} audits each):
 
-- True supported claims per 10k tokens: Conductor ${((cTp / 12) / (c.medianTokens / 10000)).toFixed(2)} vs baseline ${(((b.claimsSupportedBySystem - Math.round(b.falseSupportRate * b.claimsSupportedBySystem)) / 12) / (b.medianTokens / 10000)).toFixed(2)} — the baseline is more token-efficient per true claim; Conductor buys precision and trap avoidance, not throughput.
-- False supports per audit: Conductor ${(falseSupports.length / 12).toFixed(2)} vs baseline ${(Math.round(b.falseSupportRate * b.claimsSupportedBySystem) / 12).toFixed(2)}.
-- Cost per true supported claim (Conductor, median cost ÷ true supported per audit): ${c.medianCostUsd === null ? 'n/a' : `$${(c.medianCostUsd / (cTp / 12)).toFixed(3)}`}. Baseline cost was not metered in the frozen round-2 runs (reported as n/a, not estimated).
+- True supported claims per 10k tokens: Conductor ${((cTp / nAudits) / (c.medianTokens / 10000)).toFixed(2)} vs baseline ${(((b.claimsSupportedBySystem - Math.round(b.falseSupportRate * b.claimsSupportedBySystem)) / nAudits) / (b.medianTokens / 10000)).toFixed(2)} — the baseline is more token-efficient per true claim; Conductor buys precision and trap avoidance, not throughput.
+- False supports per audit: Conductor ${(falseSupports.length / nAudits).toFixed(2)} vs baseline ${(Math.round(b.falseSupportRate * b.claimsSupportedBySystem) / nAudits).toFixed(2)}.
+- Cost per true supported claim (Conductor, median cost ÷ true supported per audit): ${c.medianCostUsd === null ? 'n/a' : `$${(c.medianCostUsd / (cTp / nAudits)).toFixed(3)}`}. Baseline cost is not metered by the gateway usage payload (reported as n/a, not estimated).
 
 ## Per-task (Conductor)
 
@@ -149,24 +172,25 @@ ${supDisagreements.map((r) => `- [${r.task} r${r.rep}] L1=${r.labeler1} vs L2=${
 
 ## Labeler sensitivity
 
-Headline labels above use GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the Conductor MiniMax tiers; agreement ${pct(results.labelerAgreement.rate)}). Because adjudication takes the stricter label on disagreement, measured precision is sensitive to the second labeler's strictness. The same 627 claims were also labeled with the round-3.2 labeler pair (GLM-5.3-Flash + MiniMax-M3.1-Flash; full variant in \`bench/results-minimax-l2.json\`):
+Headline labels above use GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the Conductor MiniMax tiers; agreement ${pct(results.labelerAgreement.rate)}). Because adjudication takes the stricter label on disagreement, measured precision is sensitive to the second labeler's strictness. The same ${rows.length} claims were also labeled with the round-3.2 labeler pair (GLM-5.3-Flash + MiniMax-M3.1-Flash; full variant in \`bench/results-minimax-l2.json\`):
 
 | Labeler pair (L1+L2) | Agreement | Conductor precision | Baseline precision |
 |---|---|---|---|
-| GLM-5.3-Flash + Kimi-K3.1-Pro (headline, independent) | 70.0% | 76.3% (87/114) | 76.8% (136/177) |
-| GLM-5.3-Flash + MiniMax-M3.1-Flash (r3.2 pair) | 84.0% | 93.9% (107/114) | 91.0% (161/177) |
-| GLM-5.3-Flash alone (reference) | — | 99.1% (113/114 entailed) | 97.7% (173/177 entailed) |
+| GLM-5.3-Flash + Kimi-K3.1-Pro (headline, independent) | ${pct(results.labelerAgreement.rate)} | ${pairCell(results, 'conductor')} | ${pairCell(results, 'baseline')} |
+| GLM-5.3-Flash + MiniMax-M3.1-Flash (sensitivity) | ${sens ? pct(sens.labelerAgreement.rate) : 'n/a'} | ${pairCell(sens, 'conductor')} | ${pairCell(sens, 'baseline')} |
+| GLM-5.3-Flash alone (reference) | — | ${glmAloneCell('conductor')} | ${glmAloneCell('baseline')} |
 
-Kimi-K3.1-Pro marked 27/114 Conductor-supported claims partially_entailed where GLM-5.3-Flash marked entailed, including near-verbatim evidence (e.g. claim "Stripe recommends passkeys or hardware security keys because they are resistant to phishing" vs evidence "We recommend passkeys or hardware security keys because they're resistant to phishing"); under stricter-wins adjudication those count against precision. MiniMax-M3.1-Flash is the r3.2 labeler but shares the Conductor model family in r4, so its higher precision is reported as a sensitivity bound, not the headline. An earlier r4 audit with Nemotron-3.5-Lightning-30B-A3B as labeler2 (agreement 45.0%, Conductor precision 49.1%) was superseded after it labeled verbatim entailments not_entailed; it is disclosed in the method text, not used.
+Kimi-K3.1-Pro marked ${kimiPartialOnSup}/${cSup.length} Conductor-supported claims partially_entailed where GLM-5.3-Flash marked entailed; under stricter-wins adjudication those count against headline precision (see the false-support inventory above). MiniMax-M3.1-Flash shares the Conductor model family, so its precision is reported as a sensitivity bound, not the headline. Round-4 comparison (same tasks/gold/adjudication, old 0.75 gate, mixed-model baseline): headline precision 76.3% (87/114), false-support 23.7%, gold recall 84.6%, traps 1/20 — archived in \`bench/results-r4-backup.json\` / \`bench/raw-r4/\`.
 
 ## Caveats
 
 - **Reachable recall ceiling 37/39 (94.9%):** two Notion pricing gold claims have no source page in the pinned task snapshots (the Notion pricing URL failed to snapshot), so neither system can reach them. Gold and tasks were not altered after pinning; the four expansion tasks (Datadog, PagerDuty, MongoDB, Snowflake) were snapshotted and gold-authored on 2026-12-04 with every gold evidence substring machine-verified against its snapshot before any run.
 - **Labeler noise:** two model-family labelers at temperature 0 still disagree on borderline inference claims; the agreement rate and disagreement inventory above bound that noise. Adjudication is conservative (stricter label wins), which biases precision down, not up.
-- **Trap-match artifact (1/20):** the single Conductor trap assertion is a lexical-matching artifact, not a false claim: trap "Cloudflare's Pro plan costs $20 per month" matched Conductor's supported claim "Pro costs $20 per month billed annually or $25 per month billed monthly" (audit final label: entailed; evidence verbatim from the pricing matrix). The claim states the billing condition the trap omits. Matching rules were not changed after pinning, so the count stands as 1/20 with this disclosure.
+- **Trap assertions (${c.trapsAsserted}/${c.trapTotal}):** ${trapHits.length ? trapHits.map((h) => `[${h.task}] trap "${h.trap}" matched supported claim "${h.claim}" (audit final: ${h.finalLabel})`).join('; ') : 'none'}. Matching rules were not changed after pinning; lexical matches on claims whose audit label is entailed are matching artifacts (the claim states a condition the trap omits), disclosed here rather than re-matched.
 - **Live pages vs pinned snapshots:** Conductor reads live vendor pages; audit labels against the pinned snapshot corpus. Status/incident claims can drift between snapshot and run time.
-- **Baseline provenance:** the baseline raws of the six original tasks are frozen from the round-2/3.2 benchmark (single-prompt, openai-gpt6-luna-standard) and re-labeled by this same audit; the four expansion tasks' baselines were run in round 4 with the identical single-prompt protocol. The four expansion tasks' baselines used mmg/MiniMax-M3 (the r4 Conductor strong model) instead of luna-standard because the Multos account pool was invalidated upstream during the round-4 window; luna-standard expansion baselines captured in a brief healthy window are archived in bench/raw-luna-baseline-r4/ for inspection.
-- **Latency window:** round-4 Conductor runs executed during a degraded provider window (VPS load outages and MiniMax gateway errors on 2026-12-04); end-to-end wall times include provider retry time. Engine-stage timings (critic + blind audit) are reported in the round-4 engineering report.
+- **Baseline provenance (final round):** all 20 baseline raws were run in this round with the identical single-prompt protocol using mmg/MiniMax-M3 via 9Router — the same strong model as the Conductor tiers — replacing the mixed-model frozen baselines of earlier rounds (archived in \`bench/raw-r4/\`).
+- **Final-round gate tradeoff:** the fail-closed gate (overlap >= 0.85 + per-span verbatim) deliberately converts borderline paraphrase claims to partially_supported; supported-claim counts are therefore lower than r4 by design, and precision — not supported volume — is the metric under test. Gold recall counts claim presence (matching), independent of supported status.
+- **Latency window:** end-to-end wall times include provider retry time during the final-round run window (2026-12-05/06); per-run timings are in \`bench/raw/index.json\`.
 
 ## Reproduce
 

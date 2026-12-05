@@ -143,9 +143,9 @@ for (const sysname of ['conductor', 'baseline']) {
   s.goldRecall = Number((found.size / goldTotal).toFixed(3));
   s.trapsAsserted = traps.size; s.trapTotal = trapTotal;
 }
-r.method = r.method.replace('GLM-5.3-Flash, Kimi-K3.1-Pro', 'GLM-5.3-Flash, MiniMax-M3.1-Flash')
-  .replace('labelers to GLM-5.3-Flash + Nemotron-3.5-Lightning-30B-A3B (both independent of the conductor model family)',
-    'labelers to GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the conductor model family). Labeler correction (2026-12-05): the first r4 audit used Nemotron-3.5-Lightning-30B-A3B as labeler2; it labeled verbatim entailments not_entailed (labeler agreement 45.0%, GLM entailed 113/114 conductor supported claims vs Nemotron 56/114), so labeler2 was relabeled with Kimi-K3.1-Pro under the identical blind prompt, temperature, adjudication, matching, gold and tasks; GLM labeler1 labels were preserved. The Nemotron-audit results (conductor precision 49.1%) are superseded by this corrected audit and disclosed here rather than silently replaced');
+r.method = r.method.replace('GLM-5.3-Flash + Kimi-K3.1-Pro, headline pair', 'GLM-5.3-Flash + MiniMax-M3.1-Flash, sensitivity pair')
+  .replace('A GLM+MiniMax sensitivity audit of the same raws is published alongside (bench/results-minimax-l2.json).',
+    'This file is the GLM+MiniMax sensitivity variant: GLM labeler1 labels preserved from the headline audit, labeler2 relabeled with MiniMax-M3.1-Flash under the identical blind prompt, temperature, adjudication, matching, gold and tasks. MiniMax shares the Conductor model family, so this pair is a sensitivity bound, not the headline.');
 r.generatedAt = new Date().toISOString();
 fs.writeFileSync(path.join(benchDir, 'results-minimax-l2.json'), JSON.stringify(r, null, 2));
 console.log(JSON.stringify({ agreement: r.labelerAgreement, conductor: r.conductor, baseline: r.baseline }, null, 1));
