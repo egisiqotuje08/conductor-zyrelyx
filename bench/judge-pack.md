@@ -52,13 +52,13 @@
     "rows": [
       {
         "metric": "Supported-claim precision (audit)",
-        "conductor": "49.1%",
-        "baseline": "39.0%"
+        "conductor": "76.3%",
+        "baseline": "76.8%"
       },
       {
         "metric": "False-support rate",
-        "conductor": "50.9%",
-        "baseline": "61.0%"
+        "conductor": "23.7%",
+        "baseline": "23.2%"
       },
       {
         "metric": "Gold checklist recall",
@@ -80,8 +80,7 @@
         "conductor": 90270.5,
         "baseline": 13582
       }
-    ],
-    "note": "Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
+    ]
   }
 }
 
