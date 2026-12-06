@@ -84,6 +84,9 @@ ${crashLog.trim()}
 ## Configuration reference (docs/CONFIG-REFERENCE.md — generated from code by tools/gen-config-ref.mjs; authoritative for all limits)
 ${read('docs/CONFIG-REFERENCE.md', 8000)}
 
+## Held-out evaluation (vendors never used in development)
+${read('bench/heldout/HELDOUT.md', 6000)}
+
 ## README.md
 ${read('README.md')}
 
