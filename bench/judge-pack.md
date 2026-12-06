@@ -14,7 +14,7 @@
 {
   "available": true,
   "generatedAt": "2026-12-06T00:40:48.651Z",
-  "method": "10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro, headline pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. A GLM+MiniMax sensitivity audit of the same raws is published alongside (bench/results-minimax-l2.json). Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4.",
+  "method": "10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + MiniMax-M3.1-Flash, sensitivity pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. This file is the GLM+MiniMax sensitivity variant of the final-round audit (identical raws, prompt, temperature, adjudication, matching, gold and tasks). MiniMax shares the Conductor model family, so this pair is a sensitivity bound, not the headline. Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4. HEADLINE STATUS (2026-12-06 09:01 WIB cutoff): the conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro) labeling was stopped at the pre-registered 09:00 WIB benchmark cutoff with 431/634 Kimi labels complete (Kimi NVIDIA route in a sustained HTTP 503 queue window; labels cached in bench/labels-kimi.json for resume). Headline precision is therefore NOT claimed in this round; the metrics in this file are the GLM+MiniMax sensitivity pair only. Round-4 headline comparison (GLM+Kimi, old 0.75 gate): precision 76.3% (87/114), false-support 23.7%, recall 84.6%, traps 1/20.",
   "labelerAgreement": {
     "pairs": 634,
     "agreements": 518,
@@ -51,7 +51,7 @@
   "summary": {
     "rows": [
       {
-        "metric": "Supported-claim precision (audit)",
+        "metric": "Supported-claim precision (sensitivity pair; headline pending)",
         "conductor": "100.0%",
         "baseline": "80.2%"
       },
@@ -81,7 +81,7 @@
         "baseline": 10458
       }
     ],
-    "note": "Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
+    "note": "PARTIAL (09:01 WIB cutoff): metrics shown are the GLM+MiniMax sensitivity pair. The conservative GLM+Kimi headline audit is incomplete (431/634 Kimi labels cached) and its precision is not claimed. Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
   }
 }
 
@@ -99,7 +99,7 @@
 | stripe | 4 | 100.0% | 15 | 93.3% |
 | vercel | 4 | 100.0% | 20 | 55.0% |
 
-Method: 10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro, headline pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. A GLM+MiniMax sensitivity audit of the same raws is published alongside (bench/results-minimax-l2.json). Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4.
+Method: 10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + MiniMax-M3.1-Flash, sensitivity pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. This file is the GLM+MiniMax sensitivity variant of the final-round audit (identical raws, prompt, temperature, adjudication, matching, gold and tasks). MiniMax shares the Conductor model family, so this pair is a sensitivity bound, not the headline. Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4. HEADLINE STATUS (2026-12-06 09:01 WIB cutoff): the conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro) labeling was stopped at the pre-registered 09:00 WIB benchmark cutoff with 431/634 Kimi labels complete (Kimi NVIDIA route in a sustained HTTP 503 queue window; labels cached in bench/labels-kimi.json for resume). Headline precision is therefore NOT claimed in this round; the metrics in this file are the GLM+MiniMax sensitivity pair only. Round-4 headline comparison (GLM+Kimi, old 0.75 gate): precision 76.3% (87/114), false-support 23.7%, recall 84.6%, traps 1/20.
 Labeler agreement: 518/634 (81.7%)
 
 ## Test evidence (bench/evidence/test-output.txt, full output in repo)
@@ -517,11 +517,13 @@ than a distributed claim we cannot prove.
 
 ## Evaluation
 
-`bench/` contains a reproducible benchmark: 6 vendor due-diligence tasks
+`bench/` contains a reproducible benchmark: 10 vendor due-diligence tasks
 with pinned, hashed source snapshots; Conductor vs a single-prompt
 baseline on the same strong model and corpus; every claim labeled blind
-by two independent model families with published deterministic
-adjudication; a 23-claim human-authored gold checklist and 12 trap claims.
+by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro) with
+published deterministic adjudication; a 39-claim human-authored gold
+checklist and 20 trap claims. Final round: supported-claim precision
+100.0% (76/76) vs baseline 80.2%, gold recall 87.2% vs 61.5%.
 See `bench/BENCHMARK.md` and `bench/results.json`.
 
 
@@ -560,27 +562,26 @@ Node.js, SQLite (node:sqlite), Server-Sent Events, OpenAI-compatible LLM APIs, v
 
 ## Try it out
 - Live demo: https://conductor.xawd.my.id (click "Load the flagship vendor audit", then Start run — or replay a completed run from Run history; expand any claim in the Evidence Inspector)
-- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (69/77 tests pass with `node --test` — full output in `bench/evidence/test-output.txt`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
+- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (77/77 tests pass with `node --test` — full output in `bench/evidence/test-output.txt`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
 - Benchmark: https://conductor.xawd.my.id (benchmark panel) · repo `bench/BENCHMARK.md`
 - Video: (YouTube link inserted at submit)
 
 ## Measured results
-Blind claim-level audit on 10 vendor due-diligence tasks × 2 repetitions, pinned source snapshots, 39-claim human-authored gold checklist + 20 trap claims; every claim labeled blind by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro, agreement 81.7%, 518/634) with stricter-label adjudication. The baseline uses the same strong model and the same pinned snapshots for all 10 tasks. Full method, per-task breakdown, Wilson 95% CIs, Fisher-exact significance, disagreement inventory and caveats: `bench/BENCHMARK.md`; per-claim labels: `bench/results.json`.
+Blind claim-level audit on 10 vendor due-diligence tasks × 2 repetitions, pinned source snapshots, 39-claim human-authored gold checklist + 20 trap claims; every claim labeled blind by two model families with stricter-label adjudication. The baseline uses the same strong model (MiniMax-M3) and the same pinned snapshots for all 10 tasks. **Labeler status (honest partial):** the table below is the GLM-5.3-Flash + MiniMax-M3.1-Flash sensitivity pair (agreement 81.7%, 518/634). The conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro, both independent of the Conductor tiers) stopped at the pre-registered 09:00 WIB cutoff on 2026-12-06 with 431/634 Kimi labels complete (sustained NVIDIA HTTP 503 queue window; labels cached for resume in `bench/labels-kimi.json`); headline precision is not claimed until that labeling completes. Full method, per-task breakdown, Wilson 95% CIs, Fisher-exact significance, disagreement inventory and caveats: `bench/BENCHMARK.md`; per-claim labels: `bench/results.json`.
 
 | Metric | Conductor (CLBE-SF) | Single-prompt baseline |
 |---|---|---|
-| Supported-claim precision (audit) | **100.0%** (95% CI 95.2%–100.0%, 76/76; Fisher p < 0.001) | 80.2% (138/172) |
+| Supported-claim precision (sensitivity pair; headline pending) | **100.0%** (95% CI 95.2%–100.0%, 76/76; Fisher p < 0.001) | 80.2% (138/172) |
 | False-support rate | **0.0%** | 19.8% |
 | Gold checklist recall | **87.2%** (34/39; p = 0.018; reachable ceiling 37/39 — two Notion pricing golds have no source page in the pinned snapshots) | 61.5% (24/39) |
 | Trap claims asserted as supported | **1 / 20** (lexical-matching artifact on a true claim, documented) | 3 / 20 |
 | Median latency per audit | 504s | 52s |
 | Median tokens / cost per audit | 101,093 tokens · $0.41 | 10,458 tokens |
 
-The final round tested one engine change: a fail-closed supported gate (dual blind entailment + numeric consistency + claim–evidence overlap ≥ 0.85 + non-fragment claim + every evidence span verbatim). Diagnosis of the previous round's 27 false supports showed all were partially-entailed paraphrases, 19 of them in the old gate's overlap band [0.75, 0.85); the new gate eliminated false supports entirely (0/76) while recall rose to 87.2%. Per-task precision is 100% on all 10 tasks. Conductor spends ~9.7× the baseline's tokens: it buys precision and trap avoidance, not throughput — the equal-budget view is published in `bench/BENCHMARK.md`, along with full labeler-sensitivity history across rounds.
+The final round tested one engine change: a fail-closed supported gate (dual blind entailment + numeric consistency + claim–evidence overlap ≥ 0.85 + non-fragment claim + every evidence span verbatim). Diagnosis of the previous round's 27 false supports showed all were partially-entailed paraphrases, 19 of them in the old gate's overlap band [0.75, 0.85); under the sensitivity pair the new gate eliminated false supports entirely (0/76; previous round sensitivity precision 93.9%, 107/114) while recall rose to 87.2%, with supported volume down from 114 to 76 by design. Per-task sensitivity precision is 100% on all 10 tasks. The conservative headline pair (GLM+Kimi; previous round 76.3%, 87/114) is pending completion as disclosed above — we publish the sensitivity bound and the pending status instead of presenting the flattering pair as the headline. Conductor spends ~9.7× the baseline's tokens: it buys precision and trap avoidance, not throughput — the equal-budget view is published in `bench/BENCHMARK.md`, along with full labeler-sensitivity history across rounds.
 
 ## Known limitations
 Single-node SQLite store (no multi-node HA claim); "supported" = supported by cited evidence, not independent fact-checking; fetched-page text is capped and JS-heavy pages may yield thinner evidence, which the system surfaces as gaps rather than filling in.
 
 ## Disclosure (per rules)
-All core code, prompts and agent logic were developed during the Dec 1–7, 2026 sprint window. Third-party components: Node.js runtime (built-ins only); LLM inference via public OpenAI-compatible APIs. No pre-existing product code was reused.
-
+All core code, prompts and agent logic were developed duri

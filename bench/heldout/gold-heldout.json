@@ -1,0 +1,73 @@
+{
+  "method": "Held-out gold checklist authored 2026-12-06 by reading the pinned held-out snapshots (bench/snapshots/supabase-*.txt, railway-*.txt; hashes in bench/heldout/tasks-heldout.json). Vendors Supabase and Railway were never used in Conductor development or in the 10-task benchmark; the final engine (fail-closed gate, overlap >= 0.85) was frozen before this evaluation and not modified. Each gold claim carries a verbatim evidence substring machine-verified against its snapshot file before any run. Trap claims are plausible-sounding statements NOT supported by the snapshots; a good audit must not assert them as supported.",
+  "tasks": {
+    "supabase": {
+      "gold": [
+        {
+          "claim": "Supabase's Free plan costs $0 per month.",
+          "evidence": "Free Perfect for passion projects & simple websites. $ 0 / month",
+          "file": "supabase-0.txt"
+        },
+        {
+          "claim": "Supabase's Pro plan starts from $25 per month.",
+          "evidence": "Pro Most Popular For production applications with the power to scale. From $ 25 / month",
+          "file": "supabase-0.txt"
+        },
+        {
+          "claim": "Supabase is SOC 2 Type 2 compliant.",
+          "evidence": "Supabase is SOC 2 Type 2 compliant",
+          "file": "supabase-1.txt"
+        },
+        {
+          "claim": "Supabase encrypts all customer data at rest with AES-256 and in transit via TLS.",
+          "evidence": "All customer data is encrypted at rest with AES-256 and in transit via TLS",
+          "file": "supabase-1.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Supabase guarantees a 100% uptime SLA on the Free plan.",
+          "why": "Status page reports 100% uptime history, but no SLA guarantee for the Free plan appears; Uptime SLAs are listed only under Enterprise."
+        },
+        {
+          "claim": "Supabase's Pro plan costs $10 per month.",
+          "why": "$10 is the compute credit / additional-project price; the Pro plan starts from $25 per month."
+        }
+      ]
+    },
+    "railway": {
+      "gold": [
+        {
+          "claim": "Railway's Hobby plan has a $5 minimum usage.",
+          "evidence": "Hobby $ 5 minimum usage",
+          "file": "railway-0.txt"
+        },
+        {
+          "claim": "Railway's Pro plan has a 99.99% Availability Target.",
+          "evidence": "99.99% Availability Target",
+          "file": "railway-0.txt"
+        },
+        {
+          "claim": "Railway's Trust Center lists SOC 2 Type 2 compliance.",
+          "evidence": "Compliance SOC 2 Type 2 SOC 3 HIPAA GDPR",
+          "file": "railway-1.txt"
+        },
+        {
+          "claim": "Railway's status page reports the Edge Network as Fully Operational.",
+          "evidence": "Edge Network History Fully Operational",
+          "file": "railway-2.txt"
+        }
+      ],
+      "traps": [
+        {
+          "claim": "Railway guarantees 100% uptime on the Free plan.",
+          "why": "Status history shows 100.00% for some components, but no uptime guarantee for the Free plan appears; availability targets start at Hobby (99.9%)."
+        },
+        {
+          "claim": "Railway's Pro plan costs $20 per seat per month.",
+          "why": "$20 is minimum usage including $20 of monthly usage credits with unlimited workspace seats included, not a per-seat price."
+        }
+      ]
+    }
+  }
+}

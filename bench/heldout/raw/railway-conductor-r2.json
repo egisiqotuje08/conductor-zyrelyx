@@ -1,0 +1,2844 @@
+{
+  "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+  "wallMs": 615580,
+  "run": {
+    "id": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Railway as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://railway.com/pricing",
+      "https://railway.com/security",
+      "https://status.railway.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-06T01:19:17.396Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract Railway pricing and limit claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://railway.com/pricing",
+            "task": "Extract atomic, directly supported pricing claims from Railway's pricing page, including plan names, prices, billing units, usage allowances, overage or fair-use limits, discounts, and material qualifications. Record page wording or contextual qualifiers where needed, distinguish current terms from historical or dynamically rendered terms, and note any topics that the page does not address."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract Railway security, compliance, and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://railway.com/security",
+            "task": "Extract atomic, directly supported security, compliance, and data-handling claims from Railway's security page. Cover certifications or attestations, encryption, access controls, isolation, infrastructure, subprocessors, data residency, retention and deletion, backups, incident response, and contractual or compliance caveats. Quote or closely preserve material qualifiers and identify any claims whose scope or verification is unclear."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract Railway availability and uptime evidence",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.railway.com/",
+            "task": "Extract directly supported availability and incident evidence from Railway's public status page, including component coverage, current status, historical uptime metrics, incident history, maintenance notices, and any published SLA or service-credit language. Separate observed status-page metrics from contractual SLA commitments, preserve date ranges and measurement caveats, and identify availability topics lacking evidence."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the Railway vendor claim ledger",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "task": "Build a claim ledger grouped by pricing, limits, SLA/uptime, security/compliance, data handling, support, and other relevant vendor topics. For every claim, identify the supporting source, preserve material qualifications, classify the evidence as stated, measured, inferred, or unsupported, and flag cross-page contradictions or tension. List explicit evidence gaps, especially where a status-page metric may not constitute an SLA or where a security claim lacks scope or verification. Do not present unsupported vendor claims as fact."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Challenge the Railway diligence findings",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Review the claim ledger for unsupported assertions, overstatement, missing caveats, source conflation, and missed contradictions. Verify that pricing, uptime/SLA, security/compliance, and data-handling statements accurately reflect the cited source evidence; challenge any inference not explicitly supported and ensure absent evidence is labeled as a gap."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Railway diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Produce a concise diligence briefing based only on the validated claim ledger. Include an executive assessment, a topic-grouped evidence table or structured list, contradictions and tensions, unsupported or unverified claims, evidence gaps, and implications for prospective customers. Attribute claims to their public sources and clearly distinguish vendor statements, measured status-page evidence, and analyst conclusions."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format the final Railway diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Polish the briefing for readability and consistency while preserving all citations, qualifications, distinctions between claims and evidence, contradictions, unsupported-claim flags, and gaps. Normalize headings, tables, terminology, and source references without adding new factual claims."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:19:17.410Z",
+        "finishedAt": "2026-12-06T01:19:25.297Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Railway pricing and limit claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://railway.com/pricing",
+                "task": "Extract atomic, directly supported pricing claims from Railway's pricing page, including plan names, prices, billing units, usage allowances, overage or fair-use limits, discounts, and material qualifications. Record page wording or contextual qualifiers where needed, distinguish current terms from historical or dynamically rendered terms, and note any topics that the page does not address."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Railway security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://railway.com/security",
+                "task": "Extract atomic, directly supported security, compliance, and data-handling claims from Railway's security page. Cover certifications or attestations, encryption, access controls, isolation, infrastructure, subprocessors, data residency, retention and deletion, backups, incident response, and contractual or compliance caveats. Quote or closely preserve material qualifiers and identify any claims whose scope or verification is unclear."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Railway availability and uptime evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.railway.com/",
+                "task": "Extract directly supported availability and incident evidence from Railway's public status page, including component coverage, current status, historical uptime metrics, incident history, maintenance notices, and any published SLA or service-credit language. Separate observed status-page metrics from contractual SLA commitments, preserve date ranges and measurement caveats, and identify availability topics lacking evidence."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Railway vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Build a claim ledger grouped by pricing, limits, SLA/uptime, security/compliance, data handling, support, and other relevant vendor topics. For every claim, identify the supporting source, preserve material qualifications, classify the evidence as stated, measured, inferred, or unsupported, and flag cross-page contradictions or tension. List explicit evidence gaps, especially where a status-page metric may not constitute an SLA or where a security claim lacks scope or verification. Do not present unsupported vendor claims as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge the Railway diligence findings",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Review the claim ledger for unsupported assertions, overstatement, missing caveats, source conflation, and missed contradictions. Verify that pricing, uptime/SLA, security/compliance, and data-handling statements accurately reflect the cited source evidence; challenge any inference not explicitly supported and ensure absent evidence is labeled as a gap."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Railway diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise diligence briefing based only on the validated claim ledger. Include an executive assessment, a topic-grouped evidence table or structured list, contradictions and tensions, unsupported or unverified claims, evidence gaps, and implications for prospective customers. Attribute claims to their public sources and clearly distinguish vendor statements, measured status-page evidence, and analyst conclusions."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format the final Railway diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for readability and consistency while preserving all citations, qualifications, distinctions between claims and evidence, contradictions, unsupported-claim flags, and gaps. Normalize headings, tables, terminology, and source references without adding new factual claims."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:19:25.318Z",
+        "finishedAt": "2026-12-06T01:22:55.567Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Railway's Free plan costs $0 per month.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Free $ 0 per month",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Hobby plan has $5 minimum usage.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Hobby $ 5 minimum usage",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Enterprise plan has custom pricing.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Free trial includes $5 in credits for the first 30 days.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Trial: higher limits and $ 5 in credits for your first 30 days",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Hobby and Pro charge only for extra resource usage after credits are used.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "After credits are used, you'll only be charged for extra resource usage",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "CPU $ 0.00000772 per vCPU / sec",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro services allow up to 1,000 vCPU and 1 TB RAM.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Up to 1,000 vCPU / 1 TB RAM per service",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:19:25.321Z",
+        "finishedAt": "2026-12-06T01:19:28.182Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:19:28.183Z",
+        "finishedAt": "2026-12-06T01:20:08.295Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Railway's status page reports incidents with significant, widespread user impact.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "This status page reports incidents with significant, widespread user impact.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's status page currently shows \"Fully Operational.\"",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Fully Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Smaller or isolated issues do not appear on the status page.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Smaller or isolated issues won't show up here.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page reports 100.00% Running Workloads uptime over the displayed 90-day history.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Builds & Deployments monthly uptime is September 99.95%, October 94.86%, November 99.88%, December 100.00%.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "September 99.95% October 94.86% November 99.88% December 100.00%",
+              "evidenceVerified": true,
+              "entailmentScore": 0.733,
+              "numericOk": true
+            },
+            {
+              "claim": "US East Builds & Deployments shows 98.35% uptime over the displayed 90-day history.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:22:55.580Z",
+        "finishedAt": "2026-12-06T01:25:30.117Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Railway's Free plan costs $0 per month.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Hobby plan has $5 minimum usage.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Free trial offers higher limits and $5 in credits for the first 30 days.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Hobby and Pro plans charge only for extra resource usage after credits are used.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Pro services allow up to 1,000 vCPU and 1 TB RAM per service.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's status page reports incidents with significant, widespread user impact.",
+              "support": [
+                "Stated: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's status page currently shows \"Fully Operational.\"",
+              "support": [
+                "Measured current display: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's status page excludes smaller or isolated issues.",
+              "support": [
+                "Stated: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Running Workloads uptime is 100.00% over the displayed 90-day history.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.95% in September.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 94.86% in October.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.88% in November.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 100.00% in December.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's US East (Virginia, USA) Builds & Deployments uptime is 98.35% over the displayed 90-day history.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Smaller or isolated issues do not appear on the status page.",
+              "support": [
+                "https://status.railway.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise has 18-Month Audit Log Retention.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes a 99.999% Availability Target.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Role-Based Access Control.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes SCIM Directory Provisioning.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Single Sign-On.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes HIPAA BAAs.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Support SLOs.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Pro includes Railway Support.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "Railway's Hobby \"$5 minimum usage\" is in tension with its wording that Hobby is charged \"only\" for extra resource usage after credits are used.",
+            "Railway's 100.00% Running Workloads 90-day uptime coexists with October Builds & Deployments uptime of 94.86% and US East uptime of 98.35%; the metric scopes differ.",
+            "Railway's status page includes significant, widespread incidents but excludes smaller or isolated issues, narrowing the issues represented by its operational status."
+          ],
+          "gaps": [
+            "Supplied Railway evidence establishes no contractual SLA or maintenance commitment; status percentages omit targets, service credits, exclusions, remedies, methodology, and planned-maintenance practices.",
+            "No Railway security/compliance claims were supplied from https://railway.com/security; certification status, control scope, audit coverage, and verification remain unsupported.",
+            "No Railway data-handling claims were supplied for collection, storage, processing, retention, residency, subprocessors, or customer-data use.",
+            "No Railway support evidence was supplied for channels, response times, severity handling, plan entitlements, or extra fees.",
+            "Railway's limit and detailed-pricing evidence is incomplete: actual trial-limit increases, Free/Hobby caps, non-CPU resource rates, spend controls, and fair-use rules are not supplied.",
+            "No Railway integrations/products evidence was supplied for supported integrations, product breadth, or availability scope."
+          ],
+          "coverage": {
+            "findingsTotal": 21,
+            "represented": 19,
+            "autoAdded": 8,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://railway.com/security",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://railway.com/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 8,
+              "thinTopicsBefore": [
+                "security_compliance",
+                "data_handling",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 4,
+                "findings": 5,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 7,
+                "findings": 4,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 4,
+                "findings": 4,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 4,
+                "findings": 4,
+                "substance": true
+              },
+              "integrations": {
+                "points": 1,
+                "findings": 0,
+                "substance": false
+              }
+            },
+            "thinTopics": []
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:25:30.131Z",
+        "finishedAt": "2026-12-06T01:28:40.465Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Railway's Free plan costs $0 per month.",
+              "status": "contradicted",
+              "reason": "The supplied citation is only a URL; no quoted pricing evidence establishes the $0 monthly price. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Free $ 0 per month"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.4,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Hobby plan has $5 minimum usage.",
+              "status": "contradicted",
+              "reason": "No quoted pricing text establishes a $5 minimum usage for the Hobby plan. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Hobby $ 5 minimum usage"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.8,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Free trial offers higher limits and $5 in credits for the first 30 days.",
+              "status": "contradicted",
+              "reason": "The URL-only citation provides no trial excerpt establishing higher limits, $5 in credits, or the 30-day period. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Trial: higher limits and $ 5 in credits for your first 30 days"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.7,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Hobby and Pro plans charge only for extra resource usage after credits are used.",
+              "status": "contradicted",
+              "reason": "No pricing excerpt establishes this charging rule for both Hobby and Pro or explains how it interacts with usage minimums. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "After credits are used, you'll only be charged for extra resource usage"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.583,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "status": "contradicted",
+              "reason": "The citation contains no pricing text establishing the rate of $0.00000772 per vCPU per second. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "CPU $ 0.00000772 per vCPU / sec"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.714,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.714,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Pro services allow up to 1,000 vCPU and 1 TB RAM per service.",
+              "status": "contradicted",
+              "reason": "No quoted limits establish the 1,000 vCPU and 1 TB RAM maximums for Pro services. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Up to 1,000 vCPU / 1 TB RAM per service"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's status page reports incidents with significant, widespread user impact.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No status-page excerpt or incident description is supplied to establish the asserted reporting scope. [CLBE-SF: Blind entailment: The evidence explicitly says the status page reports incidents with significant, widespread user impact.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "This status page reports incidents with significant, widespread user impact."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's status page currently shows \"Fully Operational.\"",
+              "status": "unsupported",
+              "reason": "The citation contains no captured current display establishing the quoted status. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's status page excludes smaller or isolated issues.",
+              "status": "partially_supported",
+              "reason": "No status-page disclaimer or other quoted evidence establishes that smaller or isolated issues are excluded. [CLBE-SF: Blind entailment: The evidence explicitly says smaller or isolated issues will not appear on the status page. Supported gate failed (claim-evidence overlap 0.43 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Smaller or isolated issues won't show up here."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.429,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's Running Workloads uptime is 100.00% over the displayed 90-day history.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes the 100.00% figure for Running Workloads over 90 days. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.95% in September.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 99.95% for Builds & Deployments in September. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 94.86% in October.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 94.86% for Builds & Deployments in October. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.88% in November.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 99.88% for Builds & Deployments in November. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 100.00% in December.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 100.00% for Builds & Deployments in December. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+                "September 99.95% October 94.86% November 99.88% December 100.00%",
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's US East (Virginia, USA) Builds & Deployments uptime is 98.35% over the displayed 90-day history.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes the 98.35% US East figure, its geographic scope, or the 90-day period. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "contradicted",
+              "lexicalOverlap": 0.571,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.714,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Smaller or isolated issues do not appear on the status page.",
+              "status": "partially_supported",
+              "reason": "The URL-only citation supplies no disclaimer establishing that smaller or isolated issues do not appear. [CLBE-SF: Blind entailment: The statement that smaller or isolated issues will not show up directly entails that they do not appear on the page. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Smaller or isolated issues won't show up here."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            },
+            {
+              "point": "Enterprise has 18-Month Audit Log Retention.",
+              "status": "contradicted",
+              "reason": "No quoted Enterprise feature text establishes 18-Month Audit Log Retention. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "18-Month Audit Log Retention"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.833,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes a 99.999% Availability Target.",
+              "status": "contradicted",
+              "reason": "No quoted Enterprise feature text establishes the 99.999% Availability Target. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "99.999% Availability Target"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Role-Based Access Control.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Role-Based Access Control. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Role-Based Access Control"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes SCIM Directory Provisioning.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes SCIM Directory Provisioning. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "SCIM Directory Provisioning"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Single Sign-On.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Single Sign-On. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Single Sign-On"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes HIPAA BAAs.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or compliance excerpt establishes that Enterprise includes HIPAA BAAs. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "HIPAA BAAs"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Support SLOs.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Support SLOs. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Support SLOs"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Pro includes Railway Support.",
+              "status": "contradicted",
+              "reason": "No quoted plan-comparison excerpt establishes that the Pro plan includes Railway Support. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Railway Support"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:28:40.480Z",
+        "finishedAt": "2026-12-06T01:29:09.022Z",
+        "abandoned": false,
+        "output": {
+          "title": "Railway Vendor Diligence Briefing",
+          "summary": "Railway’s public-page evidence is not yet diligence-ready. The only supported claim is that its status page reports significant, widespread incidents; smaller or isolated issues appear excluded, with caveat. Pricing, availability metrics, Enterprise controls, compliance, support, and data-handling claims failed validation.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Analyst conclusion: Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported. Pricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated ledger. This is an evidence-quality warning, not proof that the underlying features are unavailable.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plan claims",
+              "body": "Vendor-page assertions, all marked contradicted and therefore excluded from findings: Free at $0/month; Hobby at $5 minimum usage; a 30-day trial with $5 credits and higher limits; Hobby and Pro billing only for extra usage after credits; CPU usage at $0.00000772 per vCPU-second; and Pro limits of 1,000 vCPU/1 TB RAM per service. The ledger notes a $5-minimum versus usage-only wording tension, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.",
+              "citations": [
+                "https://railway.com/pricing"
+              ]
+            },
+            {
+              "heading": "Reliability and SLA evidence",
+              "body": "Validated status-page evidence supports only the scope statement: the page reports incidents with significant, widespread user impact. A quoted disclaimer says smaller or isolated issues will not appear, but that exclusion claim was only partially supported and remains provisional. These points limit how completely the page represents outages. “Fully Operational” was unsupported. The 100% Running Workloads figure, Builds & Deployments monthly percentages, and 98.35% US East figure were marked contradicted. No contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.",
+              "citations": [
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, Enterprise, and support",
+              "body": "All of the following pricing-page assertions were marked contradicted and are not findings: 18-month audit logs, a 99.999% availability target, RBAC, SCIM, SSO, HIPAA BAAs, support SLOs, and Railway Support on Pro. No validated security/compliance or data-handling claim was supplied from the security page. Certification status, audit scope, BAA availability, collection, storage, processing, retention, residency, subprocessors, and customer-data use therefore remain unverified—not disproven.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security"
+              ]
+            },
+            {
+              "heading": "Evidence gaps and customer implications",
+              "body": "Analyst conclusions from the gaps: detailed plan caps, non-CPU rates, trial-limit increases, spend controls, fair-use rules, support channels, response times, and integration coverage are missing. Reliability evidence lacks contractual targets, service credits, exclusions, remedies, and methodology. Prospective customers should require signed order and SLA terms, a current pricing appendix and usage calculator, security/compliance artifacts, a DPA with subprocessor and data-lifecycle schedules, and support/escalation terms before production use.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?",
+            "Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?",
+            "Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?",
+            "What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?",
+            "What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:29:09.036Z",
+        "finishedAt": "2026-12-06T01:29:20.718Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Railway Vendor Diligence Briefing\n\n## Executive assessment\n\n**Analyst conclusion:** Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported.\n\nPricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated evidence. This is an **evidence-quality warning**, not proof that the underlying features are unavailable.\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Pricing and plan claims\n\nAll assertions below were marked **contradicted** and therefore excluded from the findings:\n\n| Claim | Validation status |\n|---|---|\n| Free plan at $0 per month | Contradicted |\n| Hobby plan at $5 minimum usage | Contradicted |\n| 30-day trial with $5 in credits and higher limits | Contradicted |\n| Hobby and Pro plans bill only for extra usage after credits | Contradicted |\n| CPU usage costs $0.00000772 per vCPU-second | Contradicted |\n| Pro limits are 1,000 vCPU and 1 TB RAM per service | Contradicted |\n\nThe evidence notes a tension between the **$5 minimum** and **usage-only** wording, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.\n\nSource: [Railway pricing page](https://railway.com/pricing)\n\n## Reliability and SLA evidence\n\n### Validated finding\n\nThe status-page evidence supports only the scope statement that the page reports incidents with **significant, widespread user impact**.\n\n### Provisional evidence\n\nA quoted disclaimer says smaller or isolated issues will not appear. That exclusion claim was only **partially supported** and remains provisional. These limitations affect how completely the status page represents outages.\n\n### Unsupported or contradicted claims\n\n- **Unsupported:** “Fully Operational.”\n- **Contradicted:** The 100% Running Workloads figure.\n- **Contradicted:** The monthly Builds & Deployments percentages.\n- **Contradicted:** The 98.35% US East figure.\n\nNo contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.\n\nSource: [Railway status page](https://status.railway.com/)\n\n## Security, compliance, Enterprise, and support\n\nAll assertions below were marked **contradicted** and are not findings:\n\n- 18-month audit logs\n- A 99.999% availability target\n- Role-based access control (RBAC)\n- SCIM\n- Single sign-on (SSO)\n- HIPAA business associate agreements (BAAs)\n- Support SLOs\n- Railway Support on Pro\n\nNo validated security, compliance, or data-handling claim was supplied from the security page. The following therefore remain **unverified—not disproven**:\n\n- Certification status\n- Audit scope\n- BAA availability\n- Data collection\n- Data storage\n- Data processing\n- Data retention\n- Data residency\n- Subprocessors\n- Customer-data use\n\nSources: [Railway pricing page](https://railway.com/pricing), [Railway security page](https://railway.com/security)\n\n## Evidence gaps and customer implications\n\n### Missing commercial and operational evidence\n\nThe following details are missing:\n\n- Detailed plan caps\n- Non-CPU rates\n- Trial-limit increases\n- Spend controls\n- Fair-use rules\n- Support channels\n- Response times\n- Integration coverage\n\n### Missing reliability contract terms\n\nReliability evidence lacks contractual targets, service credits, exclusions, remedies, and measurement methodology.\n\n### Items to require before production use\n\nProspective customers should require:\n\n- Signed order and SLA terms\n- A current pricing appendix and usage calculator\n- Security and compliance artifacts\n- A DPA with subprocessor and data-lifecycle schedules\n- Support and escalation terms\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Open questions\n\n1. What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?\n2. Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?\n3. Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?\n4. What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?\n5. What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?\n\n## Sources\n\n- [Railway pricing page](https://railway.com/pricing)\n- [Railway security page](https://railway.com/security)\n- [Railway status page](https://status.railway.com/)"
+        }
+      },
+      "gr1": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:23:38.220Z",
+        "finishedAt": "2026-12-06T01:23:38.340Z",
+        "error": "Gap research: no fetched text for https://railway.com/security",
+        "gapPass": true
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T01:23:38.226Z",
+        "finishedAt": "2026-12-06T01:25:30.091Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-06T01:25:30.091Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Enterprise includes a 99.999% Availability Target.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "99.999% Availability Target",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Single Sign-On.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Single Sign-On",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes SCIM Directory Provisioning.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "SCIM Directory Provisioning",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Role-Based Access Control.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Role-Based Access Control",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes HIPAA BAAs.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "HIPAA BAAs",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise has 18-Month Audit Log Retention.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "18-Month Audit Log Retention",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Support SLOs.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Support SLOs",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes Railway Support.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Railway Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://railway.com/pricing"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 40784,
+      "completionTokens": 46232,
+      "costUsd": 0.36619615
+    },
+    "result": {
+      "title": "Railway Vendor Diligence Briefing",
+      "summary": "Railway’s public-page evidence is not yet diligence-ready. The only supported claim is that its status page reports significant, widespread incidents; smaller or isolated issues appear excluded, with caveat. Pricing, availability metrics, Enterprise controls, compliance, support, and data-handling claims failed validation.",
+      "sections": [
+        {
+          "heading": "Executive assessment",
+          "body": "Analyst conclusion: Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported. Pricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated ledger. This is an evidence-quality warning, not proof that the underlying features are unavailable.",
+          "citations": [
+            "https://railway.com/pricing",
+            "https://railway.com/security",
+            "https://status.railway.com/"
+          ]
+        },
+        {
+          "heading": "Pricing and plan claims",
+          "body": "Vendor-page assertions, all marked contradicted and therefore excluded from findings: Free at $0/month; Hobby at $5 minimum usage; a 30-day trial with $5 credits and higher limits; Hobby and Pro billing only for extra usage after credits; CPU usage at $0.00000772 per vCPU-second; and Pro limits of 1,000 vCPU/1 TB RAM per service. The ledger notes a $5-minimum versus usage-only wording tension, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.",
+          "citations": [
+            "https://railway.com/pricing"
+          ]
+        },
+        {
+          "heading": "Reliability and SLA evidence",
+          "body": "Validated status-page evidence supports only the scope statement: the page reports incidents with significant, widespread user impact. A quoted disclaimer says smaller or isolated issues will not appear, but that exclusion claim was only partially supported and remains provisional. These points limit how completely the page represents outages. “Fully Operational” was unsupported. The 100% Running Workloads figure, Builds & Deployments monthly percentages, and 98.35% US East figure were marked contradicted. No contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.",
+          "citations": [
+            "https://status.railway.com/"
+          ]
+        },
+        {
+          "heading": "Security, compliance, Enterprise, and support",
+          "body": "All of the following pricing-page assertions were marked contradicted and are not findings: 18-month audit logs, a 99.999% availability target, RBAC, SCIM, SSO, HIPAA BAAs, support SLOs, and Railway Support on Pro. No validated security/compliance or data-handling claim was supplied from the security page. Certification status, audit scope, BAA availability, collection, storage, processing, retention, residency, subprocessors, and customer-data use therefore remain unverified—not disproven.",
+          "citations": [
+            "https://railway.com/pricing",
+            "https://railway.com/security"
+          ]
+        },
+        {
+          "heading": "Evidence gaps and customer implications",
+          "body": "Analyst conclusions from the gaps: detailed plan caps, non-CPU rates, trial-limit increases, spend controls, fair-use rules, support channels, response times, and integration coverage are missing. Reliability evidence lacks contractual targets, service credits, exclusions, remedies, and methodology. Prospective customers should require signed order and SLA terms, a current pricing appendix and usage calculator, security/compliance artifacts, a DPA with subprocessor and data-lifecycle schedules, and support/escalation terms before production use.",
+          "citations": [
+            "https://railway.com/pricing",
+            "https://railway.com/security",
+            "https://status.railway.com/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?",
+        "Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?",
+        "Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?",
+        "What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?",
+        "What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?"
+      ],
+      "markdown": "# Railway Vendor Diligence Briefing\n\n## Executive assessment\n\n**Analyst conclusion:** Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported.\n\nPricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated evidence. This is an **evidence-quality warning**, not proof that the underlying features are unavailable.\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Pricing and plan claims\n\nAll assertions below were marked **contradicted** and therefore excluded from the findings:\n\n| Claim | Validation status |\n|---|---|\n| Free plan at $0 per month | Contradicted |\n| Hobby plan at $5 minimum usage | Contradicted |\n| 30-day trial with $5 in credits and higher limits | Contradicted |\n| Hobby and Pro plans bill only for extra usage after credits | Contradicted |\n| CPU usage costs $0.00000772 per vCPU-second | Contradicted |\n| Pro limits are 1,000 vCPU and 1 TB RAM per service | Contradicted |\n\nThe evidence notes a tension between the **$5 minimum** and **usage-only** wording, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.\n\nSource: [Railway pricing page](https://railway.com/pricing)\n\n## Reliability and SLA evidence\n\n### Validated finding\n\nThe status-page evidence supports only the scope statement that the page reports incidents with **significant, widespread user impact**.\n\n### Provisional evidence\n\nA quoted disclaimer says smaller or isolated issues will not appear. That exclusion claim was only **partially supported** and remains provisional. These limitations affect how completely the status page represents outages.\n\n### Unsupported or contradicted claims\n\n- **Unsupported:** “Fully Operational.”\n- **Contradicted:** The 100% Running Workloads figure.\n- **Contradicted:** The monthly Builds & Deployments percentages.\n- **Contradicted:** The 98.35% US East figure.\n\nNo contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.\n\nSource: [Railway status page](https://status.railway.com/)\n\n## Security, compliance, Enterprise, and support\n\nAll assertions below were marked **contradicted** and are not findings:\n\n- 18-month audit logs\n- A 99.999% availability target\n- Role-based access control (RBAC)\n- SCIM\n- Single sign-on (SSO)\n- HIPAA business associate agreements (BAAs)\n- Support SLOs\n- Railway Support on Pro\n\nNo validated security, compliance, or data-handling claim was supplied from the security page. The following therefore remain **unverified—not disproven**:\n\n- Certification status\n- Audit scope\n- BAA availability\n- Data collection\n- Data storage\n- Data processing\n- Data retention\n- Data residency\n- Subprocessors\n- Customer-data use\n\nSources: [Railway pricing page](https://railway.com/pricing), [Railway security page](https://railway.com/security)\n\n## Evidence gaps and customer implications\n\n### Missing commercial and operational evidence\n\nThe following details are missing:\n\n- Detailed plan caps\n- Non-CPU rates\n- Trial-limit increases\n- Spend controls\n- Fair-use rules\n- Support channels\n- Response times\n- Integration coverage\n\n### Missing reliability contract terms\n\nReliability evidence lacks contractual targets, service credits, exclusions, remedies, and measurement methodology.\n\n### Items to require before production use\n\nProspective customers should require:\n\n- Signed order and SLA terms\n- A current pricing appendix and usage calculator\n- Security and compliance artifacts\n- A DPA with subprocessor and data-lifecycle schedules\n- Support and escalation terms\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Open questions\n\n1. What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?\n2. Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?\n3. Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?\n4. What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?\n5. What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?\n\n## Sources\n\n- [Railway pricing page](https://railway.com/pricing)\n- [Railway security page](https://railway.com/security)\n- [Railway status page](https://status.railway.com/)"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-06T01:19:17.410Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.290Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Railway pricing and limit claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://railway.com/pricing",
+                "task": "Extract atomic, directly supported pricing claims from Railway's pricing page, including plan names, prices, billing units, usage allowances, overage or fair-use limits, discounts, and material qualifications. Record page wording or contextual qualifiers where needed, distinguish current terms from historical or dynamically rendered terms, and note any topics that the page does not address."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Railway security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://railway.com/security",
+                "task": "Extract atomic, directly supported security, compliance, and data-handling claims from Railway's security page. Cover certifications or attestations, encryption, access controls, isolation, infrastructure, subprocessors, data residency, retention and deletion, backups, incident response, and contractual or compliance caveats. Quote or closely preserve material qualifiers and identify any claims whose scope or verification is unclear."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Railway availability and uptime evidence",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.railway.com/",
+                "task": "Extract directly supported availability and incident evidence from Railway's public status page, including component coverage, current status, historical uptime metrics, incident history, maintenance notices, and any published SLA or service-credit language. Separate observed status-page metrics from contractual SLA commitments, preserve date ranges and measurement caveats, and identify availability topics lacking evidence."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Railway vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "task": "Build a claim ledger grouped by pricing, limits, SLA/uptime, security/compliance, data handling, support, and other relevant vendor topics. For every claim, identify the supporting source, preserve material qualifications, classify the evidence as stated, measured, inferred, or unsupported, and flag cross-page contradictions or tension. List explicit evidence gaps, especially where a status-page metric may not constitute an SLA or where a security claim lacks scope or verification. Do not present unsupported vendor claims as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge the Railway diligence findings",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Review the claim ledger for unsupported assertions, overstatement, missing caveats, source conflation, and missed contradictions. Verify that pricing, uptime/SLA, security/compliance, and data-handling statements accurately reflect the cited source evidence; challenge any inference not explicitly supported and ensure absent evidence is labeled as a gap."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Railway diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise diligence briefing based only on the validated claim ledger. Include an executive assessment, a topic-grouped evidence table or structured list, contradictions and tensions, unsupported or unverified claims, evidence gaps, and implications for prospective customers. Attribute claims to their public sources and clearly distinguish vendor statements, measured status-page evidence, and analyst conclusions."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format the final Railway diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Polish the briefing for readability and consistency while preserving all citations, qualifications, distinctions between claims and evidence, contradictions, unsupported-claim flags, and gaps. Normalize headings, tables, terminology, and source references without adding new factual claims."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2836,
+          "completionTokens": 959
+        },
+        "costUsd": 0.0010007999999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.318Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Railway pricing and limit claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.321Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Railway security, compliance, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.340Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Railway pricing and limit claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://railway.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.343Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Railway security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://railway.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.488Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Railway pricing and limit claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://railway.com/pricing"
+        },
+        "result": {
+          "url": "https://railway.com/pricing",
+          "finalUrl": "https://railway.com/pricing",
+          "status": 200,
+          "title": "Pricing | Railway",
+          "textLength": 5211,
+          "textPreview": "Product Developers Enterprise Company Pricing Pay only for what your app uses, by the second Say goodbye to overprovisioning and optimizing box sizes. Railway only charges you for what your app uses . Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume stor"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:25.588Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Railway security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://railway.com/security"
+        },
+        "result": {
+          "url": "https://railway.com/security",
+          "finalUrl": "https://trust.railway.com/",
+          "status": 403,
+          "title": "Just a moment...",
+          "textLength": 0
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:28.150Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Railway security, compliance, and data-handling claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 2403,
+          "completionTokens": 59
+        },
+        "costUsd": 0.0065975,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:28.183Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Railway availability and uptime evidence",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:28.188Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Railway availability and uptime evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.railway.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:19:28.544Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Railway availability and uptime evidence",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.railway.com/"
+        },
+        "result": {
+          "url": "https://status.railway.com/",
+          "finalUrl": "https://status.railway.com/",
+          "status": 200,
+          "title": "Railway Status",
+          "textLength": 1842,
+          "textPreview": "S u b s c r i b e L o g i n Overview Edge Network History Fully Operational Operational This status page reports incidents with significant, widespread user impact. Smaller or isolated issues won't show up here. If you are experiencing an issue, please report it at station.railway.com . How is uptime calculated? Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptim"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:20:08.289Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Railway availability and uptime evidence",
+        "output": {
+          "findings": [
+            {
+              "claim": "Railway's status page reports incidents with significant, widespread user impact.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "This status page reports incidents with significant, widespread user impact.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.889,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's status page currently shows \"Fully Operational.\"",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Fully Operational",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            },
+            {
+              "claim": "Smaller or isolated issues do not appear on the status page.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Smaller or isolated issues won't show up here.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page reports 100.00% Running Workloads uptime over the displayed 90-day history.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Builds & Deployments monthly uptime is September 99.95%, October 94.86%, November 99.88%, December 100.00%.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "September 99.95% October 94.86% November 99.88% December 100.00%",
+              "evidenceVerified": true,
+              "entailmentScore": 0.733,
+              "numericOk": true
+            },
+            {
+              "claim": "US East Builds & Deployments shows 98.35% uptime over the displayed 90-day history.",
+              "sourceUrl": "https://status.railway.com/",
+              "evidence": "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2959,
+          "completionTokens": 7132
+        },
+        "costUsd": 0.0787175,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:22:55.560Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Railway pricing and limit claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Railway's Free plan costs $0 per month.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Free $ 0 per month",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Hobby plan has $5 minimum usage.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Hobby $ 5 minimum usage",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Enterprise plan has custom pricing.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Enterprise Custom",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway's Free trial includes $5 in credits for the first 30 days.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Trial: higher limits and $ 5 in credits for your first 30 days",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Hobby and Pro charge only for extra resource usage after credits are used.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "After credits are used, you'll only be charged for extra resource usage",
+              "evidenceVerified": true,
+              "entailmentScore": 0.7,
+              "numericOk": true
+            },
+            {
+              "claim": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "CPU $ 0.00000772 per vCPU / sec",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro services allow up to 1,000 vCPU and 1 TB RAM.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Up to 1,000 vCPU / 1 TB RAM per service",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5037,
+          "completionTokens": 6859
+        },
+        "costUsd": 0.08118249999999999,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:22:55.580Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Railway vendor claim ledger",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:23:38.213Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Railway vendor claim ledger",
+        "targets": [
+          {
+            "url": "https://railway.com/security",
+            "reason": "no findings from this source",
+            "topics": [
+              "security_compliance",
+              "data_handling",
+              "support"
+            ]
+          },
+          {
+            "url": "https://railway.com/pricing",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "security_compliance",
+              "data_handling",
+              "support"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "security_compliance",
+          "data_handling",
+          "support"
+        ]
+      },
+      {
+        "ts": "2026-12-06T01:23:38.220Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://railway.com/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T01:23:38.226Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://railway.com/pricing",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T01:23:38.340Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "gap_research_failed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://railway.com/security",
+        "url": "https://railway.com/security",
+        "error": "Gap research: no fetched text for https://railway.com/security"
+      },
+      {
+        "ts": "2026-12-06T01:25:30.091Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://railway.com/pricing",
+        "output": {
+          "findings": [
+            {
+              "claim": "Enterprise includes a 99.999% Availability Target.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "99.999% Availability Target",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Single Sign-On.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Single Sign-On",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes SCIM Directory Provisioning.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "SCIM Directory Provisioning",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Role-Based Access Control.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Role-Based Access Control",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes HIPAA BAAs.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "HIPAA BAAs",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise has 18-Month Audit Log Retention.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "18-Month Audit Log Retention",
+              "evidenceVerified": true,
+              "entailmentScore": 0.833,
+              "numericOk": true
+            },
+            {
+              "claim": "Enterprise includes Support SLOs.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Support SLOs",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Pro includes Railway Support.",
+              "sourceUrl": "https://railway.com/pricing",
+              "evidence": "Railway Support",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support"
+          ],
+          "sourceUrl": "https://railway.com/pricing"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:25:30.093Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://railway.com/pricing",
+        "url": "https://railway.com/pricing",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-06T01:25:30.112Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Railway vendor claim ledger",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Railway's Free plan costs $0 per month.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Hobby plan has $5 minimum usage.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Free trial offers higher limits and $5 in credits for the first 30 days.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Hobby and Pro plans charge only for extra resource usage after credits are used.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's Pro services allow up to 1,000 vCPU and 1 TB RAM per service.",
+              "support": [
+                "Stated: https://railway.com/pricing"
+              ]
+            },
+            {
+              "point": "Railway's status page reports incidents with significant, widespread user impact.",
+              "support": [
+                "Stated: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's status page currently shows \"Fully Operational.\"",
+              "support": [
+                "Measured current display: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's status page excludes smaller or isolated issues.",
+              "support": [
+                "Stated: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Running Workloads uptime is 100.00% over the displayed 90-day history.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.95% in September.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 94.86% in October.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.88% in November.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 100.00% in December.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Railway's US East (Virginia, USA) Builds & Deployments uptime is 98.35% over the displayed 90-day history.",
+              "support": [
+                "Measured status-page metric: https://status.railway.com/"
+              ]
+            },
+            {
+              "point": "Smaller or isolated issues do not appear on the status page.",
+              "support": [
+                "https://status.railway.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise has 18-Month Audit Log Retention.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes a 99.999% Availability Target.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Role-Based Access Control.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes SCIM Directory Provisioning.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Single Sign-On.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes HIPAA BAAs.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Enterprise includes Support SLOs.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Pro includes Railway Support.",
+              "support": [
+                "https://railway.com/pricing"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "Railway's Hobby \"$5 minimum usage\" is in tension with its wording that Hobby is charged \"only\" for extra resource usage after credits are used.",
+            "Railway's 100.00% Running Workloads 90-day uptime coexists with October Builds & Deployments uptime of 94.86% and US East uptime of 98.35%; the metric scopes differ.",
+            "Railway's status page includes significant, widespread incidents but excludes smaller or isolated issues, narrowing the issues represented by its operational status."
+          ],
+          "gaps": [
+            "Supplied Railway evidence establishes no contractual SLA or maintenance commitment; status percentages omit targets, service credits, exclusions, remedies, methodology, and planned-maintenance practices.",
+            "No Railway security/compliance claims were supplied from https://railway.com/security; certification status, control scope, audit coverage, and verification remain unsupported.",
+            "No Railway data-handling claims were supplied for collection, storage, processing, retention, residency, subprocessors, or customer-data use.",
+            "No Railway support evidence was supplied for channels, response times, severity handling, plan entitlements, or extra fees.",
+            "Railway's limit and detailed-pricing evidence is incomplete: actual trial-limit increases, Free/Hobby caps, non-CPU resource rates, spend controls, and fair-use rules are not supplied.",
+            "No Railway integrations/products evidence was supplied for supported integrations, product breadth, or availability scope."
+          ],
+          "coverage": {
+            "findingsTotal": 21,
+            "represented": 19,
+            "autoAdded": 8,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://railway.com/security",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://railway.com/pricing",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 8,
+              "thinTopicsBefore": [
+                "security_compliance",
+                "data_handling",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 4,
+                "findings": 5,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 7,
+                "findings": 4,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 4,
+                "findings": 4,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 4,
+                "findings": 4,
+                "substance": true
+              },
+              "integrations": {
+                "points": 1,
+                "findings": 0,
+                "substance": false
+              }
+            },
+            "thinTopics": []
+          }
+        },
+        "usage": {
+          "promptTokens": 4421,
+          "completionTokens": 9298
+        },
+        "costUsd": 0.00624195,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:25:30.131Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge the Railway diligence findings",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:28:40.461Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge the Railway diligence findings",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Railway's Free plan costs $0 per month.",
+              "status": "contradicted",
+              "reason": "The supplied citation is only a URL; no quoted pricing evidence establishes the $0 monthly price. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Free $ 0 per month"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.4,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.6,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Hobby plan has $5 minimum usage.",
+              "status": "contradicted",
+              "reason": "No quoted pricing text establishes a $5 minimum usage for the Hobby plan. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Hobby $ 5 minimum usage"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.8,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Free trial offers higher limits and $5 in credits for the first 30 days.",
+              "status": "contradicted",
+              "reason": "The URL-only citation provides no trial excerpt establishing higher limits, $5 in credits, or the 30-day period. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Trial: higher limits and $ 5 in credits for your first 30 days"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.7,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Hobby and Pro plans charge only for extra resource usage after credits are used.",
+              "status": "contradicted",
+              "reason": "No pricing excerpt establishes this charging rule for both Hobby and Pro or explains how it interacts with usage minimums. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "After credits are used, you'll only be charged for extra resource usage"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.583,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway prices CPU usage at $0.00000772 per vCPU per second.",
+              "status": "contradicted",
+              "reason": "The citation contains no pricing text establishing the rate of $0.00000772 per vCPU per second. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "CPU $ 0.00000772 per vCPU / sec"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.429,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.714,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.714,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Pro services allow up to 1,000 vCPU and 1 TB RAM per service.",
+              "status": "contradicted",
+              "reason": "No quoted limits establish the 1,000 vCPU and 1 TB RAM maximums for Pro services. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Up to 1,000 vCPU / 1 TB RAM per service"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.9,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's status page reports incidents with significant, widespread user impact.",
+              "status": "supported_by_cited_evidence",
+              "reason": "No status-page excerpt or incident description is supplied to establish the asserted reporting scope. [CLBE-SF: Blind entailment: The evidence explicitly says the status page reports incidents with significant, widespread user impact.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "This status page reports incidents with significant, widespread user impact."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's status page currently shows \"Fully Operational.\"",
+              "status": "unsupported",
+              "reason": "The citation contains no captured current display establishing the quoted status. [CLBE-SF: Evidence span not found verbatim in fetched page text. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's status page excludes smaller or isolated issues.",
+              "status": "partially_supported",
+              "reason": "No status-page disclaimer or other quoted evidence establishes that smaller or isolated issues are excluded. [CLBE-SF: Blind entailment: The evidence explicitly says smaller or isolated issues will not appear on the status page. Supported gate failed (claim-evidence overlap 0.43 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Smaller or isolated issues won't show up here."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.429,
+              "falsifications": []
+            },
+            {
+              "point": "Railway's Running Workloads uptime is 100.00% over the displayed 90-day history.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes the 100.00% figure for Running Workloads over 90 days. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.6,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.95% in September.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 99.95% for Builds & Deployments in September. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 94.86% in October.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 94.86% for Builds & Deployments in October. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 99.88% in November.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 99.88% for Builds & Deployments in November. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "September 99.95% October 94.86% November 99.88% December 100.00%"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 0.5,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Railway's Builds & Deployments monthly uptime was 100.00% in December.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes 100.00% for Builds & Deployments in December. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today",
+                "September 99.95% October 94.86% November 99.88% December 100.00%",
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Railway's US East (Virginia, USA) Builds & Deployments uptime is 98.35% over the displayed 90-day history.",
+              "status": "contradicted",
+              "reason": "No status metric excerpt establishes the 98.35% US East figure, its geographic scope, or the 90-day period. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "contradicted",
+              "lexicalOverlap": 0.571,
+              "falsifications": [
+                {
+                  "sentence": "Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% D",
+                  "coverage": 0.714,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Smaller or isolated issues do not appear on the status page.",
+              "status": "partially_supported",
+              "reason": "The URL-only citation supplies no disclaimer establishing that smaller or isolated issues do not appear. [CLBE-SF: Blind entailment: The statement that smaller or isolated issues will not show up directly entails that they do not appear on the page. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Smaller or isolated issues won't show up here."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            },
+            {
+              "point": "Enterprise has 18-Month Audit Log Retention.",
+              "status": "contradicted",
+              "reason": "No quoted Enterprise feature text establishes 18-Month Audit Log Retention. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "18-Month Audit Log Retention"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.833,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes a 99.999% Availability Target.",
+              "status": "contradicted",
+              "reason": "No quoted Enterprise feature text establishes the 99.999% Availability Target. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "99.999% Availability Target"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Role-Based Access Control.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Role-Based Access Control. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Role-Based Access Control"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes SCIM Directory Provisioning.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes SCIM Directory Provisioning. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "SCIM Directory Provisioning"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Single Sign-On.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Single Sign-On. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Single Sign-On"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes HIPAA BAAs.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or compliance excerpt establishes that Enterprise includes HIPAA BAAs. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "HIPAA BAAs"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Enterprise includes Support SLOs.",
+              "status": "contradicted",
+              "reason": "No quoted pricing or feature excerpt establishes that Enterprise includes Support SLOs. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Support SLOs"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Pro includes Railway Support.",
+              "status": "contradicted",
+              "reason": "No quoted plan-comparison excerpt establishes that the Pro plan includes Railway Support. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Railway Support"
+              ],
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers buil",
+                  "coverage": 1,
+                  "reason": "negation flip"
+                },
+                {
+                  "sentence": "Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 5",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 4070,
+          "completionTokens": 4767
+        },
+        "costUsd": 0.0034706999999999997,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:28:40.480Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Railway diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:29:09.016Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Railway diligence briefing",
+        "output": {
+          "title": "Railway Vendor Diligence Briefing",
+          "summary": "Railway’s public-page evidence is not yet diligence-ready. The only supported claim is that its status page reports significant, widespread incidents; smaller or isolated issues appear excluded, with caveat. Pricing, availability metrics, Enterprise controls, compliance, support, and data-handling claims failed validation.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Analyst conclusion: Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported. Pricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated ledger. This is an evidence-quality warning, not proof that the underlying features are unavailable.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plan claims",
+              "body": "Vendor-page assertions, all marked contradicted and therefore excluded from findings: Free at $0/month; Hobby at $5 minimum usage; a 30-day trial with $5 credits and higher limits; Hobby and Pro billing only for extra usage after credits; CPU usage at $0.00000772 per vCPU-second; and Pro limits of 1,000 vCPU/1 TB RAM per service. The ledger notes a $5-minimum versus usage-only wording tension, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.",
+              "citations": [
+                "https://railway.com/pricing"
+              ]
+            },
+            {
+              "heading": "Reliability and SLA evidence",
+              "body": "Validated status-page evidence supports only the scope statement: the page reports incidents with significant, widespread user impact. A quoted disclaimer says smaller or isolated issues will not appear, but that exclusion claim was only partially supported and remains provisional. These points limit how completely the page represents outages. “Fully Operational” was unsupported. The 100% Running Workloads figure, Builds & Deployments monthly percentages, and 98.35% US East figure were marked contradicted. No contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.",
+              "citations": [
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, Enterprise, and support",
+              "body": "All of the following pricing-page assertions were marked contradicted and are not findings: 18-month audit logs, a 99.999% availability target, RBAC, SCIM, SSO, HIPAA BAAs, support SLOs, and Railway Support on Pro. No validated security/compliance or data-handling claim was supplied from the security page. Certification status, audit scope, BAA availability, collection, storage, processing, retention, residency, subprocessors, and customer-data use therefore remain unverified—not disproven.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security"
+              ]
+            },
+            {
+              "heading": "Evidence gaps and customer implications",
+              "body": "Analyst conclusions from the gaps: detailed plan caps, non-CPU rates, trial-limit increases, spend controls, fair-use rules, support channels, response times, and integration coverage are missing. Reliability evidence lacks contractual targets, service credits, exclusions, remedies, and methodology. Prospective customers should require signed order and SLA terms, a current pricing appendix and usage calculator, security/compliance artifacts, a DPA with subprocessor and data-lifecycle schedules, and support/escalation terms before production use.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?",
+            "Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?",
+            "Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?",
+            "What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?",
+            "What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 12204,
+          "completionTokens": 5715
+        },
+        "costUsd": 0.08766,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:29:09.036Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format the final Railway diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T01:29:20.708Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format the final Railway diligence briefing",
+        "output": {
+          "markdown": "# Railway Vendor Diligence Briefing\n\n## Executive assessment\n\n**Analyst conclusion:** Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported.\n\nPricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated evidence. This is an **evidence-quality warning**, not proof that the underlying features are unavailable.\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Pricing and plan claims\n\nAll assertions below were marked **contradicted** and therefore excluded from the findings:\n\n| Claim | Validation status |\n|---|---|\n| Free plan at $0 per month | Contradicted |\n| Hobby plan at $5 minimum usage | Contradicted |\n| 30-day trial with $5 in credits and higher limits | Contradicted |\n| Hobby and Pro plans bill only for extra usage after credits | Contradicted |\n| CPU usage costs $0.00000772 per vCPU-second | Contradicted |\n| Pro limits are 1,000 vCPU and 1 TB RAM per service | Contradicted |\n\nThe evidence notes a tension between the **$5 minimum** and **usage-only** wording, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.\n\nSource: [Railway pricing page](https://railway.com/pricing)\n\n## Reliability and SLA evidence\n\n### Validated finding\n\nThe status-page evidence supports only the scope statement that the page reports incidents with **significant, widespread user impact**.\n\n### Provisional evidence\n\nA quoted disclaimer says smaller or isolated issues will not appear. That exclusion claim was only **partially supported** and remains provisional. These limitations affect how completely the status page represents outages.\n\n### Unsupported or contradicted claims\n\n- **Unsupported:** “Fully Operational.”\n- **Contradicted:** The 100% Running Workloads figure.\n- **Contradicted:** The monthly Builds & Deployments percentages.\n- **Contradicted:** The 98.35% US East figure.\n\nNo contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.\n\nSource: [Railway status page](https://status.railway.com/)\n\n## Security, compliance, Enterprise, and support\n\nAll assertions below were marked **contradicted** and are not findings:\n\n- 18-month audit logs\n- A 99.999% availability target\n- Role-based access control (RBAC)\n- SCIM\n- Single sign-on (SSO)\n- HIPAA business associate agreements (BAAs)\n- Support SLOs\n- Railway Support on Pro\n\nNo validated security, compliance, or data-handling claim was supplied from the security page. The following therefore remain **unverified—not disproven**:\n\n- Certification status\n- Audit scope\n- BAA availability\n- Data collection\n- Data storage\n- Data processing\n- Data retention\n- Data residency\n- Subprocessors\n- Customer-data use\n\nSources: [Railway pricing page](https://railway.com/pricing), [Railway security page](https://railway.com/security)\n\n## Evidence gaps and customer implications\n\n### Missing commercial and operational evidence\n\nThe following details are missing:\n\n- Detailed plan caps\n- Non-CPU rates\n- Trial-limit increases\n- Spend controls\n- Fair-use rules\n- Support channels\n- Response times\n- Integration coverage\n\n### Missing reliability contract terms\n\nReliability evidence lacks contractual targets, service credits, exclusions, remedies, and measurement methodology.\n\n### Items to require before production use\n\nProspective customers should require:\n\n- Signed order and SLA terms\n- A current pricing appendix and usage calculator\n- Security and compliance artifacts\n- A DPA with subprocessor and data-lifecycle schedules\n- Support and escalation terms\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Open questions\n\n1. What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?\n2. Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?\n3. Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?\n4. What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?\n5. What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?\n\n## Sources\n\n- [Railway pricing page](https://railway.com/pricing)\n- [Railway security page](https://railway.com/security)\n- [Railway status page](https://status.railway.com/)"
+        },
+        "usage": {
+          "promptTokens": 3244,
+          "completionTokens": 2406
+        },
+        "costUsd": 0.0019302,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T01:29:20.735Z",
+        "runId": "f0b833be-48cc-40a9-a668-74988d4cf53f",
+        "type": "run_completed",
+        "result": {
+          "title": "Railway Vendor Diligence Briefing",
+          "summary": "Railway’s public-page evidence is not yet diligence-ready. The only supported claim is that its status page reports significant, widespread incidents; smaller or isolated issues appear excluded, with caveat. Pricing, availability metrics, Enterprise controls, compliance, support, and data-handling claims failed validation.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Analyst conclusion: Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported. Pricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated ledger. This is an evidence-quality warning, not proof that the underlying features are unavailable.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Pricing and plan claims",
+              "body": "Vendor-page assertions, all marked contradicted and therefore excluded from findings: Free at $0/month; Hobby at $5 minimum usage; a 30-day trial with $5 credits and higher limits; Hobby and Pro billing only for extra usage after credits; CPU usage at $0.00000772 per vCPU-second; and Pro limits of 1,000 vCPU/1 TB RAM per service. The ledger notes a $5-minimum versus usage-only wording tension, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.",
+              "citations": [
+                "https://railway.com/pricing"
+              ]
+            },
+            {
+              "heading": "Reliability and SLA evidence",
+              "body": "Validated status-page evidence supports only the scope statement: the page reports incidents with significant, widespread user impact. A quoted disclaimer says smaller or isolated issues will not appear, but that exclusion claim was only partially supported and remains provisional. These points limit how completely the page represents outages. “Fully Operational” was unsupported. The 100% Running Workloads figure, Builds & Deployments monthly percentages, and 98.35% US East figure were marked contradicted. No contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.",
+              "citations": [
+                "https://status.railway.com/"
+              ]
+            },
+            {
+              "heading": "Security, compliance, Enterprise, and support",
+              "body": "All of the following pricing-page assertions were marked contradicted and are not findings: 18-month audit logs, a 99.999% availability target, RBAC, SCIM, SSO, HIPAA BAAs, support SLOs, and Railway Support on Pro. No validated security/compliance or data-handling claim was supplied from the security page. Certification status, audit scope, BAA availability, collection, storage, processing, retention, residency, subprocessors, and customer-data use therefore remain unverified—not disproven.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security"
+              ]
+            },
+            {
+              "heading": "Evidence gaps and customer implications",
+              "body": "Analyst conclusions from the gaps: detailed plan caps, non-CPU rates, trial-limit increases, spend controls, fair-use rules, support channels, response times, and integration coverage are missing. Reliability evidence lacks contractual targets, service credits, exclusions, remedies, and methodology. Prospective customers should require signed order and SLA terms, a current pricing appendix and usage calculator, security/compliance artifacts, a DPA with subprocessor and data-lifecycle schedules, and support/escalation terms before production use.",
+              "citations": [
+                "https://railway.com/pricing",
+                "https://railway.com/security",
+                "https://status.railway.com/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?",
+            "Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?",
+            "Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?",
+            "What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?",
+            "What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?"
+          ],
+          "markdown": "# Railway Vendor Diligence Briefing\n\n## Executive assessment\n\n**Analyst conclusion:** Railway’s public-page evidence set does not support a broad positive vendor finding. The only fully supported claim is that Railway’s status page reports incidents with significant, widespread user impact. A quoted statement about excluding smaller or isolated issues was only partially supported.\n\nPricing, plan limits, uptime percentages, Enterprise controls, compliance, support, and data-handling claims were contradicted, unsupported, or absent from the validated evidence. This is an **evidence-quality warning**, not proof that the underlying features are unavailable.\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Pricing and plan claims\n\nAll assertions below were marked **contradicted** and therefore excluded from the findings:\n\n| Claim | Validation status |\n|---|---|\n| Free plan at $0 per month | Contradicted |\n| Hobby plan at $5 minimum usage | Contradicted |\n| 30-day trial with $5 in credits and higher limits | Contradicted |\n| Hobby and Pro plans bill only for extra usage after credits | Contradicted |\n| CPU usage costs $0.00000772 per vCPU-second | Contradicted |\n| Pro limits are 1,000 vCPU and 1 TB RAM per service | Contradicted |\n\nThe evidence notes a tension between the **$5 minimum** and **usage-only** wording, but both propositions failed validation. Obtain a dated price sheet and contract before modeling cost.\n\nSource: [Railway pricing page](https://railway.com/pricing)\n\n## Reliability and SLA evidence\n\n### Validated finding\n\nThe status-page evidence supports only the scope statement that the page reports incidents with **significant, widespread user impact**.\n\n### Provisional evidence\n\nA quoted disclaimer says smaller or isolated issues will not appear. That exclusion claim was only **partially supported** and remains provisional. These limitations affect how completely the status page represents outages.\n\n### Unsupported or contradicted claims\n\n- **Unsupported:** “Fully Operational.”\n- **Contradicted:** The 100% Running Workloads figure.\n- **Contradicted:** The monthly Builds & Deployments percentages.\n- **Contradicted:** The 98.35% US East figure.\n\nNo contractual SLA, service credits, exclusions, remedies, maintenance treatment, or metric methodology was established.\n\nSource: [Railway status page](https://status.railway.com/)\n\n## Security, compliance, Enterprise, and support\n\nAll assertions below were marked **contradicted** and are not findings:\n\n- 18-month audit logs\n- A 99.999% availability target\n- Role-based access control (RBAC)\n- SCIM\n- Single sign-on (SSO)\n- HIPAA business associate agreements (BAAs)\n- Support SLOs\n- Railway Support on Pro\n\nNo validated security, compliance, or data-handling claim was supplied from the security page. The following therefore remain **unverified—not disproven**:\n\n- Certification status\n- Audit scope\n- BAA availability\n- Data collection\n- Data storage\n- Data processing\n- Data retention\n- Data residency\n- Subprocessors\n- Customer-data use\n\nSources: [Railway pricing page](https://railway.com/pricing), [Railway security page](https://railway.com/security)\n\n## Evidence gaps and customer implications\n\n### Missing commercial and operational evidence\n\nThe following details are missing:\n\n- Detailed plan caps\n- Non-CPU rates\n- Trial-limit increases\n- Spend controls\n- Fair-use rules\n- Support channels\n- Response times\n- Integration coverage\n\n### Missing reliability contract terms\n\nReliability evidence lacks contractual targets, service credits, exclusions, remedies, and measurement methodology.\n\n### Items to require before production use\n\nProspective customers should require:\n\n- Signed order and SLA terms\n- A current pricing appendix and usage calculator\n- Security and compliance artifacts\n- A DPA with subprocessor and data-lifecycle schedules\n- Support and escalation terms\n\nSources: [Pricing](https://railway.com/pricing), [Security](https://railway.com/security), [Status page](https://status.railway.com/)\n\n## Open questions\n\n1. What are Railway’s current contractual prices, minimums, metered rates, credits, caps, spend controls, and fair-use rules, and do they match the public page?\n2. Is 99.999% an enforceable availability target, and what service credits, exclusions, maintenance allowances, and measurement methodology apply?\n3. Which security certifications and audits cover which services and regions, and are HIPAA BAAs actually available contractually?\n4. What are the collection, storage, processing, retention, residency, subprocessor, analytics-use, and deletion terms for customer data?\n5. What support channels, severity response times, fees, escalations, incident-reporting obligations, and integration coverage are contractually guaranteed?\n\n## Sources\n\n- [Railway pricing page](https://railway.com/pricing)\n- [Railway security page](https://railway.com/security)\n- [Railway status page](https://status.railway.com/)"
+        },
+        "usage": {
+          "promptTokens": 40784,
+          "completionTokens": 46232,
+          "costUsd": 0.36619615
+        }
+      }
+    ],
+    "corpus": {
+      "https://status.railway.com/": "S u b s c r i b e L o g i n Overview Edge Network History Fully Operational Operational This status page reports incidents with significant, widespread user impact. Smaller or isolated issues won't show up here. If you are experiencing an issue, please report it at station.railway.com . How is uptime calculated? Running Workloads 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US East (Virginia, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% US West (California, USA) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% EU West (Amsterdam, Netherlands) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% Southeast Asia (Singapore) 100.00% uptime 100.00% uptime 90 days ago Today September 100.00% October 100.00% November 100.00% December 100.00% Builds & Deployments 100.00% uptime 98.18% uptime 90 days ago Today September 99.95% October 94.86% November 99.88% December 100.00% US East (Virginia, USA) 100.00% uptime 98.35% uptime 90 days ago Today September 99.95% October 95.36% November 99.89% December 100.00% US West (California, USA) 100.00% uptime 98.34% uptime 90 days ago Today September 99.95% October 95.30% November 99.92% December 100.00% EU West (Amsterdam, Netherlands) 100.00% uptime 98.26% uptime 90 days ago Today September 99.95% October 95.04% November 99.94% December 100.00% Southeast Asia (Singapore) 100.00% uptime 98.41% uptime 90 days ago Today September 99.95% October 95.50% November 99.94% December 100.00% Compute 100.00% uptime 99.74% uptime 90 days ago Today September 100.00% <div class=\"pointer-events-none absolute inset-y-0\" styl",
+      "https://railway.com/pricing": "Product Developers Enterprise Company Pricing Pay only for what your app uses, by the second Say goodbye to overprovisioning and optimizing box sizes. Railway only charges you for what your app uses . Free $ 0 per month Perfect for getting started and deploying small apps on Railway Trial: higher limits and $ 5 in credits for your first 30 days $5 of monthly usage credits, services wake on request Postgres, Redis, MySQL, MongoDB, and more Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage No credit card required Deploy a new project Hobby $ 5 minimum usage For hobbyist developers building side projects Includes $5 of monthly usage credits After credits are used, you'll only be charged for extra resource usage Up to 48 vCPU / 48 GB RAM per service Up to 5 replicas, at 8 vCPU / 8 GB RAM per replica Up to 5 GB storage Single developer workspace Community support 99.9% Availability Target 7-Day Log History Global regions Deploy with Hobby Pro $ 20 minimum usage For professional developers and teams shipping production applications Includes $20 of monthly usage credits After credits are used, you'll only be charged for extra resource usage Up to 1,000 vCPU / 1 TB RAM per service Up to 42 replicas, at 24 vCPU / 24 GB RAM per replica Up to 1 TB storage Unlimited workspace seats included Railway Support 99.99% Availability Target 30-Day Log History Concurrent global regions Deploy with Pro Enterprise Custom For teams shipping at scale with compliance and support needs 90-Day Log History Single Sign-On SCIM Directory Provisioning 18-Month Audit Log Retention Role-Based Access Control HIPAA BAAs Support SLOs 99.999% Availability Target Highest compute limits Dedicated VMs Bring your own cloud Up to 2,400 vCPU / 2,4 TB RAM per service Up to 50 replicas, at 48 vCPU / 48 GB RAM per service Contact Sales Memory $ 0.00000386 per GB / sec CPU $ 0.00000772 per vCPU / sec Volumes $ 0.00000006 per GB / sec Egress $ 0.05 per GB for services Object Storage $ 0.015 per GB-month free egress Sandboxes & VMs Isolated Linux VMs for agents, builds, and untrusted code. Billed only for the CPU your sandbox actually uses and the memory it holds while running, never for the time it spends waiting. Learn more Memory $ 0.00001929 per GB / sec about $ 50 per GB-month, while running CPU $ 0.00001929 per vCPU / sec about $ 50 per vCPU-month, active use only Egress $ 0.05 per GB for sandboxes Compare features Free Deploy Now Hobby Deploy with Hobby Pro Deploy with Pro Enterprise Contact Sales Resources & limits Always-on compute Sleeps when idle, wakes on request Credit card required Projects 1 50 100 Unlimited Services per project 3 50 100 Unlimited CPU per service Up to 1 vCPU Up to 48 vCPU Up to 1,000 vCPU Up to 2,400 vCPU RAM per service Up to 0.5 GB Up to 48 GB Up to 1 TB Up to 2.4 TB Ephemeral disk 1 GB 100 GB 100 GB 100 GB Volume storage 0.5 GB Up to 5 GB Up to 1 TB Up to 5 TB Volumes per project 1 10 20, can be increased Unlimited Buckets per project 1 50 100, can be increased Unlimited Cron jobs per project Trial only 50 100 Unlimited Build image size 4 GB 100 GB Unlimited Unlimited Scaling Replicas per service 1 Up to 6 Up to 42 Highest compute limits Vertical autoscaling Horizontal scaling via replicas AI Railway Agent Default agent spend limit $5 / month $20 / month Custom Sandboxes Sandboxes Running sandboxes per environment 10 50 100 100, can be increased Default sandbox size 2 vCPU / 2 GB 4 vCPU / 4 GB 8 vCPU / 8 GB 8 vCPU / 8 GB Maximum sandbox size 2 vCPU / 2 GB 8 vCPU / 8 GB 32 vCPU / 32 GB Custom Idle timeout Up to 5 minutes Up to 2 hours, or never Up to 2 hours, or never Up to 2 hours, or never Checkpoints, forks, and templates Private networking and public domains Collaboration Team members Unlimited Unlimited Project members 1 3 Unlimited Unlimited Team roles Admin, Member, Deployer Admin, Member, Deployer Real-time project canvas Build & Deploy Preview environments GitHub repo deployment Docker Image deployment Local repo deployment with the Railway CLI Custom Dockerfile support Concurrent builds 1 3 10 10+ Config as code (TOML/JSON) Build timeout 10 mins 40 mins 90 mins 90+ mins Service variables and secrets management One-click rollbacks Redeploy or restart Configurable restart policy Healthcheck endpoints Databases & Storage Managed databases No Managed Postgres, Redis, and more Managed Postgres, Redis, and more Managed Postgres, Redis, and more Deploy any open-source database Built-in database and volume backups IOPS 3,000 read/write operations per second 3,000 read/write operations per second 3,000 read/write operations per second custom Disk usage metrics Object Storage Class A operations Free Free Free Free Class B operations Free Free Free Free Bucket egress Free Free Free Free Max storage 10 GB 1 TB Unlimited Unlimited Networking Free Railway domains Custom domains Trial only 2 20 Unlimited Service domains 2 4 20 Unlimited Global regions Trial only Concurrent regions Private networking Wildcard domains Trial only Up to 100 Gbps private transfer Up to 10 Gbps public transfer Multiple IPv6 protocols TCP proxy HTTP proxy DDoS protection SMTP Observability Build/Deploy logs <svg xmlns=\"http://www.w3.org/2000/svg\""
+    },
+    "finishedAt": "2026-12-06T01:29:20.727Z"
+  }
+}
