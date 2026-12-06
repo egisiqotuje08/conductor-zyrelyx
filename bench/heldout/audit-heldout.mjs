@@ -138,7 +138,7 @@ async function labelWith(labeler, claim, evidence, corpusExcerpt) {
     // deadline, so one audit attempt equals one full adapter
     // rotation; shorter client aborts only spawn zombie adapter
     // threads that keep hammering the upstream.
-    signal: AbortSignal.timeout(240_000), // held-out transport hardening (2026-12-06): NVIDIA queue hangs burned the 1300s client timeout per attempt; 240s cap aborts hung attempts sooner and retries the identical request (same model/prompt/temperature). Labeling semantics unchanged.
+    signal: AbortSignal.timeout(150_000), // held-out transport hardening (2026-12-06): NVIDIA queue hangs burned the 1300s client timeout per attempt; 240s cap aborts hung attempts sooner and retries the identical request (same model/prompt/temperature). Labeling semantics unchanged.
     headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: `Bearer ${key}` } : {}) },
     body: JSON.stringify({
       model,

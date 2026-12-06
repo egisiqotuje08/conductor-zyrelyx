@@ -21,7 +21,7 @@ export LABELER2_KEY=$(cat ~/.config/zyrelyx/nvidia.key)
 # NOTE: 9Router infinall/kimi-k3.1-pro probed 2026-12-06 ~08:47 WIB returns
 # prose instead of the required JSON label (parser -> null), so Kimi stays
 # NVIDIA-direct only, as in the final audit.
-export LABEL_CONCURRENCY=8
+export LABEL_CONCURRENCY=4
 export LABEL_GAP_MS=500
 for attempt in 1 2 3 4 5 6; do
   echo "[$(date -u +%FT%TZ)] audit attempt $attempt"
