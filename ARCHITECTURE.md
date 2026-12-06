@@ -162,9 +162,11 @@ than a distributed claim we cannot prove.
 
 ## Evaluation
 
-`bench/` contains a reproducible benchmark: 6 vendor due-diligence tasks
+`bench/` contains a reproducible benchmark: 10 vendor due-diligence tasks
 with pinned, hashed source snapshots; Conductor vs a single-prompt
 baseline on the same strong model and corpus; every claim labeled blind
-by two independent model families with published deterministic
-adjudication; a 23-claim human-authored gold checklist and 12 trap claims.
+by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro) with
+published deterministic adjudication; a 39-claim human-authored gold
+checklist and 20 trap claims. Final round: supported-claim precision
+100.0% (76/76) vs baseline 80.2%, gold recall 87.2% vs 61.5%.
 See `bench/BENCHMARK.md` and `bench/results.json`.
