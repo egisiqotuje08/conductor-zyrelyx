@@ -341,3 +341,56 @@ Weakest points & fixes:
 -rw-rw---- 1 root nogroup 5746 Dec  6 02:04 bench/judge-r4-glm.md
 -rw-rw---- 1 root nogroup 3144 Dec  6 02:29 bench/judge-r4-luna.md
 -rw-rw---- 1 root nogroup 4205 Dec  6 02:05 bench/judge-r4-minimax.md
+[2026-12-06 10:40:47 WIB] r4 judge driver start
+[2026-12-06 10:40:47 WIB] Multos: Luna attempt 1
+[2026-12-06 10:40:47 WIB] GLM: NVIDIA attempt 1
+[2026-12-06 10:40:54 WIB] MiniMax: 9Router attempt 1
+file:///home/hatch/workspace/zyrelyx/build/bench/judge.mjs:40
+if (!res.ok) throw new Error(`judge HTTP ${res.status}: ${await res.text()}`);
+                   ^
+
+Error: judge HTTP 401: {"error": {"message": "multos upstream 401", "type": "upstream_error"}}
+    at file:///home/hatch/workspace/zyrelyx/build/bench/judge.mjs:40:20
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.1
+Architecture: 9.1/10 — Strong system design with an explicit DAG scheduler, bounded concurrency, human checkpoints, tiered routing, schema repair, fail-closed claim verification, SQLite persistence, SSE replay, SSRF controls, and explicit critical/non-critical failure policies. The 77/77 test output, fault-injection coverage, and real crash-resume log are unusually strong artifacts. The main deductions are the single-node store, limited production tenancy/operations evidence, and documentation inconsistencies around benchmark results.
+Innovation: 8.4/10 — CLBE-SF’s blind claim/evidence entailment, independent confirmation, deterministic fail-closed gate, and contradiction search are a thoughtful differentiation from ordinary multi-agent summarizers, with unusually precise verdict semantics and an inspectable evidence trail. However, multi-agent orchestration, NLI verification, and RAG are established techniques; the novelty is primarily their disciplined composition and application to due diligence rather than a fundamentally new method.
+Utility: 7.9/10 — The problem is practical, and the held-out evaluation shows materially better supported-claim precision than the baseline, 85.7% versus 55.0%, with zero supported traps versus two. Nevertheless, Conductor has the same 87.5% gold recall as the much cheaper baseline while taking 612.5 seconds and roughly 101k tokens per audit. The held-out set has only two vendors, wide confidence intervals, and just 65.7% labeler agreement; there is no independent human adjudication, equal-budget result, load test, or evidence of actual user adoption.
+Demo: 8.8/10 — The evidence describes a strong live walkthrough: interactive DAG visualization, checkpoint editing, live traces, evidence inspection, benchmark panel, mobile views, persisted run replay, and a replayable completed artifact with 34 events. Referenced screenshots and a sub-two-minute video materially improve clarity, though the pack does not surface the media itself and the Devpost excerpt still contains a placeholder video link.
+Weighted total: 8.58/10
+Rank prediction: 8 of 236 (range 3–15)
+Weakest points & fixes:
+1. The central benchmark is not fully closed: the conservative headline labeling stopped incomplete, the flattering 100% result uses a sensitivity labeler sharing Conductor’s model family, and the independent held-out sample is tiny with noisy labels. Fix: complete the preregistered independent audit and publish a substantially larger, preregistered h
+[2026-12-06 10:41:33 WIB] MiniMax: DONE attempt 1
+[2026-12-06 10:44:03 WIB] Multos: Luna attempt 2
+Architecture: 8.6/10 — Strong engineering evidence: modular DAG execution, bounded concurrency, retries and failure policies, SQLite persistence, SSE replay, SSRF controls, 77 passing tests, and a live crash-resume test. The single-node limitation is clearly stated. The score stops short of exceptional because most implementation evidence is summarized rather than independently inspected here, and the deployment is not shown to have production-scale reliability.
+
+Innovation: 7.4/10 — Multi-agent orchestration and vendor diligence are not novel by themselves. The claim-level blind verification, falsification step, fail-closed support gate, and unusually candid benchmark disclosures provide meaningful differentiation, but the core approach remains an evolution of existing agent and retrieval patterns.
+
+Utility: 6.7/10 — Vendor diligence is a concrete use case, and the benchmark suggests gains over a single-prompt baseline. But the headline result is only a sensitivity pair that shares a model family with Conductor; the independent held-out evaluation is small, has low labeler agreement, and finds a Conductor false support. A median audit takes about 8–10 minutes and costs roughly $0.41, limiting practical throughput.
+
+Demo: 8.2/10 — The pack describes a live deployment, an end-to-end video, replayable run data, screenshots, and a benchmark panel. Tests and crash-resume evidence support the walkthrough. The evidence is substantial, though the video and screenshots themselves are referenced rather than presented in the pack.
+
+Weighted total: 7.77/10  
+Rank prediction: 18 of 236 (range 10–30)
+
+Weakest points & fixes:
+1. **Latency and token cost:** Median audits take over eight minutes and use roughly 101k tokens. Profile cost and time by stage, then cut redundant verification or batch work while preserving the fail-closed gate; publish the resulting quality-versus-cost comparison.
+2. **Benchmark confidence:** The headline audit is incomplete, and held-out results include a Conductor false support with only 65.7% labeler agreement. Complete the pre-registered independent headline labeling and expand the frozen evaluation to more unseen vendors, reporting disagreements and confidence intervals.
+3. **Demo evidence accessibility:** The pack references, but does not include, the video and screenshots. Embed the short end-to-end walkthrough and one evidence-inspector view directly in the submission.
+
+Verdict: This is a strong, unusually well-instrumented prototype an
+[2026-12-06 10:44:29 WIB] Multos: DONE Luna attempt 2
+Architecture: 9.3/10 — This is unusually well-evidenced engineering for a hackathon: 77/77 tests including a deterministic fault-injection suite (provider outage, crash-resume, SSRF variants, concurrent-run isolation), a live crash-resume log showing a real VPS restart mid-run with zero re-execution of completed steps, a config reference generated from code as single source of truth, persist-before-notify SSE with monotonic sequencing, and a failure-policy matrix where every row maps to a test. The honest "what is not claimed" section (single-node, no distributed exactly-once) is a credibility marker. Held below 9.5 because code cleanliness/modularity cannot be directly verified from the pack (only doc excerpts), the entailment/coverage engine has accumulated visible round-over-round patch complexity (r3.1 refinements, gap-research races, overlap bands), and the scheduler's fixed parallelism of 4 is modest.
+
+Innovation: 8.6/10 — The differentiator is not the multi-agent DAG (common) but CLBE-SF: blind span-only entailment with dual-phase confirmation, a falsification hop, and a fail-closed gate derived from a published error analysis (19/27 false supports in overlap [0.75, 0.85), old gate never required verbatim spans). The evaluation methodology — pinned hashed snapshots, human-authored gold + trap claims, pre-registered cutoff, sensitivity-vs-headline pair separation, held-out vendors — is hackathon-rare and anti-wrapper. Deductions: blind entailment/citation-verification is a known research pattern (FActScore/CoVe lineage), and the gate is a threshold tuned on the dev set, as the team itself concedes.
+
+Utility: 7.5/10 — Real use case, and the precision/recall trade is measured, not asserted (87.2% gold recall vs 61.5% baseline; traps 1/20 vs 3/20). But the pack's own held-out data is damaging: on Railway the fail-closed gate nearly silenced the system (2 claims asserted, 0/2 supported, 0% precision) — a product-killing failure mode for diligence — and held-out labeler agreement collapsed to 65.7%. Practical costs are heavy: 504s median latency, 101k tokens, $0.41 per audit (~9.7× baseline tokens), single-node SQLite, 12 runs/hour/IP on the hosted demo. The 100% precision headline is a sensitivity pair where one labeler (MiniMax) shares the Conductor model family; the conservative independent pair is incomplete (431/634).
+
+Demo: 8.7/10 — Live deployment with health/models endpoints, benchmark panel, 8 screenshots including mobile, a <2-min video of a rea
+[2026-12-06 10:49:21 WIB] GLM: DONE attempt 1
+[2026-12-06 10:49:21 WIB] r4 judge driver end glm_rc=0 minimax_rc=0 multos_rc=0
+-rw-rw---- 1 root nogroup 5562 Dec  6 03:49 bench/judge-r4-glm.md
+-rw-rw---- 1 root nogroup 2962 Dec  6 03:44 bench/judge-r4-luna.md
+-rw-rw---- 1 root nogroup 5083 Dec  6 03:41 bench/judge-r4-minimax.md
