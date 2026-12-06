@@ -103,3 +103,22 @@ node bench/report.mjs
 
 Raw per-run outputs: `bench/raw/`. Per-claim labels: `bench/results.json` (auditRows).
 Gold checklist + traps: `bench/gold.json` (every gold evidence substring machine-verified against snapshots).
+
+## Held-out evaluation
+
+The final fail-closed gate above was derived from the r4 error analysis on the same 10 tasks, leaving a development-set overfitting risk. To test generalization, the frozen final engine (no engine or threshold change) was evaluated on two vendors never used in development, error analysis, or this benchmark — **Supabase** and **Railway** — with snapshots pinned and gold authored on 2026-12-06 before any held-out run (every gold evidence substring machine-verified; 8 gold claims, 4 traps). Protocol otherwise identical: 2 reps per vendor, live deployment vs single-prompt MiniMax-M3 baseline via 9Router, blind GLM-5.3-Flash + Kimi-K3.1-Pro audit (NVIDIA direct), same adjudication and matching. Full detail: `bench/heldout/HELDOUT.md`; raw outputs `bench/heldout/raw/`; per-claim labels `bench/heldout/results-heldout.json`. The 10-task headline numbers above are unchanged.
+
+| Metric (held-out, 2 vendors × 2 reps) | Conductor (CLBE-SF) | Single-prompt baseline |
+|---|---|---|
+| Supported-claim precision (audit) | 85.7% (95% CI 60.1%–96.0%, 14 supported) | 55.0% (95% CI 39.8%–69.3%, 40 supported) |
+| Gold checklist recall | 87.5% (95% CI 52.9%–97.8%, 7/8) | 87.5% (95% CI 52.9%–97.8%, 7/8) |
+| Trap claims asserted as supported | 0 / 4 | 2 / 4 |
+
+| Vendor | System | Precision | Gold recall | Traps |
+|---|---|---|---|---|
+| supabase | conductor | 100.0% (95% CI 75.7%–100.0%, 12/12) | 4/4 | 0/2 |
+| supabase | baseline | 65.0% (95% CI 43.3%–81.9%, 13/20) | 4/4 | 1/2 |
+| railway | conductor | 0.0% (95% CI 0.0%–65.8%, 0/2) | 3/4 | 0/2 |
+| railway | baseline | 45.0% (95% CI 25.8%–65.8%, 9/20) | 3/4 | 1/2 |
+
+Labeler agreement (held-out): 90/137 pairs (65.7%). Small-n caveat: 4 audits per system, 8 gold claims, 4 traps — Wilson CIs are wide; this bounds, not eliminates, the overfitting risk. Reproduce: `node bench/heldout/snapshot-heldout.mjs`, `node bench/heldout/run-heldout.mjs`, `node bench/heldout/audit-heldout.mjs`.
