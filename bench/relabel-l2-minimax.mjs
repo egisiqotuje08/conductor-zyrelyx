@@ -51,7 +51,7 @@ async function labelKimi(claim, evidence) {
         continue;
       }
       const d = await res.json();
-      const content = d.choices?.[0]?.message?.content || '';
+      const _m = d.choices?.[0]?.message || {}; const content = _m.content || _m.reasoning_content || '';
       try {
         const p = JSON.parse(content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1));
         return typeof p.label === 'string' ? p : null;

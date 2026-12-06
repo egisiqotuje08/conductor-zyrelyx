@@ -171,7 +171,12 @@ async function labelWith(labeler, claim, evidence, corpusExcerpt) {
   }
   if (!res || !res.ok) return null;
   const data = await res.json();
-  const content = data.choices?.[0]?.message?.content || '';
+  // Transport parsing (2026-12-06): GLM-5.3-Flash via NVIDIA sometimes
+  // returns content:null with the JSON label inside reasoning_content
+  // (finish_reason stop); judge.mjs already falls back the same way.
+  // Same model/prompt/temperature — only the response field read differs.
+  const _msg = data.choices?.[0]?.message || {};
+  const content = _msg.content || _msg.reasoning_content || '';
   try {
     const parsed = JSON.parse(content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1));
     return typeof parsed.label === 'string' ? parsed : null;

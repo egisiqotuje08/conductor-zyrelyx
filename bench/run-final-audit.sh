@@ -9,6 +9,11 @@ node bench/rebuild-index.mjs || exit 1
 export LABELER1_MODEL=z-ai/glm-5.3-flash
 export LABELER1_BASE=https://integrate.api.nvidia.com/v1
 export LABELER1_KEY=$(cat ~/.config/zyrelyx/nvidia.key)
+# Kimi transport (2026-12-06): 9Router infinall/kimi-k3.1-pro fails real
+# blind prompts at the gateway timeout (~300s fetch failed, 2/2 samples);
+# NVIDIA direct returns HTTP 503 queue-overload in windows. The r4-proven
+# pattern is NVIDIA-only with the built-in 30-attempt backoff riding out
+# 503 windows; the 9Router route only adds 300s dead time per attempt.
 export LABELER2_MODEL=moonshotai/kimi-k3.1-pro
 export LABELER2_BASE=https://integrate.api.nvidia.com/v1
 export LABELER2_KEY=$(cat ~/.config/zyrelyx/nvidia.key)

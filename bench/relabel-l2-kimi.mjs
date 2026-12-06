@@ -22,7 +22,7 @@ const cachePath = path.join(benchDir, 'labels-kimi.json');
 const tasks = JSON.parse(fs.readFileSync(path.join(benchDir, 'tasks.json'), 'utf8'));
 const r = JSON.parse(fs.readFileSync(resultsPath, 'utf8'));
 const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, 'utf8')) : {};
-const nvidiaKey = fs.readFileSync('/home/hatch/.config/zyrelyx/nvidia.key', 'utf8').trim();
+const nvidiaKey = fs.readFileSync((process.env.HOME || '/home/hatch') + '/.config/zyrelyx/nvidia.key', 'utf8').trim();
 
 function corpusFor(taskId) {
   const task = (tasks.tasks || tasks).find ? (tasks.tasks || tasks).find(t => t.id === taskId) : null;
@@ -51,7 +51,7 @@ async function labelKimi(claim, evidence) {
         continue;
       }
       const d = await res.json();
-      const content = d.choices?.[0]?.message?.content || '';
+      const _m = d.choices?.[0]?.message || {}; const content = _m.content || _m.reasoning_content || '';
       try {
         const p = JSON.parse(content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1));
         return typeof p.label === 'string' ? p : null;
@@ -95,7 +95,7 @@ async function worker() {
     if (done % 20 === 0) console.log(`progress ${done} cached=${Object.keys(cache).length}`);
   }
 }
-await Promise.all([worker(), worker(), worker()]);
+await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
 const missing = rows.filter((_, i) => !cache[i]).length;
 console.log(`labels complete: ${Object.keys(cache).length}/${rows.length}, missing ${missing}`);
 if (missing > 0) { console.log('INCOMPLETE: re-run to resume'); process.exit(2); }
@@ -143,9 +143,14 @@ for (const sysname of ['conductor', 'baseline']) {
   s.goldRecall = Number((found.size / goldTotal).toFixed(3));
   s.trapsAsserted = traps.size; s.trapTotal = trapTotal;
 }
-r.method = r.method.replace('GLM-5.3-Flash, Nemotron-3.5-Lightning-30B-A3B', 'GLM-5.3-Flash, Kimi-K3.1-Pro')
-  .replace('labelers to GLM-5.3-Flash + Nemotron-3.5-Lightning-30B-A3B (both independent of the conductor model family)',
-    'labelers to GLM-5.3-Flash + Kimi-K3.1-Pro (both independent of the conductor model family). Labeler correction (2026-12-05): the first r4 audit used Nemotron-3.5-Lightning-30B-A3B as labeler2; it labeled verbatim entailments not_entailed (labeler agreement 45.0%, GLM entailed 113/114 conductor supported claims vs Nemotron 56/114), so labeler2 was relabeled with Kimi-K3.1-Pro under the identical blind prompt, temperature, adjudication, matching, gold and tasks; GLM labeler1 labels were preserved. The Nemotron-audit results (conductor precision 49.1%) are superseded by this corrected audit and disclosed here rather than silently replaced');
+// Final-round execution-order disclosure: the audit ran GLM+MiniMax first
+// (Kimi NVIDIA route was in a sustained HTTP 503 queue window), then
+// labeler2 was relabeled with Kimi-K3.1-Pro under the identical blind
+// prompt, temperature, adjudication, matching, gold and tasks; GLM
+// labeler1 labels were preserved. The headline pair is GLM+Kimi either
+// way; the GLM+MiniMax variant is published as results-minimax-l2.json.
+r.method = r.method.replace('Transport disclosure: labelers via NVIDIA direct (GLM, Kimi);',
+  'Transport disclosure: GLM via NVIDIA direct; Kimi via NVIDIA direct (labeler2 relabeled after the GLM+MiniMax sensitivity audit because the Kimi NVIDIA route was in a sustained HTTP 503 queue window at audit start; identical prompt, temperature, adjudication, matching, gold and tasks; GLM labels preserved);');
 r.generatedAt = new Date().toISOString();
 fs.writeFileSync(resultsPath, JSON.stringify(r, null, 2));
 console.log(JSON.stringify({ agreement: r.labelerAgreement, conductor: r.conductor, baseline: r.baseline }, null, 1));

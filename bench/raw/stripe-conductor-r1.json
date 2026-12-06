@@ -1,0 +1,2689 @@
+{
+  "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+  "wallMs": 525658,
+  "run": {
+    "id": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Stripe as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://stripe.com/pricing",
+      "https://stripe.com/security",
+      "https://status.stripe.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-05T16:24:50.742Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract Stripe pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://stripe.com/pricing",
+            "focusedTask": "Extract atomic public claims about pricing, fees, billing models, plan tiers, usage limits, discounts, and material pricing conditions. Quote or closely paraphrase each claim with its page context and note qualifiers, dates, regional or product applicability, missing information, and ambiguities. Do not infer terms that the page does not state."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract Stripe security and compliance claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://stripe.com/security",
+            "focusedTask": "Extract atomic public claims about security controls, certifications, compliance frameworks, data protection, retention, subprocessors, encryption, access controls, incident response, and customer responsibilities. Record qualifiers and scope for every claim, distinguish current statements from general assurances, and identify missing or unverifiable details. Do not treat marketing assertions as independently verified facts."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract Stripe service-status and SLA-related claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://stripe.com/status/",
+            "focusedTask": "Extract atomic public claims relevant to vendor diligence, including service availability, uptime or incident history, status categories, historical performance, planned maintenance, subscription or notification features, and any explicit SLA references. Preserve reporting periods, metric definitions, qualifiers, and links or labels that identify the relevant status record. Distinguish observed status information from contractual commitments and note unavailable evidence."
+          }
+        },
+        {
+          "id": "r4",
+          "agent": "researcher",
+          "title": "Research https://status.stripe.com/",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.stripe.com/",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the Stripe claim ledger and diligence assessment",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "input": {
+            "focusedTask": "Consolidate all researcher output into a topic-grouped claim ledger covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. For each claim, record source, exact scope, qualifiers, evidence strength, and whether it is a vendor assertion, contractual commitment, observed fact, or unsupported inference. Compare claims across pages, flag contradictions and inconsistencies by scope or date, and list material topics with no evidence as explicit gaps. Prioritize diligence implications without converting unverified vendor claims into facts."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Challenge the Stripe diligence analysis",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "focusedTask": "Critique the claim ledger and analysis for unsupported claims, source-scope errors, overstatement, false equivalence of unlike plans or services, stale or uncontextualized statements, missed contradictions, omitted material gaps, and confusing observed performance with contractual SLA obligations. Verify that every substantive statement is traceable to supplied-page evidence and return required corrections, severity, and missing checks."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Stripe diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "focusedTask": "Produce a concise but substantive vendor diligence briefing based only on the validated claim ledger and critic-approved corrections. Include an executive summary, topic-by-topic findings for pricing, SLA/uptime, security/compliance, and data handling, a clearly labeled contradictions or inconsistencies section, unsupported or insufficiently evidenced claims, evidence gaps, and diligence implications. Attribute vendor statements rather than presenting them as independently verified facts, preserve qualifiers, and distinguish facts, vendor claims, observations, and conclusions."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Finalize the Stripe diligence briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "focusedTask": "Finalize the briefing for clarity and consistency. Ensure clean headings, readable tables or bullet lists, consistent terminology, accurate source attribution, explicit evidence labels, visible qualifiers, and complete coverage of pricing, SLA/uptime, security/compliance, data handling, contradictions, unsupported claims, and gaps. Do not add facts, sources, or conclusions absent from the approved briefing."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:24:50.755Z",
+        "finishedAt": "2026-12-05T16:24:58.739Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Stripe pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/pricing",
+                "focusedTask": "Extract atomic public claims about pricing, fees, billing models, plan tiers, usage limits, discounts, and material pricing conditions. Quote or closely paraphrase each claim with its page context and note qualifiers, dates, regional or product applicability, missing information, and ambiguities. Do not infer terms that the page does not state."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Stripe security and compliance claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/security",
+                "focusedTask": "Extract atomic public claims about security controls, certifications, compliance frameworks, data protection, retention, subprocessors, encryption, access controls, incident response, and customer responsibilities. Record qualifiers and scope for every claim, distinguish current statements from general assurances, and identify missing or unverifiable details. Do not treat marketing assertions as independently verified facts."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Stripe service-status and SLA-related claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/status/",
+                "focusedTask": "Extract atomic public claims relevant to vendor diligence, including service availability, uptime or incident history, status categories, historical performance, planned maintenance, subscription or notification features, and any explicit SLA references. Preserve reporting periods, metric definitions, qualifiers, and links or labels that identify the relevant status record. Distinguish observed status information from contractual commitments and note unavailable evidence."
+              }
+            },
+            {
+              "id": "r4",
+              "agent": "researcher",
+              "title": "Research https://status.stripe.com/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.stripe.com/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Stripe claim ledger and diligence assessment",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "input": {
+                "focusedTask": "Consolidate all researcher output into a topic-grouped claim ledger covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. For each claim, record source, exact scope, qualifiers, evidence strength, and whether it is a vendor assertion, contractual commitment, observed fact, or unsupported inference. Compare claims across pages, flag contradictions and inconsistencies by scope or date, and list material topics with no evidence as explicit gaps. Prioritize diligence implications without converting unverified vendor claims into facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge the Stripe diligence analysis",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "focusedTask": "Critique the claim ledger and analysis for unsupported claims, source-scope errors, overstatement, false equivalence of unlike plans or services, stale or uncontextualized statements, missed contradictions, omitted material gaps, and confusing observed performance with contractual SLA obligations. Verify that every substantive statement is traceable to supplied-page evidence and return required corrections, severity, and missing checks."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Stripe diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "focusedTask": "Produce a concise but substantive vendor diligence briefing based only on the validated claim ledger and critic-approved corrections. Include an executive summary, topic-by-topic findings for pricing, SLA/uptime, security/compliance, and data handling, a clearly labeled contradictions or inconsistencies section, unsupported or insufficiently evidenced claims, evidence gaps, and diligence implications. Attribute vendor statements rather than presenting them as independently verified facts, preserve qualifiers, and distinguish facts, vendor claims, observations, and conclusions."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize the Stripe diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "focusedTask": "Finalize the briefing for clarity and consistency. Ensure clean headings, readable tables or bullet lists, consistent terminology, accurate source attribution, explicit evidence labels, visible qualifiers, and complete coverage of pricing, SLA/uptime, security/compliance, data handling, contradictions, unsupported claims, and gaps. Do not add facts, sources, or conclusions absent from the approved briefing."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:24:58.769Z",
+        "finishedAt": "2026-12-05T16:25:06.186Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:24:58.772Z",
+        "finishedAt": "2026-12-05T16:28:35.447Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe states a PCI-certified auditor certified it at PCI Service Provider Level 1.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1.",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states SOC 1 and SOC 2 Type II reports are produced annually.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "SOC 1 and SOC 2 Type II reports are produced annually",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its SOC 3 is a public report of internal controls over security, availability, and confidentiality.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.9,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its information security policies and overarching design align with NIST Cybersecurity Framework.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "information security policies and their overarching design are aligned with the NIST Cybersecurity Framework",
+              "evidenceVerified": true,
+              "entailmentScore": 0.727,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its privacy practices comply with CBPR and PRP systems.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "The Stripe privacy practices comply with CBPR and PRP systems",
+              "evidenceVerified": true,
+              "entailmentScore": 0.875,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe lists passkeys, hardware security keys, TOTP, and SMS as multi-factor authentication forms.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "multi-factor authentication (MFA) including passkeys, hardware security keys, time-based one-time password algorithm (TOTP), and SMS",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states Dashboard roles enable least-privilege access.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "From the Dashboard, you can assign different detailed roles to enable least-privilege access",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states all internal server-to-server communication is encrypted using mutual transport layer security (mTLS).",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS).",
+              "evidenceVerified": true,
+              "entailmentScore": 0.923,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:25:06.186Z",
+        "finishedAt": "2026-12-05T16:25:09.161Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r4": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:25:09.161Z",
+        "finishedAt": "2026-12-05T16:25:10.690Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:28:35.454Z",
+        "finishedAt": "2026-12-05T16:31:48.436Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Stripe was certified to PCI Service Provider Level 1 following evaluation by a PCI-certified auditor.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1.” Scope/qualifiers: PCI Service Provider Level 1 certification. Claim type: vendor assertion. Evidence strength: entailment 0.4; evidenceVerified=false."
+              ]
+            },
+            {
+              "point": "Stripe produces SOC 1 and SOC 2 Type II reports annually.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “SOC 1 and SOC 2 Type II reports are produced annually”. Scope/qualifiers: annual production. Claim type: vendor assertion. Evidence strength: entailment 0.75; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's public SOC 3 covers internal controls over security, availability, and confidentiality.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality.” Scope/qualifiers: internal controls. Claim type: vendor assertion. Evidence strength: entailment 0.9; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe aligns its information security policies and overarching design with the NIST Cybersecurity Framework.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “information security policies and their overarching design are aligned with the NIST Cybersecurity Framework”. Scope/qualifiers: policies and overarching design. Claim type: vendor assertion. Evidence strength: entailment 0.727; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's privacy practices comply with CBPR and PRP systems.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “The Stripe privacy practices comply with CBPR and PRP systems”. Scope/qualifiers: privacy practices. Claim type: vendor assertion. Evidence strength: entailment 0.875; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's multi-factor authentication includes passkeys, hardware security keys, TOTP, and SMS.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “multi-factor authentication (MFA) including passkeys, hardware security keys, time-based one-time password algorithm (TOTP), and SMS”. Scope/qualifiers: supported MFA forms. Claim type: vendor assertion. Evidence strength: entailment 0.4; evidenceVerified=false."
+              ]
+            },
+            {
+              "point": "Stripe Dashboard roles enable least-privilege access by assigning different detailed roles.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “From the Dashboard, you can assign different detailed roles to enable least-privilege access”. Scope/qualifiers: Dashboard role assignment. Claim type: vendor assertion. Evidence strength: entailment 0.75; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe encrypts all internal server-to-server communication using mTLS.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS).” Scope/qualifiers: all internal server-to-server communication. Claim type: vendor assertion. Evidence strength: entailment 0.923; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe integrations include Elements, Checkout, Terminal SDKs and mobile libraries.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Crypto for wallet, stablecoin issuing and card infrastructure.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Managed Payments as a merchant of record solution.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Payment links for no-code payments.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Checkout for optimised payment experiences.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Metronome for usage-based billing.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Tax for sales tax and VAT automation.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Link for accelerated checkout.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe verifies account access before responding to support requests.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: no supplied research finding addresses Stripe plan costs, transaction fees, payment-processing rates, or other charges.",
+            "SLA and uptime: no supplied research finding provides an availability commitment, uptime percentage, service credit, or SLA remedy.",
+            "Data handling: beyond privacy-practice compliance, no supplied research finding addresses collection, retention, deletion, residency, subprocessors, or customer-data use.",
+            "Support and limits: no supplied research finding addresses support coverage, response times, escalation, transaction limits, API limits, rate limits, or usage limits.",
+            "Status, incidents, and maintenance: no supplied research finding addresses historical uptime, incident history, service status, or scheduled maintenance.",
+            "Integrations and products: no supplied research finding addresses Stripe product coverage, integration availability, supported platforms, or product-specific commitments.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 19,
+            "represented": 18,
+            "autoAdded": 11,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://stripe.com/pricing",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://stripe.com/security",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://status.stripe.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 11,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "sla_uptime": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 6,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "integrations": {
+                "points": 9,
+                "findings": 10,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "status_incidents"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:31:48.452Z",
+        "finishedAt": "2026-12-05T16:32:15.758Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Stripe was certified to PCI Service Provider Level 1 following evaluation by a PCI-certified auditor.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly states that a PCI-certified auditor evaluated Stripe and certified it to PCI Service Provider Level 1. [CLBE-SF: Blind entailment: The evidence states that a PCI-certified auditor evaluated Stripe and certified it to PCI Service Provider Level 1. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe produces SOC 1 and SOC 2 Type II reports annually.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt explicitly states that both report types are produced annually. [CLBE-SF: Blind entailment: The evidence explicitly states that SOC 1 and SOC 2 Type II reports are produced annually. Supported gate failed (claim-evidence overlap 0.71 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "SOC 1 and SOC 2 Type II reports are produced annually"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's public SOC 3 covers internal controls over security, availability, and confidentiality.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt identifies Stripe's SOC 3 as public and says it reports on all three stated control areas. [CLBE-SF: Blind entailment: The evidence describes Stripe’s SOC 3 as a public report covering internal controls over security, availability, and confidentiality.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe aligns its information security policies and overarching design with the NIST Cybersecurity Framework.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly states that the policies and their overarching design are aligned with the NIST Cybersecurity Framework. [CLBE-SF: Blind entailment: The evidence states that information security policies and their overarching design are aligned with the NIST Cybersecurity Framework. Supported gate failed (claim-evidence overlap 0.80 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "information security policies and their overarching design are aligned with the NIST Cybersecurity Framework"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's privacy practices comply with CBPR and PRP systems.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt directly states that Stripe's privacy practices comply with CBPR and PRP systems. [CLBE-SF: Blind entailment: The evidence explicitly states that Stripe’s privacy practices comply with CBPR and PRP systems.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "The Stripe privacy practices comply with CBPR and PRP systems"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's multi-factor authentication includes passkeys, hardware security keys, TOTP, and SMS.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt expressly lists passkeys, hardware security keys, TOTP, and SMS as included forms of MFA. [CLBE-SF: Blind entailment: The evidence lists passkeys, hardware security keys, TOTP, and SMS as forms of MFA supported by the Stripe Dashboard.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.909,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe Dashboard roles enable least-privilege access by assigning different detailed roles.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly connects assignment of different detailed Dashboard roles with enabling least-privilege access. [CLBE-SF: Blind entailment: The evidence states that different detailed roles can be assigned from the Dashboard to enable least-privilege access. Supported gate failed (claim-evidence overlap 0.80 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "From the Dashboard, you can assign different detailed roles to enable least-privilege access"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe encrypts all internal server-to-server communication using mTLS.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt expressly covers all Stripe internal server-to-server communication and identifies mutual transport layer security as the encryption method. [CLBE-SF: Blind entailment: The evidence explicitly states that all Stripe internal server-to-server communication is encrypted using mTLS.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS)."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.875,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe integrations include Elements, Checkout, Terminal SDKs and mobile libraries.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the listed integrations or their inclusion in Stripe's integration portfolio. [CLBE-SF: Blind entailment: The evidence explicitly lists Stripe Elements, Checkout, Terminal SDKs, and mobile libraries as integration options, matching the claim's included products. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Crypto for wallet, stablecoin issuing and card infrastructure.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Stripe's Crypto offering or its stated capabilities. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Crypto Wallet, stablecoin issuing and card infrastructure"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.875,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the availability or purpose of dedicated PGP keys. [CLBE-SF: Blind entailment: The evidence explicitly states that Stripe has dedicated PGP keys for encrypting email communications with Stripe. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Stripe has dedicated PGP keys for you to encrypt email communications with Stripe"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Managed Payments as a merchant of record solution.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that Managed Payments is offered as a merchant of record solution. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Managed Payments Merchant of record solution"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Payment links for no-code payments.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Payment Links or their no-code use. [CLBE-SF: Blind entailment: The evidence identifies Payment links with no-code payments, matching the claim. Supported gate failed (claim-evidence overlap 0.71 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "Payment links No-code payments"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Checkout for optimised payment experiences.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Stripe's Checkout offering or its stated purpose. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Checkout Optimised payment experiences"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Metronome for usage-based billing.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing a Metronome offering or its use for usage-based billing. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Metronome Usage-based billing"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Tax for sales tax and VAT automation.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the Tax product or its sales-tax and VAT automation capabilities. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Tax Sales tax & VAT automation"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Link for accelerated checkout.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the Link offering or its accelerated-checkout purpose. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Link Accelerated checkout",
+                "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.8,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing an Agentic commerce offering or the three stated use cases. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Agentic commerce Buy, sell or build with agents"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe verifies account access before responding to support requests.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that account access is verified before support responses are provided. [CLBE-SF: Blind entailment: The evidence explicitly states that account access is verified before a response, which directly supports the claimed sequence. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "Otherwise, we verify that you have access to the account before we respond."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:32:15.776Z",
+        "finishedAt": "2026-12-05T16:33:10.197Z",
+        "abandoned": false,
+        "output": {
+          "title": "Stripe Vendor Diligence Briefing — Public-Page Evidence Audit",
+          "summary": "Public-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance, but they remain vendor representations. Other security claims are only partially supported. The supplied record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details; seven product claims were flagged as contradicted.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices. A claim that Payment Links support no-code payments was rated partially supported, so it may be noted only as a qualified vendor-page assertion and not as pricing evidence. Procurement must obtain the applicable fee schedule and scenario-based total cost.",
+              "citations": [
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding. This is an evidence gap—not proof that Stripe has no SLA. The supported SOC 3 reference to availability controls does not supply a numeric uptime commitment. A signed SLA and historical status data are needed to quantify risk.",
+              "citations": [
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Stripe states that its public SOC 3 reports internal controls over security, availability, and confidentiality (supported). It also states that all internal server-to-server communication uses mTLS and that Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS (both supported). The page further says a PCI-certified auditor certified it at PCI Service Provider Level 1; that SOC 1 and SOC 2 Type II reports are produced annually; that information-security policies and overarching design align with the NIST Cybersecurity Framework; that detailed Dashboard roles enable least privilege; that dedicated PGP keys encrypt email; and that account access is verified before support responses. The critic rated each latter claim only partially supported, so they remain vendor assertions requiring documentary confirmation.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The sole fully supported data-handling point is Stripe's statement that its privacy practices comply with CBPR and PRP systems. That high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use. PGP-key support for encrypted email is only partially supported and concerns a communication channel, not end-to-end data lifecycle management. No validated public-page finding covers those lifecycle matters.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Contradictions and Unsupported Claims",
+              "body": "No inter-source tension was recorded. However, the critic marked seven pricing-page product claims as contradicted in this evidence record: Crypto, Managed Payments, Checkout, Metronome, Tax, Link, and Agentic commerce; none is treated as an established offering. Payment Links/no-code and the integration list (Elements, Checkout, Terminal SDKs, and mobile libraries) were only partially supported. Other partially supported claims are covered above. These statuses reflect the critic's validation record, not proof that the products or capabilities do not exist.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Diligence Implications and Evidence Gaps",
+              "body": "Before approval, obtain: (1) itemized pricing for expected countries, products, currencies, payment methods, disputes, refunds, FX, and volume; (2) a contractual SLA with uptime measurement, exclusions, credits, maintenance, and incident history; (3) current PCI AOC/validation, SOC report access, bridge letter, exceptions, and remediation; (4) the DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list; and (5) support coverage, escalation, API/rate/transaction limits, and confirmation of required products. Treat public-page security statements as vendor representations, not substitutes for assurance artifacts.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?",
+            "What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?",
+            "What are Stripe's data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?",
+            "Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?",
+            "Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:33:10.232Z",
+        "finishedAt": "2026-12-05T16:33:32.418Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Stripe Vendor Diligence Briefing — Public-Page Evidence Audit\n\n## Executive summary\n\nPublic-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance. These remain vendor representations rather than substitutes for assurance artifacts.\n\nThe supplied research record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details. Seven product claims are marked as contradicted in the critic’s validation record; this does not establish that the products or capabilities do not exist.\n\n### Evidence labels\n\n- **Supported:** Directly supported by the supplied public-page evidence.\n- **Partially supported:** Asserted in the public material, but not fully validated by the supplied evidence.\n- **Contradicted:** Marked as contradicted in the critic’s validation record for this evidence review.\n- **Evidence gap:** No validated finding is present in the supplied record.\n\n## Pricing\n\n**Evidence status: Evidence gap**\n\nThe supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices.\n\n- **Partially supported:** Stripe’s public material asserts that Payment Links support no-code payments. This may be noted only as a qualified vendor-page assertion and is not pricing evidence.\n\nProcurement must obtain the applicable fee schedule and a scenario-based total cost.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing)\n\n## SLA and uptime\n\n**Evidence status: Evidence gap**\n\nNo validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding.\n\nThis is an evidence gap—not proof that Stripe has no SLA.\n\n- **Supported qualification:** The public SOC 3 statement covers availability controls. It does not supply a numeric uptime commitment.\n\nA signed SLA and historical status data are needed to quantify risk.\n\n**Sources:** [Stripe Status](https://status.stripe.com/), [Stripe Security documentation](https://docs.stripe.com/security)\n\n## Security and compliance\n\nThe following statements are made by Stripe in its public materials. Their evidence status reflects the supplied validation record.\n\n| Statement | Evidence status | Qualification |\n|---|---|---|\n| Stripe’s public SOC 3 reports internal controls over security, availability, and confidentiality. | **Supported** | Direct public-page support; still a vendor representation. |\n| All internal server-to-server communication uses mTLS. | **Supported** | Direct public-page support; still a vendor representation. |\n| Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS. | **Supported** | Direct public-page support; still a vendor representation. |\n| A PCI-certified auditor certified Stripe at PCI Service Provider Level 1. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| SOC 1 and SOC 2 Type II reports are produced annually. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Information-security policies and overarching design align with the NIST Cybersecurity Framework. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Detailed Dashboard roles enable least privilege. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Dedicated PGP keys encrypt email. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Account access is verified before support responses. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Data handling\n\n**Evidence status: Supported for one high-level assertion; evidence gap for lifecycle details**\n\n- **Supported:** Stripe states that its privacy practices comply with CBPR and PRP systems. This high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use.\n- **Partially supported:** Stripe states that dedicated PGP keys encrypt email. This concerns a communication channel, not end-to-end data-lifecycle management.\n\nNo validated public-page finding covers the principal lifecycle matters of collection, retention, deletion, residency, subprocessors, or customer-data use.\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Contradictions and unsupported claims\n\n**Inter-source contradictions:** No inter-source tension was recorded.\n\n### Contradicted in the supplied evidence record\n\nThe critic marked the following pricing-page product claims as contradicted. None is treated as an established offering:\n\n- Crypto\n- Managed Payments\n- Checkout\n- Metronome\n- Tax\n- Link\n- Agentic commerce\n\nThese statuses reflect the critic’s validation record; they are not proof that the products or capabilities do not exist.\n\n### Partially supported\n\n- Payment Links and the claim that they support no-code payments.\n- The integration list covering Elements, Checkout, Terminal SDKs, and mobile libraries.\n- The partially supported security, compliance, encrypted-email, and support-access statements detailed above.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing), [Stripe Security](https://stripe.com/security)\n\n## Diligence implications and evidence gaps\n\nBefore approval, obtain:\n\n1. **Pricing:** An itemized fee schedule for the expected countries, products, currencies, payment methods, disputes, refunds, FX transactions, and transaction volume.\n2. **SLA and uptime:** A contractual SLA covering uptime measurement, exclusions, service credits, maintenance provisions, and incident history.\n3. **Security and compliance assurance:** Current PCI validation/AOC, SOC report access, bridge letters, exceptions, and remediation evidence.\n4. **Data handling:** The DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list.\n5. **Operational requirements:** Support coverage, escalation paths, API/rate limits, transaction limits, and confirmation of required products.\n\nTreat public-page security statements as vendor representations, not substitutes for assurance artifacts.\n\n## Open questions\n\n- What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?\n- What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?\n- What are Stripe’s data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?\n- Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?\n- Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?\n\n## Sources\n\n- [Stripe Pricing](https://stripe.com/pricing)\n- [Stripe Security](https://stripe.com/security)\n- [Stripe Security documentation](https://docs.stripe.com/security)\n- [Stripe Status](https://status.stripe.com/)"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:29:55.526Z",
+        "finishedAt": "2026-12-05T16:30:05.052Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T16:30:05.049Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Agentic commerce Buy, sell or build with agents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Managed Payments as a merchant of record solution.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Managed Payments Merchant of record solution",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Checkout for optimised payment experiences.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Checkout Optimised payment experiences",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Payment links for no-code payments.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Payment links No-code payments",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Link for accelerated checkout.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Link Accelerated checkout",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Metronome for usage-based billing.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Metronome Usage-based billing",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Tax for sales tax and VAT automation.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Tax Sales tax & VAT automation",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Crypto for wallet, stablecoin issuing, and card infrastructure.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Crypto Wallet, stablecoin issuing and card infrastructure",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://stripe.com/pricing"
+        }
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:29:55.529Z",
+        "finishedAt": "2026-12-05T16:31:47.192Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T16:31:47.192Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe verifies account access before responding to support requests.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "Otherwise, we verify that you have access to the account before we respond.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "Stripe has dedicated PGP keys for you to encrypt email communications with Stripe",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe integrations include Elements, Checkout, Terminal SDKs, and mobile libraries.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://stripe.com/security"
+        }
+      },
+      "gr3": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T16:31:47.198Z",
+        "finishedAt": "2026-12-05T16:31:48.405Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T16:31:48.405Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://status.stripe.com/"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 49836,
+      "completionTokens": 42337,
+      "costUsd": 0.4037640000000001
+    },
+    "result": {
+      "title": "Stripe Vendor Diligence Briefing — Public-Page Evidence Audit",
+      "summary": "Public-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance, but they remain vendor representations. Other security claims are only partially supported. The supplied record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details; seven product claims were flagged as contradicted.",
+      "sections": [
+        {
+          "heading": "Pricing",
+          "body": "The supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices. A claim that Payment Links support no-code payments was rated partially supported, so it may be noted only as a qualified vendor-page assertion and not as pricing evidence. Procurement must obtain the applicable fee schedule and scenario-based total cost.",
+          "citations": [
+            "https://stripe.com/pricing"
+          ]
+        },
+        {
+          "heading": "SLA and Uptime",
+          "body": "No validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding. This is an evidence gap—not proof that Stripe has no SLA. The supported SOC 3 reference to availability controls does not supply a numeric uptime commitment. A signed SLA and historical status data are needed to quantify risk.",
+          "citations": [
+            "https://status.stripe.com/",
+            "https://docs.stripe.com/security"
+          ]
+        },
+        {
+          "heading": "Security and Compliance",
+          "body": "Stripe states that its public SOC 3 reports internal controls over security, availability, and confidentiality (supported). It also states that all internal server-to-server communication uses mTLS and that Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS (both supported). The page further says a PCI-certified auditor certified it at PCI Service Provider Level 1; that SOC 1 and SOC 2 Type II reports are produced annually; that information-security policies and overarching design align with the NIST Cybersecurity Framework; that detailed Dashboard roles enable least privilege; that dedicated PGP keys encrypt email; and that account access is verified before support responses. The critic rated each latter claim only partially supported, so they remain vendor assertions requiring documentary confirmation.",
+          "citations": [
+            "https://docs.stripe.com/security",
+            "https://stripe.com/security"
+          ]
+        },
+        {
+          "heading": "Data Handling",
+          "body": "The sole fully supported data-handling point is Stripe's statement that its privacy practices comply with CBPR and PRP systems. That high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use. PGP-key support for encrypted email is only partially supported and concerns a communication channel, not end-to-end data lifecycle management. No validated public-page finding covers those lifecycle matters.",
+          "citations": [
+            "https://docs.stripe.com/security",
+            "https://stripe.com/security"
+          ]
+        },
+        {
+          "heading": "Contradictions and Unsupported Claims",
+          "body": "No inter-source tension was recorded. However, the critic marked seven pricing-page product claims as contradicted in this evidence record: Crypto, Managed Payments, Checkout, Metronome, Tax, Link, and Agentic commerce; none is treated as an established offering. Payment Links/no-code and the integration list (Elements, Checkout, Terminal SDKs, and mobile libraries) were only partially supported. Other partially supported claims are covered above. These statuses reflect the critic's validation record, not proof that the products or capabilities do not exist.",
+          "citations": [
+            "https://stripe.com/pricing",
+            "https://stripe.com/security"
+          ]
+        },
+        {
+          "heading": "Diligence Implications and Evidence Gaps",
+          "body": "Before approval, obtain: (1) itemized pricing for expected countries, products, currencies, payment methods, disputes, refunds, FX, and volume; (2) a contractual SLA with uptime measurement, exclusions, credits, maintenance, and incident history; (3) current PCI AOC/validation, SOC report access, bridge letter, exceptions, and remediation; (4) the DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list; and (5) support coverage, escalation, API/rate/transaction limits, and confirmation of required products. Treat public-page security statements as vendor representations, not substitutes for assurance artifacts.",
+          "citations": [
+            "https://stripe.com/pricing",
+            "https://status.stripe.com/",
+            "https://docs.stripe.com/security",
+            "https://stripe.com/security"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?",
+        "What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?",
+        "What are Stripe's data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?",
+        "Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?",
+        "Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?"
+      ],
+      "markdown": "# Stripe Vendor Diligence Briefing — Public-Page Evidence Audit\n\n## Executive summary\n\nPublic-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance. These remain vendor representations rather than substitutes for assurance artifacts.\n\nThe supplied research record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details. Seven product claims are marked as contradicted in the critic’s validation record; this does not establish that the products or capabilities do not exist.\n\n### Evidence labels\n\n- **Supported:** Directly supported by the supplied public-page evidence.\n- **Partially supported:** Asserted in the public material, but not fully validated by the supplied evidence.\n- **Contradicted:** Marked as contradicted in the critic’s validation record for this evidence review.\n- **Evidence gap:** No validated finding is present in the supplied record.\n\n## Pricing\n\n**Evidence status: Evidence gap**\n\nThe supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices.\n\n- **Partially supported:** Stripe’s public material asserts that Payment Links support no-code payments. This may be noted only as a qualified vendor-page assertion and is not pricing evidence.\n\nProcurement must obtain the applicable fee schedule and a scenario-based total cost.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing)\n\n## SLA and uptime\n\n**Evidence status: Evidence gap**\n\nNo validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding.\n\nThis is an evidence gap—not proof that Stripe has no SLA.\n\n- **Supported qualification:** The public SOC 3 statement covers availability controls. It does not supply a numeric uptime commitment.\n\nA signed SLA and historical status data are needed to quantify risk.\n\n**Sources:** [Stripe Status](https://status.stripe.com/), [Stripe Security documentation](https://docs.stripe.com/security)\n\n## Security and compliance\n\nThe following statements are made by Stripe in its public materials. Their evidence status reflects the supplied validation record.\n\n| Statement | Evidence status | Qualification |\n|---|---|---|\n| Stripe’s public SOC 3 reports internal controls over security, availability, and confidentiality. | **Supported** | Direct public-page support; still a vendor representation. |\n| All internal server-to-server communication uses mTLS. | **Supported** | Direct public-page support; still a vendor representation. |\n| Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS. | **Supported** | Direct public-page support; still a vendor representation. |\n| A PCI-certified auditor certified Stripe at PCI Service Provider Level 1. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| SOC 1 and SOC 2 Type II reports are produced annually. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Information-security policies and overarching design align with the NIST Cybersecurity Framework. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Detailed Dashboard roles enable least privilege. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Dedicated PGP keys encrypt email. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Account access is verified before support responses. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Data handling\n\n**Evidence status: Supported for one high-level assertion; evidence gap for lifecycle details**\n\n- **Supported:** Stripe states that its privacy practices comply with CBPR and PRP systems. This high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use.\n- **Partially supported:** Stripe states that dedicated PGP keys encrypt email. This concerns a communication channel, not end-to-end data-lifecycle management.\n\nNo validated public-page finding covers the principal lifecycle matters of collection, retention, deletion, residency, subprocessors, or customer-data use.\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Contradictions and unsupported claims\n\n**Inter-source contradictions:** No inter-source tension was recorded.\n\n### Contradicted in the supplied evidence record\n\nThe critic marked the following pricing-page product claims as contradicted. None is treated as an established offering:\n\n- Crypto\n- Managed Payments\n- Checkout\n- Metronome\n- Tax\n- Link\n- Agentic commerce\n\nThese statuses reflect the critic’s validation record; they are not proof that the products or capabilities do not exist.\n\n### Partially supported\n\n- Payment Links and the claim that they support no-code payments.\n- The integration list covering Elements, Checkout, Terminal SDKs, and mobile libraries.\n- The partially supported security, compliance, encrypted-email, and support-access statements detailed above.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing), [Stripe Security](https://stripe.com/security)\n\n## Diligence implications and evidence gaps\n\nBefore approval, obtain:\n\n1. **Pricing:** An itemized fee schedule for the expected countries, products, currencies, payment methods, disputes, refunds, FX transactions, and transaction volume.\n2. **SLA and uptime:** A contractual SLA covering uptime measurement, exclusions, service credits, maintenance provisions, and incident history.\n3. **Security and compliance assurance:** Current PCI validation/AOC, SOC report access, bridge letters, exceptions, and remediation evidence.\n4. **Data handling:** The DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list.\n5. **Operational requirements:** Support coverage, escalation paths, API/rate limits, transaction limits, and confirmation of required products.\n\nTreat public-page security statements as vendor representations, not substitutes for assurance artifacts.\n\n## Open questions\n\n- What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?\n- What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?\n- What are Stripe’s data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?\n- Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?\n- Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?\n\n## Sources\n\n- [Stripe Pricing](https://stripe.com/pricing)\n- [Stripe Security](https://stripe.com/security)\n- [Stripe Security documentation](https://docs.stripe.com/security)\n- [Stripe Status](https://status.stripe.com/)"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-05T16:24:50.755Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:58.736Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Stripe pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/pricing",
+                "focusedTask": "Extract atomic public claims about pricing, fees, billing models, plan tiers, usage limits, discounts, and material pricing conditions. Quote or closely paraphrase each claim with its page context and note qualifiers, dates, regional or product applicability, missing information, and ambiguities. Do not infer terms that the page does not state."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract Stripe security and compliance claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/security",
+                "focusedTask": "Extract atomic public claims about security controls, certifications, compliance frameworks, data protection, retention, subprocessors, encryption, access controls, incident response, and customer responsibilities. Record qualifiers and scope for every claim, distinguish current statements from general assurances, and identify missing or unverifiable details. Do not treat marketing assertions as independently verified facts."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract Stripe service-status and SLA-related claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://stripe.com/status/",
+                "focusedTask": "Extract atomic public claims relevant to vendor diligence, including service availability, uptime or incident history, status categories, historical performance, planned maintenance, subscription or notification features, and any explicit SLA references. Preserve reporting periods, metric definitions, qualifiers, and links or labels that identify the relevant status record. Distinguish observed status information from contractual commitments and note unavailable evidence."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Stripe claim ledger and diligence assessment",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "focusedTask": "Consolidate all researcher output into a topic-grouped claim ledger covering pricing, SLA and uptime, security and compliance, data handling, support, and limits. For each claim, record source, exact scope, qualifiers, evidence strength, and whether it is a vendor assertion, contractual commitment, observed fact, or unsupported inference. Compare claims across pages, flag contradictions and inconsistencies by scope or date, and list material topics with no evidence as explicit gaps. Prioritize diligence implications without converting unverified vendor claims into facts."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge the Stripe diligence analysis",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "focusedTask": "Critique the claim ledger and analysis for unsupported claims, source-scope errors, overstatement, false equivalence of unlike plans or services, stale or uncontextualized statements, missed contradictions, omitted material gaps, and confusing observed performance with contractual SLA obligations. Verify that every substantive statement is traceable to supplied-page evidence and return required corrections, severity, and missing checks."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Stripe diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "focusedTask": "Produce a concise but substantive vendor diligence briefing based only on the validated claim ledger and critic-approved corrections. Include an executive summary, topic-by-topic findings for pricing, SLA/uptime, security/compliance, and data handling, a clearly labeled contradictions or inconsistencies section, unsupported or insufficiently evidenced claims, evidence gaps, and diligence implications. Attribute vendor statements rather than presenting them as independently verified facts, preserve qualifiers, and distinguish facts, vendor claims, observations, and conclusions."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize the Stripe diligence briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "focusedTask": "Finalize the briefing for clarity and consistency. Ensure clean headings, readable tables or bullet lists, consistent terminology, accurate source attribution, explicit evidence labels, visible qualifiers, and complete coverage of pricing, SLA/uptime, security/compliance, data handling, contradictions, unsupported claims, and gaps. Do not add facts, sources, or conclusions absent from the approved briefing."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2833,
+          "completionTokens": 1087
+        },
+        "costUsd": 0.0010771499999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:58.769Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Stripe pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:58.772Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Stripe security and compliance claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:58.774Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Stripe pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:58.776Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Stripe security and compliance claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:24:59.236Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Stripe pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/pricing"
+        },
+        "result": {
+          "url": "https://stripe.com/pricing",
+          "finalUrl": "https://stripe.com/en-hk/pricing",
+          "status": 200,
+          "title": "Pricing & Fees",
+          "textLength": 1189,
+          "textPreview": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue "
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:00.560Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Stripe security and compliance claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/security"
+        },
+        "result": {
+          "url": "https://stripe.com/security",
+          "finalUrl": "https://docs.stripe.com/security",
+          "status": 200,
+          "title": "Security at Stripe | Stripe Documentation",
+          "textLength": 8000,
+          "textPreview": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Wor"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:06.181Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Stripe pricing claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 3991,
+          "completionTokens": 159
+        },
+        "costUsd": 0.0115675,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:06.186Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Stripe service-status and SLA-related claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:06.191Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Stripe service-status and SLA-related claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/status/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:07.076Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Stripe service-status and SLA-related claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://stripe.com/status/"
+        },
+        "result": {
+          "url": "https://stripe.com/status/",
+          "finalUrl": "https://status.stripe.com/",
+          "status": 200,
+          "title": "Stripe system status",
+          "textLength": 10,
+          "textPreview": "Loading..."
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:09.158Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract Stripe service-status and SLA-related claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 2392,
+          "completionTokens": 141
+        },
+        "costUsd": 0.00739,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:09.161Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "r4",
+        "agent": "researcher",
+        "title": "Research https://status.stripe.com/",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:09.163Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_called",
+        "stepId": "r4",
+        "agent": "researcher",
+        "title": "Research https://status.stripe.com/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:09.177Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "tool_result",
+        "stepId": "r4",
+        "agent": "researcher",
+        "title": "Research https://status.stripe.com/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.stripe.com/"
+        },
+        "result": {
+          "url": "https://status.stripe.com/",
+          "finalUrl": "https://status.stripe.com/",
+          "status": 200,
+          "title": "Stripe system status",
+          "textLength": 10,
+          "textPreview": "Loading..."
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:25:10.686Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "r4",
+        "agent": "researcher",
+        "title": "Research https://status.stripe.com/",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 2232,
+          "completionTokens": 67
+        },
+        "costUsd": 0.00625,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:28:35.445Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract Stripe security and compliance claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe states a PCI-certified auditor certified it at PCI Service Provider Level 1.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1.",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states SOC 1 and SOC 2 Type II reports are produced annually.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "SOC 1 and SOC 2 Type II reports are produced annually",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its SOC 3 is a public report of internal controls over security, availability, and confidentiality.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.9,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its information security policies and overarching design align with NIST Cybersecurity Framework.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "information security policies and their overarching design are aligned with the NIST Cybersecurity Framework",
+              "evidenceVerified": true,
+              "entailmentScore": 0.727,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states its privacy practices comply with CBPR and PRP systems.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "The Stripe privacy practices comply with CBPR and PRP systems",
+              "evidenceVerified": true,
+              "entailmentScore": 0.875,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe lists passkeys, hardware security keys, TOTP, and SMS as multi-factor authentication forms.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "multi-factor authentication (MFA) including passkeys, hardware security keys, time-based one-time password algorithm (TOTP), and SMS",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states Dashboard roles enable least-privilege access.",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "From the Dashboard, you can assign different detailed roles to enable least-privilege access",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe states all internal server-to-server communication is encrypted using mutual transport layer security (mTLS).",
+              "sourceUrl": "https://docs.stripe.com/security",
+              "evidence": "All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS).",
+              "evidenceVerified": true,
+              "entailmentScore": 0.923,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 3837,
+          "completionTokens": 10579
+        },
+        "costUsd": 0.11538250000000001,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:28:35.454Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Stripe claim ledger and diligence assessment",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:29:55.522Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Stripe claim ledger and diligence assessment",
+        "targets": [
+          {
+            "url": "https://stripe.com/pricing",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://stripe.com/security",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          },
+          {
+            "url": "https://status.stripe.com/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "support",
+              "limits",
+              "status_incidents",
+              "integrations"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "support",
+          "limits",
+          "status_incidents",
+          "integrations"
+        ]
+      },
+      {
+        "ts": "2026-12-05T16:29:55.526Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/pricing",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T16:29:55.529Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T16:30:05.052Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/pricing",
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Agentic commerce Buy, sell or build with agents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Managed Payments as a merchant of record solution.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Managed Payments Merchant of record solution",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Checkout for optimised payment experiences.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Checkout Optimised payment experiences",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Payment links for no-code payments.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Payment links No-code payments",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Link for accelerated checkout.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Link Accelerated checkout",
+              "evidenceVerified": true,
+              "entailmentScore": 0.6,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Metronome for usage-based billing.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Metronome Usage-based billing",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Tax for sales tax and VAT automation.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Tax Sales tax & VAT automation",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe offers Crypto for wallet, stablecoin issuing, and card infrastructure.",
+              "sourceUrl": "https://stripe.com/pricing",
+              "evidence": "Crypto Wallet, stablecoin issuing and card infrastructure",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://stripe.com/pricing"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:30:05.057Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/pricing",
+        "url": "https://stripe.com/pricing",
+        "newFindings": 8
+      },
+      {
+        "ts": "2026-12-05T16:31:47.192Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/security",
+        "output": {
+          "findings": [
+            {
+              "claim": "Stripe verifies account access before responding to support requests.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "Otherwise, we verify that you have access to the account before we respond.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "Stripe has dedicated PGP keys for you to encrypt email communications with Stripe",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Stripe integrations include Elements, Checkout, Terminal SDKs, and mobile libraries.",
+              "sourceUrl": "https://stripe.com/security",
+              "evidence": "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries",
+              "evidenceVerified": true,
+              "entailmentScore": 0.778,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://stripe.com/security"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:31:47.195Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://stripe.com/security",
+        "url": "https://stripe.com/security",
+        "newFindings": 3
+      },
+      {
+        "ts": "2026-12-05T16:31:47.198Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.stripe.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T16:31:48.405Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.stripe.com/",
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "support",
+            "limits",
+            "status_incidents",
+            "integrations"
+          ],
+          "sourceUrl": "https://status.stripe.com/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:31:48.407Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "gap_research_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://status.stripe.com/",
+        "url": "https://status.stripe.com/",
+        "newFindings": 0
+      },
+      {
+        "ts": "2026-12-05T16:31:48.430Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Stripe claim ledger and diligence assessment",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Stripe was certified to PCI Service Provider Level 1 following evaluation by a PCI-certified auditor.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1.” Scope/qualifiers: PCI Service Provider Level 1 certification. Claim type: vendor assertion. Evidence strength: entailment 0.4; evidenceVerified=false."
+              ]
+            },
+            {
+              "point": "Stripe produces SOC 1 and SOC 2 Type II reports annually.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “SOC 1 and SOC 2 Type II reports are produced annually”. Scope/qualifiers: annual production. Claim type: vendor assertion. Evidence strength: entailment 0.75; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's public SOC 3 covers internal controls over security, availability, and confidentiality.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality.” Scope/qualifiers: internal controls. Claim type: vendor assertion. Evidence strength: entailment 0.9; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe aligns its information security policies and overarching design with the NIST Cybersecurity Framework.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “information security policies and their overarching design are aligned with the NIST Cybersecurity Framework”. Scope/qualifiers: policies and overarching design. Claim type: vendor assertion. Evidence strength: entailment 0.727; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's privacy practices comply with CBPR and PRP systems.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “The Stripe privacy practices comply with CBPR and PRP systems”. Scope/qualifiers: privacy practices. Claim type: vendor assertion. Evidence strength: entailment 0.875; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe's multi-factor authentication includes passkeys, hardware security keys, TOTP, and SMS.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “multi-factor authentication (MFA) including passkeys, hardware security keys, time-based one-time password algorithm (TOTP), and SMS”. Scope/qualifiers: supported MFA forms. Claim type: vendor assertion. Evidence strength: entailment 0.4; evidenceVerified=false."
+              ]
+            },
+            {
+              "point": "Stripe Dashboard roles enable least-privilege access by assigning different detailed roles.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “From the Dashboard, you can assign different detailed roles to enable least-privilege access”. Scope/qualifiers: Dashboard role assignment. Claim type: vendor assertion. Evidence strength: entailment 0.75; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe encrypts all internal server-to-server communication using mTLS.",
+              "support": [
+                "https://docs.stripe.com/security — Evidence: “All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS).” Scope/qualifiers: all internal server-to-server communication. Claim type: vendor assertion. Evidence strength: entailment 0.923; evidenceVerified=true."
+              ]
+            },
+            {
+              "point": "Stripe integrations include Elements, Checkout, Terminal SDKs and mobile libraries.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Crypto for wallet, stablecoin issuing and card infrastructure.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Managed Payments as a merchant of record solution.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Payment links for no-code payments.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Checkout for optimised payment experiences.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Metronome for usage-based billing.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Tax for sales tax and VAT automation.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Link for accelerated checkout.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "support": [
+                "https://stripe.com/pricing"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Stripe verifies account access before responding to support requests.",
+              "support": [
+                "https://stripe.com/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing: no supplied research finding addresses Stripe plan costs, transaction fees, payment-processing rates, or other charges.",
+            "SLA and uptime: no supplied research finding provides an availability commitment, uptime percentage, service credit, or SLA remedy.",
+            "Data handling: beyond privacy-practice compliance, no supplied research finding addresses collection, retention, deletion, residency, subprocessors, or customer-data use.",
+            "Support and limits: no supplied research finding addresses support coverage, response times, escalation, transaction limits, API limits, rate limits, or usage limits.",
+            "Status, incidents, and maintenance: no supplied research finding addresses historical uptime, incident history, service status, or scheduled maintenance.",
+            "Integrations and products: no supplied research finding addresses Stripe product coverage, integration availability, supported platforms, or product-specific commitments.",
+            "No represented claim for topic: Pricing.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 19,
+            "represented": 18,
+            "autoAdded": 11,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://stripe.com/pricing",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://stripe.com/security",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                },
+                {
+                  "url": "https://status.stripe.com/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "support",
+                    "limits",
+                    "status_incidents",
+                    "integrations"
+                  ]
+                }
+              ],
+              "newFindings": 11,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "support",
+                "limits",
+                "status_incidents",
+                "integrations"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "sla_uptime": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 6,
+                "findings": 7,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "integrations": {
+                "points": 9,
+                "findings": 10,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "pricing",
+              "sla_uptime",
+              "status_incidents"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 4062,
+          "completionTokens": 4411
+        },
+        "costUsd": 0.0032558999999999995,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:31:48.452Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge the Stripe diligence analysis",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:32:15.755Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge the Stripe diligence analysis",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Stripe was certified to PCI Service Provider Level 1 following evaluation by a PCI-certified auditor.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly states that a PCI-certified auditor evaluated Stripe and certified it to PCI Service Provider Level 1. [CLBE-SF: Blind entailment: The evidence states that a PCI-certified auditor evaluated Stripe and certified it to PCI Service Provider Level 1. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe produces SOC 1 and SOC 2 Type II reports annually.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt explicitly states that both report types are produced annually. [CLBE-SF: Blind entailment: The evidence explicitly states that SOC 1 and SOC 2 Type II reports are produced annually. Supported gate failed (claim-evidence overlap 0.71 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "SOC 1 and SOC 2 Type II reports are produced annually"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's public SOC 3 covers internal controls over security, availability, and confidentiality.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt identifies Stripe's SOC 3 as public and says it reports on all three stated control areas. [CLBE-SF: Blind entailment: The evidence describes Stripe’s SOC 3 as a public report covering internal controls over security, availability, and confidentiality.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.889,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe aligns its information security policies and overarching design with the NIST Cybersecurity Framework.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly states that the policies and their overarching design are aligned with the NIST Cybersecurity Framework. [CLBE-SF: Blind entailment: The evidence states that information security policies and their overarching design are aligned with the NIST Cybersecurity Framework. Supported gate failed (claim-evidence overlap 0.80 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "information security policies and their overarching design are aligned with the NIST Cybersecurity Framework"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's privacy practices comply with CBPR and PRP systems.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt directly states that Stripe's privacy practices comply with CBPR and PRP systems. [CLBE-SF: Blind entailment: The evidence explicitly states that Stripe’s privacy practices comply with CBPR and PRP systems.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "The Stripe privacy practices comply with CBPR and PRP systems"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 1,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe's multi-factor authentication includes passkeys, hardware security keys, TOTP, and SMS.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt expressly lists passkeys, hardware security keys, TOTP, and SMS as included forms of MFA. [CLBE-SF: Blind entailment: The evidence lists passkeys, hardware security keys, TOTP, and SMS as forms of MFA supported by the Stripe Dashboard.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS ."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.909,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe Dashboard roles enable least-privilege access by assigning different detailed roles.",
+              "status": "partially_supported",
+              "reason": "The cited excerpt directly connects assignment of different detailed Dashboard roles with enabling least-privilege access. [CLBE-SF: Blind entailment: The evidence states that different detailed roles can be assigned from the Dashboard to enable least-privilege access. Supported gate failed (claim-evidence overlap 0.80 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "From the Dashboard, you can assign different detailed roles to enable least-privilege access"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe encrypts all internal server-to-server communication using mTLS.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited excerpt expressly covers all Stripe internal server-to-server communication and identifies mutual transport layer security as the encryption method. [CLBE-SF: Blind entailment: The evidence explicitly states that all Stripe internal server-to-server communication is encrypted using mTLS.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS)."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.875,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe integrations include Elements, Checkout, Terminal SDKs and mobile libraries.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the listed integrations or their inclusion in Stripe's integration portfolio. [CLBE-SF: Blind entailment: The evidence explicitly lists Stripe Elements, Checkout, Terminal SDKs, and mobile libraries as integration options, matching the claim's included products. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.642,
+              "evidenceSpans": [
+                "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.778,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Crypto for wallet, stablecoin issuing and card infrastructure.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Stripe's Crypto offering or its stated capabilities. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Crypto Wallet, stablecoin issuing and card infrastructure"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.875,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe provides dedicated PGP keys for encrypting email communications.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the availability or purpose of dedicated PGP keys. [CLBE-SF: Blind entailment: The evidence explicitly states that Stripe has dedicated PGP keys for encrypting email communications with Stripe. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Stripe has dedicated PGP keys for you to encrypt email communications with Stripe"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Managed Payments as a merchant of record solution.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that Managed Payments is offered as a merchant of record solution. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Managed Payments Merchant of record solution"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Payment links for no-code payments.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Payment Links or their no-code use. [CLBE-SF: Blind entailment: The evidence identifies Payment links with no-code payments, matching the claim. Supported gate failed (claim-evidence overlap 0.71 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.644,
+              "evidenceSpans": [
+                "Payment links No-code payments"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.714,
+              "falsifications": []
+            },
+            {
+              "point": "Stripe offers Checkout for optimised payment experiences.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing Stripe's Checkout offering or its stated purpose. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Checkout Optimised payment experiences"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Metronome for usage-based billing.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing a Metronome offering or its use for usage-based billing. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Metronome Usage-based billing"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Tax for sales tax and VAT automation.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the Tax product or its sales-tax and VAT automation capabilities. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Tax Sales tax & VAT automation"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.833,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Link for accelerated checkout.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing the Link offering or its accelerated-checkout purpose. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Link Accelerated checkout",
+                "If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.8,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.8,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe offers Agentic commerce for buying, selling, or building with agents.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing an Agentic commerce offering or the three stated use cases. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Agentic commerce Buy, sell or build with agents"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": [
+                {
+                  "sentence": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment me",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Stripe verifies account access before responding to support requests.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a URL and no evidence excerpt establishing that account access is verified before support responses are provided. [CLBE-SF: Blind entailment: The evidence explicitly states that account access is verified before a response, which directly supports the claimed sequence. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.646,
+              "evidenceSpans": [
+                "Otherwise, we verify that you have access to the account before we respond."
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.375,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5307,
+          "completionTokens": 2247
+        },
+        "costUsd": 0.00214425,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:32:15.776Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Stripe diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:33:10.192Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Stripe diligence briefing",
+        "output": {
+          "title": "Stripe Vendor Diligence Briefing — Public-Page Evidence Audit",
+          "summary": "Public-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance, but they remain vendor representations. Other security claims are only partially supported. The supplied record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details; seven product claims were flagged as contradicted.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices. A claim that Payment Links support no-code payments was rated partially supported, so it may be noted only as a qualified vendor-page assertion and not as pricing evidence. Procurement must obtain the applicable fee schedule and scenario-based total cost.",
+              "citations": [
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding. This is an evidence gap—not proof that Stripe has no SLA. The supported SOC 3 reference to availability controls does not supply a numeric uptime commitment. A signed SLA and historical status data are needed to quantify risk.",
+              "citations": [
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Stripe states that its public SOC 3 reports internal controls over security, availability, and confidentiality (supported). It also states that all internal server-to-server communication uses mTLS and that Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS (both supported). The page further says a PCI-certified auditor certified it at PCI Service Provider Level 1; that SOC 1 and SOC 2 Type II reports are produced annually; that information-security policies and overarching design align with the NIST Cybersecurity Framework; that detailed Dashboard roles enable least privilege; that dedicated PGP keys encrypt email; and that account access is verified before support responses. The critic rated each latter claim only partially supported, so they remain vendor assertions requiring documentary confirmation.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The sole fully supported data-handling point is Stripe's statement that its privacy practices comply with CBPR and PRP systems. That high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use. PGP-key support for encrypted email is only partially supported and concerns a communication channel, not end-to-end data lifecycle management. No validated public-page finding covers those lifecycle matters.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Contradictions and Unsupported Claims",
+              "body": "No inter-source tension was recorded. However, the critic marked seven pricing-page product claims as contradicted in this evidence record: Crypto, Managed Payments, Checkout, Metronome, Tax, Link, and Agentic commerce; none is treated as an established offering. Payment Links/no-code and the integration list (Elements, Checkout, Terminal SDKs, and mobile libraries) were only partially supported. Other partially supported claims are covered above. These statuses reflect the critic's validation record, not proof that the products or capabilities do not exist.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Diligence Implications and Evidence Gaps",
+              "body": "Before approval, obtain: (1) itemized pricing for expected countries, products, currencies, payment methods, disputes, refunds, FX, and volume; (2) a contractual SLA with uptime measurement, exclusions, credits, maintenance, and incident history; (3) current PCI AOC/validation, SOC report access, bridge letter, exceptions, and remediation; (4) the DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list; and (5) support coverage, escalation, API/rate/transaction limits, and confirmation of required products. Treat public-page security statements as vendor representations, not substitutes for assurance artifacts.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?",
+            "What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?",
+            "What are Stripe's data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?",
+            "Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?",
+            "Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 9259,
+          "completionTokens": 9867
+        },
+        "costUsd": 0.12181750000000001,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:33:10.232Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize the Stripe diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T16:33:32.408Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize the Stripe diligence briefing",
+        "output": {
+          "markdown": "# Stripe Vendor Diligence Briefing — Public-Page Evidence Audit\n\n## Executive summary\n\nPublic-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance. These remain vendor representations rather than substitutes for assurance artifacts.\n\nThe supplied research record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details. Seven product claims are marked as contradicted in the critic’s validation record; this does not establish that the products or capabilities do not exist.\n\n### Evidence labels\n\n- **Supported:** Directly supported by the supplied public-page evidence.\n- **Partially supported:** Asserted in the public material, but not fully validated by the supplied evidence.\n- **Contradicted:** Marked as contradicted in the critic’s validation record for this evidence review.\n- **Evidence gap:** No validated finding is present in the supplied record.\n\n## Pricing\n\n**Evidence status: Evidence gap**\n\nThe supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices.\n\n- **Partially supported:** Stripe’s public material asserts that Payment Links support no-code payments. This may be noted only as a qualified vendor-page assertion and is not pricing evidence.\n\nProcurement must obtain the applicable fee schedule and a scenario-based total cost.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing)\n\n## SLA and uptime\n\n**Evidence status: Evidence gap**\n\nNo validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding.\n\nThis is an evidence gap—not proof that Stripe has no SLA.\n\n- **Supported qualification:** The public SOC 3 statement covers availability controls. It does not supply a numeric uptime commitment.\n\nA signed SLA and historical status data are needed to quantify risk.\n\n**Sources:** [Stripe Status](https://status.stripe.com/), [Stripe Security documentation](https://docs.stripe.com/security)\n\n## Security and compliance\n\nThe following statements are made by Stripe in its public materials. Their evidence status reflects the supplied validation record.\n\n| Statement | Evidence status | Qualification |\n|---|---|---|\n| Stripe’s public SOC 3 reports internal controls over security, availability, and confidentiality. | **Supported** | Direct public-page support; still a vendor representation. |\n| All internal server-to-server communication uses mTLS. | **Supported** | Direct public-page support; still a vendor representation. |\n| Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS. | **Supported** | Direct public-page support; still a vendor representation. |\n| A PCI-certified auditor certified Stripe at PCI Service Provider Level 1. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| SOC 1 and SOC 2 Type II reports are produced annually. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Information-security policies and overarching design align with the NIST Cybersecurity Framework. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Detailed Dashboard roles enable least privilege. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Dedicated PGP keys encrypt email. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Account access is verified before support responses. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Data handling\n\n**Evidence status: Supported for one high-level assertion; evidence gap for lifecycle details**\n\n- **Supported:** Stripe states that its privacy practices comply with CBPR and PRP systems. This high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use.\n- **Partially supported:** Stripe states that dedicated PGP keys encrypt email. This concerns a communication channel, not end-to-end data-lifecycle management.\n\nNo validated public-page finding covers the principal lifecycle matters of collection, retention, deletion, residency, subprocessors, or customer-data use.\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Contradictions and unsupported claims\n\n**Inter-source contradictions:** No inter-source tension was recorded.\n\n### Contradicted in the supplied evidence record\n\nThe critic marked the following pricing-page product claims as contradicted. None is treated as an established offering:\n\n- Crypto\n- Managed Payments\n- Checkout\n- Metronome\n- Tax\n- Link\n- Agentic commerce\n\nThese statuses reflect the critic’s validation record; they are not proof that the products or capabilities do not exist.\n\n### Partially supported\n\n- Payment Links and the claim that they support no-code payments.\n- The integration list covering Elements, Checkout, Terminal SDKs, and mobile libraries.\n- The partially supported security, compliance, encrypted-email, and support-access statements detailed above.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing), [Stripe Security](https://stripe.com/security)\n\n## Diligence implications and evidence gaps\n\nBefore approval, obtain:\n\n1. **Pricing:** An itemized fee schedule for the expected countries, products, currencies, payment methods, disputes, refunds, FX transactions, and transaction volume.\n2. **SLA and uptime:** A contractual SLA covering uptime measurement, exclusions, service credits, maintenance provisions, and incident history.\n3. **Security and compliance assurance:** Current PCI validation/AOC, SOC report access, bridge letters, exceptions, and remediation evidence.\n4. **Data handling:** The DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list.\n5. **Operational requirements:** Support coverage, escalation paths, API/rate limits, transaction limits, and confirmation of required products.\n\nTreat public-page security statements as vendor representations, not substitutes for assurance artifacts.\n\n## Open questions\n\n- What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?\n- What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?\n- What are Stripe’s data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?\n- Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?\n- Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?\n\n## Sources\n\n- [Stripe Pricing](https://stripe.com/pricing)\n- [Stripe Security](https://stripe.com/security)\n- [Stripe Security documentation](https://docs.stripe.com/security)\n- [Stripe Status](https://status.stripe.com/)"
+        },
+        "usage": {
+          "promptTokens": 4222,
+          "completionTokens": 3489
+        },
+        "costUsd": 0.0027266999999999994,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T16:33:32.443Z",
+        "runId": "1bdd2713-04b0-4a1c-800e-88d08d5f0165",
+        "type": "run_completed",
+        "result": {
+          "title": "Stripe Vendor Diligence Briefing — Public-Page Evidence Audit",
+          "summary": "Public-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance, but they remain vendor representations. Other security claims are only partially supported. The supplied record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details; seven product claims were flagged as contradicted.",
+          "sections": [
+            {
+              "heading": "Pricing",
+              "body": "The supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices. A claim that Payment Links support no-code payments was rated partially supported, so it may be noted only as a qualified vendor-page assertion and not as pricing evidence. Procurement must obtain the applicable fee schedule and scenario-based total cost.",
+              "citations": [
+                "https://stripe.com/pricing"
+              ]
+            },
+            {
+              "heading": "SLA and Uptime",
+              "body": "No validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding. This is an evidence gap—not proof that Stripe has no SLA. The supported SOC 3 reference to availability controls does not supply a numeric uptime commitment. A signed SLA and historical status data are needed to quantify risk.",
+              "citations": [
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Security and Compliance",
+              "body": "Stripe states that its public SOC 3 reports internal controls over security, availability, and confidentiality (supported). It also states that all internal server-to-server communication uses mTLS and that Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS (both supported). The page further says a PCI-certified auditor certified it at PCI Service Provider Level 1; that SOC 1 and SOC 2 Type II reports are produced annually; that information-security policies and overarching design align with the NIST Cybersecurity Framework; that detailed Dashboard roles enable least privilege; that dedicated PGP keys encrypt email; and that account access is verified before support responses. The critic rated each latter claim only partially supported, so they remain vendor assertions requiring documentary confirmation.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The sole fully supported data-handling point is Stripe's statement that its privacy practices comply with CBPR and PRP systems. That high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use. PGP-key support for encrypted email is only partially supported and concerns a communication channel, not end-to-end data lifecycle management. No validated public-page finding covers those lifecycle matters.",
+              "citations": [
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Contradictions and Unsupported Claims",
+              "body": "No inter-source tension was recorded. However, the critic marked seven pricing-page product claims as contradicted in this evidence record: Crypto, Managed Payments, Checkout, Metronome, Tax, Link, and Agentic commerce; none is treated as an established offering. Payment Links/no-code and the integration list (Elements, Checkout, Terminal SDKs, and mobile libraries) were only partially supported. Other partially supported claims are covered above. These statuses reflect the critic's validation record, not proof that the products or capabilities do not exist.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://stripe.com/security"
+              ]
+            },
+            {
+              "heading": "Diligence Implications and Evidence Gaps",
+              "body": "Before approval, obtain: (1) itemized pricing for expected countries, products, currencies, payment methods, disputes, refunds, FX, and volume; (2) a contractual SLA with uptime measurement, exclusions, credits, maintenance, and incident history; (3) current PCI AOC/validation, SOC report access, bridge letter, exceptions, and remediation; (4) the DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list; and (5) support coverage, escalation, API/rate/transaction limits, and confirmation of required products. Treat public-page security statements as vendor representations, not substitutes for assurance artifacts.",
+              "citations": [
+                "https://stripe.com/pricing",
+                "https://status.stripe.com/",
+                "https://docs.stripe.com/security",
+                "https://stripe.com/security"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?",
+            "What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?",
+            "What are Stripe's data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?",
+            "Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?",
+            "Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?"
+          ],
+          "markdown": "# Stripe Vendor Diligence Briefing — Public-Page Evidence Audit\n\n## Executive summary\n\nPublic-page excerpts directly support several Stripe security statements, chiefly MFA options, internal mTLS, SOC 3 scope, and CBPR/PRP compliance. These remain vendor representations rather than substitutes for assurance artifacts.\n\nThe supplied research record contains no validated pricing figures, SLA/uptime terms, or core data-lifecycle details. Seven product claims are marked as contradicted in the critic’s validation record; this does not establish that the products or capabilities do not exist.\n\n### Evidence labels\n\n- **Supported:** Directly supported by the supplied public-page evidence.\n- **Partially supported:** Asserted in the public material, but not fully validated by the supplied evidence.\n- **Contradicted:** Marked as contradicted in the critic’s validation record for this evidence review.\n- **Evidence gap:** No validated finding is present in the supplied record.\n\n## Pricing\n\n**Evidence status: Evidence gap**\n\nThe supplied research record contains no validated numeric pricing: no plan price, transaction fee, processing rate, discount, minimum, or ancillary charge. This is a research gap, not a finding that Stripe publishes no prices.\n\n- **Partially supported:** Stripe’s public material asserts that Payment Links support no-code payments. This may be noted only as a qualified vendor-page assertion and is not pricing evidence.\n\nProcurement must obtain the applicable fee schedule and a scenario-based total cost.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing)\n\n## SLA and uptime\n\n**Evidence status: Evidence gap**\n\nNo validated finding supplies an availability commitment, uptime percentage, service-credit remedy, maintenance policy, historical uptime, or incident record. The status-page source was reviewed as a gap target, but the supplied ledger contains no resulting SLA/uptime finding.\n\nThis is an evidence gap—not proof that Stripe has no SLA.\n\n- **Supported qualification:** The public SOC 3 statement covers availability controls. It does not supply a numeric uptime commitment.\n\nA signed SLA and historical status data are needed to quantify risk.\n\n**Sources:** [Stripe Status](https://status.stripe.com/), [Stripe Security documentation](https://docs.stripe.com/security)\n\n## Security and compliance\n\nThe following statements are made by Stripe in its public materials. Their evidence status reflects the supplied validation record.\n\n| Statement | Evidence status | Qualification |\n|---|---|---|\n| Stripe’s public SOC 3 reports internal controls over security, availability, and confidentiality. | **Supported** | Direct public-page support; still a vendor representation. |\n| All internal server-to-server communication uses mTLS. | **Supported** | Direct public-page support; still a vendor representation. |\n| Dashboard MFA supports passkeys, hardware security keys, TOTP, and SMS. | **Supported** | Direct public-page support; still a vendor representation. |\n| A PCI-certified auditor certified Stripe at PCI Service Provider Level 1. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| SOC 1 and SOC 2 Type II reports are produced annually. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Information-security policies and overarching design align with the NIST Cybersecurity Framework. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Detailed Dashboard roles enable least privilege. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Dedicated PGP keys encrypt email. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n| Account access is verified before support responses. | **Partially supported** | Vendor assertion requiring documentary confirmation. |\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Data handling\n\n**Evidence status: Supported for one high-level assertion; evidence gap for lifecycle details**\n\n- **Supported:** Stripe states that its privacy practices comply with CBPR and PRP systems. This high-level assertion does not establish collection scope, retention, deletion, data residency, subprocessors, or customer-data use.\n- **Partially supported:** Stripe states that dedicated PGP keys encrypt email. This concerns a communication channel, not end-to-end data-lifecycle management.\n\nNo validated public-page finding covers the principal lifecycle matters of collection, retention, deletion, residency, subprocessors, or customer-data use.\n\n**Sources:** [Stripe Security documentation](https://docs.stripe.com/security), [Stripe Security](https://stripe.com/security)\n\n## Contradictions and unsupported claims\n\n**Inter-source contradictions:** No inter-source tension was recorded.\n\n### Contradicted in the supplied evidence record\n\nThe critic marked the following pricing-page product claims as contradicted. None is treated as an established offering:\n\n- Crypto\n- Managed Payments\n- Checkout\n- Metronome\n- Tax\n- Link\n- Agentic commerce\n\nThese statuses reflect the critic’s validation record; they are not proof that the products or capabilities do not exist.\n\n### Partially supported\n\n- Payment Links and the claim that they support no-code payments.\n- The integration list covering Elements, Checkout, Terminal SDKs, and mobile libraries.\n- The partially supported security, compliance, encrypted-email, and support-access statements detailed above.\n\n**Sources:** [Stripe Pricing](https://stripe.com/pricing), [Stripe Security](https://stripe.com/security)\n\n## Diligence implications and evidence gaps\n\nBefore approval, obtain:\n\n1. **Pricing:** An itemized fee schedule for the expected countries, products, currencies, payment methods, disputes, refunds, FX transactions, and transaction volume.\n2. **SLA and uptime:** A contractual SLA covering uptime measurement, exclusions, service credits, maintenance provisions, and incident history.\n3. **Security and compliance assurance:** Current PCI validation/AOC, SOC report access, bridge letters, exceptions, and remediation evidence.\n4. **Data handling:** The DPA, privacy policy, retention/deletion schedule, residency options, and subprocessor list.\n5. **Operational requirements:** Support coverage, escalation paths, API/rate limits, transaction limits, and confirmation of required products.\n\nTreat public-page security statements as vendor representations, not substitutes for assurance artifacts.\n\n## Open questions\n\n- What itemized prices, transaction fees, processing rates, dispute costs, FX charges, discounts, and volume tiers apply to the intended use case?\n- What contractual uptime target, measurement method, exclusions, service credits, maintenance provisions, and incident history apply?\n- What are Stripe’s data-collection, retention, deletion, residency, subprocessor, and customer-data-use terms for customer and payment data?\n- Can Stripe provide current PCI validation/AOC, SOC 1 and SOC 2 Type II reports or bridge letters, exceptions, and remediation evidence?\n- Which disputed product and integration claims are actually required, and what support coverage, escalation paths, API/rate limits, transaction limits, and geographic restrictions apply?\n\n## Sources\n\n- [Stripe Pricing](https://stripe.com/pricing)\n- [Stripe Security](https://stripe.com/security)\n- [Stripe Security documentation](https://docs.stripe.com/security)\n- [Stripe Status](https://status.stripe.com/)"
+        },
+        "usage": {
+          "promptTokens": 49836,
+          "completionTokens": 42337,
+          "costUsd": 0.4037640000000001
+        }
+      }
+    ],
+    "corpus": {
+      "https://stripe.com/pricing": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue Metronome Usage-based billing Subscriptions Subscription management Invoicing One-time or recurring Tax Sales tax & VAT automation Revenue Recognition Accounting automation Stripe Sigma Custom reports Data Pipeline Data sync Money management Global Payouts Payouts to third parties Crypto Wallet, stablecoin issuing and card infrastructure Embedded Finance Connect Payments for platforms More Product roadmap See what's ahead Radar Fraud prevention Atlas Start-up incorporation <a class=\"RefreshedNavItem__link\" href=\"/en-hk/climate\" data-js-controller='AnalyticsButton' data-analytics-category='Navigation' data-analytics-action='Clicked' data-analytics-label='global_nav__products__clima",
+      "https://stripe.com/en-hk/pricing": "Products Solutions Developers Resources Pricing Contact sales Back Products Solutions Developers Resources Pricing See all products Explore our full product catalogue Payments Payments Online payments Agentic commerce Buy, sell or build with agents Managed Payments Merchant of record solution Checkout Optimised payment experiences Payment links No-code payments Link Accelerated checkout Payment methods Access to 125+ Authorization Boost Acceptance optimisations Revenue Billing Recurring revenue Metronome Usage-based billing Subscriptions Subscription management Invoicing One-time or recurring Tax Sales tax & VAT automation Revenue Recognition Accounting automation Stripe Sigma Custom reports Data Pipeline Data sync Money management Global Payouts Payouts to third parties Crypto Wallet, stablecoin issuing and card infrastructure Embedded Finance Connect Payments for platforms More Product roadmap See what's ahead Radar Fraud prevention Atlas Start-up incorporation <a class=\"RefreshedNavItem__link\" href=\"/en-hk/climate\" data-js-controller='AnalyticsButton' data-analytics-category='Navigation' data-analytics-action='Clicked' data-analytics-label='global_nav__products__clima",
+      "https://stripe.com/status/": "Loading...",
+      "https://status.stripe.com/": "Loading...",
+      "https://stripe.com/security": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Workflows Batch jobs Stripe health alerts File uploads AI tools Agent plugins Model Context Protocol Agent skills Stripe Directory Extend Stripe Overview Build Stripe apps Use apps from Stripe Build extensions Custom objects Security and privacy Security Integration guide Python library PGP key Security logs and alerts Activity logs Stripebot web crawler Handling customer deletion requests Redact personal data Partners Partner ecosystem Partner certification Hong Kong English (United States) Home / Developer resources Security at Stripe Learn how Stripe handles security. Ask about this page Copy for LLM View as Markdown Set up agent Our users trust Stripe with their sensitive data and rely on us to be good custodians of their customers’ data as well. As a payments infrastructure company, our security posture continually evolves to meet the rigorous standards of the global financial industry. Standards and regulations compliance Stripe maintains its security practices with the following standards and regulations. PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 . This is the most stringent level of certification available in the payments industry. This audit includes both the Stripe Card Data Vault (CDV) and the secure software development of our integration code. We provide our users with features to automate some aspects of PCI compliance. We analyze the user’s integration method and dynamically inform them of which PCI validation form to use. If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries, we provide assistance in completing their PCI validation form ( Self-Assessment Questionnaire ) in the Dashboard. We publish a PCI Compliance Guide to help educate our users about PCI compliance and how Stripe can help. System and Organization Controls (SOC) reports Stripe’s systems, processes, and controls are regularly audited as part of our SOC 1 and SOC 2 compliance programs. SOC 1 and SOC 2 Type II reports are produced annually and can be provided upon request. The Auditing Standards Board of the American Institute of Certified Public Accountants ( AICPA ) developed the SOC 3 report, which is based on the AICPA Trust Services Criteria (TSC). Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality. View our recent SOC 3 report . EMVCo standard for card terminals Stripe Terminal is certified to the EMVCo Level 1 and 2 standards of EMV® Specifications for card and terminal security and interoperability. Terminal is also certified to the PCI Payment Application Data Security Standard (PA-DSS), the global security standard that aims to prevent payment applications developed for third parties from storing prohibited secure data. NIST Cybersecurity Framework Stripe’s suite of information security policies and their overarching design are aligned with the NIST Cybersecurity Framework . Our security practices meet the standards of our enterprise customers who must provide secure products like on-demand cloud computing and storage platforms (for example, DigitalOcean and Slack). Privacy and data protection The Stripe privacy practices comply with CBPR and PRP systems as evidenced by the CBPR and PRP certifications Stripe has obtained. See the status of our CBPR and PRP certifications. Stripe also complies with the EU-US Data Privacy Framework (EU-US DPF), the UK Extension to the EU-US DPF, and the Swiss-US Data Privacy Framework as set forth by the US Department of Commerce. See our certifications . We continuously implement evolving privacy and data protection processes, procedures, and best practices under all applicable privacy and data protection regimes. For more information, see the following Stripe resources: Privacy Policy Privacy Center Data Processing Agreement Stripe product security Security is one of Stripe’s guiding principles for all our product design and infrastructure decisions. We offer a range of features to help our users better protect their Stripe data. Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS . We recommend passkeys or hardware security keys because they’re resistant to phishing. SMS-based MFA is vulnerable to SIM-swapping and interception, so use it only as a last resort. We also support single sign-on through Security Assertion Markup Language (SAML) 2.0, allowing you to mandate sign-in requirements, configure access control, and instantly onboard team members through just-in-time (JIT) account provisioning. If you use SSO with SCIM, you can enforce authentication policies centrally through your identity provider. Stripe authenticates support requests. Send support requests from the Dashboard after you log in. Otherwise, we verify that you have access to the account before we respond. Requiring authentication minimizes the risk of sharing information with unauthorized people. Access restriction and auditing From the Dashboard, you can assign different detailed roles to enable least-privilege access for your employees, and create restricted API keys to reduce the security and reliability risk of API key exposure. You can also configure access policies for API keys to prevent use from unauthorized locations. You can also view audit logs of important account changes and activity in your security history . These audit logs contain records of sensitive account activity, such as logging in or changing bank account information. We monitor logins and note: If they’re from the same or usual devices If they’re from consistent IP addresses Failed attempts Users can export historical information from the logs. For time-sensitive activities, specifically logins from unknown IPs and devices, Stripe sends automatic email notifications to the user, so they don’t need to manually review the logs. HTTPS and HSTS for secure connections We mandate the use of HTTPS for all services using TLS (SSL), including our public website and the Dashboard . We regularly audit the details of our implementation, including the certificates we serve, the certificate authorities we use, and the ciphers we support. We use HSTS to make sure that browsers interact with Stripe only over HTTPS. Stripe is also on the HSTS preloaded lists for all modern major browsers. Our systems automatically block requests made using older, less secure versions of TLS, requiring use of at least TLS 1.2 . All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS). Stripe has dedicated PGP keys for you to encrypt email communications with Stripe, or verify signed messages you receive from us. The stripe.com domain, including the Dashboard and API subdomains, is on the top domains list for Chrome, providing extra protection against homoglyph attacks. This makes it harder to create fake pages that look like stripe.com in Chrome (for example, strípe . com , which renders as the punycode xn--strpe-1sa . com ), in turn making it harder for Stripe credentials to be phished. Proactive internet monitoring We proactively scan the internet for our merchants’ API keys. If we find a compromised key, we take appropriate action, advising the user to roll their API key. We use GitHub secret scanning to alert us when a user’s API keys have been leaked on GitHub. I",
+      "https://docs.stripe.com/security": "Skip to content Security Create account or Sign in Search / Ask AI Create account Sign in Get started Payments Revenue Risk Data Money management Stablecoins Embedded finance Developer resources More APIs & SDKs Help Overview Versioning Changelog Upgrade your integration How API versioning works Essentials SDKs API Events Testing Stripe CLI Tools Stripe Dashboard Stripe Projects Provisioning Workbench Developers Dashboard Stripe for Visual Studio Code Terraform Stripe Discord server Features Workflows Batch jobs Stripe health alerts File uploads AI tools Agent plugins Model Context Protocol Agent skills Stripe Directory Extend Stripe Overview Build Stripe apps Use apps from Stripe Build extensions Custom objects Security and privacy Security Integration guide Python library PGP key Security logs and alerts Activity logs Stripebot web crawler Handling customer deletion requests Redact personal data Partners Partner ecosystem Partner certification Hong Kong English (United States) Home / Developer resources Security at Stripe Learn how Stripe handles security. Ask about this page Copy for LLM View as Markdown Set up agent Our users trust Stripe with their sensitive data and rely on us to be good custodians of their customers’ data as well. As a payments infrastructure company, our security posture continually evolves to meet the rigorous standards of the global financial industry. Standards and regulations compliance Stripe maintains its security practices with the following standards and regulations. PCI-certified A PCI-certified auditor evaluated Stripe and certified us to PCI Service Provider Level 1 . This is the most stringent level of certification available in the payments industry. This audit includes both the Stripe Card Data Vault (CDV) and the secure software development of our integration code. We provide our users with features to automate some aspects of PCI compliance. We analyze the user’s integration method and dynamically inform them of which PCI validation form to use. If a user integrates with Stripe Elements, Checkout, Terminal SDKs, or our mobile libraries, we provide assistance in completing their PCI validation form ( Self-Assessment Questionnaire ) in the Dashboard. We publish a PCI Compliance Guide to help educate our users about PCI compliance and how Stripe can help. System and Organization Controls (SOC) reports Stripe’s systems, processes, and controls are regularly audited as part of our SOC 1 and SOC 2 compliance programs. SOC 1 and SOC 2 Type II reports are produced annually and can be provided upon request. The Auditing Standards Board of the American Institute of Certified Public Accountants ( AICPA ) developed the SOC 3 report, which is based on the AICPA Trust Services Criteria (TSC). Stripe’s SOC 3 is a public report of internal controls over security, availability, and confidentiality. View our recent SOC 3 report . EMVCo standard for card terminals Stripe Terminal is certified to the EMVCo Level 1 and 2 standards of EMV® Specifications for card and terminal security and interoperability. Terminal is also certified to the PCI Payment Application Data Security Standard (PA-DSS), the global security standard that aims to prevent payment applications developed for third parties from storing prohibited secure data. NIST Cybersecurity Framework Stripe’s suite of information security policies and their overarching design are aligned with the NIST Cybersecurity Framework . Our security practices meet the standards of our enterprise customers who must provide secure products like on-demand cloud computing and storage platforms (for example, DigitalOcean and Slack). Privacy and data protection The Stripe privacy practices comply with CBPR and PRP systems as evidenced by the CBPR and PRP certifications Stripe has obtained. See the status of our CBPR and PRP certifications. Stripe also complies with the EU-US Data Privacy Framework (EU-US DPF), the UK Extension to the EU-US DPF, and the Swiss-US Data Privacy Framework as set forth by the US Department of Commerce. See our certifications . We continuously implement evolving privacy and data protection processes, procedures, and best practices under all applicable privacy and data protection regimes. For more information, see the following Stripe resources: Privacy Policy Privacy Center Data Processing Agreement Stripe product security Security is one of Stripe’s guiding principles for all our product design and infrastructure decisions. We offer a range of features to help our users better protect their Stripe data. Sensitive action authentication The Stripe Dashboard supports several forms of multi-factor authentication (MFA) including passkeys , hardware security keys , time-based one-time password algorithm (TOTP), and SMS . We recommend passkeys or hardware security keys because they’re resistant to phishing. SMS-based MFA is vulnerable to SIM-swapping and interception, so use it only as a last resort. We also support single sign-on through Security Assertion Markup Language (SAML) 2.0, allowing you to mandate sign-in requirements, configure access control, and instantly onboard team members through just-in-time (JIT) account provisioning. If you use SSO with SCIM, you can enforce authentication policies centrally through your identity provider. Stripe authenticates support requests. Send support requests from the Dashboard after you log in. Otherwise, we verify that you have access to the account before we respond. Requiring authentication minimizes the risk of sharing information with unauthorized people. Access restriction and auditing From the Dashboard, you can assign different detailed roles to enable least-privilege access for your employees, and create restricted API keys to reduce the security and reliability risk of API key exposure. You can also configure access policies for API keys to prevent use from unauthorized locations. You can also view audit logs of important account changes and activity in your security history . These audit logs contain records of sensitive account activity, such as logging in or changing bank account information. We monitor logins and note: If they’re from the same or usual devices If they’re from consistent IP addresses Failed attempts Users can export historical information from the logs. For time-sensitive activities, specifically logins from unknown IPs and devices, Stripe sends automatic email notifications to the user, so they don’t need to manually review the logs. HTTPS and HSTS for secure connections We mandate the use of HTTPS for all services using TLS (SSL), including our public website and the Dashboard . We regularly audit the details of our implementation, including the certificates we serve, the certificate authorities we use, and the ciphers we support. We use HSTS to make sure that browsers interact with Stripe only over HTTPS. Stripe is also on the HSTS preloaded lists for all modern major browsers. Our systems automatically block requests made using older, less secure versions of TLS, requiring use of at least TLS 1.2 . All Stripe internal server-to-server communication is encrypted using mutual transport layer security (mTLS). Stripe has dedicated PGP keys for you to encrypt email communications with Stripe, or verify signed messages you receive from us. The stripe.com domain, including the Dashboard and API subdomains, is on the top domains list for Chrome, providing extra protection against homoglyph attacks. This makes it harder to create fake pages that look like stripe.com in Chrome (for example, strípe . com , which renders as the punycode xn--strpe-1sa . com ), in turn making it harder for Stripe credentials to be phished. Proactive internet monitoring We proactively scan the internet for our merchants’ API keys. If we find a compromised key, we take appropriate action, advising the user to roll their API key. We use GitHub secret scanning to alert us when a user’s API keys have been leaked on GitHub. I"
+    },
+    "finishedAt": "2026-12-05T16:33:32.434Z"
+  }
+}

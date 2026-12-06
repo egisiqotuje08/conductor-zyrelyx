@@ -1,0 +1,2528 @@
+{
+  "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+  "wallMs": 500993,
+  "run": {
+    "id": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Cloudflare as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.cloudflare.com/plans/",
+      "https://www.cloudflare.com/trust-hub/",
+      "https://www.cloudflarestatus.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-05T19:01:43.267Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Extract Cloudflare pricing claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.cloudflare.com/plans/",
+            "task": "Extract atomic pricing claims, including plan names, prices, billing units, included quotas, limits, and any conditions. Record the exact page location and quote or closely paraphrase each claim. Note claims that are vague, variable, promotional, or unsupported by visible text."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Extract security, compliance, and data-handling claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.cloudflare.com/trust-hub/",
+            "task": "Extract atomic claims about security controls, certifications, compliance frameworks, privacy, data processing, data residency, retention, encryption, subprocessors, and customer responsibilities. Record the exact page location and quote or closely paraphrase each claim. Distinguish vendor assertions from linked certifications or independent evidence and flag missing details."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Extract uptime, SLA, and service-status claims",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.cloudflarestatus.com/",
+            "task": "Extract atomic claims and observable evidence concerning current service status, component coverage, uptime or availability metrics, incident history, planned maintenance, status communication, and any SLA references. Record timestamps, component names, and metric scope. Do not infer contractual SLA terms or historical availability from a page unless explicitly stated."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Build the Cloudflare vendor claim ledger",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {
+            "sources": [
+              "https://www.cloudflare.com/plans/",
+              "https://www.cloudflarestatus.com/",
+              "https://www.cloudflarestatus.com/",
+              "https://www.cloudflare.com/trust-hub/"
+            ],
+            "task": "Consolidate researcher findings into a claim ledger grouped by pricing; SLA, uptime, and service status; security and compliance; and data handling. For every claim, identify its source, scope, caveat, and evidence strength. Cross-check claims across pages, flag contradictions or terminology mismatches, and list topics with no evidence as explicit gaps. Never state an unsupported vendor claim as fact."
+          }
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Challenge completeness and claim accuracy",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {
+            "task": "Audit the analyst's claim ledger for unsupported assertions, overgeneralization, missing qualifiers, cross-page contradictions, confusion between product features and contractual commitments, and unsupported inferences from status metrics or incident history. Verify that each material claim is traceable to a supplied page, that contradictions and evidence gaps are explicit, and that absence of evidence is not presented as a negative finding."
+          }
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Draft the Cloudflare diligence briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {
+            "task": "Produce a concise diligence briefing using only validated findings. Include an executive assessment, pricing claims, SLA/uptime and status observations, security/compliance claims, data-handling claims, contradictions or tensions, unsupported or weakly supported claims, evidence gaps, and due-diligence questions. Attribute vendor statements clearly, preserve caveats, and use tables where helpful."
+          }
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Finalize and validate the briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {
+            "task": "Format the final diligence briefing for clarity and consistency. Preserve source attribution, claim qualifiers, contradiction flags, unsupported-claim labels, and evidence gaps. Check that pricing figures and product scope remain accurate, avoid presenting vendor marketing assertions as independently verified facts, and ensure the output is self-contained."
+          }
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:01:43.278Z",
+        "finishedAt": "2026-12-05T19:01:48.117Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Cloudflare pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflare.com/plans/",
+                "task": "Extract atomic pricing claims, including plan names, prices, billing units, included quotas, limits, and any conditions. Record the exact page location and quote or closely paraphrase each claim. Note claims that are vague, variable, promotional, or unsupported by visible text."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflare.com/trust-hub/",
+                "task": "Extract atomic claims about security controls, certifications, compliance frameworks, privacy, data processing, data residency, retention, encryption, subprocessors, and customer responsibilities. Record the exact page location and quote or closely paraphrase each claim. Distinguish vendor assertions from linked certifications or independent evidence and flag missing details."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract uptime, SLA, and service-status claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflarestatus.com/",
+                "task": "Extract atomic claims and observable evidence concerning current service status, component coverage, uptime or availability metrics, incident history, planned maintenance, status communication, and any SLA references. Record timestamps, component names, and metric scope. Do not infer contractual SLA terms or historical availability from a page unless explicitly stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Cloudflare vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "sources": [
+                  "https://www.cloudflare.com/plans/",
+                  "https://www.cloudflarestatus.com/",
+                  "https://www.cloudflarestatus.com/",
+                  "https://www.cloudflare.com/trust-hub/"
+                ],
+                "task": "Consolidate researcher findings into a claim ledger grouped by pricing; SLA, uptime, and service status; security and compliance; and data handling. For every claim, identify its source, scope, caveat, and evidence strength. Cross-check claims across pages, flag contradictions or terminology mismatches, and list topics with no evidence as explicit gaps. Never state an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge completeness and claim accuracy",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the analyst's claim ledger for unsupported assertions, overgeneralization, missing qualifiers, cross-page contradictions, confusion between product features and contractual commitments, and unsupported inferences from status metrics or incident history. Verify that each material claim is traceable to a supplied page, that contradictions and evidence gaps are explicit, and that absence of evidence is not presented as a negative finding."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Cloudflare diligence briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise diligence briefing using only validated findings. Include an executive assessment, pricing claims, SLA/uptime and status observations, security/compliance claims, data-handling claims, contradictions or tensions, unsupported or weakly supported claims, evidence gaps, and due-diligence questions. Attribute vendor statements clearly, preserve caveats, and use tables where helpful."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and validate the briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the final diligence briefing for clarity and consistency. Preserve source attribution, claim qualifiers, contradiction flags, unsupported-claim labels, and evidence gaps. Check that pricing figures and product scope remain accurate, avoid presenting vendor marketing assertions as independently verified facts, and ensure the output is self-contained."
+              }
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:01:48.139Z",
+        "finishedAt": "2026-12-05T19:03:14.253Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Cloudflare's Free plan is priced at $0 per month.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Free $0 /month",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare's Pro plan costs $20/mo billed annually, or $25/mo billed monthly.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "$20 /mo billed annually, or $25/mo billed monthly",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare for SaaS is free under 100 hostnames, then $0.10 per additional hostname on Free, Pro, and Business.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "<100 hostnames free, $0.10/additional",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Uptime SLA 100% 100%",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Business plan uptime service credits are 1x.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Uptime Service Credits 1x",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:01:48.142Z",
+        "finishedAt": "2026-12-05T19:01:50.826Z",
+        "abandoned": false,
+        "output": {
+          "findings": []
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:01:50.826Z",
+        "finishedAt": "2026-12-05T19:02:34.157Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists active incidents.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Active incidents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare Workers changes are not producing Event Subscription events.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Changes to Cloudflare Workers are not producing Event Subscription events",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "The active incident is listed under Workers Queues.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Workers Queues",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page offers a future-maintenance view.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "View all future maintenance",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:03:14.268Z",
+        "finishedAt": "2026-12-05T19:07:55.986Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Cloudflare's Free plan is priced at $0 per month.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Free $0 /month.\" Scope: Free plan price. Caveat: Only the price and monthly unit are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Pro plan costs $20/month billed annually, or $25/month billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"$20 /mo billed annually, or $25/mo billed monthly.\" Scope: Pro plan price and billing cadence. Caveat: No included plan features or additional usage charges are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare for SaaS is free under 100 hostnames and costs $0.10 per additional hostname on Free, Pro, and Business.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"<100 hostnames free, $0.10/additional.\" Scope: Cloudflare for SaaS hostname pricing across Free, Pro, and Business. Caveat: No billing cadence for the additional-hostname charge is supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.5; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan offers a 100% uptime SLA.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime SLA 100%.\" Scope: Business plan uptime SLA. Caveat: No measurement methodology, exclusions, or credit conditions are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Contract plan offers a 100% uptime SLA.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime SLA 100%.\" Scope: Contract plan uptime SLA. Caveat: No measurement methodology, exclusions, or credit conditions are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan lists uptime service credits of 1x.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime Service Credits 1x.\" Scope: Business plan uptime service-credit amount. Caveat: The meaning of \"1x\" and applicable claim conditions are not supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists active incidents.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"Active incidents.\" Scope: Cloudflare service-status incident listing. Caveat: Incident count, timing, impact, and duration are not supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists the active incident under Workers Queues.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"Workers Queues.\" Scope: Active-incident service classification. Caveat: Only the service label is supplied; impact, timing, and resolution are not. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page offers a view of all future maintenance.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"View all future maintenance.\" Scope: Future-maintenance view on Cloudflare's status page. Caveat: No dates, products, or maintenance impact are supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.5; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs and advanced bot analytics.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract support includes 24x7x365 tickets, chat, phone and community forums.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract includes 2,700 Cloudflare Rules.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract includes 1M Bulk Redirects.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract Client-Side Security includes malicious resource detection, code change alerts and positive blocking.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The status page provides a Help Center link.",
+              "support": [
+                "https://www.cloudflarestatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract API Schema Validation includes 10+ schemas.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Business plan lists a $200 price.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "Cloudflare's Free-price, Pro-price, uptime-SLA, and service-credit extracts are unverified, while the Cloudflare for SaaS and status extracts are verified.",
+            "Cloudflare's 100% uptime SLA claim coexists with an active Workers Queues incident, but supplied evidence does not establish SLA scope, exclusions, or credit eligibility.",
+            "Cloudflare lists a 100% uptime SLA for Business and Contract, while the 1x uptime service-credit finding covers Business only.",
+            "Cloudflare Workers Queues is named for the active incident, while another finding refers to Cloudflare Workers; their relationship is not established."
+          ],
+          "gaps": [
+            "Security/compliance: no supplied evidence from https://www.cloudflare.com/trust-hub/ covers certifications, audit scope, security controls, encryption, or customer obligations.",
+            "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors.",
+            "Support: no supplied evidence covers support channels, response targets, severity handling, escalation, or plan entitlements.",
+            "Limits: no supplied evidence covers plan quotas, request or bandwidth caps, feature limits, or fair-use terms beyond the Cloudflare for SaaS hostname threshold.",
+            "SLA mechanics: no supplied evidence covers measurement methodology, exclusions, service-credit conditions, claim deadlines, or remedies.",
+            "Integrations/products: no supplied evidence covers supported integrations, API commitments, product availability, or roadmap beyond incident references to Cloudflare Workers and Workers Queues.",
+            "No represented claim for topic: Data handling.",
+            "No represented claim for topic: Limits."
+          ],
+          "coverage": {
+            "findingsTotal": 19,
+            "represented": 15,
+            "autoAdded": 9,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.cloudflare.com/trust-hub/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.cloudflare.com/plans/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.cloudflarestatus.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 10,
+              "thinTopicsBefore": [
+                "security_compliance",
+                "data_handling",
+                "support",
+                "limits"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 8,
+                "findings": 7,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 4,
+                "findings": 2,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 4,
+                "findings": 6,
+                "substance": true
+              },
+              "integrations": {
+                "points": 5,
+                "findings": 5,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "data_handling",
+              "limits"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:07:55.992Z",
+        "finishedAt": "2026-12-05T19:08:54.641Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Cloudflare's Free plan is priced at $0 per month.",
+              "status": "partially_supported",
+              "reason": "The excerpt expressly identifies the Free plan and states a price of $0 per month. [CLBE-SF: Blind entailment: The evidence explicitly states that the Free plan is $0/month. Supported gate failed (claim-evidence overlap 0.60 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Fast, Easy-to-use DNS: Free and Pro and Business and Contract plans included; Free plan $0/month; Pro plan $20/mo billed annually, or $25/mo billed monthly; Business plan $200/mo billed annually, or $250/mo billed monthly; Contract plan Custom Billed annually; Free $0; Pro $20; Pro $25; Business $200; Business $250; Compute & Storage; Serverless apps, data, AI, and observability; For personal or hobby projects that aren't business-critical.; Get started; For professional websites that aren't business-critical.; /mo billed annually, or $25/mo billed monthly; For small businesses operating online.; /mo billed annually, or $250/mo billed monthly; For mission-critical applications that are core to your business.; Billed annually; See plans; Core Features; Fast, Easy-to-use DNS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Pro plan costs $20/month billed annually, or $25/month billed monthly.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes the $20 monthly annual-billing price and $25 monthly monthly-billing price, but it does not identify these prices as belonging to the Pro plan. [CLBE-SF: Blind entailment: The evidence explicitly states that the Pro plan is $20/mo billed annually, or $25/mo billed monthly. Supported gate failed (claim-evidence overlap 0.70 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Fast, Easy-to-use DNS: Free and Pro and Business and Contract plans included; Pro plan $20/mo billed annually, or $25/mo billed monthly; Business plan $200/mo billed annually, or $250/mo billed monthly; Contract plan Custom Billed annually; Pro $20; Pro $25; Business $200; Business $250; For professional websites that aren't business-critical.; /mo billed annually, or $25/mo billed monthly; Get started; For small businesses operating online.; /mo billed annually, or $250/mo billed monthly; For mission-critical applications that are core to your business.; Billed annually; See plans; Core Features; Fast, Easy-to-use DNS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.7,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare for SaaS is free under 100 hostnames and costs $0.10 per additional hostname on Free, Pro, and Business.",
+              "status": "contradicted",
+              "reason": "The excerpt supports the under-100-hostname threshold and $0.10 additional-hostname rate, but it does not establish that the pricing is for Cloudflare for SaaS or applies across Free, Pro, and Business. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Free $0.10; Pro $0.10; Business $0.10"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.364,
+              "falsifications": [
+                {
+                  "sentence": "Pro and Business plans get 100 free minutes of video stored and 10,000 minutes of delivery.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/cloudflare-stream/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Automatic Platform Optimization (APO)\"],\"description\":[0,\"WordPress optimization with CDN, intelligent caching, and other key optimizations.",
+                  "coverage": 0.545,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan offers a 100% uptime SLA.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes a 100% uptime SLA but does not tie that SLA to the Business plan. [CLBE-SF: Blind entailment: The evidence explicitly lists Business and Contract plans as having a 100% uptime SLA. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Contract plan offers a 100% uptime SLA.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes a 100% uptime SLA but does not tie that SLA to the Contract plan. [CLBE-SF: Blind entailment: The evidence explicitly lists Contract plans as having a 100% uptime SLA. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Business plan lists uptime service credits of 1x.",
+              "status": "partially_supported",
+              "reason": "The excerpt states that uptime service credits are 1x, but it does not identify the Business plan as the plan offering that credit. [CLBE-SF: Blind entailment: The evidence explicitly states that uptime service credits for the Business plan are 1x. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime Service Credits: Business plan 1x; Contract plan 10x (Standard); 25x (Premium); Uptime Service Credits; 1x; 10x (Standard); 25x (Premium)"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's status page lists active incidents.",
+              "status": "contradicted",
+              "reason": "The cited status-page excerpt expressly labels an active-incidents section. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "es Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent inc"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.667,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists the active incident under Workers Queues.",
+              "status": "contradicted",
+              "reason": "The excerpt supports the Workers Queues service label, but it does not establish that Workers Queues is an active incident or that an incident is listed under it. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "ations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View A"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.625,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.625,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's status page offers a view of all future maintenance.",
+              "status": "contradicted",
+              "reason": "The excerpt expressly offers a view of all future maintenance. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "on events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All No active maintenance View all future maintenance About Us (opens in new tab) Developers (opens in new tab) Help Center (opens in new tab)"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a page URL and no evidence excerpt associating 100% uptime SLAs with both plans. [CLBE-SF: Blind entailment: The evidence explicitly states that the uptime SLA for both Business and Contract plans is 100%.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.857,
+              "falsifications": []
+            },
+            {
+              "point": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs and advanced bot analytics.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing these Contract Bot Mitigation features. [CLBE-SF: Blind entailment: The evidence lists all bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics, but it does not establish that these are included under Contract Bot Mitigation. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Contract support includes 24x7x365 tickets, chat, phone and community forums.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed support channels or availability. [CLBE-SF: Blind entailment: The evidence lists 24x7x365 tickets, chat, phone, and community forums, but it does not tie these support channels specifically to the Contract plan. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "24x7x365 Tickets + Chat + Phone + Community Forums"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Contract includes 2,700 Cloudflare Rules.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed Cloudflare Rules allowance. [CLBE-SF: Blind entailment: The evidence states that the offering includes 2,700 rules, but it does not identify the rules as Cloudflare Rules or establish that the Contract plan includes them. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.40 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "2,700 rules + 1M Bulk Redirects"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "Contract includes 1M Bulk Redirects.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed Bulk Redirects allowance. [CLBE-SF: Blind entailment: The evidence states that the offering includes 1M Bulk Redirects, but it does not establish that the Contract plan includes them. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.60 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "2,700 rules + 1M Bulk Redirects"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Contract Client-Side Security includes malicious resource detection, code change alerts and positive blocking.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing these Client-Side Security features. [CLBE-SF: Blind entailment: The evidence lists malicious resource detection, code change alerts, and positive blocking, but it does not identify them as features of Contract Client-Side Security. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.62 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "Malicious resource detection, code change alerts, positive blocking"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.615,
+              "falsifications": []
+            },
+            {
+              "point": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt listing PCI DSS 4.0 Compliance as a core plan feature. [CLBE-SF: Blind entailment: The evidence names PCI DSS 4.0 Compliance, but it does not establish that it is listed as a core plan feature. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.43 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.626,
+              "evidenceSpans": [
+                "PCI DSS 4.0 Compliance"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": []
+            },
+            {
+              "point": "The status page provides a Help Center link.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a page URL and no evidence excerpt showing a Help Center link. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Contract API Schema Validation includes 10+ schemas.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed schema allowance. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 10. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Business plan lists a $200 price.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing a $200 Business-plan price. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 200. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:08:54.674Z",
+        "finishedAt": "2026-12-05T19:09:40.262Z",
+        "abandoned": false,
+        "output": {
+          "title": "Cloudflare Vendor Diligence Briefing: Pricing, SLA, Security, and Data-Handling Claims",
+          "summary": "Evidence-limited Cloudflare diligence. Only the 100% uptime SLA on Business and Contract is fully validated; pricing, feature-allowance, and PCI DSS 4.0 statements carry partial-support caveats. Status-page incident, maintenance, and Help Center points were contradicted, and two figures were unsupported. No data-handling, limits, or certification evidence was captured.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Bottom line: the evidence is thin and mostly partial. One claim is fully validated — a 100% uptime SLA on the Business and Contract plans. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retain attribution caveats. Five status-page or SaaS-pricing points were contradicted, so incident and maintenance state is unverified in both directions: neither evidence of downtime nor proof of an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured, so those areas are untested rather than cleared or faulted.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Pricing claims (vendor-stated, with validation status)",
+              "body": "| Item | Figure shown | Status |\n|---|---|---|\n| Free | $0/month | Partially supported |\n| Pro | $20/mo billed annually, or $25/mo monthly | Partially supported |\n| Business | $200 | Unsupported |\n| Cloudflare for SaaS | <100 hostnames free, $0.10/additional | Contradicted |\n| Contract | Custom, billed annually | Unvalidated |\n\nCaveats: the extract establishes the Free and Pro prices but plan binding was only partial. The $200 Business figure has no matching evidence span and is not asserted here. The $0.10 per-hostname rate appears against Free/Pro/Business rows, but a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. No usage-based charges, overages, or terms are covered.",
+              "citations": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status observations",
+              "body": "SLA: the 100% uptime SLA on both Business and Contract is the only fully supported claim. Business uptime service credits of 1x are partially supported; the same extract shows Contract credits of 10x (Standard) and 25x (Premium), but plan-to-figure binding is unvalidated. No measurement methodology, exclusions, credit conditions, claim deadlines, or remedies are covered.\n\nStatus page: 'lists active incidents', 'active incident under Workers Queues', and 'view of all future maintenance' were contradicted — the extract mixes an 'Active incidents' heading with 'No recent incidents' and 'No active maintenance' text, leaving incident state unverified. The Help Center link point was also contradicted. An 'Identified' Workers Queues item concerning Workers event-subscription events appears in the extract; severity, duration, and SLA relevance are unknown.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance claims",
+              "body": "Security evidence rests on a single page extract. 'PCI DSS 4.0 Compliance' appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported, so compliance scope, attestation, and audit evidence are not established. The Client-Side Security trio (malicious resource detection, code change alerts, positive blocking) and the bot-mitigation list (all bots, anomaly detection, custom CAPTCHAs, advanced bot analytics) both appear in the extract but are not tied to a named plan in validated evidence; both remain partial, including the 24x7x365 ticket/chat/phone/forum support list.\n\nTrust Hub was fetched but produced no extracted findings: no certification list, audit scope, encryption detail, control descriptions, or customer obligations were captured.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Data handling and plan limits",
+              "body": "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors. Trust Hub was fetched without yielding usable extracts, so nothing can be asserted about how Cloudflare handles customer data. Treat this as an untested area, not a negative finding.\n\nLimits and allowances: '2,700 rules' and '1M Bulk Redirects' appear in the plans extract but are only partially supported (not confirmed as Contract entitlements). 'API Schema Validation includes 10+ schemas' is unsupported — no matching evidence. There is no evidence on request or bandwidth caps, feature quotas, fair-use terms, or contractual support response targets and severity handling.",
+              "citations": [
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "Contradictions, unsupported claims, and evidence gaps",
+              "body": "Contradicted: Cloudflare for SaaS hostname pricing (<100 free, $0.10/additional); status-page active-incident listing; Workers Queues active-incident listing; future-maintenance view; status-page Help Center link. Unsupported: the Business $200 price; API Schema Validation 10+ schemas.\n\nPartially supported, caveats retained: Free $0/month; Pro $20 annual / $25 monthly; Business and Contract 100% SLA; Business 1x credits; Contract bot mitigation, support, client-side security, 2,700 rules, 1M Bulk Redirects; PCI DSS 4.0.\n\nEvidence gaps: no data-handling, limits, SLA-mechanics, or certification/audit extracts; zero findings extracted from Trust Hub; no verified source for the Business plan price.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the 1x / 10x / 25x credit tiers actually pay out?",
+            "What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?",
+            "Does the $0.10 per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?",
+            "What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish (Trust Hub, DPA, subprocessor list)?",
+            "What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:09:40.288Z",
+        "finishedAt": "2026-12-05T19:09:59.153Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n**Scope:** Pricing, SLA/uptime, security and compliance, data handling, and plan limits.  \n**Evidence posture:** The evidence is limited and mostly partial. Claims remain vendor-stated or extraction-limited except where explicitly marked **fully supported**. A **contradicted** label reflects conflicting supplied extracts; it does not independently establish that the underlying vendor statement is false.\n\n## Executive assessment\n\nThe evidence is thin and mostly partial. One claim is fully supported: the **100% uptime SLA on the Business and Contract plans**. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retains attribution caveats.\n\nFive status-page or SaaS-pricing points were contradicted. As a result, incident and maintenance state is unverified in both directions: the evidence establishes neither downtime nor an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured. Those areas are therefore untested, rather than cleared or faulted.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Pricing claims\n\n*Vendor-stated figures with validation status:*\n\n| Item | Figure shown | Status | Caveat |\n|---|---|---|---|\n| Free | $0/month | **Partially supported** | The extract contains the price, but plan binding was only partially established. |\n| Pro | $20/month billed annually, or $25/month monthly | **Partially supported** | The extract contains both figures, but plan and billing-term binding was only partially established. |\n| Business | $200 | **Unsupported** | No matching evidence span was captured; this is treated as an unverified draft figure rather than an asserted vendor price. |\n| Cloudflare for SaaS | <100 hostnames free; $0.10 per additional hostname | **Contradicted** | The $0.10 rate appears against Free, Pro, and Business rows, while a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. |\n| Contract | Custom; billed annually | **Unvalidated** | No matching evidence was established for the pricing or billing terms. |\n\nNo usage-based charges, overages, or associated terms are covered by the available evidence.\n\n**Source:** [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## SLA, uptime, and status observations\n\n### SLA\n\n- **Fully supported:** A 100% uptime SLA applies to both the Business and Contract plans.\n- **Partially supported:** Business uptime service credits of **1x**.\n- **Unvalidated plan-to-figure binding:** The same extract shows Contract credits of **10x (Standard)** and **25x (Premium)**.\n- **Not covered:** The measurement methodology, exclusions, credit conditions, claim deadlines, and remedies.\n\n### Status page\n\nThe following status-page points were contradicted by the supplied extract:\n\n- 'Lists active incidents'\n- 'Active incident under Workers Queues'\n- 'View of all future maintenance'\n- The status-page Help Center link point\n\nThe extract mixes an **Active incidents** heading with **No recent incidents** and **No active maintenance** text. Incident and maintenance state is therefore unverified in both directions. An **Identified** Workers Queues item concerning Workers event-subscription events appears in the extract, but its severity, duration, and SLA relevance are unknown.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Security and compliance claims\n\nSecurity evidence rests on a single page extract.\n\n- **PCI DSS 4.0:** The phrase **PCI DSS 4.0 Compliance** appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported. Compliance scope, attestation, and audit evidence are not established.\n- **Client-side security:** Malicious resource detection, code-change alerts, and positive blocking appear in the extract, but they are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Bot mitigation:** All bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics appear in the extract, but are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Support:** A `24x7x365` support list covering ticket, chat, phone, and forum channels appears in the extract, but plan attribution is not validated.\n\nTrust Hub was fetched but produced no extracted findings. No certification list, audit scope, encryption details, control descriptions, or customer obligations were captured.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Data handling and plan limits\n\n### Data handling\n\nNo supplied evidence covers:\n\n- Collection or use of customer data\n- Data sharing\n- Retention or deletion\n- Transfer locations\n- Subprocessors\n\nTrust Hub was fetched without yielding usable extracts, so no claim can be made about how Cloudflare handles customer data. This is an **untested area**, not a negative finding.\n\n### Limits and allowances\n\n- `2,700 rules` and `1M Bulk Redirects` appear in the plans extract, but are only partially supported and are not confirmed as Contract entitlements.\n- `API Schema Validation includes 10+ schemas` is **unsupported**; no matching evidence was captured.\n- No evidence was captured on request caps, bandwidth caps, other feature quotas, fair-use terms, contractual support-response targets, or severity-handling terms.\n\n**Sources:** [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## Contradictions, unsupported claims, and evidence gaps\n\n### Contradicted\n\n- Cloudflare for SaaS hostname pricing: `<100` free and `$0.10` per additional hostname\n- Status-page active-incident listing\n- Workers Queues active-incident listing\n- Future-maintenance view\n- Status-page Help Center link\n\n### Unsupported\n\n- Business plan price of `$200`\n- `API Schema Validation includes 10+ schemas`\n\n### Fully supported\n\n- 100% uptime SLA on Business and Contract\n\n### Partially supported, with caveats retained\n\n- Free: `$0/month`\n- Pro: `$20` annual / `$25` monthly\n- Business uptime credits: `1x`\n- Contract bot mitigation, support, and client-side security\n- Contract allowances of `2,700 rules` and `1M Bulk Redirects`\n- PCI DSS 4.0\n\n### Evidence gaps\n\n- No data-handling extracts\n- No plan-limit extracts beyond the partial items above\n- No SLA-mechanics extracts\n- No certification or audit extracts\n- Zero findings extracted from Trust Hub\n- No verified source for the Business plan price\n\n> **Editorial consistency note:** The supplied draft's consolidated claim-status list grouped the Business and Contract 100% uptime SLA under “partially supported,” while its executive assessment, SLA section, and source summary classified that claim as fully supported. This briefing follows the latter classification.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Open questions\n\n1. What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the `1x` / `10x` / `25x` credit tiers actually pay out?\n2. What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?\n3. Does the `$0.10` per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?\n4. What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish in the Trust Hub, DPA, and subprocessor list?\n5. What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:04:08.350Z",
+        "finishedAt": "2026-12-05T19:04:09.649Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T19:04:09.649Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.cloudflare.com/trust-hub/"
+        }
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:04:08.353Z",
+        "finishedAt": "2026-12-05T19:07:08.609Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T19:07:08.609Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Business plan lists a $200 price.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "$200",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "PCI DSS 4.0 Compliance",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract Client-Side Security includes malicious resource detection, code change alerts, and positive blocking.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Malicious resource detection, code change alerts, positive blocking",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract support includes 24x7x365 tickets, chat, phone, and community forums.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "24x7x365 Tickets + Chat + Phone + Community Forums",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract includes 2,700 Cloudflare Rules and 1M Bulk Redirects.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "2,700 rules + 1M Bulk Redirects",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract API Schema Validation includes 10+ schemas.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "10+ schemas",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.cloudflare.com/plans/"
+        }
+      },
+      "gr3": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-05T19:07:08.617Z",
+        "finishedAt": "2026-12-05T19:07:55.968Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-05T19:07:55.968Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page provides a Support link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Support (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides a Help Center link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Help Center (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides a Community link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Community (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://www.cloudflarestatus.com/"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 55164,
+      "completionTokens": 47403,
+      "costUsd": 0.3928495
+    },
+    "result": {
+      "title": "Cloudflare Vendor Diligence Briefing: Pricing, SLA, Security, and Data-Handling Claims",
+      "summary": "Evidence-limited Cloudflare diligence. Only the 100% uptime SLA on Business and Contract is fully validated; pricing, feature-allowance, and PCI DSS 4.0 statements carry partial-support caveats. Status-page incident, maintenance, and Help Center points were contradicted, and two figures were unsupported. No data-handling, limits, or certification evidence was captured.",
+      "sections": [
+        {
+          "heading": "Executive assessment",
+          "body": "Bottom line: the evidence is thin and mostly partial. One claim is fully validated — a 100% uptime SLA on the Business and Contract plans. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retain attribution caveats. Five status-page or SaaS-pricing points were contradicted, so incident and maintenance state is unverified in both directions: neither evidence of downtime nor proof of an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured, so those areas are untested rather than cleared or faulted.",
+          "citations": [
+            "https://www.cloudflare.com/plans/",
+            "https://www.cloudflarestatus.com/",
+            "https://www.cloudflare.com/trust-hub/"
+          ]
+        },
+        {
+          "heading": "Pricing claims (vendor-stated, with validation status)",
+          "body": "| Item | Figure shown | Status |\n|---|---|---|\n| Free | $0/month | Partially supported |\n| Pro | $20/mo billed annually, or $25/mo monthly | Partially supported |\n| Business | $200 | Unsupported |\n| Cloudflare for SaaS | <100 hostnames free, $0.10/additional | Contradicted |\n| Contract | Custom, billed annually | Unvalidated |\n\nCaveats: the extract establishes the Free and Pro prices but plan binding was only partial. The $200 Business figure has no matching evidence span and is not asserted here. The $0.10 per-hostname rate appears against Free/Pro/Business rows, but a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. No usage-based charges, overages, or terms are covered.",
+          "citations": [
+            "https://www.cloudflare.com/plans/"
+          ]
+        },
+        {
+          "heading": "SLA, uptime, and status observations",
+          "body": "SLA: the 100% uptime SLA on both Business and Contract is the only fully supported claim. Business uptime service credits of 1x are partially supported; the same extract shows Contract credits of 10x (Standard) and 25x (Premium), but plan-to-figure binding is unvalidated. No measurement methodology, exclusions, credit conditions, claim deadlines, or remedies are covered.\n\nStatus page: 'lists active incidents', 'active incident under Workers Queues', and 'view of all future maintenance' were contradicted — the extract mixes an 'Active incidents' heading with 'No recent incidents' and 'No active maintenance' text, leaving incident state unverified. The Help Center link point was also contradicted. An 'Identified' Workers Queues item concerning Workers event-subscription events appears in the extract; severity, duration, and SLA relevance are unknown.",
+          "citations": [
+            "https://www.cloudflare.com/plans/",
+            "https://www.cloudflarestatus.com/"
+          ]
+        },
+        {
+          "heading": "Security and compliance claims",
+          "body": "Security evidence rests on a single page extract. 'PCI DSS 4.0 Compliance' appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported, so compliance scope, attestation, and audit evidence are not established. The Client-Side Security trio (malicious resource detection, code change alerts, positive blocking) and the bot-mitigation list (all bots, anomaly detection, custom CAPTCHAs, advanced bot analytics) both appear in the extract but are not tied to a named plan in validated evidence; both remain partial, including the 24x7x365 ticket/chat/phone/forum support list.\n\nTrust Hub was fetched but produced no extracted findings: no certification list, audit scope, encryption detail, control descriptions, or customer obligations were captured.",
+          "citations": [
+            "https://www.cloudflare.com/plans/",
+            "https://www.cloudflare.com/trust-hub/"
+          ]
+        },
+        {
+          "heading": "Data handling and plan limits",
+          "body": "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors. Trust Hub was fetched without yielding usable extracts, so nothing can be asserted about how Cloudflare handles customer data. Treat this as an untested area, not a negative finding.\n\nLimits and allowances: '2,700 rules' and '1M Bulk Redirects' appear in the plans extract but are only partially supported (not confirmed as Contract entitlements). 'API Schema Validation includes 10+ schemas' is unsupported — no matching evidence. There is no evidence on request or bandwidth caps, feature quotas, fair-use terms, or contractual support response targets and severity handling.",
+          "citations": [
+            "https://www.cloudflare.com/trust-hub/",
+            "https://www.cloudflare.com/plans/"
+          ]
+        },
+        {
+          "heading": "Contradictions, unsupported claims, and evidence gaps",
+          "body": "Contradicted: Cloudflare for SaaS hostname pricing (<100 free, $0.10/additional); status-page active-incident listing; Workers Queues active-incident listing; future-maintenance view; status-page Help Center link. Unsupported: the Business $200 price; API Schema Validation 10+ schemas.\n\nPartially supported, caveats retained: Free $0/month; Pro $20 annual / $25 monthly; Business and Contract 100% SLA; Business 1x credits; Contract bot mitigation, support, client-side security, 2,700 rules, 1M Bulk Redirects; PCI DSS 4.0.\n\nEvidence gaps: no data-handling, limits, SLA-mechanics, or certification/audit extracts; zero findings extracted from Trust Hub; no verified source for the Business plan price.",
+          "citations": [
+            "https://www.cloudflare.com/plans/",
+            "https://www.cloudflarestatus.com/",
+            "https://www.cloudflare.com/trust-hub/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the 1x / 10x / 25x credit tiers actually pay out?",
+        "What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?",
+        "Does the $0.10 per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?",
+        "What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish (Trust Hub, DPA, subprocessor list)?",
+        "What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?"
+      ],
+      "markdown": "# Cloudflare Vendor Diligence Briefing\n\n**Scope:** Pricing, SLA/uptime, security and compliance, data handling, and plan limits.  \n**Evidence posture:** The evidence is limited and mostly partial. Claims remain vendor-stated or extraction-limited except where explicitly marked **fully supported**. A **contradicted** label reflects conflicting supplied extracts; it does not independently establish that the underlying vendor statement is false.\n\n## Executive assessment\n\nThe evidence is thin and mostly partial. One claim is fully supported: the **100% uptime SLA on the Business and Contract plans**. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retains attribution caveats.\n\nFive status-page or SaaS-pricing points were contradicted. As a result, incident and maintenance state is unverified in both directions: the evidence establishes neither downtime nor an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured. Those areas are therefore untested, rather than cleared or faulted.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Pricing claims\n\n*Vendor-stated figures with validation status:*\n\n| Item | Figure shown | Status | Caveat |\n|---|---|---|---|\n| Free | $0/month | **Partially supported** | The extract contains the price, but plan binding was only partially established. |\n| Pro | $20/month billed annually, or $25/month monthly | **Partially supported** | The extract contains both figures, but plan and billing-term binding was only partially established. |\n| Business | $200 | **Unsupported** | No matching evidence span was captured; this is treated as an unverified draft figure rather than an asserted vendor price. |\n| Cloudflare for SaaS | <100 hostnames free; $0.10 per additional hostname | **Contradicted** | The $0.10 rate appears against Free, Pro, and Business rows, while a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. |\n| Contract | Custom; billed annually | **Unvalidated** | No matching evidence was established for the pricing or billing terms. |\n\nNo usage-based charges, overages, or associated terms are covered by the available evidence.\n\n**Source:** [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## SLA, uptime, and status observations\n\n### SLA\n\n- **Fully supported:** A 100% uptime SLA applies to both the Business and Contract plans.\n- **Partially supported:** Business uptime service credits of **1x**.\n- **Unvalidated plan-to-figure binding:** The same extract shows Contract credits of **10x (Standard)** and **25x (Premium)**.\n- **Not covered:** The measurement methodology, exclusions, credit conditions, claim deadlines, and remedies.\n\n### Status page\n\nThe following status-page points were contradicted by the supplied extract:\n\n- 'Lists active incidents'\n- 'Active incident under Workers Queues'\n- 'View of all future maintenance'\n- The status-page Help Center link point\n\nThe extract mixes an **Active incidents** heading with **No recent incidents** and **No active maintenance** text. Incident and maintenance state is therefore unverified in both directions. An **Identified** Workers Queues item concerning Workers event-subscription events appears in the extract, but its severity, duration, and SLA relevance are unknown.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Security and compliance claims\n\nSecurity evidence rests on a single page extract.\n\n- **PCI DSS 4.0:** The phrase **PCI DSS 4.0 Compliance** appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported. Compliance scope, attestation, and audit evidence are not established.\n- **Client-side security:** Malicious resource detection, code-change alerts, and positive blocking appear in the extract, but they are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Bot mitigation:** All bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics appear in the extract, but are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Support:** A `24x7x365` support list covering ticket, chat, phone, and forum channels appears in the extract, but plan attribution is not validated.\n\nTrust Hub was fetched but produced no extracted findings. No certification list, audit scope, encryption details, control descriptions, or customer obligations were captured.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Data handling and plan limits\n\n### Data handling\n\nNo supplied evidence covers:\n\n- Collection or use of customer data\n- Data sharing\n- Retention or deletion\n- Transfer locations\n- Subprocessors\n\nTrust Hub was fetched without yielding usable extracts, so no claim can be made about how Cloudflare handles customer data. This is an **untested area**, not a negative finding.\n\n### Limits and allowances\n\n- `2,700 rules` and `1M Bulk Redirects` appear in the plans extract, but are only partially supported and are not confirmed as Contract entitlements.\n- `API Schema Validation includes 10+ schemas` is **unsupported**; no matching evidence was captured.\n- No evidence was captured on request caps, bandwidth caps, other feature quotas, fair-use terms, contractual support-response targets, or severity-handling terms.\n\n**Sources:** [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## Contradictions, unsupported claims, and evidence gaps\n\n### Contradicted\n\n- Cloudflare for SaaS hostname pricing: `<100` free and `$0.10` per additional hostname\n- Status-page active-incident listing\n- Workers Queues active-incident listing\n- Future-maintenance view\n- Status-page Help Center link\n\n### Unsupported\n\n- Business plan price of `$200`\n- `API Schema Validation includes 10+ schemas`\n\n### Fully supported\n\n- 100% uptime SLA on Business and Contract\n\n### Partially supported, with caveats retained\n\n- Free: `$0/month`\n- Pro: `$20` annual / `$25` monthly\n- Business uptime credits: `1x`\n- Contract bot mitigation, support, and client-side security\n- Contract allowances of `2,700 rules` and `1M Bulk Redirects`\n- PCI DSS 4.0\n\n### Evidence gaps\n\n- No data-handling extracts\n- No plan-limit extracts beyond the partial items above\n- No SLA-mechanics extracts\n- No certification or audit extracts\n- Zero findings extracted from Trust Hub\n- No verified source for the Business plan price\n\n> **Editorial consistency note:** The supplied draft's consolidated claim-status list grouped the Business and Contract 100% uptime SLA under “partially supported,” while its executive assessment, SLA section, and source summary classified that claim as fully supported. This briefing follows the latter classification.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Open questions\n\n1. What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the `1x` / `10x` / `25x` credit tiers actually pay out?\n2. What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?\n3. Does the `$0.10` per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?\n4. What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish in the Trust Hub, DPA, and subprocessor list?\n5. What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)"
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-05T19:01:43.278Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.114Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Extract Cloudflare pricing claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflare.com/plans/",
+                "task": "Extract atomic pricing claims, including plan names, prices, billing units, included quotas, limits, and any conditions. Record the exact page location and quote or closely paraphrase each claim. Note claims that are vague, variable, promotional, or unsupported by visible text."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Extract security, compliance, and data-handling claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflare.com/trust-hub/",
+                "task": "Extract atomic claims about security controls, certifications, compliance frameworks, privacy, data processing, data residency, retention, encryption, subprocessors, and customer responsibilities. Record the exact page location and quote or closely paraphrase each claim. Distinguish vendor assertions from linked certifications or independent evidence and flag missing details."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Extract uptime, SLA, and service-status claims",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.cloudflarestatus.com/",
+                "task": "Extract atomic claims and observable evidence concerning current service status, component coverage, uptime or availability metrics, incident history, planned maintenance, status communication, and any SLA references. Record timestamps, component names, and metric scope. Do not infer contractual SLA terms or historical availability from a page unless explicitly stated."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Build the Cloudflare vendor claim ledger",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {
+                "sources": [
+                  "https://www.cloudflare.com/plans/",
+                  "https://www.cloudflarestatus.com/",
+                  "https://www.cloudflarestatus.com/",
+                  "https://www.cloudflare.com/trust-hub/"
+                ],
+                "task": "Consolidate researcher findings into a claim ledger grouped by pricing; SLA, uptime, and service status; security and compliance; and data handling. For every claim, identify its source, scope, caveat, and evidence strength. Cross-check claims across pages, flag contradictions or terminology mismatches, and list topics with no evidence as explicit gaps. Never state an unsupported vendor claim as fact."
+              }
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Challenge completeness and claim accuracy",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {
+                "task": "Audit the analyst's claim ledger for unsupported assertions, overgeneralization, missing qualifiers, cross-page contradictions, confusion between product features and contractual commitments, and unsupported inferences from status metrics or incident history. Verify that each material claim is traceable to a supplied page, that contradictions and evidence gaps are explicit, and that absence of evidence is not presented as a negative finding."
+              }
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Draft the Cloudflare diligence briefing",
+              "dependsOn": [
+                "c1"
+              ],
+              "input": {
+                "task": "Produce a concise diligence briefing using only validated findings. Include an executive assessment, pricing claims, SLA/uptime and status observations, security/compliance claims, data-handling claims, contradictions or tensions, unsupported or weakly supported claims, evidence gaps, and due-diligence questions. Attribute vendor statements clearly, preserve caveats, and use tables where helpful."
+              }
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Finalize and validate the briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {
+                "task": "Format the final diligence briefing for clarity and consistency. Preserve source attribution, claim qualifiers, contradiction flags, unsupported-claim labels, and evidence gaps. Check that pricing figures and product scope remain accurate, avoid presenting vendor marketing assertions as independently verified facts, and ensure the output is self-contained."
+              }
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2203,
+          "completionTokens": 864
+        },
+        "costUsd": 0.0008488499999999998,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.139Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Cloudflare pricing claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.142Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.144Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Cloudflare pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.147Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:48.522Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Cloudflare pricing claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/plans/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/plans/",
+          "finalUrl": "https://www.cloudflare.com/plans/",
+          "status": 200,
+          "title": "Pricing",
+          "textLength": 8000,
+          "textPreview": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:49.201Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflare.com/trust-hub/"
+        },
+        "result": {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "finalUrl": "https://www.cloudflare.com/trust-hub/",
+          "status": 200,
+          "title": "",
+          "textLength": 8000,
+          "textPreview": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer tabl"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:50.824Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Extract security, compliance, and data-handling claims",
+        "output": {
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 6116,
+          "completionTokens": 69
+        },
+        "costUsd": 0.01598,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:50.826Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract uptime, SLA, and service-status claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:50.830Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract uptime, SLA, and service-status claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:01:51.125Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract uptime, SLA, and service-status claims",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        "result": {
+          "url": "https://www.cloudflarestatus.com/",
+          "finalUrl": "https://www.cloudflarestatus.com/",
+          "status": 200,
+          "title": "Cloudflare Status",
+          "textLength": 631,
+          "textPreview": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All No active maintenance View all future maintenance About Us (opens in new tab) Developers (opens in n"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:02:34.153Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Extract uptime, SLA, and service-status claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists active incidents.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Active incidents",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare Workers changes are not producing Event Subscription events.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Changes to Cloudflare Workers are not producing Event Subscription events",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true
+            },
+            {
+              "claim": "The active incident is listed under Workers Queues.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Workers Queues",
+              "evidenceVerified": true,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page offers a future-maintenance view.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "View all future maintenance",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 3919,
+          "completionTokens": 8248
+        },
+        "costUsd": 0.0922775,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:03:14.251Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Extract Cloudflare pricing claims",
+        "output": {
+          "findings": [
+            {
+              "claim": "Cloudflare's Free plan is priced at $0 per month.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Free $0 /month",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare's Pro plan costs $20/mo billed annually, or $25/mo billed monthly.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "$20 /mo billed annually, or $25/mo billed monthly",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Cloudflare for SaaS is free under 100 hostnames, then $0.10 per additional hostname on Free, Pro, and Business.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "<100 hostnames free, $0.10/additional",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            },
+            {
+              "claim": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Uptime SLA 100% 100%",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            },
+            {
+              "claim": "Business plan uptime service credits are 1x.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Uptime Service Credits 1x",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 5170,
+          "completionTokens": 3884
+        },
+        "costUsd": 0.051765,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:03:14.268Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Cloudflare vendor claim ledger",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:04:08.345Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Cloudflare vendor claim ledger",
+        "targets": [
+          {
+            "url": "https://www.cloudflare.com/trust-hub/",
+            "reason": "no findings from this source",
+            "topics": [
+              "security_compliance",
+              "data_handling",
+              "support",
+              "limits"
+            ]
+          },
+          {
+            "url": "https://www.cloudflare.com/plans/",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "security_compliance",
+              "data_handling",
+              "support",
+              "limits"
+            ]
+          },
+          {
+            "url": "https://www.cloudflarestatus.com/",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "support"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "security_compliance",
+          "data_handling",
+          "support",
+          "limits"
+        ]
+      },
+      {
+        "ts": "2026-12-05T19:04:08.350Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/trust-hub/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T19:04:08.353Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/plans/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T19:04:09.649Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/trust-hub/",
+        "output": {
+          "findings": [],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.cloudflare.com/trust-hub/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:04:09.654Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/trust-hub/",
+        "url": "https://www.cloudflare.com/trust-hub/",
+        "newFindings": 0
+      },
+      {
+        "ts": "2026-12-05T19:07:08.609Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/plans/",
+        "output": {
+          "findings": [
+            {
+              "claim": "Business plan lists a $200 price.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "$200",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "PCI DSS 4.0 Compliance",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract Client-Side Security includes malicious resource detection, code change alerts, and positive blocking.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "Malicious resource detection, code change alerts, positive blocking",
+              "evidenceVerified": true,
+              "entailmentScore": 0.615,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract support includes 24x7x365 tickets, chat, phone, and community forums.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "24x7x365 Tickets + Chat + Phone + Community Forums",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract includes 2,700 Cloudflare Rules and 1M Bulk Redirects.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "2,700 rules + 1M Bulk Redirects",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true
+            },
+            {
+              "claim": "Contract API Schema Validation includes 10+ schemas.",
+              "sourceUrl": "https://www.cloudflare.com/plans/",
+              "evidence": "10+ schemas",
+              "evidenceVerified": true,
+              "entailmentScore": 0.286,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "security_compliance",
+            "data_handling",
+            "support",
+            "limits"
+          ],
+          "sourceUrl": "https://www.cloudflare.com/plans/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:07:08.616Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflare.com/plans/",
+        "url": "https://www.cloudflare.com/plans/",
+        "newFindings": 7
+      },
+      {
+        "ts": "2026-12-05T19:07:08.617Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflarestatus.com/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-05T19:07:55.968Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflarestatus.com/",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page provides a Support link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Support (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides a Help Center link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Help Center (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.333,
+              "numericOk": true
+            },
+            {
+              "claim": "The status page provides a Community link.",
+              "sourceUrl": "https://www.cloudflarestatus.com/",
+              "evidence": "Community (opens in new tab)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.2,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "support"
+          ],
+          "sourceUrl": "https://www.cloudflarestatus.com/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:07:55.972Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "gap_research_completed",
+        "stepId": "gr3",
+        "agent": "researcher",
+        "title": "Gap research: https://www.cloudflarestatus.com/",
+        "url": "https://www.cloudflarestatus.com/",
+        "newFindings": 3
+      },
+      {
+        "ts": "2026-12-05T19:07:55.984Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Build the Cloudflare vendor claim ledger",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Cloudflare's Free plan is priced at $0 per month.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Free $0 /month.\" Scope: Free plan price. Caveat: Only the price and monthly unit are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Pro plan costs $20/month billed annually, or $25/month billed monthly.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"$20 /mo billed annually, or $25/mo billed monthly.\" Scope: Pro plan price and billing cadence. Caveat: No included plan features or additional usage charges are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare for SaaS is free under 100 hostnames and costs $0.10 per additional hostname on Free, Pro, and Business.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"<100 hostnames free, $0.10/additional.\" Scope: Cloudflare for SaaS hostname pricing across Free, Pro, and Business. Caveat: No billing cadence for the additional-hostname charge is supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.5; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan offers a 100% uptime SLA.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime SLA 100%.\" Scope: Business plan uptime SLA. Caveat: No measurement methodology, exclusions, or credit conditions are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Contract plan offers a 100% uptime SLA.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime SLA 100%.\" Scope: Contract plan uptime SLA. Caveat: No measurement methodology, exclusions, or credit conditions are supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan lists uptime service credits of 1x.",
+              "support": [
+                "https://www.cloudflare.com/plans/ — Evidence: \"Uptime Service Credits 1x.\" Scope: Business plan uptime service-credit amount. Caveat: The meaning of \"1x\" and applicable claim conditions are not supplied. Evidence strength: unverified extract (evidenceVerified=false; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists active incidents.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"Active incidents.\" Scope: Cloudflare service-status incident listing. Caveat: Incident count, timing, impact, and duration are not supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists the active incident under Workers Queues.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"Workers Queues.\" Scope: Active-incident service classification. Caveat: Only the service label is supplied; impact, timing, and resolution are not. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.4; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Cloudflare's status page offers a view of all future maintenance.",
+              "support": [
+                "https://www.cloudflarestatus.com/ — Evidence: \"View all future maintenance.\" Scope: Future-maintenance view on Cloudflare's status page. Caveat: No dates, products, or maintenance impact are supplied. Evidence strength: verified extract (evidenceVerified=true; entailmentScore=0.5; numericOk=true)."
+              ]
+            },
+            {
+              "point": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs and advanced bot analytics.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract support includes 24x7x365 tickets, chat, phone and community forums.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract includes 2,700 Cloudflare Rules.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract includes 1M Bulk Redirects.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract Client-Side Security includes malicious resource detection, code change alerts and positive blocking.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The status page provides a Help Center link.",
+              "support": [
+                "https://www.cloudflarestatus.com/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Contract API Schema Validation includes 10+ schemas.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Business plan lists a $200 price.",
+              "support": [
+                "https://www.cloudflare.com/plans/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [
+            "Cloudflare's Free-price, Pro-price, uptime-SLA, and service-credit extracts are unverified, while the Cloudflare for SaaS and status extracts are verified.",
+            "Cloudflare's 100% uptime SLA claim coexists with an active Workers Queues incident, but supplied evidence does not establish SLA scope, exclusions, or credit eligibility.",
+            "Cloudflare lists a 100% uptime SLA for Business and Contract, while the 1x uptime service-credit finding covers Business only.",
+            "Cloudflare Workers Queues is named for the active incident, while another finding refers to Cloudflare Workers; their relationship is not established."
+          ],
+          "gaps": [
+            "Security/compliance: no supplied evidence from https://www.cloudflare.com/trust-hub/ covers certifications, audit scope, security controls, encryption, or customer obligations.",
+            "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors.",
+            "Support: no supplied evidence covers support channels, response targets, severity handling, escalation, or plan entitlements.",
+            "Limits: no supplied evidence covers plan quotas, request or bandwidth caps, feature limits, or fair-use terms beyond the Cloudflare for SaaS hostname threshold.",
+            "SLA mechanics: no supplied evidence covers measurement methodology, exclusions, service-credit conditions, claim deadlines, or remedies.",
+            "Integrations/products: no supplied evidence covers supported integrations, API commitments, product availability, or roadmap beyond incident references to Cloudflare Workers and Workers Queues.",
+            "No represented claim for topic: Data handling.",
+            "No represented claim for topic: Limits."
+          ],
+          "coverage": {
+            "findingsTotal": 19,
+            "represented": 15,
+            "autoAdded": 9,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.cloudflare.com/trust-hub/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.cloudflare.com/plans/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "security_compliance",
+                    "data_handling",
+                    "support",
+                    "limits"
+                  ]
+                },
+                {
+                  "url": "https://www.cloudflarestatus.com/",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 10,
+              "thinTopicsBefore": [
+                "security_compliance",
+                "data_handling",
+                "support",
+                "limits"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 8,
+                "findings": 7,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 4,
+                "findings": 2,
+                "substance": true
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 2,
+                "substance": false
+              },
+              "limits": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 4,
+                "findings": 6,
+                "substance": true
+              },
+              "integrations": {
+                "points": 5,
+                "findings": 5,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "data_handling",
+              "limits"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 4445,
+          "completionTokens": 10073
+        },
+        "costUsd": 0.006710549999999999,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:07:55.992Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge completeness and claim accuracy",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:08:54.629Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Challenge completeness and claim accuracy",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Cloudflare's Free plan is priced at $0 per month.",
+              "status": "partially_supported",
+              "reason": "The excerpt expressly identifies the Free plan and states a price of $0 per month. [CLBE-SF: Blind entailment: The evidence explicitly states that the Free plan is $0/month. Supported gate failed (claim-evidence overlap 0.60 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Fast, Easy-to-use DNS: Free and Pro and Business and Contract plans included; Free plan $0/month; Pro plan $20/mo billed annually, or $25/mo billed monthly; Business plan $200/mo billed annually, or $250/mo billed monthly; Contract plan Custom Billed annually; Free $0; Pro $20; Pro $25; Business $200; Business $250; Compute & Storage; Serverless apps, data, AI, and observability; For personal or hobby projects that aren't business-critical.; Get started; For professional websites that aren't business-critical.; /mo billed annually, or $25/mo billed monthly; For small businesses operating online.; /mo billed annually, or $250/mo billed monthly; For mission-critical applications that are core to your business.; Billed annually; See plans; Core Features; Fast, Easy-to-use DNS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Pro plan costs $20/month billed annually, or $25/month billed monthly.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes the $20 monthly annual-billing price and $25 monthly monthly-billing price, but it does not identify these prices as belonging to the Pro plan. [CLBE-SF: Blind entailment: The evidence explicitly states that the Pro plan is $20/mo billed annually, or $25/mo billed monthly. Supported gate failed (claim-evidence overlap 0.70 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Fast, Easy-to-use DNS: Free and Pro and Business and Contract plans included; Pro plan $20/mo billed annually, or $25/mo billed monthly; Business plan $200/mo billed annually, or $250/mo billed monthly; Contract plan Custom Billed annually; Pro $20; Pro $25; Business $200; Business $250; For professional websites that aren't business-critical.; /mo billed annually, or $25/mo billed monthly; Get started; For small businesses operating online.; /mo billed annually, or $250/mo billed monthly; For mission-critical applications that are core to your business.; Billed annually; See plans; Core Features; Fast, Easy-to-use DNS"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.7,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare for SaaS is free under 100 hostnames and costs $0.10 per additional hostname on Free, Pro, and Business.",
+              "status": "contradicted",
+              "reason": "The excerpt supports the under-100-hostname threshold and $0.10 additional-hostname rate, but it does not establish that the pricing is for Cloudflare for SaaS or applies across Free, Pro, and Business. [CLBE-SF: Falsification hop found contradicting span (conflicting number).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "Free $0.10; Pro $0.10; Business $0.10"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.364,
+              "falsifications": [
+                {
+                  "sentence": "Pro and Business plans get 100 free minutes of video stored and 10,000 minutes of delivery.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/cloudflare-stream/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Automatic Platform Optimization (APO)\"],\"description\":[0,\"WordPress optimization with CDN, intelligent caching, and other key optimizations.",
+                  "coverage": 0.545,
+                  "reason": "conflicting number"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's Business plan offers a 100% uptime SLA.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes a 100% uptime SLA but does not tie that SLA to the Business plan. [CLBE-SF: Blind entailment: The evidence explicitly lists Business and Contract plans as having a 100% uptime SLA. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Contract plan offers a 100% uptime SLA.",
+              "status": "partially_supported",
+              "reason": "The excerpt establishes a 100% uptime SLA but does not tie that SLA to the Contract plan. [CLBE-SF: Blind entailment: The evidence explicitly lists Contract plans as having a 100% uptime SLA. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.571,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's Business plan lists uptime service credits of 1x.",
+              "status": "partially_supported",
+              "reason": "The excerpt states that uptime service credits are 1x, but it does not identify the Business plan as the plan offering that credit. [CLBE-SF: Blind entailment: The evidence explicitly states that uptime service credits for the Business plan are 1x. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.648,
+              "evidenceSpans": [
+                "Uptime Service Credits: Business plan 1x; Contract plan 10x (Standard); 25x (Premium); Uptime Service Credits; 1x; 10x (Standard); 25x (Premium)"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Cloudflare's status page lists active incidents.",
+              "status": "contradicted",
+              "reason": "The cited status-page excerpt expressly labels an active-incidents section. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "es Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent inc"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.667,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.667,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's status page lists the active incident under Workers Queues.",
+              "status": "contradicted",
+              "reason": "The excerpt supports the Workers Queues service label, but it does not establish that Workers Queues is an active incident or that an incident is listed under it. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "ations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View A"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.625,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.625,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Cloudflare's status page offers a view of all future maintenance.",
+              "status": "contradicted",
+              "reason": "The excerpt expressly offers a view of all future maintenance. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [
+                "on events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All No active maintenance View all future maintenance About Us (opens in new tab) Developers (opens in new tab) Help Center (opens in new tab)"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.5,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Uptime SLA is 100% on both the Business and Contract plans.",
+              "status": "supported_by_cited_evidence",
+              "reason": "The cited support contains only a page URL and no evidence excerpt associating 100% uptime SLAs with both plans. [CLBE-SF: Blind entailment: The evidence explicitly states that the uptime SLA for both Business and Contract plans is 100%.]",
+              "entailmentScore": 0.996,
+              "evidenceSpans": [
+                "Uptime SLA: Business and Contract plans 100%; Uptime SLA; Uptime Service Credits"
+              ],
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "lexicalOverlap": 0.857,
+              "falsifications": []
+            },
+            {
+              "point": "Contract Bot Mitigation includes all bots, anomaly detection, custom CAPTCHAs and advanced bot analytics.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing these Contract Bot Mitigation features. [CLBE-SF: Blind entailment: The evidence lists all bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics, but it does not establish that these are included under Contract Bot Mitigation. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.75,
+              "falsifications": []
+            },
+            {
+              "point": "Contract support includes 24x7x365 tickets, chat, phone and community forums.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed support channels or availability. [CLBE-SF: Blind entailment: The evidence lists 24x7x365 tickets, chat, phone, and community forums, but it does not tie these support channels specifically to the Contract plan. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.632,
+              "evidenceSpans": [
+                "24x7x365 Tickets + Chat + Phone + Community Forums"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.667,
+              "falsifications": []
+            },
+            {
+              "point": "Contract includes 2,700 Cloudflare Rules.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed Cloudflare Rules allowance. [CLBE-SF: Blind entailment: The evidence states that the offering includes 2,700 rules, but it does not identify the rules as Cloudflare Rules or establish that the Contract plan includes them. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.40 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.636,
+              "evidenceSpans": [
+                "2,700 rules + 1M Bulk Redirects"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.4,
+              "falsifications": []
+            },
+            {
+              "point": "Contract includes 1M Bulk Redirects.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed Bulk Redirects allowance. [CLBE-SF: Blind entailment: The evidence states that the offering includes 1M Bulk Redirects, but it does not establish that the Contract plan includes them. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.60 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "2,700 rules + 1M Bulk Redirects"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.6,
+              "falsifications": []
+            },
+            {
+              "point": "Contract Client-Side Security includes malicious resource detection, code change alerts and positive blocking.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing these Client-Side Security features. [CLBE-SF: Blind entailment: The evidence lists malicious resource detection, code change alerts, and positive blocking, but it does not identify them as features of Contract Client-Side Security. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.62 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.634,
+              "evidenceSpans": [
+                "Malicious resource detection, code change alerts, positive blocking"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.615,
+              "falsifications": []
+            },
+            {
+              "point": "PCI DSS 4.0 Compliance is listed as a core plan feature.",
+              "status": "partially_supported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt listing PCI DSS 4.0 Compliance as a core plan feature. [CLBE-SF: Blind entailment: The evidence names PCI DSS 4.0 Compliance, but it does not establish that it is listed as a core plan feature. Supported gate failed (batch-blind label is partially_entailed, not entailed; confirm-blind label is missing, not entailed; claim-evidence overlap 0.43 < 0.85); downgraded to partially_supported.]",
+              "entailmentScore": 0.626,
+              "evidenceSpans": [
+                "PCI DSS 4.0 Compliance"
+              ],
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "lexicalOverlap": 0.429,
+              "falsifications": []
+            },
+            {
+              "point": "The status page provides a Help Center link.",
+              "status": "contradicted",
+              "reason": "The cited support contains only a page URL and no evidence excerpt showing a Help Center link. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "entailmentScore": 0.05,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": [
+                {
+                  "sentence": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All ",
+                  "coverage": 0.5,
+                  "reason": "negation flip"
+                }
+              ]
+            },
+            {
+              "point": "Contract API Schema Validation includes 10+ schemas.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing the claimed schema allowance. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 10. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            },
+            {
+              "point": "Business plan lists a $200 price.",
+              "status": "unsupported",
+              "reason": "The cited support contains only a page URL and no evidence excerpt establishing a $200 Business-plan price. [CLBE-SF: Evidence span not found verbatim in fetched page text. Claim numbers missing from evidence: 200. No blind entailment label available; supported gate cannot pass.]",
+              "entailmentScore": 0,
+              "evidenceSpans": [],
+              "spanMatch": false,
+              "blindLabel": null,
+              "blindConfirm": null,
+              "lexicalOverlap": 0,
+              "falsifications": []
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 4497,
+          "completionTokens": 4311
+        },
+        "costUsd": 0.0032611499999999996,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:08:54.674Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Cloudflare diligence briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:09:40.254Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Draft the Cloudflare diligence briefing",
+        "output": {
+          "title": "Cloudflare Vendor Diligence Briefing: Pricing, SLA, Security, and Data-Handling Claims",
+          "summary": "Evidence-limited Cloudflare diligence. Only the 100% uptime SLA on Business and Contract is fully validated; pricing, feature-allowance, and PCI DSS 4.0 statements carry partial-support caveats. Status-page incident, maintenance, and Help Center points were contradicted, and two figures were unsupported. No data-handling, limits, or certification evidence was captured.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Bottom line: the evidence is thin and mostly partial. One claim is fully validated — a 100% uptime SLA on the Business and Contract plans. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retain attribution caveats. Five status-page or SaaS-pricing points were contradicted, so incident and maintenance state is unverified in both directions: neither evidence of downtime nor proof of an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured, so those areas are untested rather than cleared or faulted.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Pricing claims (vendor-stated, with validation status)",
+              "body": "| Item | Figure shown | Status |\n|---|---|---|\n| Free | $0/month | Partially supported |\n| Pro | $20/mo billed annually, or $25/mo monthly | Partially supported |\n| Business | $200 | Unsupported |\n| Cloudflare for SaaS | <100 hostnames free, $0.10/additional | Contradicted |\n| Contract | Custom, billed annually | Unvalidated |\n\nCaveats: the extract establishes the Free and Pro prices but plan binding was only partial. The $200 Business figure has no matching evidence span and is not asserted here. The $0.10 per-hostname rate appears against Free/Pro/Business rows, but a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. No usage-based charges, overages, or terms are covered.",
+              "citations": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status observations",
+              "body": "SLA: the 100% uptime SLA on both Business and Contract is the only fully supported claim. Business uptime service credits of 1x are partially supported; the same extract shows Contract credits of 10x (Standard) and 25x (Premium), but plan-to-figure binding is unvalidated. No measurement methodology, exclusions, credit conditions, claim deadlines, or remedies are covered.\n\nStatus page: 'lists active incidents', 'active incident under Workers Queues', and 'view of all future maintenance' were contradicted — the extract mixes an 'Active incidents' heading with 'No recent incidents' and 'No active maintenance' text, leaving incident state unverified. The Help Center link point was also contradicted. An 'Identified' Workers Queues item concerning Workers event-subscription events appears in the extract; severity, duration, and SLA relevance are unknown.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance claims",
+              "body": "Security evidence rests on a single page extract. 'PCI DSS 4.0 Compliance' appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported, so compliance scope, attestation, and audit evidence are not established. The Client-Side Security trio (malicious resource detection, code change alerts, positive blocking) and the bot-mitigation list (all bots, anomaly detection, custom CAPTCHAs, advanced bot analytics) both appear in the extract but are not tied to a named plan in validated evidence; both remain partial, including the 24x7x365 ticket/chat/phone/forum support list.\n\nTrust Hub was fetched but produced no extracted findings: no certification list, audit scope, encryption detail, control descriptions, or customer obligations were captured.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Data handling and plan limits",
+              "body": "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors. Trust Hub was fetched without yielding usable extracts, so nothing can be asserted about how Cloudflare handles customer data. Treat this as an untested area, not a negative finding.\n\nLimits and allowances: '2,700 rules' and '1M Bulk Redirects' appear in the plans extract but are only partially supported (not confirmed as Contract entitlements). 'API Schema Validation includes 10+ schemas' is unsupported — no matching evidence. There is no evidence on request or bandwidth caps, feature quotas, fair-use terms, or contractual support response targets and severity handling.",
+              "citations": [
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "Contradictions, unsupported claims, and evidence gaps",
+              "body": "Contradicted: Cloudflare for SaaS hostname pricing (<100 free, $0.10/additional); status-page active-incident listing; Workers Queues active-incident listing; future-maintenance view; status-page Help Center link. Unsupported: the Business $200 price; API Schema Validation 10+ schemas.\n\nPartially supported, caveats retained: Free $0/month; Pro $20 annual / $25 monthly; Business and Contract 100% SLA; Business 1x credits; Contract bot mitigation, support, client-side security, 2,700 rules, 1M Bulk Redirects; PCI DSS 4.0.\n\nEvidence gaps: no data-handling, limits, SLA-mechanics, or certification/audit extracts; zero findings extracted from Trust Hub; no verified source for the Business plan price.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the 1x / 10x / 25x credit tiers actually pay out?",
+            "What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?",
+            "Does the $0.10 per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?",
+            "What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish (Trust Hub, DPA, subprocessor list)?",
+            "What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 8928,
+          "completionTokens": 6306
+        },
+        "costUsd": 0.08538000000000001,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:09:40.288Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and validate the briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-05T19:09:59.145Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Finalize and validate the briefing",
+        "output": {
+          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n**Scope:** Pricing, SLA/uptime, security and compliance, data handling, and plan limits.  \n**Evidence posture:** The evidence is limited and mostly partial. Claims remain vendor-stated or extraction-limited except where explicitly marked **fully supported**. A **contradicted** label reflects conflicting supplied extracts; it does not independently establish that the underlying vendor statement is false.\n\n## Executive assessment\n\nThe evidence is thin and mostly partial. One claim is fully supported: the **100% uptime SLA on the Business and Contract plans**. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retains attribution caveats.\n\nFive status-page or SaaS-pricing points were contradicted. As a result, incident and maintenance state is unverified in both directions: the evidence establishes neither downtime nor an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured. Those areas are therefore untested, rather than cleared or faulted.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Pricing claims\n\n*Vendor-stated figures with validation status:*\n\n| Item | Figure shown | Status | Caveat |\n|---|---|---|---|\n| Free | $0/month | **Partially supported** | The extract contains the price, but plan binding was only partially established. |\n| Pro | $20/month billed annually, or $25/month monthly | **Partially supported** | The extract contains both figures, but plan and billing-term binding was only partially established. |\n| Business | $200 | **Unsupported** | No matching evidence span was captured; this is treated as an unverified draft figure rather than an asserted vendor price. |\n| Cloudflare for SaaS | <100 hostnames free; $0.10 per additional hostname | **Contradicted** | The $0.10 rate appears against Free, Pro, and Business rows, while a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. |\n| Contract | Custom; billed annually | **Unvalidated** | No matching evidence was established for the pricing or billing terms. |\n\nNo usage-based charges, overages, or associated terms are covered by the available evidence.\n\n**Source:** [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## SLA, uptime, and status observations\n\n### SLA\n\n- **Fully supported:** A 100% uptime SLA applies to both the Business and Contract plans.\n- **Partially supported:** Business uptime service credits of **1x**.\n- **Unvalidated plan-to-figure binding:** The same extract shows Contract credits of **10x (Standard)** and **25x (Premium)**.\n- **Not covered:** The measurement methodology, exclusions, credit conditions, claim deadlines, and remedies.\n\n### Status page\n\nThe following status-page points were contradicted by the supplied extract:\n\n- 'Lists active incidents'\n- 'Active incident under Workers Queues'\n- 'View of all future maintenance'\n- The status-page Help Center link point\n\nThe extract mixes an **Active incidents** heading with **No recent incidents** and **No active maintenance** text. Incident and maintenance state is therefore unverified in both directions. An **Identified** Workers Queues item concerning Workers event-subscription events appears in the extract, but its severity, duration, and SLA relevance are unknown.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Security and compliance claims\n\nSecurity evidence rests on a single page extract.\n\n- **PCI DSS 4.0:** The phrase **PCI DSS 4.0 Compliance** appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported. Compliance scope, attestation, and audit evidence are not established.\n- **Client-side security:** Malicious resource detection, code-change alerts, and positive blocking appear in the extract, but they are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Bot mitigation:** All bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics appear in the extract, but are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Support:** A `24x7x365` support list covering ticket, chat, phone, and forum channels appears in the extract, but plan attribution is not validated.\n\nTrust Hub was fetched but produced no extracted findings. No certification list, audit scope, encryption details, control descriptions, or customer obligations were captured.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Data handling and plan limits\n\n### Data handling\n\nNo supplied evidence covers:\n\n- Collection or use of customer data\n- Data sharing\n- Retention or deletion\n- Transfer locations\n- Subprocessors\n\nTrust Hub was fetched without yielding usable extracts, so no claim can be made about how Cloudflare handles customer data. This is an **untested area**, not a negative finding.\n\n### Limits and allowances\n\n- `2,700 rules` and `1M Bulk Redirects` appear in the plans extract, but are only partially supported and are not confirmed as Contract entitlements.\n- `API Schema Validation includes 10+ schemas` is **unsupported**; no matching evidence was captured.\n- No evidence was captured on request caps, bandwidth caps, other feature quotas, fair-use terms, contractual support-response targets, or severity-handling terms.\n\n**Sources:** [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## Contradictions, unsupported claims, and evidence gaps\n\n### Contradicted\n\n- Cloudflare for SaaS hostname pricing: `<100` free and `$0.10` per additional hostname\n- Status-page active-incident listing\n- Workers Queues active-incident listing\n- Future-maintenance view\n- Status-page Help Center link\n\n### Unsupported\n\n- Business plan price of `$200`\n- `API Schema Validation includes 10+ schemas`\n\n### Fully supported\n\n- 100% uptime SLA on Business and Contract\n\n### Partially supported, with caveats retained\n\n- Free: `$0/month`\n- Pro: `$20` annual / `$25` monthly\n- Business uptime credits: `1x`\n- Contract bot mitigation, support, and client-side security\n- Contract allowances of `2,700 rules` and `1M Bulk Redirects`\n- PCI DSS 4.0\n\n### Evidence gaps\n\n- No data-handling extracts\n- No plan-limit extracts beyond the partial items above\n- No SLA-mechanics extracts\n- No certification or audit extracts\n- Zero findings extracted from Trust Hub\n- No verified source for the Business plan price\n\n> **Editorial consistency note:** The supplied draft's consolidated claim-status list grouped the Business and Contract 100% uptime SLA under “partially supported,” while its executive assessment, SLA section, and source summary classified that claim as fully supported. This briefing follows the latter classification.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Open questions\n\n1. What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the `1x` / `10x` / `25x` credit tiers actually pay out?\n2. What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?\n3. Does the `$0.10` per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?\n4. What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish in the Trust Hub, DPA, and subprocessor list?\n5. What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)"
+        },
+        "usage": {
+          "promptTokens": 4605,
+          "completionTokens": 4122
+        },
+        "costUsd": 0.0031639499999999996,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-05T19:09:59.187Z",
+        "runId": "ac7c7efd-42c5-4d12-85c9-6d8dfe20bf91",
+        "type": "run_completed",
+        "result": {
+          "title": "Cloudflare Vendor Diligence Briefing: Pricing, SLA, Security, and Data-Handling Claims",
+          "summary": "Evidence-limited Cloudflare diligence. Only the 100% uptime SLA on Business and Contract is fully validated; pricing, feature-allowance, and PCI DSS 4.0 statements carry partial-support caveats. Status-page incident, maintenance, and Help Center points were contradicted, and two figures were unsupported. No data-handling, limits, or certification evidence was captured.",
+          "sections": [
+            {
+              "heading": "Executive assessment",
+              "body": "Bottom line: the evidence is thin and mostly partial. One claim is fully validated — a 100% uptime SLA on the Business and Contract plans. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retain attribution caveats. Five status-page or SaaS-pricing points were contradicted, so incident and maintenance state is unverified in both directions: neither evidence of downtime nor proof of an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured, so those areas are untested rather than cleared or faulted.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Pricing claims (vendor-stated, with validation status)",
+              "body": "| Item | Figure shown | Status |\n|---|---|---|\n| Free | $0/month | Partially supported |\n| Pro | $20/mo billed annually, or $25/mo monthly | Partially supported |\n| Business | $200 | Unsupported |\n| Cloudflare for SaaS | <100 hostnames free, $0.10/additional | Contradicted |\n| Contract | Custom, billed annually | Unvalidated |\n\nCaveats: the extract establishes the Free and Pro prices but plan binding was only partial. The $200 Business figure has no matching evidence span and is not asserted here. The $0.10 per-hostname rate appears against Free/Pro/Business rows, but a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. No usage-based charges, overages, or terms are covered.",
+              "citations": [
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "SLA, uptime, and status observations",
+              "body": "SLA: the 100% uptime SLA on both Business and Contract is the only fully supported claim. Business uptime service credits of 1x are partially supported; the same extract shows Contract credits of 10x (Standard) and 25x (Premium), but plan-to-figure binding is unvalidated. No measurement methodology, exclusions, credit conditions, claim deadlines, or remedies are covered.\n\nStatus page: 'lists active incidents', 'active incident under Workers Queues', and 'view of all future maintenance' were contradicted — the extract mixes an 'Active incidents' heading with 'No recent incidents' and 'No active maintenance' text, leaving incident state unverified. The Help Center link point was also contradicted. An 'Identified' Workers Queues item concerning Workers event-subscription events appears in the extract; severity, duration, and SLA relevance are unknown.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/"
+              ]
+            },
+            {
+              "heading": "Security and compliance claims",
+              "body": "Security evidence rests on a single page extract. 'PCI DSS 4.0 Compliance' appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported, so compliance scope, attestation, and audit evidence are not established. The Client-Side Security trio (malicious resource detection, code change alerts, positive blocking) and the bot-mitigation list (all bots, anomaly detection, custom CAPTCHAs, advanced bot analytics) both appear in the extract but are not tied to a named plan in validated evidence; both remain partial, including the 24x7x365 ticket/chat/phone/forum support list.\n\nTrust Hub was fetched but produced no extracted findings: no certification list, audit scope, encryption detail, control descriptions, or customer obligations were captured.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            },
+            {
+              "heading": "Data handling and plan limits",
+              "body": "Data handling: no supplied evidence covers collection, use, sharing, retention, deletion, transfer locations, or subprocessors. Trust Hub was fetched without yielding usable extracts, so nothing can be asserted about how Cloudflare handles customer data. Treat this as an untested area, not a negative finding.\n\nLimits and allowances: '2,700 rules' and '1M Bulk Redirects' appear in the plans extract but are only partially supported (not confirmed as Contract entitlements). 'API Schema Validation includes 10+ schemas' is unsupported — no matching evidence. There is no evidence on request or bandwidth caps, feature quotas, fair-use terms, or contractual support response targets and severity handling.",
+              "citations": [
+                "https://www.cloudflare.com/trust-hub/",
+                "https://www.cloudflare.com/plans/"
+              ]
+            },
+            {
+              "heading": "Contradictions, unsupported claims, and evidence gaps",
+              "body": "Contradicted: Cloudflare for SaaS hostname pricing (<100 free, $0.10/additional); status-page active-incident listing; Workers Queues active-incident listing; future-maintenance view; status-page Help Center link. Unsupported: the Business $200 price; API Schema Validation 10+ schemas.\n\nPartially supported, caveats retained: Free $0/month; Pro $20 annual / $25 monthly; Business and Contract 100% SLA; Business 1x credits; Contract bot mitigation, support, client-side security, 2,700 rules, 1M Bulk Redirects; PCI DSS 4.0.\n\nEvidence gaps: no data-handling, limits, SLA-mechanics, or certification/audit extracts; zero findings extracted from Trust Hub; no verified source for the Business plan price.",
+              "citations": [
+                "https://www.cloudflare.com/plans/",
+                "https://www.cloudflarestatus.com/",
+                "https://www.cloudflare.com/trust-hub/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the 1x / 10x / 25x credit tiers actually pay out?",
+            "What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?",
+            "Does the $0.10 per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?",
+            "What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish (Trust Hub, DPA, subprocessor list)?",
+            "What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?"
+          ],
+          "markdown": "# Cloudflare Vendor Diligence Briefing\n\n**Scope:** Pricing, SLA/uptime, security and compliance, data handling, and plan limits.  \n**Evidence posture:** The evidence is limited and mostly partial. Claims remain vendor-stated or extraction-limited except where explicitly marked **fully supported**. A **contradicted** label reflects conflicting supplied extracts; it does not independently establish that the underlying vendor statement is false.\n\n## Executive assessment\n\nThe evidence is thin and mostly partial. One claim is fully supported: the **100% uptime SLA on the Business and Contract plans**. Every price, feature allowance, and the PCI DSS 4.0 statement rests on extracts that failed the strict support gate and retains attribution caveats.\n\nFive status-page or SaaS-pricing points were contradicted. As a result, incident and maintenance state is unverified in both directions: the evidence establishes neither downtime nor an SLA breach. No data-handling, plan-limit, or Trust Hub certification evidence was captured. Those areas are therefore untested, rather than cleared or faulted.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Pricing claims\n\n*Vendor-stated figures with validation status:*\n\n| Item | Figure shown | Status | Caveat |\n|---|---|---|---|\n| Free | $0/month | **Partially supported** | The extract contains the price, but plan binding was only partially established. |\n| Pro | $20/month billed annually, or $25/month monthly | **Partially supported** | The extract contains both figures, but plan and billing-term binding was only partially established. |\n| Business | $200 | **Unsupported** | No matching evidence span was captured; this is treated as an unverified draft figure rather than an asserted vendor price. |\n| Cloudflare for SaaS | <100 hostnames free; $0.10 per additional hostname | **Contradicted** | The $0.10 rate appears against Free, Pro, and Business rows, while a conflicting figure in the same extract defeats attribution to Cloudflare for SaaS. |\n| Contract | Custom; billed annually | **Unvalidated** | No matching evidence was established for the pricing or billing terms. |\n\nNo usage-based charges, overages, or associated terms are covered by the available evidence.\n\n**Source:** [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## SLA, uptime, and status observations\n\n### SLA\n\n- **Fully supported:** A 100% uptime SLA applies to both the Business and Contract plans.\n- **Partially supported:** Business uptime service credits of **1x**.\n- **Unvalidated plan-to-figure binding:** The same extract shows Contract credits of **10x (Standard)** and **25x (Premium)**.\n- **Not covered:** The measurement methodology, exclusions, credit conditions, claim deadlines, and remedies.\n\n### Status page\n\nThe following status-page points were contradicted by the supplied extract:\n\n- 'Lists active incidents'\n- 'Active incident under Workers Queues'\n- 'View of all future maintenance'\n- The status-page Help Center link point\n\nThe extract mixes an **Active incidents** heading with **No recent incidents** and **No active maintenance** text. Incident and maintenance state is therefore unverified in both directions. An **Identified** Workers Queues item concerning Workers event-subscription events appears in the extract, but its severity, duration, and SLA relevance are unknown.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/)\n\n## Security and compliance claims\n\nSecurity evidence rests on a single page extract.\n\n- **PCI DSS 4.0:** The phrase **PCI DSS 4.0 Compliance** appears in the plans-page extract, but the claim that it is a core plan feature is only partially supported. Compliance scope, attestation, and audit evidence are not established.\n- **Client-side security:** Malicious resource detection, code-change alerts, and positive blocking appear in the extract, but they are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Bot mitigation:** All bots, anomaly detection, custom CAPTCHAs, and advanced bot analytics appear in the extract, but are not tied to a named plan in validated evidence. The claim remains partially supported.\n- **Support:** A `24x7x365` support list covering ticket, chat, phone, and forum channels appears in the extract, but plan attribution is not validated.\n\nTrust Hub was fetched but produced no extracted findings. No certification list, audit scope, encryption details, control descriptions, or customer obligations were captured.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Data handling and plan limits\n\n### Data handling\n\nNo supplied evidence covers:\n\n- Collection or use of customer data\n- Data sharing\n- Retention or deletion\n- Transfer locations\n- Subprocessors\n\nTrust Hub was fetched without yielding usable extracts, so no claim can be made about how Cloudflare handles customer data. This is an **untested area**, not a negative finding.\n\n### Limits and allowances\n\n- `2,700 rules` and `1M Bulk Redirects` appear in the plans extract, but are only partially supported and are not confirmed as Contract entitlements.\n- `API Schema Validation includes 10+ schemas` is **unsupported**; no matching evidence was captured.\n- No evidence was captured on request caps, bandwidth caps, other feature quotas, fair-use terms, contractual support-response targets, or severity-handling terms.\n\n**Sources:** [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Plans](https://www.cloudflare.com/plans/)\n\n## Contradictions, unsupported claims, and evidence gaps\n\n### Contradicted\n\n- Cloudflare for SaaS hostname pricing: `<100` free and `$0.10` per additional hostname\n- Status-page active-incident listing\n- Workers Queues active-incident listing\n- Future-maintenance view\n- Status-page Help Center link\n\n### Unsupported\n\n- Business plan price of `$200`\n- `API Schema Validation includes 10+ schemas`\n\n### Fully supported\n\n- 100% uptime SLA on Business and Contract\n\n### Partially supported, with caveats retained\n\n- Free: `$0/month`\n- Pro: `$20` annual / `$25` monthly\n- Business uptime credits: `1x`\n- Contract bot mitigation, support, and client-side security\n- Contract allowances of `2,700 rules` and `1M Bulk Redirects`\n- PCI DSS 4.0\n\n### Evidence gaps\n\n- No data-handling extracts\n- No plan-limit extracts beyond the partial items above\n- No SLA-mechanics extracts\n- No certification or audit extracts\n- Zero findings extracted from Trust Hub\n- No verified source for the Business plan price\n\n> **Editorial consistency note:** The supplied draft's consolidated claim-status list grouped the Business and Contract 100% uptime SLA under “partially supported,” while its executive assessment, SLA section, and source summary classified that claim as fully supported. This briefing follows the latter classification.\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Status](https://www.cloudflarestatus.com/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/)\n\n## Open questions\n\n1. What measurement method, exclusions, credit conditions, and claim deadlines govern the 100% uptime SLA on Business and Contract, and what do the `1x` / `10x` / `25x` credit tiers actually pay out?\n2. What is the current Business plan price, and what are the annual-versus-monthly rates, usage-based charges, and minimum-commitment terms for Contract?\n3. Does the `$0.10` per-additional-hostname Cloudflare for SaaS rate still apply across Free, Pro, and Business, and on what billing cadence?\n4. What certifications, audit scope and reports, encryption practices, retention/deletion terms, transfer locations, and subprocessors does Cloudflare publish in the Trust Hub, DPA, and subprocessor list?\n5. What per-plan quotas, request/bandwidth limits, fair-use terms, and contractual support response times and severity-escalation paths apply?\n\n**Sources:** [Cloudflare Plans](https://www.cloudflare.com/plans/), [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/), [Cloudflare Status](https://www.cloudflarestatus.com/)"
+        },
+        "usage": {
+          "promptTokens": 55164,
+          "completionTokens": 47403,
+          "costUsd": 0.3928495
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.cloudflare.com/trust-hub/": ".rich-text-renderer .richtext-bold-container,.rich-text-renderer .richtext-bold-container i span{font-weight:700!important}.rich-text-renderer .rt-quote p{font-size:inherit!important;font-weight:inherit!important;margin:0!important}.rich-text-renderer ul li>span>span p{margin-bottom:24px}.rich-text-renderer ul li>span>span p:last-child{margin-bottom:0}.rich-text-renderer ol li>span>span p{margin-bottom:24px}.rich-text-renderer ol li>span>span p:last-child{margin-bottom:0}.rich-text-renderer table th span.fw7{color:#f63}@media screen and (min-width:1000px){.sticky-rich-text-renderer{max-height:700px;overflow-y:scroll;position:sticky;top:150px}}.br-checkbox{-webkit-user-select:none;user-select:none}.br-checkbox input{cursor:pointer}.br-checkbox input:checked~.checkmark{background-color:#0051c3;border-color:#0051c3}.br-checkbox input:checked~.checkmark:after{display:block}.br-checkbox .checkmark{left:0;top:0}.br-checkbox .checkmark:after{border:solid #fff;border-width:0 2px 2px 0;content:\"\";display:none;height:10px;left:8px;position:absolute;top:4px;transform:rotate(45deg);width:5px}.pay-enterprise-card .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='10' fill='none' viewBox='0 0 6 10'%3E%3Cpath stroke='%23F63' stroke-width='1.2' d='M.71.801 4.91 5 .71 9.199'/%3E%3C/svg%3E\");top:0}.feature-card{position:relative}.feature-card .ol-text{display:flex;flex-direction:column;padding:15px;position:absolute;width:100%}.feature-card .ol-text__sup{color:#003682;font-size:.8rem;font-weight:700;letter-spacing:.1rem;margin-bottom:8px;text-transform:uppercase}.feature-card .ol-text__text{color:#fff;font-size:1.5rem}@media (max-width:749px){.feature-card .ol-text{padding:25px}.feature-card .ol-text__sup{font-size:1.2rem;margin-bottom:15px}.feature-card .ol-text__text{font-size:2.5rem;line-height:2.4rem}}.element-resource-card-shadow{box-shadow:0 4px 10px #0000001f}.element-resource-card{height:100%;min-height:165px}.element-resource-card .row{height:100%;min-height:inherit}.element-resource-card .learn-more{align-self:flex-start;font-size:14px;letter-spacing:-.32px;line-height:normal}.element-resource-card .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='11' fill='none' viewBox='0 0 7 11'%3E%3Cpath stroke='%23F63' stroke-width='1.2' d='M1 1.301 5.199 5.5 1 9.699'/%3E%3C/svg%3E\")}.element-resource-card .element-resource-card--image-col img{width:100%}.element-resource-card:not(.element-resource-card--block) .element-resource-card--content-col{padding-right:16px!important}.element-resource-card:not(.element-resource-card--block) img{height:100%;object-fit:cover;object-position:center}.element-resource-card .element-resource-card-description>p:last-of-type{margin-bottom:0}.element-resource-card .element-resource-card-description>p:first-of-type{margin-top:0}.blade-card-carousel-wrapper{background-position:100% 100%}@media (max-width:749px){.blade-card-carousel-wrapper{background-size:contain}}@media (min-width:750px) and (max-width:1001px){.blade-card-carousel-wrapper{background-size:auto}}@media (min-width:1000px){.blade-card-carousel-wrapper{background-size:cover}}.blade-card-carousel-wrapper .carousel-arrow svg{height:19px;width:19px}.featured-company-logos{row-gap:32px}@media screen and (min-width:750px){.featured-company-logos{row-gap:48px}}.featured-company-logo{text-align:center}.featured-company-logo img{height:50px;max-width:100%;object-fit:contain;object-position:center}#blade-featured-solutions--container{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#f63,#f68c1f,#fbad41) border-box;padding:48px 66px}@media screen and (max-width:576px){#blade-featured-solutions--container{background:none;padding:0}#blade-featured-solutions--container .row .featured-solutions-column:not(:last-child){margin-bottom:48px}}.featured-statistics--title{max-width:100%;width:900px}.featured-statistics--quote:before{content:\"“\"}.featured-statistics--quote:after{content:\"”\"}.featured-statistics--quote-logo{height:40px}@media (max-width:749px){.blade-full-width-hero-background-image-wrapper .features-wrapper{flex-direction:column;flex-wrap:nowrap;order:1}.blade-full-width-hero-background-image-wrapper .features-wrapper>div{max-width:none;padding-top:48px}.blade-full-width-hero-background-image-wrapper .features-image-wrapper{display:flex;flex-direction:column-reverse;margin-bottom:48px}.blade-full-width-hero-background-image-wrapper .features-image-wrapper .features-image{order:2}}@media (min-width:3200px){.blade-full-width-hero-wrapper .blade-full-width-hero-background-image{background-size:cover!important}}.blade-full-width-hero-wrapper .tertiary-button-wrapper{display:flex;justify-content:center;width:100%!important}.blade-full-width-hero-wrapper .tertiary-button{width:272px!important}@media (max-width:749px){.blade-full-width-hero-wrapper .tertiary-button{width:100%!important}}.blade-full-width-hero-wrapper .copy{max-width:352px}.blade-full-width-hero-wrapper .copy>p{margin-top:0}.hero-tab-label{border-bottom:1px solid #ececec;color:#c6c6c6;font-size:18px;font-weight:600;line-height:24px}.hero-tab-label--active{border-bottom:1px solid #f63;color:#f63}.hero-tab-wrapper:hover .hero-tab-label--inactive{border-bottom:1px solid #000;color:#000}.hero-tab-wrapper:hover .tab-text--inactive{color:#000}.hero-tab-content{padding:16px 0;text-align:center}.tab-text{color:#777;font-size:16px;font-weight:400;line-height:24px}.tab-text--active{color:#000;font-size:16px;font-weight:600}.tab-arrow{color:#f63;float:left}.hero-section-top{margin-bottom:60px;min-height:400px}.hero-section-top .row{max-height:400px}.hero-media{height:308px;overflow:hidden;position:relative}.hero-media img,.hero-media video{height:100%;width:100%}.hero-section-bottom .col{padding:0}.hero-promotional-banner-wrapper{border-radius:8px;box-shadow:0 4px 12px 0 #0000001f;position:relative}.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{border-radius:8px;content:\"\";display:block;height:100%;position:absolute;width:115px}@media (max-width:549px){.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{background:none!important}}@media (max-width:749px){.hero-promotional-banner-wrapper:after,.hero-promotional-banner-wrapper:before{background-size:cover!important}}.hero-promotional-banner-wrapper:before{background:url(/img/icons/orange/new/flare_left.svg) no-repeat 50%;left:0;right:0}.hero-promotional-banner-wrapper:after{background:url(/img/icons/orange/new/flare_right.svg) no-repeat 50%;right:0;top:0}.hero-promotional-banner-wrapper>div{border-color:#0000;display:flex;justify-content:center;max-width:75%;min-height:53px;padding:0;z-index:1}@media (max-width:749px){.hero-promotional-banner-wrapper>div{flex-wrap:wrap;padding-bottom:10px;text-align:center}}.hero-promotional-banner-wrapper .lh-copy{background-color:initial!important;color:#f63!important;font-weight:500!important;margin-right:24px;padding-right:0!important}@media (min-width:1000px){.hero-promotional-banner-wrapper .learn-more{margin-left:24px}}.hero-promotional-banner-wrapper .learn-more:after{content:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='15' fill='none' stroke-width='1.2' viewBox='0 0 8 15'%3E%3Cpath fill='%23f63' d='m1.708.5-1 1 4 4-4 4 1 1 5-5-5-5Z'/%3E%3C/svg%3E\");margin-left:0;position:relative;top:5px}.column-content-card-description>*{color:#000!important;font-size:18px!important}.inline-title-column-card-icon{max-height:30px;max-width:30px}.parallax-hero-wrapper .parallax-hero{align-items:center;display:flex}.parallax-hero-wrapper .old-parallax-hero{background-color:#fafafa;transition:opacity .1s ease-in-out;will-change:opacity}@media (min-width:750px){.parallax-hero-wrapper .old-parallax-hero{position:sticky;top:0}}@media only screen and (max-width:767px){.parallax-hero-wra",
+      "https://www.cloudflarestatus.com/": "Skip to main content Support (opens in new tab) Dashboard (opens in new tab) Local time Showing local times Overview Services & Sites Locations History Cloudflare System Status Subscribe to updates Active incidents Changes to Cloudflare Workers are not producing Event Subscription events Identified Workers Queues Identified Recent incidents View All No recent incidents Active maintenance View All No active maintenance View all future maintenance About Us (opens in new tab) Developers (opens in new tab) Help Center (opens in new tab) Community (opens in new tab) Dashboard (opens in new tab) Status API RSS Feeds Notifications",
+      "https://www.cloudflare.com/plans/": "Products Solutions Resources Pricing Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login Dashboard Contact sales Start building Dashboard Language & region English español (España) français Deutsch italiano português (Brasil) 中文（简体） 日本語 한국어 中文（繁體） Login <astro-island uid=\"1onach\" prefix=\"r3\" component-url=\"/_astro/_pricing-section.DklxoljS.js\" component-export=\"PricingSection\" renderer-url=\"/_astro/client.BobvjJnu.js\" props=\"{\"title\":[0,\"Scale predictably\"],\"subtitle\":[0,\"Pay only for what you use. Simple, transparent pricing for all Cloudflare products\"],\"platformTabs\":[1,[[0,{\"title\":[0,\"Network & CDN\"],\"subtitle\":[0,\"CDN, security, and performance\"],\"icon\":[0,\"globePin\"],\"slug\":[0,\"application-services\"]}],[0,{\"title\":[0,\"SASE / Zero Trust\"],\"subtitle\":[0,\"Employees, apps, email, and data\"],\"icon\":[0,\"passwordLock\"],\"slug\":[0,\"sase\"]}],[0,{\"title\":[0,\"Compute & Storage\"],\"subtitle\":[0,\"Serverless apps, data, AI, and observability\"],\"icon\":[0,\"flash\"],\"slug\":[0,\"developer-platform\"]}]]],\"appServicesData\":[0,{\"tiers\":[1,[[0,{\"slug\":[0,\"free\"],\"name\":[0,\"Free\"],\"description\":[0,\"For personal or hobby projects that aren't business-critical.\"],\"price\":[0,\"$0\"],\"billing\":[0,\"/month\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up\"]}],[0,{\"slug\":[0,\"pro\"],\"name\":[0,\"Pro\"],\"description\":[0,\"For professional websites that aren't business-critical.\"],\"price\":[0,\"$20\"],\"billing\":[0,\"/mo billed annually, or $25/mo billed monthly\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up?pt=p\"]}],[0,{\"slug\":[0,\"business\"],\"name\":[0,\"Business\"],\"description\":[0,\"For small businesses operating online.\"],\"price\":[0,\"$200\"],\"billing\":[0,\"/mo billed annually, or $250/mo billed monthly\"],\"cta\":[0,\"Get started\"],\"ctaHref\":[0,\"https://dash.cloudflare.com/sign-up?pt=b\"],\"highlighted\":[0,true]}],[0,{\"slug\":[0,\"contract\"],\"name\":[0,\"Contract\"],\"description\":[0,\"For mission-critical applications that are core to your business.\"],\"price\":[0,\"Custom\"],\"billing\":[0,\"Billed annually\"],\"cta\":[0,\"See plans\"],\"ctaHref\":[0,\"https://www.cloudflare.com/plans/enterprise/\"]}]]],\"featureGroups\":[1,[[0,{\"groupName\":[0,\"Core Features\"],\"rows\":[1,[[0,{\"feature\":[0,\"Fast, Easy-to-use DNS\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Unmetered DDoS Protection\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"CDN\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Universal SSL Certificate\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Free Managed Ruleset\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Web Application Firewall (WAF)\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Lossless Image Optimization\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Accelerated Mobile Pages (AMP)\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"PCI DSS 4.0 Compliance\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Uptime SLA\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"100%\"],\"contract\":[0,\"100%\"]}]}],[0,{\"feature\":[0,\"Uptime Service Credits\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,\"1x\"],\"contract\":[0,\"10x (Standard); 25x (Premium)\"]}]}],[0,{\"feature\":[0,\"Single-Sign-On (SSO) Support\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Network Prioritization\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,true]}]}],[0,{\"feature\":[0,\"Role-based Account Control\"],\"values\":[0,{\"free\":[0,true],\"pro\":[0,true],\"business\":[0,true],\"contract\":[0,true]}]}]]]}],[0,{\"groupName\":[0,\"Support\"],\"rows\":[1,[[0,{\"feature\":[0,\"Support Options\"],\"values\":[0,{\"free\":[0,\"Community forums + docs\"],\"pro\":[0,\"Tickets + Community Forums\"],\"business\":[0,\"Tickets + Chat + Community Forums\"],\"contract\":[0,\"24x7x365 Tickets + Chat + Phone + Community Forums\"]}]}]]]}],[0,{\"groupName\":[0,\"Rules & Routing\"],\"rows\":[1,[[0,{\"feature\":[0,\"Cloudflare Rules\"],\"values\":[0,{\"free\":[0,\"70 rules + 10K Bulk Redirects\"],\"pro\":[0,\"225 rules + 25K Bulk Redirects\"],\"business\":[0,\"450 rules + 50K Bulk Redirects\"],\"contract\":[0,\"2,700 rules + 1M Bulk Redirects\"]}]}]]]}],[0,{\"groupName\":[0,\"Security\"],\"rows\":[1,[[0,{\"feature\":[0,\"Bot Mitigation\"],\"values\":[0,{\"free\":[0,\"Simple bots\"],\"pro\":[0,\"Easy-to-detect bots\"],\"business\":[0,\"Sophisticated bots + basic bot analytics\"],\"contract\":[0,\"All bots, anomaly detection, custom CAPTCHAs, advanced bot analytics\"]}]}],[0,{\"feature\":[0,\"API Schema Validation\"],\"values\":[0,{\"free\":[0,\"Up to 5 schemas\"],\"pro\":[0,\"Up to 5 schemas\"],\"business\":[0,\"Up to 10 schemas\"],\"contract\":[0,\"10+ schemas\"]}]}],[0,{\"feature\":[0,\"API Shield\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"Client-Side Security\"],\"values\":[0,{\"free\":[0,\"Script monitoring\"],\"pro\":[0,\"Script monitoring\"],\"business\":[0,\"Additional resource monitoring + alerts\"],\"contract\":[0,\"Malicious resource detection, code change alerts, positive blocking\"]}]}],[0,{\"feature\":[0,\"AI Security for Apps\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"L3 Network DDoS (Magic Transit)\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}],[0,{\"feature\":[0,\"China Network Access\"],\"values\":[0,{\"free\":[0,false],\"pro\":[0,false],\"business\":[0,false],\"contract\":[0,\"Custom Pricing\"]}]}]]]}],[0,{\"groupName\":[0,\"Platform\"],\"rows\":[1,[[0,{\"feature\":[0,\"Cloudflare for SaaS\"],\"values\":[0,{\"free\":[0,\"<100 hostnames free, $0.10/additional\"],\"pro\":[0,\"<100 hostnames free, $0.10/additional\"],\"business\":[0,\"<100 hostnames free, $0.10/additional\"],\"contract\":[0,\"Custom Pricing\"]}]}]]]}]]],\"addOnsTitle\":[0,\"Get more from Cloudflare\"],\"addOnsDescription\":[0,\"Take your performance and security even further with Cloudflare's paid add-ons.\"],\"addOnCategories\":[1,[[0,{\"slug\":[0,\"performance\"],\"label\":[0,\"Performance\"],\"addOns\":[1,[[0,{\"name\":[0,\"Smart Shield + Argo Smart Routing\"],\"description\":[0,\"Optimized routes across the Cloudflare network for faster, more reliable, secure responses. Includes Smart Routing and Tiered Caching.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/argo-smart-routing/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Load Balancing\"],\"description\":[0,\"Local and global traffic load balancing, geographic routing, health checks, and failover for continuous availability.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/load-balancing/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Stream\"],\"description\":[0,\"Video storage, encoding, and playback. Pro and Business plans get 100 free minutes of video stored and 10,000 minutes of delivery.\"],\"price\":[0,\"Starting at $5/mo\"],\"href\":[0,\"https://www.cloudflare.com/products/cloudflare-stream/\"],\"ctaText\":[0,\"Activate\"]}],[0,{\"name\":[0,\"Automatic Platform Optimization (APO)\"],\"description\":[0,\"WordPress optimization with CDN, intelligent caching, and other key optimizations. Go up to 300% faster.\"],\"price\":[0,\"$5/mo (Free plan); included with Pro/Biz/Ent\"],\"href\":[0,\"https://www.cloudflare.com/automatic-platform-optimization/wordpress/\"],\"ctaText\":[0,\"Speed Up My Site\"]}],[0,{\"name\":[0,\"Cache Reserve\"],\"description\":[0,\"Persistent object storage for cache, eliminates egress costs while saving your origin servers from un"
+    },
+    "finishedAt": "2026-12-05T19:09:59.174Z"
+  }
+}
