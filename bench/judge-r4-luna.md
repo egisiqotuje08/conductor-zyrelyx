@@ -1,21 +1,20 @@
 # Independent judge: openai-gpt6-luna-standard
 
-Architecture: 8.4/10 — The pack documents a well-separated scheduler, runner, router, tools, and SQLite store, with concrete limits, failure policies, and live crash-resume evidence. The 77 passing tests and fault-injection coverage are strong prototype evidence. I’m not scoring this as production-grade: it is explicitly single-node, and the evidence does not establish independent code review or sustained-load behavior.
+Architecture: 8.6/10 — Strong engineering evidence: modular DAG execution, bounded concurrency, retries and failure policies, SQLite persistence, SSE replay, SSRF controls, 77 passing tests, and a live crash-resume test. The single-node limitation is clearly stated. The score stops short of exceptional because most implementation evidence is summarized rather than independently inspected here, and the deployment is not shown to have production-scale reliability.
 
-Innovation: 7.5/10 — Claim-level blind entailment, falsification checks, and a fail-closed evidence gate give the product a meaningful angle beyond a generic multi-agent wrapper. The engineering is thoughtful, but the underlying workflow—agents gathering and summarizing vendor pages—is not itself novel, and the benchmark’s strongest result is still a sensitivity analysis rather than the pre-registered headline audit.
+Innovation: 7.4/10 — Multi-agent orchestration and vendor diligence are not novel by themselves. The claim-level blind verification, falsification step, fail-closed support gate, and unusually candid benchmark disclosures provide meaningful differentiation, but the core approach remains an evolution of existing agent and retrieval patterns.
 
-Utility: 6.7/10 — Vendor diligence is a real use case, and citations, surfaced gaps, and replayable traces could make audits easier to review. But the measured median is about 8.4 minutes and 101,093 tokens per audit, versus 52 seconds and 10,458 tokens for the baseline. Ten tasks, two repetitions, model-based labeling, and an incomplete headline audit limit confidence in the quality advantage.
+Utility: 6.7/10 — Vendor diligence is a concrete use case, and the benchmark suggests gains over a single-prompt baseline. But the headline result is only a sensitivity pair that shares a model family with Conductor; the independent held-out evaluation is small, has low labeler agreement, and finds a Conductor false support. A median audit takes about 8–10 minutes and costs roughly $0.41, limiting practical throughput.
 
-Demo: 8.2/10 — The pack provides a live deployment, a short demo video, screenshots, a replayable run, and a clear walkthrough. The test output and crash-resume log add useful verification. The benchmark presentation is candid about its pending headline result, but that unresolved result weakens the central demo claim.
+Demo: 8.2/10 — The pack describes a live deployment, an end-to-end video, replayable run data, screenshots, and a benchmark panel. Tests and crash-resume evidence support the walkthrough. The evidence is substantial, though the video and screenshots themselves are referenced rather than presented in the pack.
 
-Weighted total: 7.71/10  
-Rank prediction: 18 of 236 (range 8–35)
+Weighted total: 7.77/10  
+Rank prediction: 18 of 236 (range 10–30)
 
 Weakest points & fixes:
-1. **Headline benchmark incomplete and labeler independence limited.** Finish the pre-registered GLM+Kimi audit, publish the complete labels and adjudication, and add a human-reviewed sample so the headline quality claim does not rely on a sensitivity pair that includes a Conductor model family.
-2. **Audit latency and token use undermine practical adoption.** Profile the slowest stages, reduce repeated verification calls where safe, and publish a quality-versus-latency/cost curve with a target budget for routine audits.
-3. **Benchmark scale is small.** Expand the pinned task set and repetitions, and include less favorable source conditions; report uncertainty and failure cases alongside aggregate scores.
-4. **Single-node deployment limits scaling.** Keep the limitation explicit, but demonstrate a documented backup/restore and load test, or add a shared durable store and worker coordination if multi-node use is a goal.
+1. **Latency and token cost:** Median audits take over eight minutes and use roughly 101k tokens. Profile cost and time by stage, then cut redundant verification or batch work while preserving the fail-closed gate; publish the resulting quality-versus-cost comparison.
+2. **Benchmark confidence:** The headline audit is incomplete, and held-out results include a Conductor false support with only 65.7% labeler agreement. Complete the pre-registered independent headline labeling and expand the frozen evaluation to more unseen vendors, reporting disagreements and confidence intervals.
+3. **Demo evidence accessibility:** The pack references, but does not include, the video and screenshots. Embed the short end-to-end walkthrough and one evidence-inspector view directly in the submission.
 
-Verdict: This looks like a strong, carefully engineered hackathon entry, but I would not yet call it the likely winner: its auditability and reliability evidence stand out, while the headline benchmark is incomplete and the measured cost and latency are substantial. The single change most likely to raise the score is to complete the independent headline audit and publish its full results; that would either validate the main differentiator or expose exactly what needs improvement.
+Verdict: This is a strong, unusually well-instrumented prototype and could place highly, but I would not call it a likely winner: the independent evidence for its central accuracy claim is incomplete, and the demonstrated quality comes with substantial latency and cost. The single change most likely to raise the score is to reduce audit time and token use substantially without weakening the verification gate, then validate that tradeoff on a broader held-out set.
 
