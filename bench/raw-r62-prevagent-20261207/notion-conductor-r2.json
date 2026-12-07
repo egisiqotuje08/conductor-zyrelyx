@@ -1,0 +1,3149 @@
+{
+  "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+  "wallMs": 219060,
+  "run": {
+    "id": "f50b996c-5a03-4961-b339-862adebf277d",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Notion as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.notion.com/security",
+      "https://status.notion.so/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-06T18:22:04.533Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research https://www.notion.com/security",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.notion.com/security",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research https://status.notion.so/",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.notion.so/",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Analyze findings",
+          "dependsOn": [
+            "r1",
+            "r2"
+          ],
+          "input": {}
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Blind-check claims",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {}
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Write briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {}
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {}
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:22:05.026Z",
+        "finishedAt": "2026-12-06T18:22:05.288Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research https://www.notion.com/security",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.notion.com/security",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research https://status.notion.so/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.notion.so/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Analyze findings",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {}
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Blind-check claims",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Write briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {}
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:22:05.862Z",
+        "finishedAt": "2026-12-06T18:22:35.948Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion offers free access.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Get Notion free",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion infrastructure has multi-region failover capabilities.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "multi-region failover capabilities",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion encrypts data in transit with TLS 1.2 or higher and at rest with AES-256.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "encrypted in transit (TLS 1.2 or higher) and at rest (AES-256)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5",
+              "evidenceVerified": true,
+              "entailmentScore": 0.846,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion conducts annual external third-party penetration tests.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Annual, external, third-party performed penetration tests",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Specified-region data storage is available to Enterprise customers only.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "stored in your specified region. Available to Enterprise customers only.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion keeps data only as long as needed to provide its services.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion keeps data only as long as needed to provide our services",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Customer data is never used to train AI models.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Customer data is never used to train AI models",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:22:06.044Z",
+        "finishedAt": "2026-12-06T18:23:21.702Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists five Core Services components.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Core Services 5 components",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion reports its systems are fully operational with no known issues.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "The status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Login and user accounts is a Core Services component.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Login and user accounts",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Core Services includes Databases, Search, and Notifications.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Databases Databases Search Search Notifications Notifications",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion AI includes Notion Agent and Enterprise Search.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Notion Agent Notion Agent Enterprise Search Enterprise Search",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:23:21.714Z",
+        "finishedAt": "2026-12-06T18:24:31.255Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Notion offers free access.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion encrypts data in transit with TLS 1.2 or higher.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion encrypts data at rest with AES-256.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion conducts annual external third-party penetration tests.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion specified-region data storage is available to Enterprise customers only.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion keeps data only as long as needed to provide its services.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion Core Services lists five components.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion its systems are fully operational with no known issues.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion’s status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion Core Services includes Databases, Search, and Notifications.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion AI includes Notion Agent and Enterprise Search.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion provides security alerting for 24/7 incident response.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion provides automated cross-region backups.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion directs security issues to [email protected].",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion infrastructure is built on highly available cloud services.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The displayed system-status period runs from September 2026 to December 2026.",
+              "support": [
+                "https://status.notion.so/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion tests its Disaster Recovery.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Paid-plan prices, Enterprise pricing, Notion AI charges, discounts, and billing terms are not provided.",
+            "No SLA, uptime target, historical uptime, service-credit policy, or SLA exclusions are provided.",
+            "No support channels, response targets, support hours, or Enterprise support inclusions are provided.",
+            "No usage limits for seats, storage, API requests, automations, or AI consumption are provided.",
+            "No incident history, maintenance schedule, integration coverage, or names for two Core Services components are provided.",
+            "Audit reports, certification scope, penetration-test scope, deletion schedules, backup retention, subprocessors, and data-transfer details are not provided.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 20,
+            "represented": 17,
+            "autoAdded": 6,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://status.notion.so/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "sla_uptime",
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://www.notion.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "sla_uptime",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 6,
+              "thinTopicsBefore": [
+                "sla_uptime",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 2,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 6,
+                "findings": 5,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 3,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 3,
+                "findings": 5,
+                "substance": true
+              },
+              "integrations": {
+                "points": 3,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:24:31.264Z",
+        "finishedAt": "2026-12-06T18:24:39.198Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Notion offers free access.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: “Get Notion free” supports the claim. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly.",
+                "CCPA Notion complies with California privacy laws, including CCPA and CPRA, which grant rights such as data access, deletion, and opt-out of data sale.",
+                "Get Notion free Request a demo We shape our tools, and thereafter our tools shape us."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.75 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.75,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion encrypts data in transit with TLS 1.2 or higher.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly specifies TLS 1.2 or higher. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion encrypts data at rest with AES-256.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states AES-256 encryption at rest. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence lists annual audits and all named standards. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Compliance Audit and Compliance Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more!"
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion conducts annual external third-party penetration tests.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence specifies annual external third-party tests.]",
+              "evidenceSpans": [
+                "Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications.",
+                "Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources.",
+                "Penetration tests are available on the Notion Trust Center."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.875,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion specified-region data storage is available to Enterprise customers only.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence says data residency is Enterprise-only.]",
+              "evidenceSpans": [
+                "Logging in and out of Notion Your Data, Your Rules You decide what data to enter into the platform, and what you retain and delete, with backup controls for continuity.” Back up your data Data Residency Ensure your data is stored in your specified region.",
+                "Available to Enterprise customers only.",
+                "HIPAA and HITECH Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.889,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion keeps data only as long as needed to provide its services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states retention only as needed Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "How Notion protects against prompt injection risks Privacy Our Terms and Privacy Policies Data retention & deletion Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy.",
+                "Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.972,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.93,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion Core Services lists five components.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence labels Core Services as five components. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion its systems are fully operational with no known issues.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence reports fully operational without known issues. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems."
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.57 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.571,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion’s status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Status page explicitly displays the stated date range. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/",
+                "https://status.notion.so/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                },
+                {
+                  "url": "https://status.notion.so/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion Core Services includes Databases, Search, and Notifications.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence lists all three named Core Services.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion AI includes Notion Agent and Enterprise Search.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Both components appear under Notion AI. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1",
+                "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms.",
+                "Marshall McLuhan Product Features What's New Notion AI Pricing Request a demo Download Explore more Resources Customer stories Connections Marketplace Help Center Academy Community Company About us Careers Security Status Terms & privacy Your privacy rights Notion for Enterprise Small businesses Startups Developers Explore more English (US) English (US) Bahasa Indonesia Dansk Deutsch English (UK) Español (España) Español (Latinoamérica) Français (France) Italiano Nederlands Norsk Português (Brasil) Suomi Svenska Tiếng Việt עברית العربية ภาษาไทย 한국어 日本語 简体中文 繁體中文 Cookie settings © 2026 Notion Labs,"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion provides security alerting for 24/7 incident response.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly mentions 24/7 security alerting.]",
+              "evidenceSpans": [
+                "Centralized security information and event management (SIEM) logging and security alerting for 24/7 incident response.",
+                "Notion bug bounty 24/7 Incident Response Defense-in-depth monitoring using network and host-based IDS/IPS."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion provides automated cross-region backups.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states automated cross-region backups. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Backups Automated cross region backups to protect your data against accidental loss or corruption."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion directs security issues to [email protected].",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence gives the security-issue contact address. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "HIPAA configuration Contact us about security issues: [email protected] Contact us with platform safety or account-integrity issues: [email protected] Learn about our enterprise plan Interested in advanced security and control?"
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion infrastructure is built on highly available cloud services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence describes highly available cloud infrastructure. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "The displayed system-status period runs from September 2026 to December 2026.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly shows September through December 2026. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/",
+                "https://status.notion.so/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.38 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.375,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                },
+                {
+                  "url": "https://status.notion.so/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion tests its Disaster Recovery.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states the disaster recovery plan is tested annually. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Disaster Recovery and Business Continuity Notion maintains a comprehensive Disaster Recovery (DR) and Business Continuity Plan (BCP) that is tested annually to verify its effectiveness.",
+                "Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources.",
+                "Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            }
+          ],
+          "entailment": {
+            "batchPairs": 18,
+            "confirmPairs": 4,
+            "fastPathPairs": 4,
+            "skippedConfirmPairs": 10,
+            "blindCalls": 2,
+            "cache": {
+              "hits": 5,
+              "misses": 17,
+              "stores": 17,
+              "entries": 640,
+              "persistent": true
+            },
+            "supported": 8,
+            "candidates": 18
+          },
+          "gateAdaptation": {
+            "triggered": false,
+            "supported": 8,
+            "candidates": 18
+          }
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:24:39.239Z",
+        "finishedAt": "2026-12-06T18:25:15.493Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "title": "Notion Vendor Diligence Briefing",
+          "summary": "Notion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.",
+          "sections": [
+            {
+              "heading": "Pricing and Commercial Terms",
+              "body": "No paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Security, Compliance, and Resilience",
+              "body": "Notion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "Notion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?",
+            "What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?",
+            "Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?",
+            "What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?"
+          ]
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:25:15.514Z",
+        "finishedAt": "2026-12-06T18:25:15.536Z",
+        "_gen": 1,
+        "abandoned": false,
+        "output": {
+          "markdown": "# Notion Vendor Diligence Briefing\n\nNotion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.\n\n## Pricing and Commercial Terms\n\nNo paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Security, Compliance, and Resilience\n\nNotion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.\n\nCitations: https://www.notion.com/security\n\n## Data Handling\n\nThe supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.\n\nCitations: https://www.notion.com/security\n\n## Availability and SLA\n\nNotion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Claim confidence ledger\n\nSupported by cited evidence: 8/18 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Notion offers free access. | partially_supported | partially_supported:high | 0.75 |\n| Notion encrypts data in transit with TLS 1.2 or higher. | partially_supported | partially_supported:high | 0.83 |\n| Notion encrypts data at rest with AES-256. | partially_supported | partially_supported:high | 0.83 |\n| Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5. | supported_by_cited_evidence | supported | 1.00 |\n| Notion conducts annual external third-party penetration tests. | supported_by_cited_evidence | supported | 0.88 |\n| Notion specified-region data storage is available to Enterprise customers only. | supported_by_cited_evidence | supported | 0.89 |\n| Notion keeps data only as long as needed to provide its services. | supported_by_cited_evidence | supported | 1.00 |\n| Notion Core Services lists five components. | partially_supported | partially_supported:low | 0.67 |\n| Notion its systems are fully operational with no known issues. | partially_supported | partially_supported:low | 0.57 |\n| Notion’s status page displays a Sep 2026 - Dec 2026 system-status range. | partially_supported | partially_supported:low | 0.67 |\n| Notion Core Services includes Databases, Search, and Notifications. | supported_by_cited_evidence | supported | 0.86 |\n| Notion AI includes Notion Agent and Enterprise Search. | partially_supported | partially_supported:high | 0.83 |\n| Notion provides security alerting for 24/7 incident response. | supported_by_cited_evidence | supported | 0.86 |\n| Notion provides automated cross-region backups. | partially_supported | partially_supported:low | 0.67 |\n| Notion directs security issues to [email protected]. | partially_supported | partially_supported:low | 0.67 |\n| Notion infrastructure is built on highly available cloud services. | supported_by_cited_evidence | supported | 1.00 |\n| The displayed system-status period runs from September 2026 to December 2026. | partially_supported | partially_supported:low | 0.38 |\n| Notion tests its Disaster Recovery. | supported_by_cited_evidence | supported | 1.00 |\n\n## Open questions\n\n- What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?\n- What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?\n- Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?\n- What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?\n"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:23:43.022Z",
+        "finishedAt": "2026-12-06T18:24:31.233Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-06T18:24:31.233Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "The displayed system-status period runs from September 2026 to December 2026.",
+              "sourceUrl": "https://status.notion.so/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "sla_uptime",
+            "support"
+          ],
+          "sourceUrl": "https://status.notion.so/"
+        }
+      },
+      "gr2": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T18:23:43.026Z",
+        "finishedAt": "2026-12-06T18:24:31.241Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-06T18:24:31.241Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion provides security alerting for 24/7 incident response.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "security alerting for 24/7 incident response",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion provides automated cross-region backups.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Automated cross region backups",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion directs security issues to [email protected].",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Contact us about security issues: [email protected]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion infrastructure is built on highly available cloud services.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "highly available cloud services",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion tests its Disaster Recovery and Business Continuity Plan annually.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Disaster Recovery and Business Continuity Plan (BCP) that is tested annually",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "sla_uptime",
+            "support"
+          ],
+          "sourceUrl": "https://www.notion.com/security"
+        }
+      }
+    },
+    "usage": {
+      "promptTokens": 27193,
+      "completionTokens": 36237,
+      "costUsd": 0.2810476,
+      "byStage": {
+        "researcher": {
+          "promptTokens": 6410,
+          "completionTokens": 17810,
+          "calls": 2
+        },
+        "analyst": {
+          "promptTokens": 2514,
+          "completionTokens": 3470,
+          "calls": 1
+        },
+        "gap_research": {
+          "promptTokens": 6292,
+          "completionTokens": 8304,
+          "calls": 2
+        },
+        "blind_fast": {
+          "promptTokens": 4024,
+          "completionTokens": 902,
+          "calls": 1
+        },
+        "blind_strong": {
+          "promptTokens": 2493,
+          "completionTokens": 400,
+          "calls": 1
+        },
+        "writer": {
+          "promptTokens": 5460,
+          "completionTokens": 5351,
+          "calls": 1
+        }
+      }
+    },
+    "result": {
+      "title": "Notion Vendor Diligence Briefing",
+      "summary": "Notion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.",
+      "sections": [
+        {
+          "heading": "Pricing and Commercial Terms",
+          "body": "No paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.",
+          "citations": [
+            "https://www.notion.com/security",
+            "https://status.notion.so/"
+          ]
+        },
+        {
+          "heading": "Security, Compliance, and Resilience",
+          "body": "Notion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.",
+          "citations": [
+            "https://www.notion.com/security"
+          ]
+        },
+        {
+          "heading": "Data Handling",
+          "body": "The supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.",
+          "citations": [
+            "https://www.notion.com/security"
+          ]
+        },
+        {
+          "heading": "Availability and SLA",
+          "body": "Notion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.",
+          "citations": [
+            "https://www.notion.com/security",
+            "https://status.notion.so/"
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?",
+        "What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?",
+        "Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?",
+        "What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?"
+      ],
+      "markdown": "# Notion Vendor Diligence Briefing\n\nNotion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.\n\n## Pricing and Commercial Terms\n\nNo paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Security, Compliance, and Resilience\n\nNotion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.\n\nCitations: https://www.notion.com/security\n\n## Data Handling\n\nThe supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.\n\nCitations: https://www.notion.com/security\n\n## Availability and SLA\n\nNotion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Claim confidence ledger\n\nSupported by cited evidence: 8/18 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Notion offers free access. | partially_supported | partially_supported:high | 0.75 |\n| Notion encrypts data in transit with TLS 1.2 or higher. | partially_supported | partially_supported:high | 0.83 |\n| Notion encrypts data at rest with AES-256. | partially_supported | partially_supported:high | 0.83 |\n| Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5. | supported_by_cited_evidence | supported | 1.00 |\n| Notion conducts annual external third-party penetration tests. | supported_by_cited_evidence | supported | 0.88 |\n| Notion specified-region data storage is available to Enterprise customers only. | supported_by_cited_evidence | supported | 0.89 |\n| Notion keeps data only as long as needed to provide its services. | supported_by_cited_evidence | supported | 1.00 |\n| Notion Core Services lists five components. | partially_supported | partially_supported:low | 0.67 |\n| Notion its systems are fully operational with no known issues. | partially_supported | partially_supported:low | 0.57 |\n| Notion’s status page displays a Sep 2026 - Dec 2026 system-status range. | partially_supported | partially_supported:low | 0.67 |\n| Notion Core Services includes Databases, Search, and Notifications. | supported_by_cited_evidence | supported | 0.86 |\n| Notion AI includes Notion Agent and Enterprise Search. | partially_supported | partially_supported:high | 0.83 |\n| Notion provides security alerting for 24/7 incident response. | supported_by_cited_evidence | supported | 0.86 |\n| Notion provides automated cross-region backups. | partially_supported | partially_supported:low | 0.67 |\n| Notion directs security issues to [email protected]. | partially_supported | partially_supported:low | 0.67 |\n| Notion infrastructure is built on highly available cloud services. | supported_by_cited_evidence | supported | 1.00 |\n| The displayed system-status period runs from September 2026 to December 2026. | partially_supported | partially_supported:low | 0.38 |\n| Notion tests its Disaster Recovery. | supported_by_cited_evidence | supported | 1.00 |\n\n## Open questions\n\n- What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?\n- What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?\n- Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?\n- What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?\n",
+      "sourcesFreshness": [
+        {
+          "url": "https://www.notion.com/security",
+          "capturedAt": "2026-12-06T18:22:10.743Z",
+          "sha256Short": "0b021638ac7e",
+          "freshness": "fresh"
+        },
+        {
+          "url": "https://status.notion.so/",
+          "capturedAt": "2026-12-06T18:22:11.932Z",
+          "sha256Short": "33670cfdb43c",
+          "freshness": "fresh"
+        }
+      ],
+      "auditIncomplete": false
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-06T18:22:05.026Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:05.156Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research https://www.notion.com/security",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.notion.com/security",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research https://status.notion.so/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.notion.so/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Analyze findings",
+              "dependsOn": [
+                "r1",
+                "r2"
+              ],
+              "input": {}
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Blind-check claims",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Write briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {}
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:05.862Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.notion.com/security",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:06.044Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://status.notion.so/",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:06.177Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.notion.com/security",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:06.357Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://status.notion.so/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:10.796Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.notion.com/security",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.notion.com/security"
+        },
+        "result": {
+          "url": "https://www.notion.com/security",
+          "finalUrl": "https://www.notion.com/security",
+          "status": 200,
+          "title": "Notion Security & Compliance | SOC 2 Certified, trusted by Enterprises",
+          "textLength": 8000,
+          "capturedAt": "2026-12-06T18:22:10.743Z",
+          "sha256Short": "0b021638ac7e",
+          "freshness": "fresh",
+          "textPreview": "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what’s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion Request a demo Log in Log in Notion security Security @ Notion Your security, safety, and privacy is our top priority — and we build Notion accordingly. Notion maintains a"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:11.932Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://status.notion.so/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.notion.so/"
+        },
+        "result": {
+          "url": "https://status.notion.so/",
+          "finalUrl": "https://www.notion-status.com/",
+          "status": 200,
+          "title": "Notion Status",
+          "textLength": 485,
+          "capturedAt": "2026-12-06T18:22:11.932Z",
+          "sha256Short": "33670cfdb43c",
+          "freshness": "fresh",
+          "textPreview": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:22:35.944Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.notion.com/security",
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion offers free access.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Get Notion free",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion infrastructure has multi-region failover capabilities.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "multi-region failover capabilities",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion encrypts data in transit with TLS 1.2 or higher and at rest with AES-256.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "encrypted in transit (TLS 1.2 or higher) and at rest (AES-256)",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5",
+              "evidenceVerified": true,
+              "entailmentScore": 0.846,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion conducts annual external third-party penetration tests.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Annual, external, third-party performed penetration tests",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Specified-region data storage is available to Enterprise customers only.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "stored in your specified region. Available to Enterprise customers only.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.75,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion keeps data only as long as needed to provide its services.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Notion keeps data only as long as needed to provide our services",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Customer data is never used to train AI models.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Customer data is never used to train AI models",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:10.743Z",
+              "sourceSha256Short": "0b021638ac7e",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2047,
+          "completionTokens": 4515
+        },
+        "costUsd": 0.05026749999999999,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:23:21.696Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://status.notion.so/",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page lists five Core Services components.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Core Services 5 components",
+              "evidenceVerified": true,
+              "entailmentScore": 0.429,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion reports its systems are fully operational with no known issues.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "We’re fully operational We’re not aware of any issues affecting our systems.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "The status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.625,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Login and user accounts is a Core Services component.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Login and user accounts",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Core Services includes Databases, Search, and Notifications.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Databases Databases Search Search Notifications Notifications",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Notion AI includes Notion Agent and Enterprise Search.",
+              "sourceUrl": "https://www.notion-status.com/",
+              "evidence": "Notion Agent Notion Agent Enterprise Search Enterprise Search",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T18:22:11.932Z",
+              "sourceSha256Short": "33670cfdb43c",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 4363,
+          "completionTokens": 13295
+        },
+        "costUsd": 0.14385750000000003,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:23:21.714Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:23:43.017Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "targets": [
+          {
+            "url": "https://status.notion.so/",
+            "reason": "no findings from this source",
+            "topics": [
+              "sla_uptime",
+              "support"
+            ]
+          },
+          {
+            "url": "https://www.notion.com/security",
+            "reason": "corpus mentions thin topics",
+            "topics": [
+              "sla_uptime",
+              "support"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "sla_uptime",
+          "support"
+        ]
+      },
+      {
+        "ts": "2026-12-06T18:23:43.022Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://status.notion.so/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T18:23:43.026Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.notion.com/security",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T18:24:31.233Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://status.notion.so/",
+        "output": {
+          "findings": [
+            {
+              "claim": "The displayed system-status period runs from September 2026 to December 2026.",
+              "sourceUrl": "https://status.notion.so/",
+              "evidence": "System status Sep 2026 - Dec 2026",
+              "evidenceVerified": true,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "sla_uptime",
+            "support"
+          ],
+          "sourceUrl": "https://status.notion.so/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:31.237Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://status.notion.so/",
+        "url": "https://status.notion.so/",
+        "newFindings": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:31.241Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.notion.com/security",
+        "output": {
+          "findings": [
+            {
+              "claim": "Notion provides security alerting for 24/7 incident response.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "security alerting for 24/7 incident response",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion provides automated cross-region backups.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Automated cross region backups",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion directs security issues to [email protected].",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Contact us about security issues: [email protected]",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion infrastructure is built on highly available cloud services.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "highly available cloud services",
+              "evidenceVerified": true,
+              "entailmentScore": 0.571,
+              "numericOk": true
+            },
+            {
+              "claim": "Notion tests its Disaster Recovery and Business Continuity Plan annually.",
+              "sourceUrl": "https://www.notion.com/security",
+              "evidence": "Disaster Recovery and Business Continuity Plan (BCP) that is tested annually",
+              "evidenceVerified": false,
+              "entailmentScore": 0.4,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "sla_uptime",
+            "support"
+          ],
+          "sourceUrl": "https://www.notion.com/security"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:31.245Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "gap_research_completed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.notion.com/security",
+        "url": "https://www.notion.com/security",
+        "newFindings": 5
+      },
+      {
+        "ts": "2026-12-06T18:24:31.251Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Notion offers free access.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion encrypts data in transit with TLS 1.2 or higher.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion encrypts data at rest with AES-256.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion conducts annual external third-party penetration tests.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion specified-region data storage is available to Enterprise customers only.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion keeps data only as long as needed to provide its services.",
+              "support": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "point": "Notion Core Services lists five components.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion its systems are fully operational with no known issues.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion’s status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion Core Services includes Databases, Search, and Notifications.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion AI includes Notion Agent and Enterprise Search.",
+              "support": [
+                "https://www.notion-status.com/"
+              ]
+            },
+            {
+              "point": "Notion provides security alerting for 24/7 incident response.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion provides automated cross-region backups.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion directs security issues to [email protected].",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion infrastructure is built on highly available cloud services.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            },
+            {
+              "point": "The displayed system-status period runs from September 2026 to December 2026.",
+              "support": [
+                "https://status.notion.so/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Notion tests its Disaster Recovery.",
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Paid-plan prices, Enterprise pricing, Notion AI charges, discounts, and billing terms are not provided.",
+            "No SLA, uptime target, historical uptime, service-credit policy, or SLA exclusions are provided.",
+            "No support channels, response targets, support hours, or Enterprise support inclusions are provided.",
+            "No usage limits for seats, storage, API requests, automations, or AI consumption are provided.",
+            "No incident history, maintenance schedule, integration coverage, or names for two Core Services components are provided.",
+            "Audit reports, certification scope, penetration-test scope, deletion schedules, backup retention, subprocessors, and data-transfer details are not provided.",
+            "No represented claim for topic: SLA / uptime."
+          ],
+          "coverage": {
+            "findingsTotal": 20,
+            "represented": 17,
+            "autoAdded": 6,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://status.notion.so/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "sla_uptime",
+                    "support"
+                  ]
+                },
+                {
+                  "url": "https://www.notion.com/security",
+                  "reason": "corpus mentions thin topics",
+                  "topics": [
+                    "sla_uptime",
+                    "support"
+                  ]
+                }
+              ],
+              "newFindings": 6,
+              "thinTopicsBefore": [
+                "sla_uptime",
+                "support"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 2,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 6,
+                "findings": 5,
+                "substance": true
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 3,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 3,
+                "findings": 5,
+                "substance": true
+              },
+              "integrations": {
+                "points": 3,
+                "findings": 3,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 2514,
+          "completionTokens": 3470
+        },
+        "costUsd": 0.0024591,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:31.264Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Blind-check claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:39.189Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Blind-check claims",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Notion offers free access.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: “Get Notion free” supports the claim. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.75 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly.",
+                "CCPA Notion complies with California privacy laws, including CCPA and CPRA, which grant rights such as data access, deletion, and opt-out of data sale.",
+                "Get Notion free Request a demo We shape our tools, and thereafter our tools shape us."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.75 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.75,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion encrypts data in transit with TLS 1.2 or higher.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly specifies TLS 1.2 or higher. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion encrypts data at rest with AES-256.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states AES-256 encryption at rest. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence lists annual audits and all named standards. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Compliance Audit and Compliance Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more!"
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion conducts annual external third-party penetration tests.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence specifies annual external third-party tests.]",
+              "evidenceSpans": [
+                "Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications.",
+                "Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources.",
+                "Penetration tests are available on the Notion Trust Center."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.875,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion specified-region data storage is available to Enterprise customers only.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence says data residency is Enterprise-only.]",
+              "evidenceSpans": [
+                "Logging in and out of Notion Your Data, Your Rules You decide what data to enter into the platform, and what you retain and delete, with backup controls for continuity.” Back up your data Data Residency Ensure your data is stored in your specified region.",
+                "Available to Enterprise customers only.",
+                "HIPAA and HITECH Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.889,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion keeps data only as long as needed to provide its services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states retention only as needed Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "How Notion protects against prompt injection risks Privacy Our Terms and Privacy Policies Data retention & deletion Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy.",
+                "Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.972,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.93,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion Core Services lists five components.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence labels Core Services as five components. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion its systems are fully operational with no known issues.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence reports fully operational without known issues. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.57 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems."
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.57 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.571,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion’s status page displays a Sep 2026 - Dec 2026 system-status range.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Status page explicitly displays the stated date range. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/",
+                "https://status.notion.so/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                },
+                {
+                  "url": "https://status.notion.so/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion Core Services includes Databases, Search, and Notifications.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence lists all three named Core Services.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion AI includes Notion Agent and Enterprise Search.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Both components appear under Notion AI. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.83 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1",
+                "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms.",
+                "Marshall McLuhan Product Features What's New Notion AI Pricing Request a demo Download Explore more Resources Customer stories Connections Marketplace Help Center Academy Community Company About us Careers Security Status Terms & privacy Your privacy rights Notion for Enterprise Small businesses Startups Developers Explore more English (US) English (US) Bahasa Indonesia Dansk Deutsch English (UK) Español (España) Español (Latinoamérica) Français (France) Italiano Nederlands Norsk Português (Brasil) Suomi Svenska Tiếng Việt עברית العربية ภาษาไทย 한국어 日本語 简体中文 繁體中文 Cookie settings © 2026 Notion Labs,"
+              ],
+              "support": [
+                "https://www.notion-status.com/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.83 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.833,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion provides security alerting for 24/7 incident response.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly mentions 24/7 security alerting.]",
+              "evidenceSpans": [
+                "Centralized security information and event management (SIEM) logging and security alerting for 24/7 incident response.",
+                "Notion bug bounty 24/7 Incident Response Defense-in-depth monitoring using network and host-based IDS/IPS."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": null,
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion provides automated cross-region backups.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states automated cross-region backups. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Backups Automated cross region backups to protect your data against accidental loss or corruption."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion directs security issues to [email protected].",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence gives the security-issue contact address. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.67 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "HIPAA configuration Contact us about security issues: [email protected] Contact us with platform safety or account-integrity issues: [email protected] Learn about our enterprise plan Interested in advanced security and control?"
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.67 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.667,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion infrastructure is built on highly available cloud services.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence describes highly available cloud infrastructure. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "The displayed system-status period runs from September 2026 to December 2026.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly shows September through December 2026. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.38 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+              ],
+              "support": [
+                "https://www.notion-status.com/",
+                "https://status.notion.so/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "claim-evidence overlap 0.38 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.375,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion-status.com/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                },
+                {
+                  "url": "https://status.notion.so/",
+                  "capturedAt": "2026-12-06T18:22:11.932Z",
+                  "sha256Short": "33670cfdb43c",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Notion tests its Disaster Recovery.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states the disaster recovery plan is tested annually. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Disaster Recovery and Business Continuity Notion maintains a comprehensive Disaster Recovery (DR) and Business Continuity Plan (BCP) that is tested annually to verify its effectiveness.",
+                "Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources.",
+                "Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications."
+              ],
+              "support": [
+                "https://www.notion.com/security"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 0.996,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": true,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.notion.com/security",
+                  "capturedAt": "2026-12-06T18:22:10.743Z",
+                  "sha256Short": "0b021638ac7e",
+                  "freshness": "fresh"
+                }
+              ]
+            }
+          ],
+          "entailment": {
+            "batchPairs": 18,
+            "confirmPairs": 4,
+            "fastPathPairs": 4,
+            "skippedConfirmPairs": 10,
+            "blindCalls": 2,
+            "cache": {
+              "hits": 5,
+              "misses": 17,
+              "stores": 17,
+              "entries": 640,
+              "persistent": true
+            },
+            "supported": 8,
+            "candidates": 18
+          },
+          "gateAdaptation": {
+            "triggered": false,
+            "supported": 8,
+            "candidates": 18
+          }
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:24:39.239Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Write briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:25:15.480Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Write briefing",
+        "output": {
+          "title": "Notion Vendor Diligence Briefing",
+          "summary": "Notion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.",
+          "sections": [
+            {
+              "heading": "Pricing and Commercial Terms",
+              "body": "No paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Security, Compliance, and Resilience",
+              "body": "Notion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "Notion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?",
+            "What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?",
+            "Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?",
+            "What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?"
+          ]
+        },
+        "usage": {
+          "promptTokens": 5460,
+          "completionTokens": 5351
+        },
+        "costUsd": 0.06716,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:25:15.514Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T18:25:15.524Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format briefing",
+        "output": {
+          "markdown": "# Notion Vendor Diligence Briefing\n\nNotion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.\n\n## Pricing and Commercial Terms\n\nNo paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Security, Compliance, and Resilience\n\nNotion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.\n\nCitations: https://www.notion.com/security\n\n## Data Handling\n\nThe supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.\n\nCitations: https://www.notion.com/security\n\n## Availability and SLA\n\nNotion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Claim confidence ledger\n\nSupported by cited evidence: 8/18 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Notion offers free access. | partially_supported | partially_supported:high | 0.75 |\n| Notion encrypts data in transit with TLS 1.2 or higher. | partially_supported | partially_supported:high | 0.83 |\n| Notion encrypts data at rest with AES-256. | partially_supported | partially_supported:high | 0.83 |\n| Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5. | supported_by_cited_evidence | supported | 1.00 |\n| Notion conducts annual external third-party penetration tests. | supported_by_cited_evidence | supported | 0.88 |\n| Notion specified-region data storage is available to Enterprise customers only. | supported_by_cited_evidence | supported | 0.89 |\n| Notion keeps data only as long as needed to provide its services. | supported_by_cited_evidence | supported | 1.00 |\n| Notion Core Services lists five components. | partially_supported | partially_supported:low | 0.67 |\n| Notion its systems are fully operational with no known issues. | partially_supported | partially_supported:low | 0.57 |\n| Notion’s status page displays a Sep 2026 - Dec 2026 system-status range. | partially_supported | partially_supported:low | 0.67 |\n| Notion Core Services includes Databases, Search, and Notifications. | supported_by_cited_evidence | supported | 0.86 |\n| Notion AI includes Notion Agent and Enterprise Search. | partially_supported | partially_supported:high | 0.83 |\n| Notion provides security alerting for 24/7 incident response. | supported_by_cited_evidence | supported | 0.86 |\n| Notion provides automated cross-region backups. | partially_supported | partially_supported:low | 0.67 |\n| Notion directs security issues to [email protected]. | partially_supported | partially_supported:low | 0.67 |\n| Notion infrastructure is built on highly available cloud services. | supported_by_cited_evidence | supported | 1.00 |\n| The displayed system-status period runs from September 2026 to December 2026. | partially_supported | partially_supported:low | 0.38 |\n| Notion tests its Disaster Recovery. | supported_by_cited_evidence | supported | 1.00 |\n\n## Open questions\n\n- What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?\n- What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?\n- Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?\n- What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?\n"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T18:25:15.563Z",
+        "runId": "f50b996c-5a03-4961-b339-862adebf277d",
+        "type": "run_completed",
+        "result": {
+          "title": "Notion Vendor Diligence Briefing",
+          "summary": "Notion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.",
+          "sections": [
+            {
+              "heading": "Pricing and Commercial Terms",
+              "body": "No paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            },
+            {
+              "heading": "Security, Compliance, and Resilience",
+              "body": "Notion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Data Handling",
+              "body": "The supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.",
+              "citations": [
+                "https://www.notion.com/security"
+              ]
+            },
+            {
+              "heading": "Availability and SLA",
+              "body": "Notion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.",
+              "citations": [
+                "https://www.notion.com/security",
+                "https://status.notion.so/"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?",
+            "What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?",
+            "Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?",
+            "What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?"
+          ],
+          "markdown": "# Notion Vendor Diligence Briefing\n\nNotion’s supplied pages support annual audits, penetration testing, 24/7 incident-response alerting, annual DR testing, HA infrastructure, Enterprise-only regional storage, and need-based retention. Pricing and contractual SLA evidence are absent; free access and encryption are partial, while status and backup claims are weak. No direct contradiction was found.\n\n## Pricing and Commercial Terms\n\nNo paid-plan prices, Enterprise pricing, AI charges, discounts, billing terms, usage limits, or support entitlements were found in the supplied pages. The cited material nearly establishes a free-access claim, but the critic rated it only partially supported; eligibility and plan boundaries therefore remain unverified. Pricing should be treated as a diligence gap, not as no cost.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Security, Compliance, and Resilience\n\nNotion says it undergoes multiple annual audits, including SOC 2, ISO 27001, ISMAP, and BSI C5, plus annual external third-party penetration tests. It reports 24/7 security-incident alerting and annual testing of its DR/BCP. The cited text nearly establishes TLS 1.2+ in transit and AES-256 at rest; however, both claims remain only partially supported, so configuration scope needs confirmation. Audit scope, exceptions, and underlying reports were not supplied.\n\nCitations: https://www.notion.com/security\n\n## Data Handling\n\nThe supplied evidence supports two specific controls: specified-region data storage is available only to Enterprise customers, and Notion retains data only as long as needed to provide its services. Automated cross-region backups were only weakly supported and must not be treated as confirmed. Deletion schedules, backup retention, subprocessors, and data-transfer details were not provided in the supplied material.\n\nCitations: https://www.notion.com/security\n\n## Availability and SLA\n\nNotion reports highly available cloud infrastructure with multi-region failover. The status page supports Databases, Search, and Notifications as Core Services. It nearly establishes an AI taxonomy of Agent and Enterprise Search, but that remains partial. The five-component count, “fully operational” banner, and Sep–Dec 2026 range were weakly supported, unconfirmed snapshots—not uptime history. The supplied pages provide no SLA, uptime target, service-credit policy, or exclusions.\n\nCitations: https://www.notion.com/security · https://status.notion.so/\n\n## Claim confidence ledger\n\nSupported by cited evidence: 8/18 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Notion offers free access. | partially_supported | partially_supported:high | 0.75 |\n| Notion encrypts data in transit with TLS 1.2 or higher. | partially_supported | partially_supported:high | 0.83 |\n| Notion encrypts data at rest with AES-256. | partially_supported | partially_supported:high | 0.83 |\n| Notion undergoes annual industry standard audits including SOC 2, ISO 27001, ISMAP, and BSI C5. | supported_by_cited_evidence | supported | 1.00 |\n| Notion conducts annual external third-party penetration tests. | supported_by_cited_evidence | supported | 0.88 |\n| Notion specified-region data storage is available to Enterprise customers only. | supported_by_cited_evidence | supported | 0.89 |\n| Notion keeps data only as long as needed to provide its services. | supported_by_cited_evidence | supported | 1.00 |\n| Notion Core Services lists five components. | partially_supported | partially_supported:low | 0.67 |\n| Notion its systems are fully operational with no known issues. | partially_supported | partially_supported:low | 0.57 |\n| Notion’s status page displays a Sep 2026 - Dec 2026 system-status range. | partially_supported | partially_supported:low | 0.67 |\n| Notion Core Services includes Databases, Search, and Notifications. | supported_by_cited_evidence | supported | 0.86 |\n| Notion AI includes Notion Agent and Enterprise Search. | partially_supported | partially_supported:high | 0.83 |\n| Notion provides security alerting for 24/7 incident response. | supported_by_cited_evidence | supported | 0.86 |\n| Notion provides automated cross-region backups. | partially_supported | partially_supported:low | 0.67 |\n| Notion directs security issues to [email protected]. | partially_supported | partially_supported:low | 0.67 |\n| Notion infrastructure is built on highly available cloud services. | supported_by_cited_evidence | supported | 1.00 |\n| The displayed system-status period runs from September 2026 to December 2026. | partially_supported | partially_supported:low | 0.38 |\n| Notion tests its Disaster Recovery. | supported_by_cited_evidence | supported | 1.00 |\n\n## Open questions\n\n- What are the current Free, Plus, Business, Enterprise, and AI prices, discounts, usage limits, billing terms, support channels, and support response targets?\n- What contractual SLA, uptime target, historical uptime and incident record, maintenance policy, service credits, and exclusions apply?\n- Can Notion provide audit and certification scopes, exceptions, penetration-test summaries, and evidence validating TLS 1.2+ and AES-256 across all services?\n- What are the deletion schedules, backup retention and restore-testing details, subprocessors, and data-transfer locations, and can the weakly supported backup and status claims be independently verified?\n",
+          "sourcesFreshness": [
+            {
+              "url": "https://www.notion.com/security",
+              "capturedAt": "2026-12-06T18:22:10.743Z",
+              "sha256Short": "0b021638ac7e",
+              "freshness": "fresh"
+            },
+            {
+              "url": "https://status.notion.so/",
+              "capturedAt": "2026-12-06T18:22:11.932Z",
+              "sha256Short": "33670cfdb43c",
+              "freshness": "fresh"
+            }
+          ],
+          "auditIncomplete": false
+        },
+        "usage": {
+          "promptTokens": 27193,
+          "completionTokens": 36237,
+          "costUsd": 0.2810476,
+          "byStage": {
+            "researcher": {
+              "promptTokens": 6410,
+              "completionTokens": 17810,
+              "calls": 2
+            },
+            "analyst": {
+              "promptTokens": 2514,
+              "completionTokens": 3470,
+              "calls": 1
+            },
+            "gap_research": {
+              "promptTokens": 6292,
+              "completionTokens": 8304,
+              "calls": 2
+            },
+            "blind_fast": {
+              "promptTokens": 4024,
+              "completionTokens": 902,
+              "calls": 1
+            },
+            "blind_strong": {
+              "promptTokens": 2493,
+              "completionTokens": 400,
+              "calls": 1
+            },
+            "writer": {
+              "promptTokens": 5460,
+              "completionTokens": 5351,
+              "calls": 1
+            }
+          }
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.notion.com/security": "Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what’s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion Request a demo Log in Log in Notion security Security @ Notion Your security, safety, and privacy is our top priority — and we build Notion accordingly. Notion maintains an up-to-date Trust Center that houses our Information Security policies, industry standard security audit reports, penetration tests results and additional security resources. For more detailed information about the technical and organizational measures Notion maintains to protect customer data, review our Security Exhibit and the Technical and Organisational Security Measures in our Data Processing Addendum . Notion also operates a Shared Responsibility Model to ensure that Notion and its users work together to create a safe and effective workspace experience. Product Security Controls for You Notion takes a security-by-design approach to protecting your data. Our team continues to make investments so you can use Notion with confidence. Authentication & Access Controls Sign in with SSO, add MFA, and enforce role‑based and least‑privilege permissions. Logging in and out of Notion Your Data, Your Rules You decide what data to enter into the platform, and what you retain and delete, with backup controls for continuity.” Back up your data Data Residency Ensure your data is stored in your specified region. Available to Enterprise customers only. Data residency for Notion Audit Logging Get detailed audit log information about security and safety-related activity in your workspace. Notion can integrate with your DLP or SIEM of choice. Audit log Domain Management Claim ownership over an email address domain associated with your workspace, allowing you to control workspace creation and configure connections. Domain management Enterprise Ready Controls Enforce SAML SSO, manage encryption keys, automate user provisioning and deprovisioning with SCIM, and apply organization-wide policies for guest access, public sharing, exports, and data retention.⁠ Notion Enterprise security provisions Supported by Organization Security Controls Industry Standard Encryption Your data, encrypted in transit (TLS 1.2 or higher) and at rest (AES-256) with keys rotated regularly. Strict Access Controls Least privilege access based on role, business need, and need-to-know coupled with time-bound access, reviewed frequently. Robust Vulnerability Management Regular vulnerability management via scanning, package monitoring, and patching. Notion also maintains a bug bounty program. Notion bug bounty 24/7 Incident Response Defense-in-depth monitoring using network and host-based IDS/IPS. Centralized security information and event management (SIEM) logging and security alerting for 24/7 incident response. SDLC Secure software development lifecycle (SDLC) with threat modeling, secure design reviews, code analysis and review, and security testing to ensure changes are managed and deployed securely. Employee Security Background checks and ongoing security training so every Notion teammate helps keep your data safe. Environment Separation Separate development, testing, and production environments. Customer data is logically separated. Strong Technical Controls Web Application Firewalls (WAF) and Distributed denial of service (DDoS) protection through third-party services. Defense-in-depth monitoring using network and host-based IDS/IPS. Endpoint Security Managed employee devices through centralized mobile device management (MDM) system allowing for remote wipe and block capabilities. Compliance Audit and Compliance Notion undergoes multiple, annual, industry standard audits including SOC 2, ISO 27001, ISMAP, BSI C5, and more! All audit reports are available on the Notion Trust Center. Visit the Notion Trust Center Annual Penetration Testing Annual, external, third-party performed penetration tests against the Notion Web, Mobile, Desktop and Calendar applications. Penetration tests are available on the Notion Trust Center. Visit the Notion Trust Center SOC 2-audited data centers An independent, up-to-date audit of data center service providers means your data is protected behind the latest technology and the best physical and technical controls. Availability Redundancy Notion’s infrastructure is built on highly available cloud services with multi-region failover capabilities to minimize downtime and provide seamless service continuity in case of localized failures. Backups Automated cross region backups to protect your data against accidental loss or corruption. Disaster Recovery and Business Continuity Notion maintains a comprehensive Disaster Recovery (DR) and Business Continuity Plan (BCP) that is tested annually to verify its effectiveness. Artificial intelligence (AI) governance Notion leverages AI to improve the core product experience and provide real value to our users in their day-to-day work. We strive to do this in a way that’s trustworthy, reliable, and user-centric. Our AI security and privacy practices Third-party Management AI features and partners are reviewed for security and legal compliance before being used in Notion. These reviews follow the same rigorous security practices applied to the rest of the platform. Data Governance Customer data is never used to train AI models by Notion or its subprocessors. Controls and permissions over data access and use are strictly enforced. AI Security Features include prompt-injection guardrails, least-privilege permission enforcement, human-in-the-loop confirmation, hidden-command detection, and OWASP LLM Top 10-aligned adversarial testing. How Notion protects against prompt injection risks Privacy Our Terms and Privacy Policies Data retention & deletion Notion keeps data only as long as needed to provide our services and meet legal requirements, as documented in our Terms and Privacy. View our Terms and Privacy Subprocessors Notion works with vetted service providers for infrastructure, analytics, and email. Each subprocessor is bound by contract, assessed for privacy and security, and processes data only under our instructions. Subprocessor List Privacy-by-Design Notion embeds privacy by design across the data lifecycle, with controls aligned to GDPR and CCPA and independently attested to against ISO 27701 and ISO 27018. CCPA Notion complies with California privacy laws, including CCPA and CPRA, which grant rights such as data access, deletion, and opt-out of data sale. GDPR Notion is aligned with the General Data Protection Regulation (GDPR), ensuring transparency, accountability, and user control over personal data. HIPAA and HITECH Businesses subject to HIPAA can leverage Notion's Enterprise-grade HIPAA security features, with a Business Associate Agreement (BAA) available to Enterprise customers. HIPAA configuration Contact us about security issues: [email protected] Contact us with platform safety or account-integrity issues: [email protected] Learn about our enterprise plan Interested in advanced security and control? Let us know your needs and we can help! Get Notion free Request a demo We shape our tools, and thereafter our tools shape us. Marshall McLuhan Product Features What's New Notion AI Pricing Request a demo Download Explore more Resources Customer stories Connections Marketplace Help Center Academy Community Company About us Careers Security Status Terms & privacy Your privacy rights Notion for Enterprise Small businesses Startups Developers Explore more English (US) English (US) Bahasa Indonesia Dansk Deutsch English (UK) Español (España) Español (Latinoamérica) Français (France) Italiano Nederlands Norsk Português (Brasil) Suomi Svenska Tiếng Việt עברית العربية ภาษาไทย 한국어 日本語 简体中文 繁體中文 Cookie settings © 2026 Notion Labs, ",
+      "https://status.notion.so/": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1",
+      "https://www.notion-status.com/": "Subscribe to updates 🔐 Security Advisories We’re fully operational We’re not aware of any issues affecting our systems. System status Sep 2026 - Dec 2026 Core Services 5 components Core Services 5 components Login and user accounts Login and user accounts View and edit content View and edit content Databases Databases Search Search Notifications Notifications Notion AI 4 components Notion AI 4 components Notion Agent Notion Agent Enterprise Search Enterprise Search <rect x=\"521.1"
+    },
+    "finishedAt": "2026-12-06T18:25:15.548Z",
+    "corpusMeta": {
+      "https://www.notion.com/security": {
+        "url": "https://www.notion.com/security",
+        "finalUrl": "https://www.notion.com/security",
+        "status": 200,
+        "title": "Notion Security & Compliance | SOC 2 Certified, trusted by Enterprises",
+        "capturedAt": "2026-12-06T18:22:10.743Z",
+        "sha256": "0b021638ac7e907a1c8085b3b69871ac169616d6fbdc0a0b7be48c53aa95af31",
+        "sha256Short": "0b021638ac7e",
+        "textBytes": 8081,
+        "freshness": "fresh"
+      },
+      "https://status.notion.so/": {
+        "url": "https://status.notion.so/",
+        "finalUrl": "https://www.notion-status.com/",
+        "status": 200,
+        "title": "Notion Status",
+        "capturedAt": "2026-12-06T18:22:11.932Z",
+        "sha256": "33670cfdb43c4b5d7d457b03f7e3b65e13e15f70737bc1441f5d749aabdf9ff6",
+        "sha256Short": "33670cfdb43c",
+        "textBytes": 491,
+        "freshness": "fresh"
+      },
+      "https://www.notion-status.com/": {
+        "url": "https://status.notion.so/",
+        "finalUrl": "https://www.notion-status.com/",
+        "status": 200,
+        "title": "Notion Status",
+        "capturedAt": "2026-12-06T18:22:11.932Z",
+        "sha256": "33670cfdb43c4b5d7d457b03f7e3b65e13e15f70737bc1441f5d749aabdf9ff6",
+        "sha256Short": "33670cfdb43c",
+        "textBytes": 491,
+        "freshness": "fresh"
+      }
+    }
+  }
+}

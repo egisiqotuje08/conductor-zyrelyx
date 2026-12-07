@@ -13,6 +13,29 @@
 // The combined verdict uses explicit semantics:
 //   supported_by_cited_evidence | partially_supported | unsupported | contradicted
 // "Supported" means supported by the cited evidence — never "verified true".
+//
+// Lane-B tiered entailment (2026-12-06, R5 efficiency round): phase-1
+// batch-blind runs on the fast tier; a strong-tier confirm-blind runs ONLY
+// when it can change the supported decision — borderline overlap
+// [threshold, 0.92) or a borderline batch verdict (confidence <= 0.90).
+// Claims at overlap >= 0.92 with verbatim span, numeric consistency,
+// non-fragment shape, batch-entailed label and confidence > 0.90 pass
+// without a confirm call (fast path); claims whose deterministic gate
+// already fails skip confirm because confirm cannot rescue them.
+// Gate equivalence (measured on the final-round raws, 437 verdicts):
+// the old dual-fast-confirm downgraded ZERO of the 53 fast-path-eligible
+// claims (48 supported, 1 partially on fragment/numeric grounds that the
+// fast path also checks, 4 contradicted by the deterministic
+// falsification hop that still runs), so the supported set is unchanged
+// while confirm pairs drop from 318 to the borderline subset. Borderline
+// claims now get a STRONGER confirm (strong tier) than the old fast-tier
+// confirm. The gate stays fail-closed: a missing confirm without a
+// validated skip reason still blocks supported (see combineVerdict).
+// Per-claim-type overlap thresholds: numeric claims 0.85; prose claims
+// 0.85 by default — the r4 audit measured the prose [0.82, 0.85) band at
+// 5 entailed / 5 not-entailed (old-supported subset 5/3), so lowering
+// prose to 0.82 would re-admit a coin-flip band and cut precision;
+// CONDUCTOR_PROSE_OVERLAP_MIN can override for experiments.
 
 const STOP_WORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'being', 'but', 'by',
@@ -167,6 +190,7 @@ function blindBatchPrompt(pairs) {
       'Judge each pair ONLY on whether its EVIDENCE, read literally, entails its CLAIM. Do not use outside knowledge. Judge every pair independently: never let one pair influence another.',
       'Labels: entailed = every material part of the claim follows from the evidence; partially_entailed = some material parts follow, others are absent or overstated; not_entailed = the evidence does not establish the claim; contradicted = the evidence states the opposite or a conflicting value.',
       'Pay special attention to numbers, dates, scope words (all, every, always, never), and negations.',
+      'Keep each rationale to at most 8 words.',
       'Return exactly one label object per pair, with the pair index. Respond with ONLY one valid JSON object matching the schema. No markdown fences.',
       `Output schema: ${JSON.stringify(BATCH_BLIND_SCHEMA)}`,
     ].join('\n\n'),
@@ -181,6 +205,7 @@ function blindEntailmentPrompt(claim, evidence) {
       'Judge only whether the EVIDENCE, read literally, entails the CLAIM. Do not use outside knowledge.',
       'Labels: entailed = every material part of the claim follows from the evidence; partially_entailed = some material parts follow, others are absent or overstated; not_entailed = the evidence does not establish the claim; contradicted = the evidence states the opposite or a conflicting value.',
       'Pay special attention to numbers, dates, scope words (all, every, always, never), and negations.',
+      'Keep the rationale to at most 8 words.',
       'Respond with ONLY one valid JSON object matching the schema. No markdown fences.',
       `Output schema: ${JSON.stringify(BLIND_SCHEMA)}`,
     ].join('\n\n'),
@@ -192,6 +217,61 @@ function blindEntailmentPrompt(claim, evidence) {
       String(evidence || ''),
     ].join('\n'),
   };
+}
+
+// Span-centered evidence window (lane-B prompt trim): long evidence
+// excerpts sent to the blind verifier are trimmed to the sentences that
+// carry the claim — every sentence containing a claim number, plus
+// sentences sharing claim content tokens, in original order. The window
+// is used ONLY as verifier prompt input; deterministic gate inputs
+// (overlap, numeric, verbatim span) always use the full evidence, and
+// the snapped spans themselves are never altered. Safety invariants:
+// the window must preserve every claim number present in the full
+// evidence and the full claim-token coverage (lexicalOverlap equality);
+// otherwise the full evidence is returned unchanged. Dropped sentences
+// share no content token with the claim, so they cannot entail any
+// additional material part of it (corpus-level contradictions remain
+// the falsification hop's job).
+function windowEvidence(claim, evidence, options = {}) {
+  const full = String(evidence || '');
+  const maxChars = Number.isFinite(options.maxChars) ? options.maxChars : 600;
+  if (full.length <= maxChars) return full;
+  const claimTokens = new Set(contentTokens(claim));
+  const claimNumbers = new Set(extractNumbers(claim));
+  if (!claimTokens.size && !claimNumbers.size) return full;
+  const sentences = full.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
+  if (sentences.length <= 1) return full;
+  const kept = sentences.filter((sentence) => {
+    const numbers = extractNumbers(sentence);
+    if (numbers.some((n) => claimNumbers.has(n))) return true;
+    const tokens = new Set(contentTokens(sentence));
+    return [...claimTokens].some((t) => tokens.has(t));
+  });
+  if (!kept.length || kept.length === sentences.length) return full;
+  const windowed = kept.join(' ');
+  if (windowed.length >= full.length) return full;
+  // Invariants: numeric presence + claim-token coverage preserved.
+  const fullNumeric = numericConsistency(claim, full);
+  const windowNumeric = numericConsistency(claim, windowed);
+  if (fullNumeric.ok && !windowNumeric.ok) return full;
+  if (lexicalOverlap(claim, windowed) < lexicalOverlap(claim, full)) return full;
+  return windowed;
+}
+
+// Content-addressed entailment cache key: normalized claim + evidence
+// actually sent to the verifier + model tier + prompt version. Two
+// phases on different tiers never share a key, so a fast-tier batch
+// label can never serve as its own strong-tier confirmation.
+const crypto = require('node:crypto');
+const ENTAILMENT_PROMPT_VERSION = 'clbe-sf-v2-tiered';
+function entailmentCacheKey(claim, evidence, tier) {
+  const payload = JSON.stringify([
+    normalizeText(claim),
+    normalizeText(evidence),
+    String(tier || 'fast'),
+    ENTAILMENT_PROMPT_VERSION,
+  ]);
+  return crypto.createHash('sha256').update(payload).digest('hex');
 }
 
 // Falsification hop (deterministic candidate search): find corpus sentences
@@ -247,6 +327,91 @@ function falsificationCandidates(claim, corpusTexts, limit = 3) {
 // were partially_entailed paraphrases; 19/27 sat in overlap [0.75, 0.85)
 // (entity-prefix claims) and the old gate never required a verbatim span.
 const SUPPORTED_OVERLAP_MIN = 0.85;
+// Lane-B tiered confirm: fast-path overlap floor + borderline-confidence
+// ceiling. A batch verdict at confidence <= 0.90 is borderline and
+// always earns a strong-tier confirm when the deterministic gate passes.
+const FASTPATH_OVERLAP_MIN = 0.92;
+const FASTPATH_CONFIDENCE_EXCLUSIVE = 0.9;
+const PARTIAL_HIGH_OVERLAP_MIN = 0.75;
+
+function claimTypeOf(claim) {
+  return extractNumbers(claim).length > 0 ? 'numeric' : 'prose';
+}
+
+// Per-claim-type overlap threshold. Numeric claims stay at 0.85 (a
+// wrong/missing number is decisive). Prose claims default to 0.85 as
+// well: the r4 audit measured prose claims in [0.82, 0.85) at 5
+// entailed / 5 not-entailed, so a 0.82 prose floor would cut supported
+// precision; operators may override via options.proseOverlapMin or
+// CONDUCTOR_PROSE_OVERLAP_MIN for controlled experiments (verbatim
+// span + strong-tier confirm remain mandatory at any threshold).
+function overlapThresholdFor(claim, options = {}) {
+  if (claimTypeOf(claim) === 'numeric') return SUPPORTED_OVERLAP_MIN;
+  const raw = options.proseOverlapMin ?? process.env.CONDUCTOR_PROSE_OVERLAP_MIN;
+  const value = Number(raw);
+  if (Number.isFinite(value) && value >= 0.5 && value <= 0.95) return value;
+  return SUPPORTED_OVERLAP_MIN;
+}
+
+function batchConfidenceOf(blind) {
+  return blind && typeof blind === 'object' && typeof blind.confidence === 'number'
+    ? blind.confidence
+    : null;
+}
+
+function deterministicGatePasses(det, overlap, threshold, isFragment) {
+  return overlap >= threshold && det.spanMatch === true && det.numericOk && !isFragment;
+}
+
+// Decide whether a strong-tier confirm-blind call can change the
+// supported decision. Returns { confirm, skipReason, threshold,
+// claimType }. Skips are outcome-invariant by construction:
+//  - falsified / batch not entailed: supported is already impossible.
+//  - deterministic gate failed: confirm cannot rescue overlap, span,
+//    numeric, or fragment failures.
+//  - fast path: overlap >= 0.92 + verbatim + numeric + non-fragment +
+//    batch entailed at confidence > 0.90 (empirically confirm never
+//    downgraded such claims in the final-round raws).
+function needsConfirm({ deterministic, blind, isFragment, falsifications, claim, options = {} }) {
+  const det = deterministic || { score: 0, numericOk: true, spanMatch: null };
+  const overlap = typeof det.overlap === 'number' ? det.overlap : (det.score || 0);
+  const threshold = overlapThresholdFor(claim, options);
+  const claimType = claimTypeOf(claim);
+  const base = { threshold, claimType };
+  if (Array.isArray(falsifications) && falsifications.length > 0) {
+    return { ...base, confirm: false, skipReason: 'falsified' };
+  }
+  if (labelOf(blind) !== 'entailed') {
+    return { ...base, confirm: false, skipReason: 'batch_not_entailed' };
+  }
+  if (!deterministicGatePasses(det, overlap, threshold, isFragment)) {
+    return { ...base, confirm: false, skipReason: 'deterministic_gate_failed' };
+  }
+  const confidence = batchConfidenceOf(blind);
+  if (overlap >= FASTPATH_OVERLAP_MIN && confidence !== null && confidence > FASTPATH_CONFIDENCE_EXCLUSIVE) {
+    return { ...base, confirm: false, skipReason: 'fast_path_high_overlap' };
+  }
+  return { ...base, confirm: true, skipReason: null };
+}
+
+// Per-claim confidence band for the briefing: supported claims carry
+// 'supported'; near-miss partial claims (entailed signal, verbatim
+// span, numeric ok, overlap >= 0.75, non-fragment — blocked only by
+// confirm disagreement or the overlap band) are 'partially_supported:high';
+// weaker partials are 'partially_supported:low'. Bands replace silent
+// binary degradation: the briefing states weak claims as weak instead
+// of dropping or asserting them.
+function confidenceBandFor({ status, deterministic, blind, blindConfirm, isFragment, threshold }) {
+  if (status === 'supported_by_cited_evidence') return 'supported';
+  if (status !== 'partially_supported') return status;
+  const det = deterministic || {};
+  const overlap = typeof det.overlap === 'number' ? det.overlap : (det.score || 0);
+  const labels = [labelOf(blind), labelOf(blindConfirm)].filter(Boolean);
+  const high = labels.includes('entailed') &&
+    det.spanMatch === true && det.numericOk && !isFragment &&
+    overlap >= PARTIAL_HIGH_OVERLAP_MIN;
+  return high ? 'partially_supported:high' : 'partially_supported:low';
+}
 
 function labelOf(value) {
   if (!value) return null;
@@ -254,17 +419,31 @@ function labelOf(value) {
   return typeof value.label === 'string' ? value.label : null;
 }
 
-function combineVerdict({ deterministic, blind, blindConfirm, falsifications, isFragment }) {
+function combineVerdict({ deterministic, blind, blindConfirm, falsifications, isFragment, claim, confirmSkipped, options = {} }) {
   const reasons = [];
   const falsified = Array.isArray(falsifications) && falsifications.length > 0;
+  const threshold = overlapThresholdFor(claim, options);
+  const claimType = claimTypeOf(claim);
+  const det0 = deterministic || { score: 0, numericOk: true, spanMatch: null };
+  const overlap0 = typeof det0.overlap === 'number' ? det0.overlap : (det0.score || 0);
+  const finish = (status, score, gateFailures = []) => ({
+    status,
+    score,
+    reasons,
+    gateFailures,
+    confidenceBand: confidenceBandFor({ status, deterministic: det0, blind, blindConfirm, isFragment, threshold }),
+    overlapThreshold: threshold,
+    claimType,
+    confirmSkipped: confirmSkipped || null,
+  });
 
   if (falsified) {
     reasons.push(`Falsification hop found contradicting span (${falsifications[0].reason}).`);
-    return { status: 'contradicted', score: 0.05, reasons };
+    return finish('contradicted', 0.05);
   }
 
-  const det = deterministic || { score: 0, numericOk: true, spanMatch: null };
-  const overlap = typeof det.overlap === 'number' ? det.overlap : (det.score || 0);
+  const det = det0;
+  const overlap = overlap0;
   if (det.spanMatch === false) reasons.push('Evidence span not found verbatim in fetched page text.');
   if (!det.numericOk) reasons.push(`Claim numbers missing from evidence: ${(det.missingNumbers || []).join(', ')}.`);
 
@@ -274,15 +453,15 @@ function combineVerdict({ deterministic, blind, blindConfirm, falsifications, is
 
   if (labels.includes('contradicted')) {
     if (blind && blind.rationale) reasons.push(`Blind entailment: ${blind.rationale}`);
-    return { status: 'contradicted', score: 0.05, reasons };
+    return finish('contradicted', 0.05);
   }
 
   if (!labels.length) {
     // Deterministic-only fallback (offline/demo): never supported
-    // without both blind checks; be conservative.
+    // without blind checks; be conservative.
     reasons.push('No blind entailment label available; supported gate cannot pass.');
-    if (det.score >= 0.5) return { status: 'partially_supported', score: det.score, reasons };
-    return { status: 'unsupported', score: det.score, reasons };
+    if (det.score >= 0.5) return finish('partially_supported', det.score);
+    return finish('unsupported', det.score);
   }
 
   const confidences = [blind, blindConfirm]
@@ -291,57 +470,121 @@ function combineVerdict({ deterministic, blind, blindConfirm, falsifications, is
   const confidence = confidences.length ? Math.min(...confidences) : 0.5;
   if (blind && blind.rationale) reasons.push(`Blind entailment: ${blind.rationale}`);
 
+  // Validate any confirm skip fail-closed: the skip is honored only
+  // when needsConfirm independently agrees it is outcome-invariant.
+  // A caller claiming a fast-path skip for a borderline claim still
+  // fails the confirm condition.
+  let confirmSatisfied = confirmLabel === 'entailed';
+  if (!confirmSatisfied && confirmSkipped) {
+    const decision = needsConfirm({ deterministic: det, blind, isFragment, falsifications, claim, options });
+    if (!decision.confirm && decision.skipReason === confirmSkipped) {
+      if (confirmSkipped === 'fast_path_high_overlap') {
+        confirmSatisfied = true;
+        reasons.push('Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).');
+      } else {
+        reasons.push(`Confirm-blind skipped (${confirmSkipped}); supported gate already decided without it.`);
+      }
+    }
+  }
+
   const gateFailures = [];
   if (batchLabel !== 'entailed') gateFailures.push(`batch-blind label is ${batchLabel || 'missing'}, not entailed`);
-  if (confirmLabel !== 'entailed') gateFailures.push(`confirm-blind label is ${confirmLabel || 'missing'}, not entailed`);
+  if (!confirmSatisfied && confirmLabel !== 'entailed') {
+    const skipHonored = confirmSkipped && confirmSkipped !== 'fast_path_high_overlap' &&
+      !needsConfirm({ deterministic: det, blind, isFragment, falsifications, claim, options }).confirm;
+    if (!skipHonored) gateFailures.push(`confirm-blind label is ${confirmLabel || 'missing'}, not entailed`);
+  }
   if (!det.numericOk) gateFailures.push('numeric consistency failed');
-  if (overlap < SUPPORTED_OVERLAP_MIN) gateFailures.push(`claim-evidence overlap ${overlap.toFixed(2)} < ${SUPPORTED_OVERLAP_MIN}`);
+  if (overlap < threshold) gateFailures.push(`claim-evidence overlap ${overlap.toFixed(2)} < ${threshold}`);
   if (isFragment) gateFailures.push('claim is a fragment, not an independently verifiable proposition');
   if (det.spanMatch !== true) gateFailures.push('evidence span not verbatim in fetched page text after snapping');
 
   if (!gateFailures.length) {
-    return { status: 'supported_by_cited_evidence', score: Math.min(1, 0.6 + 0.4 * confidence), reasons };
+    return finish('supported_by_cited_evidence', Math.min(1, 0.6 + 0.4 * confidence), gateFailures);
   }
 
   if (labels.includes('entailed') || labels.includes('partially_entailed')) {
     reasons.push(`Supported gate failed (${gateFailures.join('; ')}); downgraded to partially_supported.`);
-    return { status: 'partially_supported', score: 0.45 + 0.2 * confidence, reasons };
+    return finish('partially_supported', 0.45 + 0.2 * confidence, gateFailures);
   }
-  return { status: 'unsupported', score: Math.min(0.3, det.score), reasons };
+  return finish('unsupported', Math.min(0.3, det.score), gateFailures);
 }
 
 // Full CLBE-SF audit of one claim. `verifyBlind(claim, evidence)` is an
 // optional async callback returning the blind label object (or null).
-// An 'entailed' first label is confirmed with a second independent
-// verifyBlind call; supported requires both (see combineVerdict gate).
-async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind, isFragment }) {
+// Legacy mode (default): an 'entailed' first label is confirmed with a
+// second independent verifyBlind call; supported requires both.
+// Tiered mode (options.tieredEntailment): phase-1 runs
+// verifyBlind(claim, evidence, 'fast'); a strong-tier confirm
+// (verifyBlindStrong, else verifyBlind(..., 'strong')) runs only when
+// needsConfirm says it can change the decision. An optional
+// options.cache ({ get(key), set(key, label) }) serves content-addressed
+// labels per tier without calling the verifier.
+async function auditClaim({ claim, evidence, pageText, corpusTexts, verifyBlind, verifyBlindStrong, isFragment, options = {} }) {
   const deterministic = deterministicScore(claim, evidence, pageText);
   const falsifications = falsificationCandidates(claim, corpusTexts || (pageText ? [pageText] : []));
+  const tiered = options.tieredEntailment === true;
+  const cache = options.cache && typeof options.cache.get === 'function' ? options.cache : null;
+  const sentEvidence = tiered ? windowEvidence(claim, evidence, options) : evidence;
   let blind = null;
   let blindConfirm = null;
-  if (typeof verifyBlind === 'function') {
+  let confirmSkipped = null;
+  let cacheHit = false;
+  const callBlind = async (tier, useCache = true) => {
+    // Legacy dual-check mode never serves the confirm from cache: the
+    // second call must stay an independent judgment. Tiered mode keys
+    // by tier, so fast and strong labels can never alias.
+    const key = cache && useCache ? entailmentCacheKey(claim, sentEvidence, tier) : null;
+    if (key) {
+      const hit = await cache.get(key);
+      if (hit && typeof hit.label === 'string') { cacheHit = true; return hit; }
+    }
+    const fn = tier === 'strong' && typeof verifyBlindStrong === 'function' ? verifyBlindStrong : verifyBlind;
+    const label = tiered ? await fn(claim, sentEvidence, tier) : await fn(claim, evidence);
+    if (key && label && typeof label.label === 'string') await cache.set(key, label);
+    return label || null;
+  };
+  if (typeof verifyBlind === 'function' || typeof verifyBlindStrong === 'function') {
     try {
-      blind = await verifyBlind(claim, evidence);
+      blind = await callBlind('fast');
     } catch {
       blind = null;
     }
-    if (blind && blind.label === 'entailed') {
+    if (tiered) {
+      const decision = needsConfirm({ deterministic, blind, isFragment, falsifications, claim, options });
+      if (decision.confirm) {
+        try {
+          blindConfirm = await callBlind('strong');
+        } catch {
+          blindConfirm = null;
+        }
+      } else {
+        confirmSkipped = decision.skipReason;
+      }
+    } else if (blind && blind.label === 'entailed') {
       try {
-        blindConfirm = await verifyBlind(claim, evidence);
+        blindConfirm = await callBlind('fast', false);
       } catch {
         blindConfirm = null;
       }
     }
   }
-  const combined = combineVerdict({ deterministic, blind, blindConfirm, falsifications, isFragment });
+  const combined = combineVerdict({
+    deterministic, blind, blindConfirm, falsifications, isFragment, claim, confirmSkipped, options,
+  });
   return {
     status: combined.status,
+    confidenceBand: combined.confidenceBand,
     entailmentScore: Number(combined.score.toFixed(3)),
     spanMatch: deterministic.spanMatch,
     lexicalOverlap: Number(deterministic.overlap.toFixed(3)),
+    overlapThreshold: combined.overlapThreshold,
+    claimType: combined.claimType,
     numericOk: deterministic.numericOk,
     blindLabel: blind ? blind.label : null,
     blindConfirm: blindConfirm ? blindConfirm.label : null,
+    confirmSkipped,
+    cacheHit,
     blindConfidence: blind && typeof blind.confidence === 'number' ? blind.confidence : null,
     falsifications,
     reasons: combined.reasons,
@@ -354,13 +597,22 @@ module.exports = {
   blindEntailmentPrompt,
   BATCH_BLIND_SCHEMA,
   BLIND_SCHEMA,
+  claimTypeOf,
   combineVerdict,
+  confidenceBandFor,
   contentTokens,
   deterministicScore,
+  entailmentCacheKey,
+  ENTAILMENT_PROMPT_VERSION,
   extractNumbers,
   falsificationCandidates,
   lexicalOverlap,
+  needsConfirm,
+  normalizeText,
   numericConsistency,
+  overlapThresholdFor,
   spanMatch,
+  windowEvidence,
+  FASTPATH_OVERLAP_MIN,
   SUPPORTED_OVERLAP_MIN,
 };

@@ -327,7 +327,8 @@ class Router {
           data: result.data,
           usage,
           modelUsed: result.modelUsed,
-          repaired: result.repaired
+          repaired: result.repaired,
+          repairedLocally: Boolean(result.repairedLocally)
         };
       } catch (error) {
         failures.push({ tier: currentTier, error });
@@ -359,7 +360,29 @@ class Router {
     ];
 
     let repairs = 0;
+    let escalations = 0;
     let lastErrors = [];
+    // R6.2: completion-cap truncation is the dominant structured
+    // failure (R6: 73/83 step retries). A truncated response is not
+    // repaired by re-prompting at the same cap — the cap escalates
+    // and the model regenerates; deterministic salvage of the
+    // finished array items is kept as the fail-closed fallback.
+    let currentMaxTokens = request.maxTokens ?? config.maxTokens;
+    let bestSalvage = null;
+
+    const arrayItemCount = (data) => {
+      if (!data || typeof data !== 'object') return 0;
+      let count = 0;
+      for (const key of Object.keys(data)) {
+        if (Array.isArray(data[key])) count = Math.max(count, data[key].length);
+      }
+      return count;
+    };
+    const rememberSalvage = (candidate) => {
+      if (candidate && (!bestSalvage || arrayItemCount(candidate) > arrayItemCount(bestSalvage))) {
+        bestSalvage = candidate;
+      }
+    };
 
     while (true) {
       const chatOptions = {
@@ -375,37 +398,116 @@ class Router {
       if (request.maxRetries !== undefined && request.maxRetries !== null) {
         chatOptions.maxRetries = request.maxRetries;
       }
+      if (currentMaxTokens !== undefined && currentMaxTokens !== null) {
+        chatOptions.maxTokens = currentMaxTokens;
+      }
 
       const response = await this.client.chat(chatOptions);
       addUsage(usage, response && response.usage);
 
       const rawText = contentText(response && response.content);
+      const truncatedByCap = Boolean(response && response.finishReason === 'length');
       let value = null;
 
       try {
-        value = this.structured.extractJson(rawText);
+        value = typeof this.structured.extractJsonValue === 'function'
+          ? this.structured.extractJsonValue(rawText)
+          : this.structured.extractJson(rawText);
       } catch (error) {
         lastErrors = [
           `Could not extract JSON: ${error && error.message ? error.message : String(error)}`
         ];
       }
 
-      if (value === null) {
-        if (lastErrors.length === 0) {
-          lastErrors = ['Response did not contain a JSON object'];
-        }
-      } else {
+      // Bare top-level array ([{...}, ...]): wrap into the schema's
+      // array property deterministically (R6.2).
+      if (Array.isArray(value) && typeof this.structured.wrapArrayValue === 'function') {
+        value = this.structured.wrapArrayValue(request.schema, value);
+      }
+
+      let accepted = null;
+      let acceptedLocally = false;
+      if (value !== null && !Array.isArray(value)) {
         const validation = validationResult(this.structured, request.schema, value);
         if (validation.ok) {
-          return {
-            data: value,
-            modelUsed: (response && response.model) || config.model || tier,
-            repaired: repairs > 0
-          };
+          accepted = value;
+        } else if (typeof this.structured.repairLocal === 'function') {
+          // Lane-B2: deterministic local repair before spending an
+          // LLM repair call. Only a fully valid repaired value is
+          // accepted; anything else falls through below.
+          const local = this.structured.repairLocal(request.schema, value);
+          if (local !== null) {
+            accepted = local;
+            acceptedLocally = true;
+          } else {
+            lastErrors = validation.errors.length
+              ? validation.errors
+              : ['Response did not match the required schema'];
+          }
+        } else {
+          lastErrors = validation.errors.length
+            ? validation.errors
+            : ['Response did not match the required schema'];
         }
-        lastErrors = validation.errors.length
-          ? validation.errors
-          : ['Response did not match the required schema'];
+      } else if (lastErrors.length === 0) {
+        lastErrors = ['Response did not contain a JSON object'];
+      }
+
+      // Truncation salvage: recover finished array items from a
+      // cut-off response. Salvage that recovers MORE items than the
+      // accepted value proves the accepted value was a partial
+      // extraction (first-item object of a truncated array).
+      let salvage = null;
+      if (typeof this.structured.salvageTruncated === 'function') {
+        try {
+          salvage = this.structured.salvageTruncated(request.schema, rawText);
+        } catch {
+          salvage = null;
+        }
+      }
+      if (salvage && salvage.value) rememberSalvage(salvage.value);
+      const salvageBeatsAccepted = Boolean(salvage && salvage.value &&
+        arrayItemCount(salvage.value) > arrayItemCount(accepted));
+      const looksTruncated = truncatedByCap || salvageBeatsAccepted ||
+        (!accepted && Boolean(salvage && salvage.value));
+
+      if (accepted && !looksTruncated) {
+        return {
+          data: accepted,
+          modelUsed: (response && response.model) || config.model || tier,
+          repaired: repairs > 0 || acceptedLocally,
+          repairedLocally: acceptedLocally
+        };
+      }
+      if (accepted) rememberSalvage(accepted);
+
+      // Cap escalation: regenerate at a higher ceiling instead of
+      // asking the model to repair inside the same truncated budget.
+      if (looksTruncated && escalations < 2) {
+        const base = Number.isFinite(Number(currentMaxTokens)) && Number(currentMaxTokens) > 0
+          ? Number(currentMaxTokens)
+          : 6000;
+        currentMaxTokens = Math.min(12000, Math.ceil(base * 1.8));
+        escalations += 1;
+        continue;
+      }
+
+      if (accepted) {
+        return {
+          data: accepted,
+          modelUsed: (response && response.model) || config.model || tier,
+          repaired: repairs > 0 || acceptedLocally,
+          repairedLocally: acceptedLocally
+        };
+      }
+      if (bestSalvage) {
+        return {
+          data: bestSalvage,
+          modelUsed: (response && response.model) || config.model || tier,
+          repaired: true,
+          repairedLocally: true,
+          salvaged: true
+        };
       }
 
       if (repairs >= 2) {

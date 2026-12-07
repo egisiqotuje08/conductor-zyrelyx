@@ -24,7 +24,14 @@ const llm = read('llm/client.js');
 const sqlite = read('store/sqlite.js');
 const serverIndex = read('server/index.js');
 
-const maxConcurrency = num(grab(scheduler, /const MAX_CONCURRENCY = ([\d_]+);/, 'MAX_CONCURRENCY'));
+const maxConcurrency = num(grab(scheduler, /const DEFAULT_MAX_CONCURRENCY = ([\d_]+);/, 'DEFAULT_MAX_CONCURRENCY'));
+const entailment = read('engine/entailment.js');
+const supportedOverlapMin = grab(entailment, /const SUPPORTED_OVERLAP_MIN = ([\d.]+);/, 'SUPPORTED_OVERLAP_MIN');
+const fastpathOverlapMin = grab(entailment, /const FASTPATH_OVERLAP_MIN = ([\d.]+);/, 'FASTPATH_OVERLAP_MIN');
+const blindBatchSize = grab(runner, /envInt\('CONDUCTOR_BLIND_BATCH_SIZE', (\d+),/, 'BLIND_BATCH_SIZE');
+const blindConcurrency = grab(runner, /envInt\('CONDUCTOR_BLIND_CONCURRENCY', (\d+),/, 'BLIND_CONCURRENCY');
+const gateMinSupported = grab(runner, /minSupported: Number\.isFinite\(minSupported\) && minSupported >= 0 \? minSupported : (\d+),/, 'gate minSupported');
+const gateMinRatio = grab(runner, /minRatio: Number\.isFinite\(minRatio\) && minRatio >= 0 && minRatio <= 1 \? minRatio : ([\d.]+),/, 'gate minRatio');
 const defaultStepTimeoutMs = num(grab(scheduler, /const DEFAULT_STEP_TIMEOUT_MS = ([\d_]+);/, 'DEFAULT_STEP_TIMEOUT_MS'));
 const agentBudgetsRaw = grab(scheduler, /const AGENT_STEP_TIMEOUT_MS = Object\.freeze\(\{([^}]+)\}\)/, 'AGENT_STEP_TIMEOUT_MS');
 const agentBudgets = [...agentBudgetsRaw.matchAll(/(\w+):\s*([\d_]+)/g)].map(([, agent, ms]) => [agent, num(ms)]);
@@ -67,7 +74,8 @@ const md = `# Configuration Reference — Conductor
 
 | Item | Value |
 |---|---|
-| Max concurrent steps per topological level | **${maxConcurrency}** |
+| Max concurrent steps (adaptive pool, default) | **${maxConcurrency}** (override: \`run.config.maxConcurrency\` / \`CONDUCTOR_MAX_CONCURRENCY\`, clamped 1–32; AIMD-halved on rate-limit failures, floor 2) |
+| Researcher concurrency cap (default) | 4 (override: \`run.config.researcherConcurrency\` / \`CONDUCTOR_RESEARCHER_CONCURRENCY\`) |
 | Default step timeout ceiling | ${secs(defaultStepTimeoutMs)} |
 | Effective step timeout | \`min(agent budget, ${secs(defaultStepTimeoutMs)})\` |
 | Checkpoint (human-in-the-loop) timeout | ${checkpointTimeoutMs / 60000} min |
@@ -105,6 +113,29 @@ ${budgetRows}
 | PRAGMAs | ${pragmas.join(', ')} |
 | Event ordering | persist-before-notify: events commit to SQLite before SSE delivery; replay by monotonic sequence on reconnect |
 | Legacy JSON | a pre-existing \`data/runs.json\` is imported into SQLite exactly once (meta key \`migrated_from_json\`); \`store/runs.js\` is the legacy v1 store and is **not** used at runtime |
+
+## Entailment gate (CLBE-SF, \`engine/entailment.js\` + \`engine/runner.js\`)
+
+| Item | Value |
+|---|---|
+| Supported overlap floor (numeric + prose claims) | **${supportedOverlapMin}** (prose override: \`CONDUCTOR_PROSE_OVERLAP_MIN\`; numeric floor never lowered) |
+| Fast-path overlap floor (skip strong-tier confirm) | **${fastpathOverlapMin}** with verbatim span + numeric ok + batch confidence > 0.90 |
+| Confirm-blind | strong tier, only for borderline overlap [floor, ${fastpathOverlapMin}) or batch confidence <= 0.90 |
+| Blind batch size / concurrency | ${blindBatchSize} pairs / ${blindConcurrency} lanes (override: \`CONDUCTOR_BLIND_BATCH_SIZE\` / \`CONDUCTOR_BLIND_CONCURRENCY\`) |
+| Entailment cache | content-addressed sha256(claim + sent evidence + tier + prompt version), persistent \`data/entailment-cache.json\` (override: \`CONDUCTOR_ENTAILMENT_CACHE_PATH\`; disable: \`CONDUCTOR_ENTAILMENT_CACHE=off\`) |
+| Adaptive gate floor | re-extract once when supported < ${gateMinSupported} or supported ratio < ${gateMinRatio} (override: \`CONDUCTOR_GATE_MIN_SUPPORTED\` / \`CONDUCTOR_GATE_MIN_RATIO\`) |
+| Deterministic step cores | planner / critic skeleton / formatter render without LLM calls by default (opt-in LLM: \`CONDUCTOR_PLANNER_MODE=llm\`, \`CONDUCTOR_CRITIC_MODE=llm\`, \`CONDUCTOR_FORMATTER_MODE=llm\`) |
+
+## Token / latency controls (lane-B2, \`engine/compact.js\` + \`engine/runner.js\` + \`llm/router.js\`)
+
+| Item | Value |
+|---|---|
+| Completion caps (reasoning + output, per call) | researcher 2400, analyst 2400, writer 2000, critic (LLM opt-in) 2000, planner (LLM opt-in) 1200, formatter (LLM opt-in) 1600, blind 1400, gap-research 2800 (override: \`CONDUCTOR_MAX_TOKENS_<AGENT>\`, \`CONDUCTOR_MAX_TOKENS_BLIND\`, \`CONDUCTOR_MAX_TOKENS_GAP\`) |
+| Gap-research | one batched extraction call across targets (per-target fallback on failure), per-topic decisive-pattern excerpts, findings cap 5/source (8 when the source produced no first-pass findings; cap 5 is the smallest measured lossless cap vs gold; override: \`CONDUCTOR_GAP_MAX_FINDINGS\`, \`CONDUCTOR_GAP_MAX_FINDINGS_EMPTY_SOURCE\`) |
+| Researcher prompt text | conservative compaction (CSS/JS debris strip + duplicate-segment dedupe); decisive topic window only when it shrinks the page to 40–80%; full text always kept in corpus for span verification |
+| Analyst input | findings projected to claim + short span + source, deduped across sources (\`alsoSupportedBy\`), fragment claims dropped; coverage-diff auto-add still runs on full findings |
+| Writer input | one evidence span (<=160 chars) + <=100-char reason per verdict; deterministic formatter prints the full claim ledger |
+| Structured repair | deterministic local repair (schema-guided coercion) before any LLM repair call; unknown enum values (verdict status, blind label) fail local repair fail-closed |
 
 ## Crash-resume guarantee
 

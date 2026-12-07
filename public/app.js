@@ -8,7 +8,17 @@
   const WORKFLOW_LABELS = Object.freeze({
     briefing: 'Verified Briefing',
     url_digest: 'URL Digest',
+    vendor_diligence: 'Vendor Due Diligence',
+    fast_audit: 'Fast Audit (2 sources)',
   });
+
+  function freshnessText(meta) {
+    if (!meta || typeof meta !== 'object') return '';
+    const captured = meta.capturedAt ? `captured ${meta.capturedAt}` : '';
+    const hash = meta.sha256Short ? `sha256:${meta.sha256Short}` : '';
+    const state = meta.freshness || '';
+    return [state, captured, hash].filter(Boolean).join(' · ');
+  }
 
   const DEFAULT_FILTER_OPTIONS = Object.freeze([
     { value: 'all', label: 'All events' },
@@ -1908,6 +1918,26 @@
         }
       }
 
+      if (Array.isArray(briefing.sourcesFreshness) && briefing.sourcesFreshness.length > 0) {
+        const freshBlock = document.createElement('div');
+        freshBlock.className = 'briefing-section';
+        const freshHeading = document.createElement('h3');
+        freshHeading.textContent = 'Source freshness (capture time + archive hash)';
+        freshBlock.appendChild(freshHeading);
+        const freshNote = document.createElement('p');
+        freshNote.className = 'muted';
+        freshNote.textContent = 'Supported means the cited span literally entails the claim in the captured snapshot below — check the capture time before treating it as current truth. Fresh = captured <24h ago.';
+        freshBlock.appendChild(freshNote);
+        const freshList = document.createElement('ul');
+        for (const sf of briefing.sourcesFreshness) {
+          const li = document.createElement('li');
+          li.textContent = `${sf.url} — ${freshnessText(sf)}`;
+          freshList.appendChild(li);
+        }
+        freshBlock.appendChild(freshList);
+        refs.briefingContent.appendChild(freshBlock);
+      }
+
       if (Array.isArray(briefing.openQuestions) && briefing.openQuestions.length > 0) {
         const questionsBlock = document.createElement('div');
         questionsBlock.className = 'briefing-section';
@@ -2045,6 +2075,14 @@
         if (verdict.spanMatch === true) bits.push('span: verbatim match in fetched page');
         if (verdict.spanMatch === false) bits.push('span: NOT found verbatim');
         if (verdict.blindLabel) bits.push(`blind verifier: ${verdict.blindLabel}`);
+        // Freshness: entailment is judged against the captured snapshot,
+        // so show its age + archive hash next to the verdict.
+        if (Array.isArray(verdict.sourceFreshness)) {
+          for (const sf of verdict.sourceFreshness) {
+            const label = freshnessText(sf);
+            if (label) bits.push(`source ${label}`);
+          }
+        }
         meta.textContent = bits.join(' · ');
         if (bits.length) details.appendChild(meta);
         for (const span of spans) {

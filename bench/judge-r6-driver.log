@@ -1,0 +1,145 @@
+[2026-12-07 10:39:03 WIB] r6 judge driver start
+[2026-12-07 10:39:03 WIB] GLM: NVIDIA attempt 1
+[2026-12-07 10:39:11 WIB] GPT61SOL: attempt 1
+[2026-12-07 10:39:12 WIB] PIXIS-OPUS: attempt 1
+Architecture: 8.5/10 — This is the strongest dimension. Zero-dependency Node.js (≥22.5) with `node:sqlite` WAL + `synchronous=FULL`, persist-before-notify event log with monotonic sequence replay, crash-resume that provably never re-executes completed steps (live log: pre-crash `[plan]` → post-restart `[plan,r1,a1,c1,w1]`, `reExecutedCompletedSteps=[]`), a documented failure-policy matrix, SSRF guard with DNS/redirect re-validation, structured-output repair with cross-tier fallback, and a config reference *generated from source* by `tools/gen-config-ref.mjs`. 77/77 tests pass including deterministic fault injection (provider outage, critical writer failure, step timeout, crash-resume, SSRF variants, concurrent-run isolation). The store sits behind an interface with a Postgres migration path. Honest limits are stated (single-node, no distributed exactly-once). Deductions: the pipeline is a conventional planner→researchers→analyst→critic→writer→formatter DAG, not a novel topology; the concurrency benchmark (16 runs, 0 contamination) is demo-mode only (mock LLM, canned fetch), so real-provider scaling is unproven; and there is a doc inconsistency — ARCHITECTURE.md says researcher timeout 420s while the authoritative CONFIG-REFERENCE says 600s.
+
+Innovation: 8.0/10 — CLBE-SF is a real contribution beyond a generic wrapper: a *blind* entailment verifier that sees only the claim and its cited span (never the writer's framing or source identity), a second independent confirmation phase, a falsification hop that searches the corpus for contradicting spans, and a fail-closed `supported` gate (dual blind entailment + numeric consistency + overlap ≥0.85 + non-fragment + verbatim span) derived from a published error analysis. Freshness metadata with SHA-256 archive hashes per source is a thoughtful auditability touch. The evaluation methodology is unusually rigorous for a hackathon: pinned snapshots, 39-claim gold, 20 traps, blind dual-family labeling (83.2% agreement), a preregistered held-out R6 on 4 unseen vendors. Deductions: the core pattern (multi-agent research + citation verification + LLM-as-judge) is known; the novelty is in verification rigor, not the product concept; and "deterministic step cores" (planner/critic/formatter render without LLM by default) is a cost optimization that arguably reduces agentic depth.
+
+Utility: 7.5/10 — Vendor due diligence is a genuine, recurring need, and the Evidence Inspector (click any claim → span, blind label, freshness, a
+[2026-12-07 10:39:34 WIB] PIXIS-OPUS: DONE attempt 1
+Architecture: 8.0/10 — Strong engineering evidence: modular orchestration, guarded fetching, persistent event replay, crash recovery, explicit failure handling, and 77 passing tests. The pack also contains conflicting concurrency limits across docs, which weakens confidence in the documentation’s consistency.
+
+Innovation: 7.4/10 — Claim-level blind entailment plus falsification and inspectable evidence is a meaningful differentiator from a basic research wrapper. The pack doesn’t establish how original the approach is relative to other entries.
+
+Utility: 7.1/10 — Vendor due diligence is a concrete use case, and the held-out results suggest better precision than the single-prompt baseline. But recall is 75%, performance is based on four vendors, and each audit’s median 308 seconds and 98,195 tokens make practical cost and speed significant concerns.
+
+Demo: 8.0/10 — The pack describes a live deployment, video, replayable run, screenshots, and a usable demo mode. Those are substantial demo materials, though the evidence here does not let me independently inspect them.
+
+Weighted total: 7.63/10
+
+Rank prediction: 20 of 236 (range 10–40)
+
+Weakest points & fixes:
+1. **Benchmark confidence:** Only four held-out vendors and two repetitions; labeler agreement is 70.8% unanimous, and most headline labels were reused from the prior round. Add a larger held-out set with fresh, independent human adjudication.
+2. **Quality–cost tradeoff:** The system takes about 5 minutes and 98k tokens per audit, while the baseline takes about 53 seconds and 12k tokens. Show a measured way to reduce cost and latency without sacrificing precision.
+3. **Recall:** It finds 24 of 32 gold claims, leaving useful information uncovered. Improve coverage while keeping the strict support gate.
+4. **Documentation consistency:** The pack gives different concurrency limits in different docs. Generate or validate all architecture descriptions from the same configuration source.
+
+Verdict: This looks like a strong, well-engineered finalist, but I would not predict a win from this evidence alone: the benchmark is promising, not yet decisive, and the speed and token costs are substantial. The single biggest lift would be a larger, fresh, human-adjudicated held-out benchmark that demonstrates high precision and better recall at a practical cost.
+[2026-12-07 10:39:38 WIB] GPT61SOL: DONE attempt 1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 60314,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 66498,
+      bytesRead: 0
+    }
+  }
+}
+
+Node.js v24.22.1
+[2026-12-07 10:43:44 WIB] GLM: attempt 1 failed, sleep 120
+[2026-12-07 10:45:44 WIB] GLM: NVIDIA attempt 2
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 49548,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 66498,
+      bytesRead: 0
+    }
+  }
+}
+
+Node.js v24.22.1
+[2026-12-07 10:50:31 WIB] GLM: attempt 2 failed, sleep 120
+[2026-12-07 10:52:32 WIB] GLM: NVIDIA attempt 3
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 56138,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 66498,
+      bytesRead: 0
+    }
+  }
+}
+
+Node.js v24.22.1
+[2026-12-07 10:57:43 WIB] GLM: attempt 3 failed, sleep 120
+[2026-12-07 10:59:43 WIB] GLM: NVIDIA attempt 4
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 48606,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 66498,
+      bytesRead: 0
+    }
+  }
+}
+
+Node.js v24.22.1
+[2026-12-07 11:04:17 WIB] GLM: attempt 4 failed, sleep 120
+[2026-12-07 11:06:17 WIB] GLM: NVIDIA attempt 5
+Architecture: 9.1/10 — This is hackathon-rare engineering depth with actual proof, not assertions: 77/77 tests including a named deterministic fault-injection suite (provider outage, repair exhaustion, cross-tier fallback, crash-resume, SSRF variants, concurrent-run isolation), a timestamped live crash-resume log showing completed steps not re-executed, a config reference generated from code, persist-before-notify SQLite WAL with sequence replay, and an honest failure-policy matrix with per-row proof pointers. The CLBE-SF gate (deterministic span/numeric layer → batched blind entailment → independent confirm phase → falsification hop, fail-closed at overlap ≥0.85 + verbatim span) is a real verification pipeline, not decoration. Held back from 9.5 by: stale doc drift (README/ARCHITECTURE say 4 concurrent steps and 420s researcher timeout; the authoritative CONFIG-REFERENCE says 8 and 600s), and the concurrency benchmark being demo-mode only (mock LLM), so end-to-end throughput under real provider latency/rate limits is unmeasured.
+
+Innovation: 8.6/10 — The differentiator is not the agent topology (planner→researchers→analyst→critic→writer is conventional) but the auditability contract: blind entailment that withholds writer framing to kill correlated-bias, a falsification hop, explicit narrow verdict semantics, and — unusually — preregistered held-out evaluations with pinned hashed snapshots, gold + trap claims, tri-family blind labeling, Wilson CIs, and an equal-budget baseline. That evaluation discipline is itself original at a hackathon and cleanly separates this from wrapper demos. Deduction: claim-level entailment verification has research precedent (FActScore-style NLI auditing), and the "blind verifier + span gate" is an engineering refinement of known ideas rather than a new mechanism.
+
+Utility: 8.2/10 — Real, CI-backed gains on realistic inputs: headline precision 96.6% vs 68.0% baseline, held-out 100% (82/82, CI 95.5–100) vs 70.9%, traps 1/20 vs 3/20, at $0.22–0.34/audit — a genuinely useful diligence artifact. But the costs are material and disclosed: 219–508s median latency (6–13× the baseline), gold recall 79.5% headline / 75% held-out with misses on exactly the facts a diligence buyer cares about ($0.15/GB volumes, $2.19/mo app, SOC 2 listing), single-node SQLite by design, and the equal-budget Pareto claim — the load-bearing argument that tokens buy precision — rests on a baseline that produced zero samples on 3 of 4 held-out vendors (flyio o
+[2026-12-07 11:08:36 WIB] GLM: DONE attempt 5
+[2026-12-07 11:08:36 WIB] r6 judge driver done

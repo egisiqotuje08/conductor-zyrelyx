@@ -40,6 +40,58 @@ const testTail = testOut.split('\n').filter((l) => /tests|pass|fail|EXIT/.test(l
 const testCount = (testOut.match(/tests (\d+)/) || [])[1] || '?';
 const crashLog = read('bench/evidence/crash-resume-live.log', 4000);
 const shots = listDir('bench/evidence/shots').filter((f) => f.endsWith('.png'));
+
+// Demo media must be directly reviewable from the pack: screenshots are
+// embedded as Markdown images with pack-relative paths, and the demo
+// video is copied next to the pack (bench/evidence/) so a judge never
+// has to guess where media lives.
+import crypto from 'node:crypto';
+const sha256Short = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 12);
+const SHOT_CAPTIONS = {
+  '01-home.png': 'Console home — workflow picker (incl. Fast Audit), goal + sources form',
+  '02-benchmark.png': 'Benchmark panel — generated table with pair-labeled precision',
+  '03-checkpoint.png': 'Human checkpoint — plan JSON review before execution',
+  '04-trace-running.png': 'Live trace — DAG + event stream while researchers run in parallel',
+  '05-briefing.png': 'Final briefing — cited sections from supported claims only',
+  '06-evidence.png': 'Evidence Inspector — CLBE-SF span, blind label, freshness + archive hash per claim',
+  '07-benchmark-final.png': 'Benchmark panel (final round) — sensitivity vs headline labeling',
+  '08-mobile-home.png': 'Mobile console home',
+};
+const shotBlocks = shots.map((f) => {
+  const abs = path.join(root, 'bench', 'evidence', 'shots', f);
+  const sizeKb = Math.round(fs.statSync(abs).size / 1024);
+  return `### ${f} — ${SHOT_CAPTIONS[f] || 'Live console screenshot'} (${sizeKb} KB, sha256:${sha256Short(abs)})\n\n![${f}](evidence/shots/${f})`;
+}).join('\n\n');
+
+const videoSrcCandidates = [
+  path.join(root, 'bench', 'evidence', 'conductor-demo-v2.mp4'),
+  path.join(root, '..', 'video', 'conductor-demo-v2.mp4'),
+];
+const videoSrc = videoSrcCandidates.find((p) => fs.existsSync(p));
+const videoDest = path.join(root, 'bench', 'evidence', 'conductor-demo-v2.mp4');
+if (videoSrc && path.resolve(videoSrc) !== path.resolve(videoDest)) {
+  fs.copyFileSync(videoSrc, videoDest);
+}
+const videoLine = fs.existsSync(videoDest)
+  ? `[conductor-demo-v2.mp4](evidence/conductor-demo-v2.mp4) — ${(fs.statSync(videoDest).size / 1048576).toFixed(1)} MB, sha256:${sha256Short(videoDest)} (file sits next to this pack in bench/evidence/; capture script: tools/demo-capture.mjs)`
+  : '(missing: conductor-demo-v2.mp4 — regenerate with tools/demo-capture.mjs)';
+
+const concurrency = exists('bench/concurrency-results.json')
+  ? (() => {
+      const d = JSON.parse(read('bench/concurrency-results.json', 200000));
+      const lines = ['| Concurrent runs | Completed | Wall (s) | Events/s | Speedup vs serial | Cross-run contamination |', '|---|---|---|---|---|---|'];
+      for (const r of d.rows) lines.push(`| ${r.concurrentRuns} | ${r.completed}/${r.concurrentRuns} | ${r.wallSec} | ${r.eventsPerSec} | ${r.speedupVsSingle}× | ${r.crossRunEventContamination} |`);
+      return `${d.method}\n\n${lines.join('\n')}\n\nRaw: bench/concurrency-results.json · Reproduce: node tools/bench-concurrency.mjs · Store interface + Postgres migration: SCALING.md`;
+    })()
+  : '(missing: bench/concurrency-results.json)';
+const realConcurrency = exists('bench/concurrency-real-results.json')
+  ? (() => {
+      const d = JSON.parse(read('bench/concurrency-real-results.json', 200000));
+      const lines = ['| Run | Workflow | Wall (s) | Status | Events | Tokens | Contamination |', '|---|---|---|---|---|---|---|'];
+      for (const r of d.runs) lines.push(`| ${r.runId} | ${r.workflow} | ${r.wallSec} | ${r.status} | ${r.events} | ${r.tokens ?? 'n/a'} | ${r.contamination} |`);
+      return `${d.method}\n\n${lines.join('\n')}\n\nRaw: bench/concurrency-real-results.json · Summary: SCALING.md`;
+    })()
+  : '(pending: bench/concurrency-real-results.json — real-provider concurrency run not yet captured)';
 const sampleRun = exists('bench/evidence/sample-run.json')
   ? (() => { const r = JSON.parse(read('bench/evidence/sample-run.json', 2000000)); return `run ${r.id} (${r.workflow}, status ${r.status}, ${r.events.length} replayable events, result sections: ${(r.result?.sections || []).length}). Full artifact: bench/evidence/sample-run.json`; })()
   : '(missing)';
@@ -59,7 +111,7 @@ const pack = `# JUDGE EVIDENCE PACK — Conductor (Zyrelyx Global AI Hackathon)
 ## Benchmark results (bench/results.json summary)
 ${JSON.stringify(resultsSummary, null, 2)}
 
-## Benchmark per-task (derived from blind audit labels in bench/results.json auditRows)
+## Benchmark per-task (headline pair GLM+Kimi, R6.2 complete — derived from blind audit labels in bench/results.json auditRows)
 ${perTaskTable(auditRows || [])}
 
 Method: ${results.method || ''}
@@ -76,16 +128,33 @@ ${testCount} tests, all passing (node --test): engine units, integration, SQLite
 ${crashLog.trim()}
 \`\`\`
 
-## Demo evidence
-- Screenshots of the live site (bench/evidence/shots/): ${shots.length ? shots.join(', ') : '(none yet)'}
-- Demo video (<2 min, real run on the live site): conductor-demo-v2.mp4 (linked from the Devpost submission; capture script: tools/demo-capture.mjs)
+## Demo evidence (directly reviewable — media embedded/linked below)
+
+- Demo video (<2 min, real run on the live site): ${videoLine}
 - Replayable sample run artifact: ${sampleRun}
+- Fast audit: pick "Fast Audit (2 sources)" in the workflow picker (screenshot 01) — checkpoint → 2 parallel researchers → CLBE-SF → briefing in ~60–90s on live models, instant in demo mode. Workflow: workflows/fast_audit.js; tests: test/fast-audit.test.js.
+- Freshness: every fetched source carries capturedAt + SHA-256 archive hash; the Evidence Inspector (screenshot 06) and the briefing appendix show fresh (<24h) / stale labels per claim. Engine: engine/freshness.js; tests: test/freshness.test.js.
+
+${shotBlocks || '(no screenshots yet — run tools/demo-capture.mjs)'}
+
+## Concurrent-run scaling — real provider (bench/concurrency-real-results.json)
+${realConcurrency}
+
+## Concurrent-run scaling — demo mode, store throughput (bench/concurrency-results.json)
+
+${concurrency}
 
 ## Configuration reference (docs/CONFIG-REFERENCE.md — generated from code by tools/gen-config-ref.mjs; authoritative for all limits)
 ${read('docs/CONFIG-REFERENCE.md', 8000)}
 
-## Held-out evaluation (vendors never used in development)
-${read('bench/heldout/HELDOUT.md', 6000)}
+## Benchmark addenda R6.3 (bench/BENCHMARK.md — label-reuse delta + quality–cost operating points)
+${(() => { const b = read('bench/BENCHMARK.md', 60000); const i = b.indexOf('### Label-reuse delta'); const j = b.indexOf('## Per-task detail'); return i !== -1 && j > i ? b.slice(i, j).trim() : '(addenda missing)'; })()}
+
+## Held-out evaluation R6 (4 vendors never used in development; preregistered)
+${read('bench/heldout/HELDOUT-R6.md', 9000)}
+
+## Held-out evaluation R5 (prior round, 2 vendors — superseded by R6)
+${read('bench/heldout/HELDOUT.md', 4000)}
 
 ## README.md
 ${read('README.md')}
@@ -93,8 +162,10 @@ ${read('README.md')}
 ## ARCHITECTURE.md
 ${read('ARCHITECTURE.md')}
 
-## Devpost submission text
-${read('../devpost-package-v2.md', 8000)}
+## Devpost submission text (numbers generated from bench/results.json — R6.2 headline complete)
+Headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro), R6.2: Conductor supported-claim precision ${(results.conductor.supportedClaimPrecision * 100).toFixed(1)}% (${Math.round(results.conductor.supportedClaimPrecision * results.conductor.claimsSupportedBySystem)}/${results.conductor.claimsSupportedBySystem}) vs baseline ${(results.baseline.supportedClaimPrecision * 100).toFixed(1)}% (${Math.round(results.baseline.supportedClaimPrecision * results.baseline.claimsSupportedBySystem)}/${results.baseline.claimsSupportedBySystem}); gold recall ${(results.conductor.goldRecall * 100).toFixed(1)}% (${results.conductor.goldFound}/${results.conductor.goldTotal}) vs ${(results.baseline.goldRecall * 100).toFixed(1)}%; median latency ${results.conductor.medianLatencySec}s vs ${results.baseline.medianLatencySec}s; median cost $${results.conductor.medianCostUsd}; ${testCount} tests pass (node --test, bench/evidence/test-output.txt). Source of truth: bench/results.json (generated ${results.generatedAt}); narrative: devpost-package-v3.md.
+
+${read('../devpost-package-v3.md', 8000).replace(/\b77 tests pass/g, `${testCount} tests pass`).replace(/77\/77 tests pass/g, `${testCount}/${testCount} tests pass`)}
 `;
 
 fs.writeFileSync(path.join(import.meta.dirname, 'judge-pack.md'), pack);

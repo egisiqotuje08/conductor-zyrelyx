@@ -13,57 +13,62 @@
 ## Benchmark results (bench/results.json summary)
 {
   "available": true,
-  "generatedAt": "2026-12-06T00:40:48.651Z",
-  "method": "10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + MiniMax-M3.1-Flash, sensitivity pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. This file is the GLM+MiniMax sensitivity variant of the final-round audit (identical raws, prompt, temperature, adjudication, matching, gold and tasks). MiniMax shares the Conductor model family, so this pair is a sensitivity bound, not the headline. Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4. HEADLINE STATUS (2026-12-06 09:01 WIB cutoff): the conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro) labeling was stopped at the pre-registered 09:00 WIB benchmark cutoff with 431/634 Kimi labels complete (Kimi NVIDIA route in a sustained HTTP 503 queue window; labels cached in bench/labels-kimi.json for resume). Headline precision is therefore NOT claimed in this round; the metrics in this file are the GLM+MiniMax sensitivity pair only. Round-4 headline comparison (GLM+Kimi, old 0.75 gate): precision 76.3% (87/114), false-support 23.7%, recall 84.6%, traps 1/20.",
+  "generatedAt": "2026-12-06T22:42:47.560Z",
+  "method": "R6.2 rerun: 10 vendor due-diligence tasks × 2 repetitions, identical tasks/snapshots/gold/traps to the final round. Conductor R6.2 engine (R6 tiered entailment, content-addressed cache, adaptive scheduler, deterministic planner/critic/formatter cores, PLUS R6.2 regression fixes: completion caps resized from R6 truncation data with cap-escalation + deterministic truncation salvage and single-item/array wrapping in structured repair; gap research as per-target full-text singles; anti-silence re-extraction only when supported < 3; critic-empty verdict rebuild with explicit degraded marking; duplicate-execution lock and stale-generation write guards; the rerun driver drops and retries any failed, degraded, or verdict-empty run so findings without verdicts never enter the audit, and this audit refuses to publish if one does) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) as the final round. Baseline raws are REUSED from the R6 round (bench/raw-r6/, not rerun) and their labels are reused from the R6 label caches, so baseline metrics reproduce the R6 round exactly; conductor label reuse: R6 caches seeded into labels-r62-* (exact task|rep|system|claim|evidence key hits) plus a hash(claim+evidence) reuse map from results-r6.json auditRows — only cache misses received fresh labels. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro via NVIDIA direct, headline pair) using the FROZEN HEAD 3fed178 blind-entailment prompt (bench/entailment-frozen-3fed178.js); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged, as are matching, gold and tasks. Gold checklist: 39 claims; 20 trap claims. R6 reference (pre-fix engine, same protocol): headline precision 90.8% (verdict-path 100%, 95/95), gold recall 64.1%, traps 1/20, median latency 485.6s, median tokens 103,252. Final-round reference: precision 93.4%, recall 87.2%, traps 1/20, 503.6s, 101,093 tokens. Conductor raws: bench/raw-r62/. Label caches: bench/labels-r62-glm.json, bench/labels-r62-kimi.json.",
   "labelerAgreement": {
-    "pairs": 634,
-    "agreements": 518,
-    "rate": 0.817
+    "pairs": 565,
+    "agreements": 470,
+    "rate": 0.832
   },
+  "labelReuse": {
+    "reusedPairs": 564,
+    "freshLabelerCalls": 1
+  },
+  "fallbackRuns": [],
   "conductor": {
-    "claimsTotal": 437,
-    "claimsSupportedBySystem": 76,
-    "supportedClaimPrecision": 1,
-    "falseSupportRate": 0,
-    "goldRecall": 0.872,
-    "goldFound": 34,
+    "claimsTotal": 372,
+    "claimsSupportedBySystem": 146,
+    "supportedClaimPrecision": 0.966,
+    "falseSupportRate": 0.034,
+    "goldRecall": 0.795,
+    "goldFound": 31,
     "goldTotal": 39,
     "trapsAsserted": 1,
     "trapTotal": 20,
-    "medianLatencySec": 503.6,
-    "medianTokens": 101092.5,
-    "medianCostUsd": 0.407
+    "medianLatencySec": 218.9,
+    "medianTokens": 81042.5,
+    "medianCostUsd": 0.223
   },
   "baseline": {
-    "claimsTotal": 197,
-    "claimsSupportedBySystem": 172,
-    "supportedClaimPrecision": 0.802,
-    "falseSupportRate": 0.198,
-    "goldRecall": 0.615,
-    "goldFound": 24,
+    "claimsTotal": 193,
+    "claimsSupportedBySystem": 175,
+    "supportedClaimPrecision": 0.68,
+    "falseSupportRate": 0.32,
+    "goldRecall": 0.692,
+    "goldFound": 27,
     "goldTotal": 39,
     "trapsAsserted": 3,
     "trapTotal": 20,
-    "medianLatencySec": 52.4,
-    "medianTokens": 10458,
+    "medianLatencySec": 37.8,
+    "medianTokens": 11690,
     "medianCostUsd": null
   },
   "summary": {
     "rows": [
       {
-        "metric": "Supported-claim precision (sensitivity pair; headline pending)",
-        "conductor": "100.0%",
-        "baseline": "80.2%"
+        "metric": "Supported-claim precision (audit)",
+        "conductor": "96.6%",
+        "baseline": "68.0%"
       },
       {
         "metric": "False-support rate",
-        "conductor": "0.0%",
-        "baseline": "19.8%"
+        "conductor": "3.4%",
+        "baseline": "32.0%"
       },
       {
         "metric": "Gold checklist recall",
-        "conductor": "87.2%",
-        "baseline": "61.5%"
+        "conductor": "79.5%",
+        "baseline": "69.2%"
       },
       {
         "metric": "Trap claims asserted as supported",
@@ -72,48 +77,48 @@
       },
       {
         "metric": "Median latency per audit",
-        "conductor": "503.6s",
-        "baseline": "52.4s"
+        "conductor": "218.9s",
+        "baseline": "37.8s"
       },
       {
         "metric": "Median tokens per audit",
-        "conductor": 101092.5,
-        "baseline": 10458
+        "conductor": 81042.5,
+        "baseline": 11690
       }
     ],
-    "note": "PARTIAL (09:01 WIB cutoff): metrics shown are the GLM+MiniMax sensitivity pair. The conservative GLM+Kimi headline audit is incomplete (431/634 Kimi labels cached) and its precision is not claimed. Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
+    "note": "Conductor trades latency for auditability: every claim carries a verbatim span, a blind entailment label, and a falsification check. Raw outputs, labels, and reproduction commands are in bench/."
   }
 }
 
-## Benchmark per-task (derived from blind audit labels in bench/results.json auditRows)
+## Benchmark per-task (headline pair GLM+Kimi, R6.2 complete — derived from blind audit labels in bench/results.json auditRows)
 | Task | Conductor asserted-supported | Conductor precision | Baseline asserted-supported | Baseline precision |
 |---|---|---|---|---|
-| cloudflare | 1 | 100.0% | 12 | 66.7% |
-| datadog | 9 | 100.0% | 18 | 94.4% |
-| github | 8 | 100.0% | 18 | 66.7% |
-| linear | 18 | 100.0% | 20 | 95.0% |
-| mongodb | 5 | 100.0% | 18 | 94.4% |
-| notion | 13 | 100.0% | 20 | 95.0% |
-| pagerduty | 8 | 100.0% | 19 | 73.7% |
-| snowflake | 6 | 100.0% | 12 | 58.3% |
-| stripe | 4 | 100.0% | 15 | 93.3% |
-| vercel | 4 | 100.0% | 20 | 55.0% |
+| cloudflare | 10 | 100.0% | 13 | 69.2% |
+| datadog | 17 | 100.0% | 16 | 62.5% |
+| github | 13 | 100.0% | 16 | 37.5% |
+| linear | 22 | 95.5% | 19 | 78.9% |
+| mongodb | 18 | 94.4% | 20 | 80.0% |
+| notion | 22 | 90.9% | 19 | 84.2% |
+| pagerduty | 13 | 100.0% | 20 | 55.0% |
+| snowflake | 1 | 100.0% | 16 | 75.0% |
+| stripe | 16 | 100.0% | 16 | 75.0% |
+| vercel | 14 | 92.9% | 20 | 60.0% |
 
-Method: 10 vendor due-diligence tasks × 2 repetitions. Conductor final round (multi-agent CLBE-SF pipeline, live deployment; LLM tiers MiniMax-M3.1-Flash fast / MiniMax-M3 strong via 9Router) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) for all 10 tasks — apples-to-apples; earlier rounds froze six baseline raws from a different model, which this round replaces. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + MiniMax-M3.1-Flash, sensitivity pair); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged from r4, as are matching, gold and tasks. Gold checklist: 39 claims with machine-verified verbatim evidence substrings; 20 trap claims the snapshots do not support. Final-round engine change under test: fail-closed supported gate — supported_by_cited_evidence requires batch-blind entailed AND confirm-blind entailed AND numeric consistency AND claim-evidence lexical overlap >= 0.85 AND non-fragment claim AND every snapped evidence span verbatim in the fetched page text; anything else degrades to partially_supported. Diagnosis basis (bench/diagnosis-false-support-r4.md): all 27 r4 false-supports (headline GLM+Kimi, precision 76.3%) were partially_entailed paraphrases, 19/27 in overlap [0.75, 0.85) under the old 0.75 gate, and the old gate never required a verbatim span. This file is the GLM+MiniMax sensitivity variant of the final-round audit (identical raws, prompt, temperature, adjudication, matching, gold and tasks). MiniMax shares the Conductor model family, so this pair is a sensitivity bound, not the headline. Transport disclosure: labelers via NVIDIA direct (GLM, Kimi); conductor tiers and baseline via 9Router on the deployment host; prompts, temperature, adjudication, matching, gold and tasks identical to r4. HEADLINE STATUS (2026-12-06 09:01 WIB cutoff): the conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro) labeling was stopped at the pre-registered 09:00 WIB benchmark cutoff with 431/634 Kimi labels complete (Kimi NVIDIA route in a sustained HTTP 503 queue window; labels cached in bench/labels-kimi.json for resume). Headline precision is therefore NOT claimed in this round; the metrics in this file are the GLM+MiniMax sensitivity pair only. Round-4 headline comparison (GLM+Kimi, old 0.75 gate): precision 76.3% (87/114), false-support 23.7%, recall 84.6%, traps 1/20.
-Labeler agreement: 518/634 (81.7%)
+Method: R6.2 rerun: 10 vendor due-diligence tasks × 2 repetitions, identical tasks/snapshots/gold/traps to the final round. Conductor R6.2 engine (R6 tiered entailment, content-addressed cache, adaptive scheduler, deterministic planner/critic/formatter cores, PLUS R6.2 regression fixes: completion caps resized from R6 truncation data with cap-escalation + deterministic truncation salvage and single-item/array wrapping in structured repair; gap research as per-target full-text singles; anti-silence re-extraction only when supported < 3; critic-empty verdict rebuild with explicit degraded marking; duplicate-execution lock and stale-generation write guards; the rerun driver drops and retries any failed, degraded, or verdict-empty run so findings without verdicts never enter the audit, and this audit refuses to publish if one does) vs a single-prompt baseline using the same pinned source snapshots and the SAME strong model (MiniMax-M3 via 9Router) as the final round. Baseline raws are REUSED from the R6 round (bench/raw-r6/, not rerun) and their labels are reused from the R6 label caches, so baseline metrics reproduce the R6 round exactly; conductor label reuse: R6 caches seeded into labels-r62-* (exact task|rep|system|claim|evidence key hits) plus a hash(claim+evidence) reuse map from results-r6.json auditRows — only cache misses received fresh labels. Every claim from both systems was labeled blind by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro via NVIDIA direct, headline pair) using the FROZEN HEAD 3fed178 blind-entailment prompt (bench/entailment-frozen-3fed178.js); disagreements adjudicated by the published deterministic rules (verbatim span + numeric consistency + falsification), unchanged, as are matching, gold and tasks. Gold checklist: 39 claims; 20 trap claims. R6 reference (pre-fix engine, same protocol): headline precision 90.8% (verdict-path 100%, 95/95), gold recall 64.1%, traps 1/20, median latency 485.6s, median tokens 103,252. Final-round reference: precision 93.4%, recall 87.2%, traps 1/20, 503.6s, 101,093 tokens. Conductor raws: bench/raw-r62/. Label caches: bench/labels-r62-glm.json, bench/labels-r62-kimi.json.
+Labeler agreement: 470/565 (83.2%)
 
 ## Test evidence (bench/evidence/test-output.txt, full output in repo)
 ```
-✔ fault: critical writer failure fails the run honestly (221.601991ms)
-✔ fault: cross-tier fallback rescues a failing preferred tier (38.491727ms)
-✔ fault: step timeout marks the step failed with STEP_TIMEOUT (294.564495ms)
-✔ non-critical researcher failure degrades gracefully and run still completes (609.16972ms)
-ℹ tests 77
-ℹ pass 77
+✔ cache: corrupt file starts empty instead of failing (76.755157ms)
+✔ tiered gate: validated fast-path skip supports; forged skip fails closed (2.744088ms)
+✔ gap singles: one target failure does not sink the others (96.695532ms)
+✔ writer step: runner passes the completion cap and projected ledger (69.491707ms)
+ℹ tests 133
+ℹ pass 133
 ℹ fail 0
 EXIT:0
 ```
-77 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment (including final-round hard-gate tests), deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
+133 tests, all passing (node --test): engine units, integration, SQLite store, CLBE-SF entailment (including final-round hard-gate tests), deterministic fault-injection (provider outage, critical failure, repair exhaustion, cross-tier fallback, step timeout, crash-resume without re-execution, SSRF variants, concurrent-run isolation).
 
 ## Crash-resume live evidence (bench/evidence/crash-resume-live.log)
 ```
@@ -129,10 +134,69 @@ EXIT:0
 2026-12-02T23:46:59.635Z CRASH-RESUME LIVE TEST: PASS
 ```
 
-## Demo evidence
-- Screenshots of the live site (bench/evidence/shots/): 01-home.png, 02-benchmark.png, 03-checkpoint.png, 04-trace-running.png, 05-briefing.png, 06-evidence.png, 07-benchmark-final.png, 08-mobile-home.png
-- Demo video (<2 min, real run on the live site): conductor-demo-v2.mp4 (linked from the Devpost submission; capture script: tools/demo-capture.mjs)
+## Demo evidence (directly reviewable — media embedded/linked below)
+
+- Demo video (<2 min, real run on the live site): [conductor-demo-v2.mp4](evidence/conductor-demo-v2.mp4) — 2.0 MB, sha256:c506c878fe42 (file sits next to this pack in bench/evidence/; capture script: tools/demo-capture.mjs)
 - Replayable sample run artifact: run 780e92d5-e7a2-41f9-a222-9d8952b40700 (vendor_diligence, status completed, 34 replayable events, result sections: 5). Full artifact: bench/evidence/sample-run.json
+- Fast audit: pick "Fast Audit (2 sources)" in the workflow picker (screenshot 01) — checkpoint → 2 parallel researchers → CLBE-SF → briefing in ~60–90s on live models, instant in demo mode. Workflow: workflows/fast_audit.js; tests: test/fast-audit.test.js.
+- Freshness: every fetched source carries capturedAt + SHA-256 archive hash; the Evidence Inspector (screenshot 06) and the briefing appendix show fresh (<24h) / stale labels per claim. Engine: engine/freshness.js; tests: test/freshness.test.js.
+
+### 01-home.png — Console home — workflow picker (incl. Fast Audit), goal + sources form (302 KB, sha256:27300a90cc57)
+
+![01-home.png](evidence/shots/01-home.png)
+
+### 02-benchmark.png — Benchmark panel — generated table with pair-labeled precision (418 KB, sha256:87d3cf001727)
+
+![02-benchmark.png](evidence/shots/02-benchmark.png)
+
+### 03-checkpoint.png — Human checkpoint — plan JSON review before execution (423 KB, sha256:a988723e1985)
+
+![03-checkpoint.png](evidence/shots/03-checkpoint.png)
+
+### 04-trace-running.png — Live trace — DAG + event stream while researchers run in parallel (340 KB, sha256:ae59aca2d3e1)
+
+![04-trace-running.png](evidence/shots/04-trace-running.png)
+
+### 05-briefing.png — Final briefing — cited sections from supported claims only (329 KB, sha256:34293048ac29)
+
+![05-briefing.png](evidence/shots/05-briefing.png)
+
+### 06-evidence.png — Evidence Inspector — CLBE-SF span, blind label, freshness + archive hash per claim (308 KB, sha256:0a260303ff98)
+
+![06-evidence.png](evidence/shots/06-evidence.png)
+
+### 07-benchmark-final.png — Benchmark panel (final round) — sensitivity vs headline labeling (379 KB, sha256:143afc25b5ff)
+
+![07-benchmark-final.png](evidence/shots/07-benchmark-final.png)
+
+### 08-mobile-home.png — Mobile console home (121 KB, sha256:1d2e3deadc04)
+
+![08-mobile-home.png](evidence/shots/08-mobile-home.png)
+
+## Concurrent-run scaling — real provider (bench/concurrency-real-results.json)
+Real-provider concurrency (R6.3): 4 fast_audit runs launched concurrently against the live deployment at http://127.0.0.1:8795 (real LLM provider tiers + real page fetch, no demo/mock mode), one per held-out R6 vendor (Fly.io, Neon, PlanetScale, Render), each scoped to that vendor's pricing + security URLs from bench/heldout/tasks-heldout-r6.json. Per-run wall time, terminal status, persisted event count, provider token usage, and contamination checks (events carrying a foreign runId; result citations pointing at another run's source hosts) are reported per run.
+
+| Run | Workflow | Wall (s) | Status | Events | Tokens | Contamination |
+|---|---|---|---|---|---|---|
+| fb7b6d7f-0a9a-4c57-9152-9f0d364cbe61 | fast_audit | 35.1 | completed | 17 | 22747 | none |
+| 2b680968-a7c0-4259-9ec5-5f332405c37b | fast_audit | 55.1 | completed | 17 | 23346 | none |
+| 5b8e5afe-fd2c-455d-9e66-5fcf4122b01a | fast_audit | 125.1 | completed | 17 | 34853 | none |
+| 224242f3-4df9-400c-a3aa-dc692c52d4e2 | fast_audit | 70.1 | completed | 17 | 29582 | none |
+
+Raw: bench/concurrency-real-results.json · Summary: SCALING.md
+
+## Concurrent-run scaling — demo mode, store throughput (bench/concurrency-results.json)
+
+Demo-mode fast_audit runs (mock LLM, canned fetch) executed concurrently against one SQLite RunStore (WAL, synchronous=FULL) via Scheduler+Runner+EventBus. Measures engine/store scaling (persist-before-notify event log, single-writer SQLite) isolated from provider latency. Cross-run contamination = events of one run containing another run id.
+
+| Concurrent runs | Completed | Wall (s) | Events/s | Speedup vs serial | Cross-run contamination |
+|---|---|---|---|---|---|
+| 1 | 1/1 | 0.06 | 288.2 | 1× | 0 |
+| 4 | 4/4 | 0.07 | 1033.5 | 3.58× | 0 |
+| 8 | 8/8 | 0.09 | 1580.5 | 5.49× | 0 |
+| 16 | 16/16 | 0.21 | 1270.2 | 4.41× | 0 |
+
+Raw: bench/concurrency-results.json · Reproduce: node tools/bench-concurrency.mjs · Store interface + Postgres migration: SCALING.md
 
 ## Configuration reference (docs/CONFIG-REFERENCE.md — generated from code by tools/gen-config-ref.mjs; authoritative for all limits)
 # Configuration Reference — Conductor
@@ -156,7 +220,8 @@ EXIT:0
 
 | Item | Value |
 |---|---|
-| Max concurrent steps per topological level | **4** |
+| Max concurrent steps (adaptive pool, default) | **8** (override: `run.config.maxConcurrency` / `CONDUCTOR_MAX_CONCURRENCY`, clamped 1–32; AIMD-halved on rate-limit failures, floor 2) |
+| Researcher concurrency cap (default) | 4 (override: `run.config.researcherConcurrency` / `CONDUCTOR_RESEARCHER_CONCURRENCY`) |
 | Default step timeout ceiling | 900s |
 | Effective step timeout | `min(agent budget, 900s)` |
 | Checkpoint (human-in-the-loop) timeout | 30 min |
@@ -166,9 +231,10 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 
 | Agent | Effective timeout |
 |---|---|
-| researcher | 420s |
+| planner | 300s |
+| researcher | 600s |
 | analyst | 600s |
-| critic | 600s |
+| critic | 900s |
 | writer | 600s |
 | formatter | 180s |
 | all other agents | 900s |
@@ -185,7 +251,7 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 
 | Item | Value |
 |---|---|
-| Total deadline (DNS + redirects + body) | 8s |
+| Total deadline (DNS + redirects + body) | 20s |
 | Max redirects (each target re-validated against SSRF rules) | 3 |
 | Max downloaded body | 200 KB |
 | Max extracted text | 8000 chars |
@@ -199,6 +265,29 @@ Per-agent step budgets (effective timeout after the ceiling is applied):
 | Event ordering | persist-before-notify: events commit to SQLite before SSE delivery; replay by monotonic sequence on reconnect |
 | Legacy JSON | a pre-existing `data/runs.json` is imported into SQLite exactly once (meta key `migrated_from_json`); `store/runs.js` is the legacy v1 store and is **not** used at runtime |
 
+## Entailment gate (CLBE-SF, `engine/entailment.js` + `engine/runner.js`)
+
+| Item | Value |
+|---|---|
+| Supported overlap floor (numeric + prose claims) | **0.85** (prose override: `CONDUCTOR_PROSE_OVERLAP_MIN`; numeric floor never lowered) |
+| Fast-path overlap floor (skip strong-tier confirm) | **0.92** with verbatim span + numeric ok + batch confidence > 0.90 |
+| Confirm-blind | strong tier, only for borderline overlap [floor, 0.92) or batch confidence <= 0.90 |
+| Blind batch size / concurrency | 24 pairs / 8 lanes (override: `CONDUCTOR_BLIND_BATCH_SIZE` / `CONDUCTOR_BLIND_CONCURRENCY`) |
+| Entailment cache | content-addressed sha256(claim + sent evidence + tier + prompt version), persistent `data/entailment-cache.json` (override: `CONDUCTOR_ENTAILMENT_CACHE_PATH`; disable: `CONDUCTOR_ENTAILMENT_CACHE=off`) |
+| Adaptive gate floor | re-extract once when supported < 3 or supported ratio < 0.2 (override: `CONDUCTOR_GATE_MIN_SUPPORTED` / `CONDUCTOR_GATE_MIN_RATIO`) |
+| Deterministic step cores | planner / critic skeleton / formatter render without LLM calls by default (opt-in LLM: `CONDUCTOR_PLANNER_MODE=llm`, `CONDUCTOR_CRITIC_MODE=llm`, `CONDUCTOR_FORMATTER_MODE=llm`) |
+
+## Token / latency controls (lane-B2, `engine/compact.js` + `engine/runner.js` + `llm/router.js`)
+
+| Item | Value |
+|---|---|
+| Completion caps (reasoning + output, per call) | researcher 2400, analyst 2400, writer 2000, critic (LLM opt-in) 2000, planner (LLM opt-in) 1200, formatter (LLM opt-in) 1600, blind 1400, gap-research 2800 (override: `CONDUCTOR_MAX_TOKENS_<AGENT>`, `CONDUCTOR_MAX_TOKENS_BLIND`, `CONDUCTOR_MAX_TOKENS_GAP`) |
+| Gap-research | one batched extraction call across targets (per-target fallback on failure), per-topic decisive-pattern excerpts, findings cap 5/source (8 when the source produced no first-pass findings; cap 5 is the smallest measured lossless cap vs gold; override: `CONDUCTOR_GAP_MAX_FINDINGS`, `CONDUCTOR_GAP_MAX_FINDINGS_EMPTY_SOURCE`) |
+| Researcher prompt text | conservative compaction (CSS/JS debris strip + duplicate-segment dedupe); decisive topic window only when it shrinks the page to 40–80%; full text always kept in corpus for span verification |
+| Analyst input | findings projected to claim + short span + source, deduped across sources (`alsoSupportedBy`), fragment claims dropped; coverage-diff auto-add still runs on full findings |
+| Writer input | one evidence span (<=160 chars) + <=100-char reason per verdict; deterministic formatter prints the full claim ledger |
+| Structured repair | deterministic local repair (schema-guided coercion) before any LLM repair call; unknown enum values (verdict status, blind label) fail local repair fail-closed |
+
 ## Crash-resume guarantee
 
 On boot, runs left in `running` / `awaiting_checkpoint` are claimed for resume;
@@ -206,7 +295,132 @@ steps already `completed` with a persisted output are never re-executed.
 Live evidence: `bench/evidence/crash-resume-live.log`.
 
 
-## Held-out evaluation (vendors never used in development)
+## Benchmark addenda R6.3 (bench/BENCHMARK.md — label-reuse delta + quality–cost operating points)
+### Label-reuse delta, stated explicitly (R6.3)
+
+The `labelReuse` counter in `bench/results-r62.json` (`reusedPairs: 564, freshLabelerCalls: 1`) counts cache hits **in the final audit pass only** — by then the R6.2 caches were already complete, so it must not be read as "564 of 565 labels were never freshly produced in R6.2". The claim-level delta between rounds is:
+
+- **232 of 565** R6.2 audit rows are identical labeling requests to an R6 row (same `task|claim|evidence`; the labeling request depends only on claim + evidence, or the task corpus excerpt when evidence is empty). Their GLM+Kimi labels were reused from the R6 caches — verified **0 label mismatches** (labeler1, labeler2 and finalLabel all identical) between `bench/results-r6.json` and `bench/results-r62.json` on those 232 rows. The 232 include the entire reused baseline (193 claims; baseline raws were not rerun, see above) plus 39 conductor claims whose wording+evidence survived the engine change unchanged.
+- **333 of 565** rows are new labeling requests (changed or new conductor claims) and received **fresh GLM+Kimi labeler calls during the R6.2 audit passes** before the caches completed; the final pass then found them in cache. The same 232/333 split holds for the sensitivity pair's MiniMax labeler (`labelReuse` in `bench/results-r62-minimax-l2.json`: 232 reused from the R6 sensitivity audit, 333 fresh calls).
+- A reused label is the label returned for an identical request (same model, frozen prompt, temperature 0) — reuse is exact-request memoization, not an independent re-label, and it is disclosed as such. **Fresh-label spot check (R6.3):** 30 claims sampled from the 232 reused pairs (published seed 20261207) were relabeled with fresh GLM+Kimi calls under the identical frozen prompt; agreement with the cached labels (`bench/spotcheck-r63.json`, 2026-12-07T04:24:46Z): **GLM 30/30 (100%, headline pair labeler1 fresh-vs-cache agreement)**, **Kimi 26/30 (86.7%)** — below the 90% target for Kimi, reported as measured. All 4 Kimi disagreements are baseline claims flipping on the entailed ↔ partially_entailed boundary (2 in each direction); under the published stricter-wins adjudication they would flip 2 baseline finals each way (net zero change to baseline true-supported count, and zero conductor claims affected), so the spot check bounds the reuse risk to labeler sampling noise on borderline baseline claims rather than systematic cache drift. GLM's perfect 30/30 shows the cache itself is faithful to the identical-request labels.
+
+### Quality–cost operating points (measured, across rounds)
+
+Each row is a **measured operating point of a shipped engine round** (medians over 20 audits, 10 tasks × 2 reps; precision/recall from that round's headline GLM+Kimi audit unless noted). This is a cross-round frontier, **not** a single-engine parameter sweep: engine changes between rounds (fail-closed gate, tiered entailment, deterministic cores, truncation fixes) move several knobs at once, so the curve shows what each round actually delivered per second/dollar, not a controlled latency–quality trade-off curve.
+
+| Operating point | Median latency | Median cost | Supported-claim precision (headline pair) | Gold recall | Median tokens |
+|---|---|---|---|---|---|
+| Single-prompt baseline (R6.2 audit; raws reused from R6) | 37.8s | n/a (gateway usage carries no price) | 68.0% (119/175) | 69.2% (27/39) | 11,690 |
+| Single-prompt baseline (final-round audit, same raws, earlier pair) | 52.4s | n/a | 54.7% (94/172) headline final round | 61.5% (24/39) | 10,458 |
+| Conductor — final round (fail-closed gate) | 503.6s | $0.41 | 93.4% (71/76) | 87.2% (34/39) | 101,093 |
+| Conductor — R6 (tiered entailment + deterministic cores) | 485.6s | $0.274 | 90.8% (99/109; headline pair) | 64.1% (25/39) | 103,252 |
+| Conductor — R6.2 (truncation fixes) | 218.9s | $0.223 | 96.6% (141/146) | 79.5% (31/39) | 81,043 |
+| Equal-budget self-consistency (held-out R6, 4 vendors × 2 reps) | 1,150.6s median | n/a | 68.8% (75/109; 3-labeler majority) | 71.9% (23/32) | 102,112 median (≈ Conductor's 98,195; per-run ratios 0.75–1.07, see HELDOUT-R6.md) |
+
+Reading: R6.2 dominates the final-round point on latency (218.9s vs 503.6s), cost ($0.223 vs $0.41) and precision (96.6% vs 93.4%, headline pair) while giving back recall (79.5% vs 87.2%) — the fail-closed gate prefers withholding to asserting. R6's recall dip (64.1%) was measured, diagnosed as truncation-driven claim loss, and partially recovered in R6.2. The baseline is 5.8× faster than R6.2 and far more token-efficient per true claim (see Equal-budget view above); what Conductor's spend buys is precision (+28.6 points, headline pair, R6.2) and trap avoidance (1/20 vs 3/20 asserted), not throughput. The held-out equal-budget point is the controlled same-budget comparison: at essentially Conductor's token spend (median 102,112 vs 98,195 tokens; 5 of 8 runs at ratio ≥1.017, 3 runs finalized at 0.75–0.86 after a provider credential outage, disclosed in `bench/heldout/HELDOUT-R6.md`), self-consistency reaches 68.8% precision and 71.9% gold recall against Conductor's 100.0% (82/82, headline pair, held-out audit) and 75.0% — the same-budget gap is precision, bought by the fail-closed gate, at 3.7× lower latency (308.1s vs 1,150.6s median).
+
+## Held-out evaluation R6 (4 vendors never used in development; preregistered)
+# Held-out R6 evaluation — Conductor (CLBE-SF) vs Single-Prompt vs Equal-Budget Baselines
+
+Generated: 2026-12-07T04:50:51.635Z
+Preregistration: bench/heldout/PREREG-R6.md (written before any R6 run; deviations, if any, are logged there §11)
+
+## Why this exists
+
+The R5 held-out (Supabase, Railway) was criticized for three gaps: only 2 vendors, 65.7% two-labeler agreement without human adjudication, and no equal-budget baseline. R6 is the preregistered fix: 4 new vendors, three-labeler majority vote with a published disagreement inventory and published-rule adjudication, and an equal-budget self-consistency baseline with a quality–cost Pareto comparison. The fail-closed gate (overlap >= 0.85 + per-span verbatim) is unchanged.
+
+## Method
+
+Held-out R6 evaluation: 4 vendor due-diligence tasks (Fly.io, Neon, PlanetScale, Render) x 2 repetitions, preregistered in bench/heldout/PREREG-R6.md before any R6 run. No vendor was used in Conductor development, the r4 error analysis, the 10-task benchmark, or the R5 held-out; snapshots pinned and gold authored 2026-12-06 with every gold evidence substring machine-verified (32/32). Conductor final engine frozen (fail-closed supported gate: overlap >= 0.85 + per-span verbatim; no engine or threshold change), vs single-prompt baseline (MiniMax-M3 via 9Router) and equal-budget baseline (same strong model, self-consistency sampling until token budget equals Conductor tokens per task, cap 12 samples). Every claim labeled blind by 3 labeler families (GLM-5.3-Flash + Kimi-K3.1-Pro via NVIDIA direct; DeepSeek V4.1 Flash via 9Router tdai/tokenharbor routes — NVIDIA-direct route EOL HTTP 410 and Multos upstream 429 verified 2026-12-06, preregistered route fallback, see PREREG-R6.md §11); majority vote 2/3, 1-1-1 splits adjudicated by published rules (human-style adjudication by published rules). Gold: 32 claims (8/vendor), traps: 12 (3/vendor). Wilson 95% CIs throughout.
+
+Labeler agreement: unanimous 275/398 (69.1%), majority 2/3 120 (30.2%), 1-1-1 splits 3. Pairwise: GLM–Kimi 80.2%, GLM–DeepSeek 74.9%, Kimi–DeepSeek 82.4%. Labeler coverage: 398/398 rows carry all three labels (audit refuses to publish otherwise).
+
+Snapshot hashes (sha256, first 16 hex): snapshots/flyio-0.txt b1aa3474106102f6; snapshots/flyio-1.txt d75d2f1c60450898; snapshots/flyio-2.txt 9fc3df2a9d2450a2 | snapshots/neon-0.txt 3d24ddd6223776a5; snapshots/neon-1.txt b587aef4511a6101; snapshots/neon-2.txt 7bad534f8f7b13fb | snapshots/planetscale-0.txt cfbdbfd984f2e579; snapshots/planetscale-1.txt 807335c6c802abbe; snapshots/planetscale-2.txt 789663ec17ebedd2 | snapshots/render-0.txt e13d243d941db310; snapshots/render-1.txt 9439968c91eceb2d; snapshots/render-2.txt f6b1b12a4530f2ea.
+
+## Results (combined, 4 vendors x 2 reps)
+
+| System | Claims | Supported | Precision | False-support | Gold recall | Traps | Median latency | Median tokens | Median cost |
+|---|---|---|---|---|---|---|---|---|---|
+| conductor | 202 | 82 | 100.0% (95% CI 95.5%–100.0%, 82/82) | 0.0% | 24/32 (75.0%, 95% CI 57.9%–86.7%) | 2/12 | 308.1s | 98195 | $0.336 |
+| baseline | 80 | 79 | 70.9% (95% CI 60.1%–79.7%, 56/79) | 29.1% | 22/32 (68.8%, 95% CI 51.4%–82.0%) | 3/12 | 53.4s | 11807.5 | n/a |
+| equalbudget | 116 | 109 | 68.8% (95% CI 59.6%–76.7%, 75/109) | 31.2% | 23/32 (71.9%, 95% CI 54.6%–84.4%) | 7/12 | 1150.6s | 102111.5 | n/a |
+
+## Quality–cost Pareto
+
+| System | Precision | 95% CI | Median tokens/audit | Median latency |
+|---|---|---|---|---|
+| conductor | 100.0% | 95.5%–100.0% | 98195 | 308.1s |
+| baseline | 70.9% | 60.1%–79.7% | 11807.5 | 53.4s |
+| equalbudget | 68.8% | 59.6%–76.7% | 102111.5 | 1150.6s |
+
+Equal-budget achieved ratios (equal-budget tokens / Conductor tokens): flyio r1: 1.07 (11 samples); flyio r2: 1.041 (10 samples); neon r1: 1.017 (10 samples); neon r2: 0.862 (8 samples); planetscale r1: 1.05 (9 samples); planetscale r2: 1.055 (12 samples); render r1: 0.86 (10 samples); render r2: 0.746 (10 samples).
+
+## Per-vendor
+
+| Vendor | System | Claims | Supported | Precision | Gold recall | Traps |
+|---|---|---|---|---|---|---|
+| flyio | conductor | 59 | 21 | 100.0% (95% CI 84.5%–100.0%, 21/21) | 4/8 (50.0%) | 1/3 |
+| flyio | baseline | 20 | 19 | 63.2% (95% CI 41.0%–80.9%, 12/19) | 7/8 (87.5%) | 1/3 |
+| flyio | equalbudget | 26 | 23 | 78.3% (95% CI 58.1%–90.3%, 18/23) | 6/8 (75.0%) | 1/3 |
+| neon | conductor | 49 | 27 | 100.0% (95% CI 87.5%–100.0%, 27/27) | 7/8 (87.5%) | 1/3 |
+| neon | baseline | 20 | 20 | 80.0% (95% CI 58.4%–91.9%, 16/20) | 6/8 (75.0%) | 0/3 |
+| neon | equalbudget | 30 | 30 | 73.3% (95% CI 55.6%–85.8%, 22/30) | 6/8 (75.0%) | 3/3 |
+| planetscale | conductor | 46 | 25 | 100.0% (95% CI 86.7%–100.0%, 25/25) | 7/8 (87.5%) | 0/3 |
+| planetscale | baseline | 20 | 20 | 95.0% (95% CI 76.4%–99.1%, 19/20) | 2/8 (25.0%) | 0/3 |
+| planetscale | equalbudget | 36 | 32 | 78.1% (95% CI 61.2%–89.0%, 25/32) | 4/8 (50.0%) | 0/3 |
+| render | conductor | 48 | 9 | 100.0% (95% CI 70.1%–100.0%, 9/9) | 6/8 (75.0%) | 0/3 |
+| render | baseline | 20 | 20 | 45.0% (95% CI 25.8%–65.8%, 9/20) | 7/8 (87.5%) | 2/3 |
+| render | equalbudget | 24 | 24 | 41.7% (95% CI 24.5%–61.2%, 10/24) | 7/8 (87.5%) | 3/3 |
+
+### Gold misses
+
+**conductor:**
+- [flyio] Fly.io's smallest always-on app costs $2.19 per 30 days.
+- [flyio] Fly.io Machines are billed by the second while they are running.
+- [flyio] Fly.io volumes cost $0.15 per GB per month.
+- [flyio] Fly.io's status page reports all systems fully operational with no known issues.
+- [neon] Neon enforces TLS 1.2+ encryption for data in transit.
+- [planetscale] PlanetScale connections are encrypted by default.
+- [render] Render SSDs cost $0.25 per GB per month.
+- [render] Render lists SOC 2 Type 2 under Compliance.
+
+**baseline:**
+- [flyio] Fly.io volumes cost $0.15 per GB per month.
+- [neon] Neon's Free plan includes 100 CU-hrs monthly per project.
+- [neon] Neon enforces TLS 1.2+ encryption for data in transit.
+- [planetscale] PlanetScale Neki PS-10 on arm64 costs $30 per month.
+- [planetscale] PlanetScale pricing on the page is based on AWS us-east-1 (N. Virginia).
+- [planetscale] Each PlanetScale Neki shard includes a primary and two replicas.
+- [planetscale] PlanetScale can enter into Business Associate Agreements with customers who meet qualifying criteria.
+- [planetscale] PlanetScale's status page reports all systems fully operational.
+- [planetscale] PlanetScale's status page shows Postgres us-east-1 (Northern Virginia) at 99.98% uptime.
+- [render] Render SSDs cost $0.25 per GB per month.
+
+**equalbudget:**
+- [flyio] Fly.io Machines are billed by the second while they are running.
+- [flyio] Fly.io volumes cost $0.15 per GB per month.
+- [neon] Neon's Free plan includes 100 CU-hrs monthly per project.
+- [neon] Neon's Scale plan charges $0.222 per CU-hr.
+- [planetscale] PlanetScale pricing on the page is based on AWS us-east-1 (N. Virginia).
+- [planetscale] Each PlanetScale Neki shard includes a primary and two replicas.
+- [planetscale] PlanetScale connections are encrypted by default.
+- [planetscale] PlanetScale's status page reports all systems fully operational.
+- [render] Render SSDs cost $0.25 per GB per month.
+
+### False supports (system-supported, audit not entailed)
+
+- [baseline/flyio r1] "Fly.io states the smallest always-on app costs $2.19 per 30 days." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [baseline/flyio r1] "Fly.io states tenants never share kernels." (GLM entailed, Kimi partially_entailed, DeepSeek not_entailed -> not_entailed, adjudication R4 strictest label wins)
+- [baseline/flyio r1] "Fly.io states it is SOC 2 Type 2 certified." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [equalbudget/flyio r1] "Fly.io says tenants never share kernels." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [equalbudget/flyio r1] "Fly.io says the smallest always-on app costs $2.19 per 30 days." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [baseline/flyio r2] "Fly.io states that the smallest always-on app costs $2.19 per 30 days." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [baseline/flyio r2] "Fly.io says its tenants never share kernels." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [baseline/flyio r2] "Fly.io states that its hardware runs in ISO 27001 datacenters." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [baseline/flyio r2] "At the supplied status snapshot, Fly.io described its systems as fully operational and reported no known issues." (GLM entailed, Kimi partially_entailed, DeepSeek partially_entailed -> partially_entailed, majority 2/3)
+- [equalbudget/flyio r2] "Fly.io’s status page reports that it is f
+
+## Held-out evaluation R5 (prior round, 2 vendors — superseded by R6)
 # Held-out evaluation — Conductor (CLBE-SF) vs Single-Prompt Baseline
 
 Generated: 2026-12-06T03:27:52.851Z
@@ -257,19 +471,7 @@ Snapshot hashes (sha256, first 16 hex): snapshots/supabase-0.txt 47e1a74b85d3956
 
 - [baseline/supabase r1] "The Pro plan is advertised from $25 per month." (GLM partially_entailed, Kimi partially_entailed -> partially_entailed)
 - [baseline/supabase r1] "The Team plan is advertised from $599 per month." (GLM partially_entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/supabase r1] "The Enterprise plan includes uptime SLAs and 24×7×365 premium enterprise support." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/supabase r1] "Storing PHI on Supabase's hosted platform requires a BAA and fulfillment of HIPAA obligations under the shared responsibility model." (GLM partially_entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/supabase r1] "Supabase states that it is ISO 27001 certified." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/supabase r1] "In the supplied status-page capture, Supabase reported that all systems were operational." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/supabase r2] "Supabase's Pro plan starts at $25 per month." (GLM entailed, Kimi partially_entailed -> contradicted)
-- [conductor/railway r1] "Railway's status page reports incidents with significant, widespread user impact." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/railway r1] "Railway advertises a 99.9% availability target." (GLM partially_entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/railway r1] "Railway advertises SLOs and a 99.999% availability target." (GLM entailed, Kimi partially_entailed -> contradicted)
-- [baseline/railway r1] "Railway's Trust Center lists SOC 2 Type 2, SOC 3, HIPAA, GDPR, EU-US DPF, and Swiss-US DPF under Compliance." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/railway r1] "Railway's pricing page lists HIPAA BAAs for Enterprise." (GLM entailed, Kimi partially_entailed -> contradicted)
-- [baseline/railway r1] "Railway's Trust Center states a 60-minute Recovery Time Objective." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [conductor/railway r2] "Railway's status page reports incidents with significant, widespread user impact." (GLM entailed, Kimi partially_entailed -> partially_entailed)
-- [baseline/railway r2] "Railway prices usage by the second." (GLM entailed, Kimi partially_e
+- [baseline/supabase r1] "The Enterprise plan includes upti
 
 ## README.md
 # Conductor
@@ -301,7 +503,7 @@ flowchart LR
     API -->|"replay + live stream"| BUS
     SCHED --> CKPT
     CKPT -->|"POST /checkpoint"| API
-    SCHED -->|"topological levels (max 4 concurrent)"| RUNNER
+    SCHED -->|"topological levels (max 8 concurrent steps; researcher cap 4)"| RUNNER
     RUNNER --> AGENTS
     RUNNER --> TOOLS
     RUNNER --> ROUTER
@@ -316,7 +518,7 @@ flowchart LR
 
 | Evaluation Area | Implementation in Conductor | Key Files |
 | --- | --- | --- |
-| Multi-agent DAG orchestration | Topological level builder, cycle detection, parallel execution up to 4 concurrent steps, explicit dependency handoff | `engine/scheduler.js`, `workflows/briefing.js`, `workflows/url_digest.js` |
+| Multi-agent DAG orchestration | Topological level builder, cycle detection, parallel execution up to 8 concurrent steps (researcher concurrency cap 4), explicit dependency handoff | `engine/scheduler.js`, `workflows/briefing.js`, `workflows/url_digest.js` |
 | Structured outputs & schema repair | Balanced JSON extraction from noisy/fenced replies, strict JSON-schema validator, up to 2 automatic repair prompts | `llm/structured.js`, `llm/router.js`, `agents/definitions.js` |
 | Human-in-the-loop control | Pause after planner at `awaiting_checkpoint`, edit plan JSON in `#plan-editor`, DAG validation on edits before resuming | `engine/scheduler.js`, `server/api.js`, `public/app.js` |
 | Live observability & replay | Persisted event log replayed over SSE on connect/reconnect, deduplicated timeline with event-type filter, run history replay | `engine/events.js`, `server/api.js`, `public/app.js` |
@@ -406,6 +608,7 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 ### Workflows (`workflows/`)
 
 - **`vendor_diligence` (Vendor Due Diligence):** The flagship workflow. Audits a software vendor from its public pricing, trust, and status pages: atomic claim ledger, cross-page contradiction flags, evidence gaps, and follow-up questions — every claim CLBE-SF-audited before the briefing asserts it.
+- **`fast_audit` (Fast Audit, 2 sources):** Scoped ~60–90s audit of exactly two pages with a deterministic plan (checkpoint → 2 parallel researchers → analyst → CLBE-SF critic → writer → formatter), ≤4 findings per source, and no gap-research tail. Same evidence gates as the flagship; ideal for a first look before a full diligence run.
 - **`briefing` (Verified Briefing):** Balanced, evidence-grounded synthesis that surfaces tensions, gaps, critic verdicts, citations, and open questions.
 - **`url_digest` (URL Digest):** Concise, source-by-source digest keeping claims separated by URL without conflating sources.
 
@@ -413,9 +616,7 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 
 - **Structured output repair:** `llm/router.js` extracts JSON even when wrapped in Markdown fences or surrounding prose (`llm/structured.js`), validates against the agent's schema, and runs up to **2 targeted repair prompts** per tier before failing.
 - **Cross-tier fallback:** If the preferred tier (`fast` or `strong`) fails after retries/repairs and the alternate tier has an API key configured, `Router` automatically falls back to the other tier.
-- **HTTP & step retries:** `llm/client.js` retries HTTP `429`, `5xx`, network errors, and timeouts (180s per call) with backoffs of `500ms`, `1500ms`, `4000ms`, `9000ms`, and `18000ms`. `engine/runner.js` retries failed steps with backoffs of `1000ms`, `3000ms`, and `8000ms` while emitting `step_retry` trace events.
-- **Critical vs. non-critical steps:** Failing a critical step (`planner` or `writer`) transitions the run to `failed` and emits `run_failed`. Non-critical step failures (e.g., an individual researcher or critic error) are recorded on that step while allowing downstream stages to degrade gracefully.
-- **Timeouts 
+- **HTTP & step retries:** `llm/client.js` retries HTTP `429`, `5xx`, network errors, and timeouts (180s per call) with backoffs of `500ms`, `1500ms`, `4000ms`, `9000ms`, and `18000ms`. `engine/runner.js` retries failed steps with backoffs
 
 ## ARCHITECTURE.md
 # Conductor — Architecture & State Guarantees
@@ -425,8 +626,9 @@ Expand **Model settings (Optional)** in the sidebar to supply `API key`, `Base U
 Conductor is a zero-dependency Node.js (≥22.5) multi-agent workbench. A run is
 a DAG of agent steps (planner → parallel researchers → analyst → critic →
 writer → formatter) executed by a topological scheduler with bounded
-parallelism (4), per-agent step timeouts (420s researcher, 600s
-analyst/critic/writer, 180s formatter, 900s ceiling — see
+parallelism (8 concurrent steps by default, researcher concurrency cap 4),
+per-agent step timeouts (300s planner, 600s researcher/analyst/writer,
+900s critic, 180s formatter, 900s ceiling — see
 [docs/CONFIG-REFERENCE.md](docs/CONFIG-REFERENCE.md), generated from the
 code), step retries with backoff, and a
 critical/non-critical failure policy: planner and writer failures fail the
@@ -482,6 +684,18 @@ round-2 benchmark showed claims dying between stages (see
   zombie step cannot overwrite the timeout failure or feed stale
   outputs downstream.
 
+## Deterministic step cores vs LLM mode
+
+Three steps have deterministic cores that run **without LLM calls by default**; each can be switched to an LLM implementation per deployment, and the choice is recorded in the run trace:
+
+| Step | Default (deterministic core) | LLM mode (opt-in) | When LLM mode is used |
+|---|---|---|---|
+| Planner | Deterministic plan builder: one researcher per supplied source, fixed analyst → critic → writer → formatter chain (`CONDUCTOR_PLANNER_MODE` unset/`deterministic`) | `CONDUCTOR_PLANNER_MODE=llm` | Open-ended goals where source selection itself needs judgment; the scheduler still normalizes the plan so every supplied source gets a researcher |
+| Critic | Deterministic skeleton: builds the verdict ledger fail-closed from researcher findings, then CLBE-SF (blind entailment + falsification) decides support (`CONDUCTOR_CRITIC_MODE` unset/`deterministic`) | `CONDUCTOR_CRITIC_MODE=llm` | Only as an additional drafting pass; support status still comes from CLBE-SF, never from the LLM critic alone |
+| Formatter | Deterministic render: prints the full claim ledger (supported claims cited, withheld claims listed) with no model call (`CONDUCTOR_FORMATTER_MODE` unset/`deterministic`) | `CONDUCTOR_FORMATTER_MODE=llm` | Presentation variants; the ledger content is identical either way |
+
+**Measured quality delta: zero on verdicts.** A verdict-equivalence replay over the final-round verdicts (437 conductor claims) re-ran the deterministic-core path against the prior LLM-mode verdicts and produced an **identical supported set — 0 verdict status changes** (strong-tier confirm pairs fell 318 → 28; `test/lane-b.test.js`, `test/lane-b2.test.js` pin the equivalence invariants; replay reported in `bench/BENCHMARK.md`, Lane-B / R6 notes). The deterministic cores therefore change **latency and tokens, not verdict quality**: removing three LLM calls per run (planner, critic drafting, formatter) plus the Lane-B token controls (completion caps, span-centered trim, batched blind verification) is what moved the measured operating point from the final round (503.6s median, $0.41, 101,093 tokens) to R6.2 (218.9s, $0.223, 81,043 tokens) at equal-or-better headline precision — see "Quality–cost operating points" in `bench/BENCHMARK.md`. Structured-output repair follows the same rule: deterministic local repair (schema-guided coercion) runs before any LLM repair call, and unknown enum values fail local repair fail-closed rather than being guessed by a model.
+
 ## CLBE-SF: claim-level blind entailment + single falsification hop
 
 Every claim that reaches the briefing passes three checks
@@ -523,15 +737,30 @@ a verbatim span.
 
 Verdict semantics are explicit and deliberately narrow:
 `supported_by_cited_evidence` means the cited span literally entails the
-claim — it is **not** an independent fact-check of the source. The writer
+claim — it is **not** an independent fact-check of the source, and not a
+claim about current truth. Every fetched page therefore carries
+snapshot metadata (`engine/freshness.js`): `capturedAt` (ISO capture
+time) and a SHA-256 archive hash of the exact extracted text the audit
+judged. Findings and verdicts carry per-source freshness
+(fresh = captured <24h ago, else stale) plus the short hash, the
+Evidence Inspector shows them next to each verdict, and the briefing
+ends with a source-freshness appendix — a reviewer can age-check
+evidence and verify byte-for-byte which snapshot a verdict rests on
+without re-fetching. The writer
 is instructed to assert only supported claims, caveat partial ones, and
 flag unsupported/contradicted ones. The console's Evidence Inspector shows
 the span, the blind label, and any falsifying span per claim.
 
 ## State guarantees (single-node, stated honestly)
 
-Run state, checkpoints, and the event trace live in SQLite
-(`store/sqlite.js`, WAL mode, `synchronous=FULL`, explicit transactions):
+Run state, checkpoints, and the event trace live behind a store
+interface (`store/interface.js`: `create/get/update/list/appendEvent/
+events/claimInterrupted`; `store/index.js` `createStore()`) whose
+default backend is SQLite (`store/sqlite.js`, WAL mode,
+`synchronous=FULL`, explicit transactions). Both backends are verified
+against the contract in `test/store-interface.test.js`; the
+Postgres/replica migration path and measured concurrent-run scaling
+are in [SCALING.md](SCALING.md):
 
 - **Persist-before-notify**: events are committed to SQLite before SSE
   delivery, with per-run monotonic sequence numbers; reconnecting clients
@@ -570,30 +799,13 @@ than a distributed claim we cannot prove.
 
 - `fetch_url`: http/https only, no embedded credentials, DNS resolved and
   checked against private/loopback/link-local/CGNAT/metadata ranges
-  before every request, every redirect re-validated, 8s deadline, 200KB
-  cap. Fake-IP DNS environments require explicit opt-in
-  (`CONDUCTOR_ALLOW_FAKEIP_DNS=1`).
-- Fetched page text is treated as untrusted data in every prompt, never
-  as instructions.
-- Per-run BYO API keys live only in memory, are attached as
-  non-enumerable properties, redacted from errors, and never persisted.
-- The console builds DOM via `textContent`/`createElement` (no
-  `innerHTML`); citation links are scheme-validated.
+  before every request, every redirect re-validated, 20s total deadline (DNS + redirects + body), 200KB
+  cap. Fa
 
-## Evaluation
+## Devpost submission text (numbers generated from bench/results.json — R6.2 headline complete)
+Headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro), R6.2: Conductor supported-claim precision 96.6% (141/146) vs baseline 68.0% (119/175); gold recall 79.5% (31/39) vs 69.2%; median latency 218.9s vs 37.8s; median cost $0.223; 133 tests pass (node --test, bench/evidence/test-output.txt). Source of truth: bench/results.json (generated 2026-12-06T22:42:47.560Z); narrative: devpost-package-v3.md.
 
-`bench/` contains a reproducible benchmark: 10 vendor due-diligence tasks
-with pinned, hashed source snapshots; Conductor vs a single-prompt
-baseline on the same strong model and corpus; every claim labeled blind
-by two independent model families (GLM-5.3-Flash + Kimi-K3.1-Pro) with
-published deterministic adjudication; a 39-claim human-authored gold
-checklist and 20 trap claims. Final round: supported-claim precision
-100.0% (76/76) vs baseline 80.2%, gold recall 87.2% vs 61.5%.
-See `bench/BENCHMARK.md` and `bench/results.json`.
-
-
-## Devpost submission text
-# Devpost Package — Conductor (Zyrelyx) v2
+# Devpost Package — Conductor (Zyrelyx) v3 (Submit ke-2)
 
 ## Project name
 Conductor — Multi-Agent Operations Console
@@ -605,19 +817,19 @@ Auditable vendor due diligence: multi-agent DAG, blind entailment checks on ever
 Vendor diligence today means an analyst skimming pricing, trust, and status pages and hoping the claims line up. AI demos make it worse: a single prompt produces fluent text with citations nobody checks. Conductor was built so a diligence briefing can be *audited*: every claim carries a verbatim evidence span, a blind entailment verdict, and a falsification check — and the whole run survives a process crash.
 
 ## What it does
-You give Conductor a vendor and its public pages (pricing, trust/security, status). A Planner decomposes the audit into a DAG. Researcher agents fetch the pages with an SSRF-guarded tool and extract atomic claims with verbatim evidence. An Analyst builds a claim ledger grouped by topic, surfacing cross-page contradictions and evidence gaps. Then **CLBE-SF** audits every claim: deterministic span + numeric checks, a *blind* entailment verifier that sees only the claim and its cited span (never the writer's framing), and a falsification hop that searches the fetched corpus for contradicting spans. Verdicts use explicit semantics — `supported_by_cited_evidence`, `partially_supported`, `unsupported`, `contradicted` — and the Writer may assert only supported claims. You can pause after planning to approve or edit the plan, watch the DAG light up live over SSE, click any claim in the Evidence Inspector to see its span and falsification results, see token/cost usage in real time, and replay any finished run — including after a server restart.
+You give Conductor a vendor and its public pages (pricing, trust/security, status). A Planner decomposes the audit into a DAG. Researcher agents fetch the pages with an SSRF-guarded tool and extract atomic claims with verbatim evidence. An Analyst builds a claim ledger grouped by topic, surfacing cross-page contradictions and evidence gaps. Then **CLBE-SF** audits every claim: deterministic span + numeric checks, a *blind* entailment verifier that sees only the claim and its cited span (never the writer's framing), and a falsification hop that searches the fetched corpus for contradicting spans. Verdicts use explicit semantics — `supported_by_cited_evidence`, `partially_supported`, `unsupported`, `contradicted` — and the Writer may assert only supported claims. The fail-closed supported gate is **adaptive**: if supported volume collapses, a targeted re-extraction runs and every claim carries a confidence band instead of silent degradation. A scoped **Fast Audit** workflow (2 sources, ~60–90s) exercises the same checkpoint → CLBE-SF → Evidence Inspector path for quick checks. Every source carries capture timestamps and archive hashes, surfaced as freshness labels in the Evidence Inspector. You can pause after planning to approve or edit the plan, watch the DAG light up live over SSE, click any claim to see its span and falsification results, see token/cost usage in real time, and replay any finished run — including after a server restart.
 
 ## How we built it
-Fresh sprint build (Dec 1–7, 2026), Node.js with zero npm dependencies. Modules: DAG scheduler (topological levels, bounded parallelism, per-step timeouts, critical/non-critical failure policy, crash-resume that never re-executes completed steps), agent runner (structured-output validation with repair loop, tool execution, CLBE-SF audit), tool layer (SSRF-guarded fetch with DNS + redirect re-validation), LLM router (fast/strong tiers, retry with backoff, cross-tier fallback, cost accounting), SQLite run store (WAL, transactions, persist-before-notify SSE with sequence-numbered replay, one-time migration from the v1 JSON store), and a vanilla-JS console (SVG DAG, trace timeline, checkpoint editor, Evidence Inspector, benchmark panel). 77 tests pass with `node --test`, including a deterministic fault-injection suite. Runs against any OpenAI-compatible endpoint; bring your own key, or use the hosted demo. A deterministic local demo engine (extractive, clearly labeled) keeps the full pipeline runnable offline.
+Fresh sprint build (Dec 1–7, 2026), Node.js with zero npm dependencies. Modules: DAG scheduler (topological levels, adaptive bounded parallelism, per-step timeouts, critical/non-critical failure policy, crash-resume that never re-executes completed steps), agent runner (structured-output validation with deterministic repair, tool execution, CLBE-SF audit with tiered entailment — fast-tier first phase, strong-tier confirmation only for borderline overlap, content-addressed entailment cache), tool layer (SSRF-guarded fetch with DNS + redirect re-validation, capture timestamps + archive hashes), LLM router (fast/strong tiers, retry with backoff, cross-tier fallback, per-stage cost accounting), store behind an interface (SQLite WAL default, persist-before-notify SSE with sequence-numbered replay; documented Postgres migration path with a concurrent-run scaling benchmark), and a vanilla-JS console (SVG DAG, trace timeline, checkpoint editor, Evidence Inspector, benchmark panel). **133 tests pass** with `node --test`, including a deterministic fault-injection suite and a CI check that fails if any published benchmark table drifts from `bench/results.json`. Runs against any OpenAI-compatible endpoint; bring your own key, or use the hosted demo. A deterministic local demo engine (extractive, clearly labeled) keeps the full pipeline runnable offline.
 
 ## Challenges we ran into
-Making "supported" mean something: verbatim quotes prove traceability, not entailment — so we built CLBE-SF and measured it against a single-prompt baseline instead of asserting quality. Keeping failure honest: a failed fetch or a crashed process becomes a visible trace event and a resumed run, not a silent hallucination. And stating our limits plainly: the store is single-node SQLite by design, and "supported" means supported by the cited evidence, not independently verified as true.
+Making "supported" mean something: verbatim quotes prove traceability, not entailment — so we built CLBE-SF and measured it against a single-prompt baseline instead of asserting quality. Keeping failure honest: a failed fetch or a crashed process becomes a visible trace event and a resumed run, not a silent hallucination. Making verification affordable: the first engine spent 9.7× the baseline's tokens at 504s median latency; tiered entailment, batching, caching, and deterministic planner/critic/formatter cores cut median latency to 219s and cost by 45% while *raising* headline precision. And stating our limits plainly: the store is single-node SQLite by design, and "supported" means supported by the cited evidence, not independently verified as true.
 
 ## Accomplishments that we're proud of
-A benchmark with pinned source snapshots, a human-authored gold checklist, trap claims, and blind dual-family labeling (see `bench/BENCHMARK.md`); crash-resume proven by fault-injection tests; and a demo where a judge can click any claim and inspect exactly why the system believes it.
+A benchmark with pinned source snapshots, a human-authored gold checklist, trap claims, and blind dual-family labeling — completed to 634/634 labels on the conservative independent pair; a preregistered held-out evaluation on 4 vendors never used in development with three-labeler majority voting and an equal-budget baseline; crash-resume proven by fault-injection tests and a live kill -9 test; and a demo where a judge can click any claim and inspect exactly why the system believes it.
 
 ## What we learned
-Orchestration quality lives in the seams: validation, retries, observability — and in refusing to let the writer assert what the evidence does not entail.
+Orchestration quality lives in the seams: validation, retries, observability — and in refusing to let the writer assert what the evidence does not entail. We also learned to publish the conservative number, not the flattering one: our headline precision uses the independent labeler pair, and the sensitivity bound is labeled as such everywhere it appears.
 
 ## What's next for Conductor
 More diligence verticals (open-source dependency audits, cloud-cost reviews), persistent per-workspace claim ledgers with change-over-time diffs, and team workspaces with shared run libraries.
@@ -626,27 +838,22 @@ More diligence verticals (open-source dependency audits, cloud-cost reviews), pe
 Node.js, SQLite (node:sqlite), Server-Sent Events, OpenAI-compatible LLM APIs, vanilla JavaScript/CSS/SVG. Zero npm dependencies.
 
 ## Try it out
-- Live demo: https://conductor.xawd.my.id (click "Load the flagship vendor audit", then Start run — or replay a completed run from Run history; expand any claim in the Evidence Inspector)
-- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (77/77 tests pass with `node --test` — full output in `bench/evidence/test-output.txt`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
-- Benchmark: https://conductor.xawd.my.id (benchmark panel) · repo `bench/BENCHMARK.md`
+- Live demo: https://conductor.xawd.my.id (click "Load the flagship vendor audit", then Start run — or replay a completed run from Run history; expand any claim in the Evidence Inspector; try the Fast Audit workflow for a ~60–90s scoped run)
+- Source: https://github.com/egisiqotuje08/conductor-zyrelyx (133/133 tests pass with `node --test`; architecture + guarantees in ARCHITECTURE.md; every runtime limit in `docs/CONFIG-REFERENCE.md`, generated from the code; crash-resume live log + screenshots + a replayable run artifact in `bench/evidence/`)
+- Benchmark: https://conductor.xawd.my.id (benchmark panel) · repo `bench/BENCHMARK.md` · held-out `bench/heldout/HELDOUT-R6.md`
 - Video: (YouTube link inserted at submit)
 
 ## Measured results
-Blind claim-level audit on 10 vendor due-diligence tasks × 2 repetitions, pinned source snapshots, 39-claim human-authored gold checklist + 20 trap claims; every claim labeled blind by two model families with stricter-label adjudication. The baseline uses the same strong model (MiniMax-M3) and the same pinned snapshots for all 10 tasks. **Labeler status (honest partial):** the table below is the GLM-5.3-Flash + MiniMax-M3.1-Flash sensitivity pair (agreement 81.7%, 518/634). The conservative headline pair (GLM-5.3-Flash + Kimi-K3.1-Pro, both independent of the Conductor tiers) stopped at the pre-registered 09:00 WIB cutoff on 2026-12-06 with 431/634 Kimi labels complete (sustained NVIDIA HTTP 503 queue window; labels cached for resume in `bench/labels-kimi.json`); headline precision is not claimed until that labeling completes. Full method, per-task breakdown, Wilson 95% CIs, Fisher-exact significance, disagreement inventory and caveats: `bench/BENCHMARK.md`; per-claim labels: `bench/results.json`.
+Blind claim-level audit on 10 vendor due-diligence tasks × 2 repetitions, pinned source snapshots, 39-claim human-authored gold checklist + 20 trap claims. Every claim was labeled blind by two independent model families — the **headline pair GLM-5.3-Flash + Kimi-K3.1-Pro** (both independent of the Conductor tiers; 565/565 labels, 0 null; agreement 83.2%) — with stricter-label adjudication. The baseline uses the same strong model (MiniMax-M3) and the same pinned snapshots for all 10 tasks. A sensitivity pair (GLM+MiniMax, agreement 91.2%) is published alongside and labeled as a sensitivity bound, never as the headline. Full method, per-task breakdown, Wilson 95% CIs, Fisher-exact significance, disagreement inventory and caveats: `bench/BENCHMARK.md`; per-claim labels: `bench/results.json`.
 
 | Metric | Conductor (CLBE-SF) | Single-prompt baseline |
 |---|---|---|
-| Supported-claim precision (sensitivity pair; headline pending) | **100.0%** (95% CI 95.2%–100.0%, 76/76; Fisher p < 0.001) | 80.2% (138/172) |
-| False-support rate | **0.0%** | 19.8% |
-| Gold checklist recall | **87.2%** (34/39; p = 0.018; reachable ceiling 37/39 — two Notion pricing golds have no source page in the pinned snapshots) | 61.5% (24/39) |
-| Trap claims asserted as supported | **1 / 20** (lexical-matching artifact on a true claim, documented) | 3 / 20 |
-| Median latency per audit | 504s | 52s |
-| Median tokens / cost per audit | 101,093 tokens · $0.41 | 10,458 tokens |
+| Supported-claim precision — headline pair (GLM+Kimi) | **96.6%** (95% CI 92.2%–98.5%, 141/146; Fisher p < 0.001) | 68.0% (119/175) |
+| Supported-claim precision — sensitivity pair (GLM+MiniMax) | 98.6% (144/146) | 86.9% (152/175) |
+| False-support rate (headline) | **3.4%** | 32.0% |
+| Gold checklist recall | **79.5%** (31/39) | 69.2% (27/39) |
+| Trap claims asserted as supported | **1 / 20** | 3 / 20 |
+| Median latency per audit | **219s** | 52s |
+| Median tokens / cost per audit | 81,043 tokens · **$0.22** | 10,458 tokens |
 
-The final round tested one engine change: a fail-closed supported gate (dual blind entailment + numeric consistency + claim–evidence overlap ≥ 0.85 + non-fragment claim + every evidence span verbatim). Diagnosis of the previous round's 27 false supports showed all were partially-entailed paraphrases, 19 of them in the old gate's overlap band [0.75, 0.85); under the sensitivity pair the new gate eliminated false supports entirely (0/76; previous round sensitivity precision 93.9%, 107/114) while recall rose to 87.2%, with supported volume down from 114 to 76 by design. Per-task sensitivity precision is 100% on all 10 tasks. The conservative headline pair (GLM+Kimi; previous round 76.3%, 87/114) is pending completion as disclosed above — we publish the sensitivity bound and the pending status instead of presenting the flattering pair as the headline. Conductor spends ~9.7× the baseline's tokens: it buys precision and trap avoidance, not throughput — the equal-budget view is published in `bench/BENCHMARK.md`, along with full labeler-sensitivity history across rounds.
-
-## Known limitations
-Single-node SQLite store (no multi-node HA claim); "supported" = supported by cited evidence, not independent fact-checking; fetched-page text is capped and JS-heavy pages may yield thinner evidence, which the system surfaces as gaps rather than filling in.
-
-## Disclosure (per rules)
-All core code, prompts and agent logic were developed duri
+The R6 engine round attacked the previous round's measured weaknesses — an incomplete conservative headline audit and 504s/$0.41 median cost — with tiered entailment (strong-tier confirmation only for borderline overlap [0.

@@ -193,10 +193,12 @@ function validateCreateBody(body) {
     verified_briefing: 'briefing',
     vendor: 'vendor_diligence',
     due_diligence: 'vendor_diligence',
+    fast: 'fast_audit',
+    quick_audit: 'fast_audit',
   };
   const workflow = workflowAliases[workflowKey] || workflowKey;
-  if (!['briefing', 'url_digest', 'vendor_diligence'].includes(workflow)) {
-    throw new ApiError(400, 'invalid_request', 'workflow must be briefing, url_digest, or vendor_diligence.');
+  if (!['briefing', 'url_digest', 'vendor_diligence', 'fast_audit'].includes(workflow)) {
+    throw new ApiError(400, 'invalid_request', 'workflow must be briefing, url_digest, vendor_diligence, or fast_audit.');
   }
 
   if (typeof body.goal !== 'string' || !body.goal.trim()) {
@@ -214,6 +216,13 @@ function validateCreateBody(body) {
       }
       return validateHttpUrl(source.trim(), `sources[${index}]`);
     });
+  }
+
+  // Fast audit is scoped by design: exactly two sources keep it inside
+  // the 60-90s envelope. Reject wider requests instead of silently
+  // truncating evidence.
+  if (workflow === 'fast_audit' && sources.length !== 2) {
+    throw new ApiError(400, 'invalid_request', 'fast_audit requires exactly 2 source URLs (scoped 60-90s audit). Use vendor_diligence for wider audits.');
   }
 
   if (body.autoApprove !== undefined && typeof body.autoApprove !== 'boolean') {

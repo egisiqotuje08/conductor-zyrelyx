@@ -3,14 +3,53 @@
 const definitions = require('../agents/definitions');
 const AGENTS = definitions && (definitions.AGENTS || definitions);
 
-const MAX_CONCURRENCY = 4;
-// Per-agent concurrency caps (r3.1e): researcher extractions are the
-// longest generations in the pipeline; running 3+ in parallel saturates
-// upstream account rotation and every call stalls (Cloudflare plans/
-// status researcher timeouts at 600s while a single identical call
-// finishes in ~80s). Two concurrent researchers keep parallelism
-// without the contention collapse.
-const AGENT_CONCURRENCY = Object.freeze({ researcher: 2 });
+// Adaptive parallelism (lane-B, R5 efficiency round): the old fixed
+// cap of 4 with chunk barriers left levels idle behind slow steps.
+// The pool now runs up to DEFAULT_MAX_CONCURRENCY steps at once with
+// no chunk barrier, bounded by per-agent caps, and adapts AIMD-style
+// to provider pressure: a rate-limit/overload failure halves the
+// effective concurrency (floor 2), each success raises it by one up
+// to the configured cap. Per-call transport backoff stays in
+// llm/client.js (429/403/5xx retry delays); the scheduler layer only
+// controls fan-out. Config: run.config.maxConcurrency /
+// run.config.researcherConcurrency, Scheduler options, or env
+// CONDUCTOR_MAX_CONCURRENCY / CONDUCTOR_RESEARCHER_CONCURRENCY.
+// Researcher cap: r3.1e showed 3+ parallel extractions can saturate
+// upstream rotation; the default cap is 4 with AIMD fallback toward 2
+// under observed rate-limit pressure instead of a fixed 2.
+const DEFAULT_MAX_CONCURRENCY = 8;
+const MAX_CONCURRENCY_LIMIT = 32;
+
+function clampConcurrency(value, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 1) return fallback;
+  return Math.min(MAX_CONCURRENCY_LIMIT, Math.floor(n));
+}
+
+function resolveConcurrency(run, scheduler) {
+  const runConfig = (run && typeof run.config === 'object' && run.config) || {};
+  const maxConcurrency = clampConcurrency(
+    runConfig.maxConcurrency ?? scheduler.maxConcurrency ?? process.env.CONDUCTOR_MAX_CONCURRENCY,
+    DEFAULT_MAX_CONCURRENCY,
+  );
+  const researcherCap = clampConcurrency(
+    runConfig.researcherConcurrency ??
+      (scheduler.agentConcurrency && scheduler.agentConcurrency.researcher) ??
+      process.env.CONDUCTOR_RESEARCHER_CONCURRENCY,
+    Math.min(4, maxConcurrency),
+  );
+  return {
+    maxConcurrency,
+    agentConcurrency: { researcher: Math.min(researcherCap, maxConcurrency) },
+  };
+}
+
+function isRateLimitFailure(error) {
+  if (!error) return false;
+  const status = Number(error.status);
+  if (status === 429 || status === 403 || status === 503) return true;
+  return /429|rate.?limit|too many requests|overloaded|quota/i.test(errorMessage(error));
+}
 const DEFAULT_STEP_TIMEOUT_MS = 900_000;
 // Per-agent step budgets: fast-tier researchers are capped tighter so a
 // stalled fetch fails fast; strong-tier synthesis steps get the full budget.
@@ -64,11 +103,25 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// R6.2: in-process registry of runs currently executing. R6 github
+// r1 was executed by two concurrent Scheduler.run() calls on the
+// same run object; the second reset the critic step (output=null)
+// after the first had completed the run, wiping its verdicts. A
+// duplicate run() now joins the in-flight execution instead of
+// starting a competing one.
+const ACTIVE_RUNS = new Map();
+
+function isTerminalStatus(status) {
+  return status === 'completed' || status === 'failed';
+}
+
 class Scheduler {
-  constructor({ store, events, runner } = {}) {
+  constructor({ store, events, runner, maxConcurrency, agentConcurrency } = {}) {
     this.store = store;
     this.events = events;
     this.runner = runner;
+    this.maxConcurrency = maxConcurrency;
+    this.agentConcurrency = agentConcurrency;
 
     this.stepTimeoutMs = DEFAULT_STEP_TIMEOUT_MS;
     this.checkpointPollMs = DEFAULT_CHECKPOINT_POLL_MS;
@@ -79,8 +132,34 @@ class Scheduler {
     if (!run || typeof run !== 'object' || run.id == null) {
       throw new TypeError('A run with an id is required');
     }
-
+    const active = ACTIVE_RUNS.get(run.id);
+    if (active) return active;
+    const execution = this._runInner(run);
+    ACTIVE_RUNS.set(run.id, execution);
     try {
+      return await execution;
+    } finally {
+      if (ACTIVE_RUNS.get(run.id) === execution) ACTIVE_RUNS.delete(run.id);
+    }
+  }
+
+  async _runInner(run) {
+    try {
+      // Terminal guard: never re-execute a finished run. The store
+      // copy wins over a stale in-memory object (cross-process
+      // resume safety).
+      if (isTerminalStatus(run.status)) return run;
+      if (this.store && typeof this.store.get === 'function') {
+        const latest = await this.store.get(run.id);
+        if (latest && isTerminalStatus(latest.status)) {
+          run.status = latest.status;
+          if (latest.result !== undefined) run.result = latest.result;
+          if (latest.steps !== undefined) run.steps = latest.steps;
+          if (latest.finishedAt !== undefined) run.finishedAt = latest.finishedAt;
+          if (latest.degraded !== undefined) run.degraded = latest.degraded;
+          return run;
+        }
+      }
       this._prepareRun(run);
       run.status = 'running';
       await this._persist(run, {
@@ -88,6 +167,22 @@ class Scheduler {
         steps: run.steps,
         usage: run.usage
       });
+
+      // Scoped workflows (fast_audit) ship a deterministic plan: no
+      // planner model call, no planner variance. The checkpoint below
+      // still gates execution exactly as for planner-generated plans.
+      if (run.plan == null) {
+        const workflows = require('../workflows');
+        const wf = workflows[run.workflow];
+        if (wf && typeof wf.buildPlan === 'function') {
+          run.plan = wf.buildPlan(run.goal, run.sources);
+          await this._persist(run, {
+            plan: run.plan,
+            steps: run.steps,
+            usage: run.usage
+          });
+        }
+      }
 
       if (run.plan == null) {
         const plannerStep = {
@@ -171,6 +266,28 @@ class Scheduler {
         }
       }
 
+      // R6.2 finalization safety net: findings without any critic
+      // verdicts (critic step failed, was skipped, or returned empty
+      // outside the runner guard) mark the run degraded explicitly —
+      // never a silent clean completion.
+      if (!run.degraded) {
+        let findingsCount = 0;
+        let verdictsCount = 0;
+        for (const state of Object.values(run.steps || {})) {
+          const output = state && typeof state === 'object' ? state.output : null;
+          if (!output || typeof output !== 'object') continue;
+          if (Array.isArray(output.findings)) findingsCount += output.findings.length;
+          if (Array.isArray(output.verdicts)) verdictsCount += output.verdicts.length;
+        }
+        if (findingsCount > 0 && verdictsCount === 0) {
+          run.degraded = {
+            reason: 'critic-missing',
+            findings: findingsCount,
+            at: new Date().toISOString(),
+          };
+        }
+      }
+
       run.result = this._buildResult(run, planSteps);
       run.status = 'completed';
       run.finishedAt = new Date().toISOString();
@@ -179,7 +296,13 @@ class Scheduler {
         finishedAt: run.finishedAt,
         result: run.result,
         steps: run.steps,
-        usage: run.usage
+        usage: run.usage,
+        corpus: run.corpus || {},
+        corpusMeta: run.corpusMeta || {},
+        // R6.2: explicit degraded marker (e.g. critic-empty) rides
+        // the terminal persist so consumers never mistake an
+        // incomplete audit for a clean completion.
+        ...(run.degraded ? { degraded: run.degraded } : {}),
       });
       await this._emit(run, 'run_completed', {
         result: run.result,
@@ -421,35 +544,72 @@ class Scheduler {
     return levels;
   }
 
-  // Execute one batch honoring per-agent concurrency caps: steps whose
-  // agent is capped wait for a free slot; outcomes preserve batch order.
+  // Adaptive pool: launch steps while global + per-agent slots allow,
+  // with AIMD adjustment of the effective concurrency on rate-limit
+  // failures. No chunk barrier — a slow step never blocks queued
+  // steps behind it. Outcomes preserve input order. A critical
+  // failure stops new launches; in-flight steps settle first.
   async _executeBatch(run, batch) {
+    const { maxConcurrency, agentConcurrency } = resolveConcurrency(run, this);
     const outcomes = new Array(batch.length);
-    const running = new Map();
-    let next = 0;
-    const launch = () => {
-      while (next < batch.length) {
-        const index = next;
-        const step = batch[index];
-        const cap = AGENT_CONCURRENCY[step.agent];
-        if (cap && (running.get(step.agent) || 0) >= cap) return;
-        next += 1;
-        running.set(step.agent, (running.get(step.agent) || 0) + 1);
-        this._executeOne(run, step)
-          .then((outcome) => { outcomes[index] = outcome; })
-          .catch((error) => { outcomes[index] = { ok: false, step, error }; })
-          .finally(() => {
-            running.set(step.agent, (running.get(step.agent) || 1) - 1);
-            launch();
-          });
-      }
+    const inFlight = new Map(); // index -> Promise
+    const runningByAgent = new Map();
+    let effective = maxConcurrency;
+    let settled = 0;
+    let criticalFailure = null;
+    const launched = new Set();
+
+    const launchable = (index) => {
+      if (launched.has(index) || outcomes[index] !== undefined) return false;
+      const cap = agentConcurrency[batch[index].agent];
+      return !cap || (runningByAgent.get(batch[index].agent) || 0) < cap;
     };
-    launch();
-    // Note: Array.prototype.some skips holes in a sparse array, so
-    // completion is tracked by counting settled outcomes explicitly.
-    while (outcomes.filter((o) => o !== undefined).length < batch.length) {
+
+    while (settled < batch.length) {
+      // Launch everything slots allow (skipping agent-capped steps
+      // instead of head-of-line blocking).
+      let launchedAny = false;
+      if (!criticalFailure) {
+        for (let index = 0; index < batch.length && inFlight.size < effective; index += 1) {
+          if (!launchable(index)) continue;
+          launched.add(index);
+          launchedAny = true;
+          const step = batch[index];
+          runningByAgent.set(step.agent, (runningByAgent.get(step.agent) || 0) + 1);
+          this._markStepRunning(run, step);
+          const promise = this._executeOne(run, step)
+            .then((outcome) => ({ index, outcome }))
+            .catch((error) => ({ index, outcome: { ok: false, step, error } }));
+          inFlight.set(index, promise);
+        }
+        if (launchedAny) {
+          // eslint-disable-next-line no-await-in-loop
+          await this._persist(run, { steps: run.steps });
+        }
+      }
+      if (!inFlight.size) break;
       // eslint-disable-next-line no-await-in-loop
-      await new Promise((resolve) => setTimeout(resolve, 25));
+      const { index, outcome } = await Promise.race(inFlight.values());
+      inFlight.delete(index);
+      const step = batch[index];
+      runningByAgent.set(step.agent, (runningByAgent.get(step.agent) || 1) - 1);
+      outcomes[index] = outcome;
+      settled += 1;
+      if (!outcome.ok && isRateLimitFailure(outcome.error)) {
+        effective = Math.max(2, Math.floor(effective / 2));
+      } else if (outcome.ok && effective < maxConcurrency) {
+        effective += 1;
+      }
+      if (!outcome.ok && this._isCritical(step) && !criticalFailure) {
+        criticalFailure = outcome;
+      }
+      // eslint-disable-next-line no-await-in-loop
+      await this._persist(run, {
+        steps: run.steps,
+        usage: run.usage,
+        corpus: run.corpus || {}
+      });
+      if (criticalFailure && !inFlight.size) break;
     }
     return outcomes;
   }
@@ -461,32 +621,13 @@ class Scheduler {
       const state = this._stepState(run, step.id);
       return !(state.status === 'completed' && state.output != null);
     });
+    if (!pending.length) return null;
 
-    for (let offset = 0; offset < pending.length; offset += MAX_CONCURRENCY) {
-      const batch = pending.slice(offset, offset + MAX_CONCURRENCY);
-
-      for (const step of batch) {
-        this._markStepRunning(run, step);
-      }
-
-      await this._persist(run, { steps: run.steps });
-
-      const outcomes = await this._executeBatch(run, batch);
-
-      await this._persist(run, {
-        steps: run.steps,
-        usage: run.usage,
-        corpus: run.corpus || {}
-      });
-
-      const criticalFailure = outcomes.find(
-        (outcome) => !outcome.ok && this._isCritical(outcome.step)
-      );
-
-      if (criticalFailure) return criticalFailure;
-    }
-
-    return null;
+    const outcomes = await this._executeBatch(run, pending);
+    const criticalFailure = outcomes.find(
+      (outcome) => outcome && !outcome.ok && this._isCritical(outcome.step)
+    );
+    return criticalFailure || null;
   }
 
   _markStepRunning(run, step) {
@@ -505,6 +646,11 @@ class Scheduler {
   async _executeOne(run, step) {
     try {
       const output = await this._runWithTimeout(run, step);
+      // R6.2: a straggler finishing after the run reached a terminal
+      // state must not overwrite step state.
+      if (isTerminalStatus(run.status)) {
+        return { ok: false, step, error: new Error(`Step "${step.id}" finished after run terminal state; output discarded`) };
+      }
       const state = this._stepState(run, step.id);
 
       state.status = 'completed';
@@ -553,6 +699,9 @@ class Scheduler {
         // zombies later marked themselves completed).
         const state = this._stepState(run, step.id);
         state.abandoned = true;
+        // R6.2: invalidate the zombie's generation token as well, so
+        // a later fresh execution clearing `abandoned` cannot revive it.
+        state._gen = (Number.isFinite(state._gen) ? state._gen : 0) + 1;
         const error = new Error(
           `Step "${step.id}" exceeded its timeout of ${timeoutMs}ms`
         );
@@ -632,9 +781,36 @@ class Scheduler {
     const writerOutput = outputFor('writer');
     const formatterOutput = outputFor('formatter');
 
+    // Freshness appendix: every cited source with capture time + archive
+    // hash, so the briefing distinguishes literal entailment from
+    // current truth at a glance.
+    const { freshnessOf } = require('./freshness');
+    const seen = new Set();
+    const sourcesFreshness = [];
+    for (const [url, meta] of Object.entries(run.corpusMeta || {})) {
+      // Dedupe url/finalUrl aliases of one capture, but keep distinct
+      // sources that happen to share identical page text.
+      const key = `${meta && (meta.finalUrl || url)}\u0000${meta && meta.sha256}`;
+      if (!meta || seen.has(key)) continue;
+      seen.add(key);
+      sourcesFreshness.push({
+        url,
+        capturedAt: meta.capturedAt,
+        sha256Short: meta.sha256Short,
+        freshness: freshnessOf(meta.capturedAt),
+      });
+    }
+
+    const criticOutput = outputFor('critic');
+    const auditIncomplete = Boolean(criticOutput && criticOutput.auditIncomplete);
     return {
       ...(writerOutput || {}),
-      ...(formatterOutput || {})
+      ...(formatterOutput || {}),
+      sourcesFreshness,
+      // R6.2: surface audit completeness on the result itself.
+      auditIncomplete,
+      ...(run.degraded ? { degraded: run.degraded } : {}),
+      ...(criticOutput && criticOutput.criticRebuilt ? { criticRebuilt: true } : {}),
     };
   }
 
@@ -684,4 +860,4 @@ class Scheduler {
   }
 }
 
-module.exports = { Scheduler };
+module.exports = { Scheduler, resolveConcurrency, DEFAULT_MAX_CONCURRENCY };

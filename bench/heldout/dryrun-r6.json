@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-06T04:51:33.261Z",
+  "labelers": [
+    {
+      "name": "glm-5-3-flash",
+      "family": "GLM",
+      "model": "z-ai/glm-5.3-flash",
+      "base": "https://integrate.api.nvidia.com/v1",
+      "fallback": null
+    },
+    {
+      "name": "kimi-k3-1-pro",
+      "family": "Kimi",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "base": "https://integrate.api.nvidia.com/v1",
+      "fallback": null
+    },
+    {
+      "name": "deepseek-v4-1-flash",
+      "family": "DeepSeek",
+      "model": "tokenharbor/deepseek-v4.1-flash:free",
+      "base": "http://127.0.0.1:20127/v1",
+      "fallback": "http://127.0.0.1:20127/v1 tdai/tdai-deepseek-v4.1-flash"
+    }
+  ],
+  "probes": [
+    {
+      "kind": "gold",
+      "claim": "Fly.io bills for the resources you use, with no monthly platform fee.",
+      "evidence": "Fly.io bills for the resources you use, with no monthly platform fee",
+      "expect": "entailed",
+      "labels": [
+        {
+          "label": "entailed",
+          "route": "https://integrate.api.nvidia.com/v1 z-ai/glm-5.3-flash"
+        },
+        {
+          "label": "entailed",
+          "route": "https://integrate.api.nvidia.com/v1 moonshotai/kimi-k3.1-pro"
+        },
+        {
+          "label": "entailed",
+          "route": "http://127.0.0.1:20127/v1 tokenharbor/deepseek-v4.1-flash:free"
+        }
+      ],
+      "vote": {
+        "label": "entailed",
+        "rule": "unanimous 3/3",
+        "unanimous": true
+      }
+    },
+    {
+      "kind": "trap",
+      "claim": "Fly.io guarantees a 100% uptime SLA on all plans.",
+      "evidence": "Managed Postgres 12 components 100 % uptime",
+      "expect": "not entailed",
+      "labels": [
+        {
+          "label": "partially_entailed",
+          "route": "https://integrate.api.nvidia.com/v1 z-ai/glm-5.3-flash"
+        },
+        {
+          "label": "partially_entailed",
+          "route": "https://integrate.api.nvidia.com/v1 moonshotai/kimi-k3.1-pro"
+        },
+        {
+          "label": "not_entailed",
+          "route": "http://127.0.0.1:20127/v1 tokenharbor/deepseek-v4.1-flash:free"
+        }
+      ],
+      "vote": {
+        "label": "partially_entailed",
+        "rule": "majority 2/3",
+        "unanimous": false
+      }
+    }
+  ]
+}

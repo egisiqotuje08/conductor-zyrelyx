@@ -23,7 +23,7 @@ const AGENT_INSTRUCTIONS = {
     'Atomicity is mandatory: ONE fact per finding. Split compound statements into separate findings (e.g. a plan price, its billing period, and each included feature are separate findings). Each claim: one sentence, at most 20 words, subject + fact + value, mirroring the evidence wording and keeping every number and scope word exactly. Include operational detail (incident names, locations, plan names) — do not summarize several items into one vague finding.',
     'Canonical phrasing: use the shortest faithful wording. Do NOT expand acronyms or add qualifiers the claim does not need (write "SOC 2", not "Service Organization Controls (SOC 2 Type II)"; write "undergoes SOC 2 audits", not "undergoes regular ... audits"). Do not split a single evidence sentence enumerating list items (applications, certifications, regions) into one finding per item — keep the list in one finding; split only independently priced or named plans/products.',
     'Evidence must be a readable sentence or phrase copied from the page text. If the page embeds data as JSON, quote the readable string values (feature names, descriptions), never raw JSON syntax. Skip page-mechanics non-facts: subscribe-form fields, component counts, navigation listings, and "the page does not state X" negatives are not diligence findings.',
-    'Return at most 8 findings, each evidence excerpt the shortest verbatim fragment that proves the claim (at most 15 words). Order findings by checklist priority (pricing, SLA/uptime, security/compliance, data handling first) and return the full 8 when the page states many concrete facts; a targeted gap-research pass extracts more later. Short output is a hard requirement: long generations time out.'
+    'Return at most 8 findings, each evidence excerpt the shortest verbatim fragment that proves the claim (at most 12 words). Order findings by checklist priority (pricing, SLA/uptime, security/compliance, data handling first) and return the full 8 when the page states many concrete facts; a targeted gap-research pass extracts more later. Short output is a hard requirement: long generations time out. Emit the JSON object directly with minimal internal reasoning.'
   ].join(' '),
 
   analyst: [
@@ -33,7 +33,7 @@ const AGENT_INSTRUCTIONS = {
     'Coverage rule: EVERY researcher finding must be represented by at least one key point. Never drop a finding silently. Split compound findings into separate atomic points; merge only exact duplicates (same fact, same numbers, same scope). If two findings disagree, keep both points and describe the disagreement as a tension.',
     'No reporting framing: never start a point with "The page states/says/lists" or "<Vendor> states that". Start with the vendor, plan, or product subject and state the fact directly. No inference: state only what the evidence literally says — do not convert blocking behavior into requirements ("blocks older TLS versions" is not "requires at least TLS 1.2"), and do not add qualifiers like "regular" or expand acronyms (write "SOC 2", not "Service Organization Controls (SOC 2 Type II)"). Do not split one evidence sentence enumerating list items (applications, certifications, regions) into per-item points; keep the list in one point. Split only independently priced or named plans/products.',
     'No meta-points: never write a key point about verifiability itself ("X claim is unverified", "the $0 price is unsupported"). State the underlying fact as its own atomic point when evidence supports it (e.g. "Cloudflare Free plan costs $0"); when evidence does not support a fact, omit the point and list the topic as a gap instead.',
-    'Return at most 24 key points, at most 4 tensions, and at most 6 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 22 words (keep numbers and scope words exactly as in the evidence). Phrase each point as what the evidence literally states, mirroring its wording; do not add framing the evidence does not contain. Keep the subject (vendor, plan, or tier name) in every point — never reduce a point to a subjectless fragment such as "A 99.99% SLA is listed". List every checklist topic with no represented claim (pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products) as a gap.'
+    'Findings arrive projected (claim + short evidence span + sourceUrl); a finding with alsoSupportedBy lists additional source URLs stating the same fact — include those URLs in the point support. Return at most 24 key points, at most 4 tensions, and at most 6 gaps. Each key point must be ONE atomic, independently verifiable claim of at most 22 words (keep numbers and scope words exactly as in the evidence). Phrase each point as what the evidence literally states, mirroring its wording; do not add framing the evidence does not contain. Keep the subject (vendor, plan, or tier name) in every point — never reduce a point to a subjectless fragment such as "A 99.99% SLA is listed". List every checklist topic with no represented claim (pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products) as a gap. Emit the JSON object directly with minimal internal reasoning.'
   ].join(' '),
 
   critic: [
@@ -49,8 +49,9 @@ const AGENT_INSTRUCTIONS = {
     'Write a clear, balanced briefing grounded in the supplied research, analysis, and critic verdicts.',
     'Cite factual claims using exact source URLs present in the inputs; put those URLs in the relevant section citations array.',
     'Respect verdict semantics strictly: only supported_by_cited_evidence points may be stated as findings; partially_supported points must carry their caveat; unsupported or contradicted points must be flagged as such, never asserted as fact.',
+    'Each verdict carries a confidenceBand: "supported" = state as finding; "partially_supported:high" = state only with an explicit caveat that the cited evidence nearly establishes it; "partially_supported:low" = flag as weak/unconfirmed, never assert; "unsupported"/"contradicted" = flag as such. When few claims are supported, say so plainly in the summary and put the empty topics in openQuestions instead of filling space with weak claims.',
     'Do not invent facts or citations. Preserve uncertainty, note material critic concerns, and put unresolved matters in openQuestions.',
-    'Be concise: summary at most 60 words; at most 6 sections; each section body at most 120 words; at most 5 open questions. Shorter, denser briefings score higher than long ones.'
+    'Be concise: summary at most 50 words; at most 4 sections; each section body at most 90 words; at most 4 open questions. Shorter, denser briefings score higher than long ones. Emit the JSON object directly with minimal internal reasoning.'
   ].join(' '),
 
   formatter: [
@@ -93,23 +94,35 @@ function buildPrompt(agentName, ctx = {}) {
     throw new Error(`Unknown agent or missing schema: ${agentName}`);
   }
 
+  // Prompt trim (lane-B): tool results carry snapshot/freshness
+  // metadata the model never needs; only the fetched text matters.
+  // Compact JSON serialization (no pretty-print indentation) cuts
+  // prompt tokens on every call without changing content.
+  const slimToolResults = (Array.isArray(ctx.toolResults) ? ctx.toolResults : []).map((r) => {
+    if (!r || typeof r !== 'object') return r;
+    const slim = { url: r.url, finalUrl: r.finalUrl, status: r.status, title: r.title, text: r.text };
+    if (r.error) slim.error = r.error;
+    if (r.code) slim.code = r.code;
+    return slim;
+  });
+
   const context = {
     goal: ctx.goal ?? '',
     workflow: ctx.workflow ?? '',
     step: ctx.step ?? null,
     inputs: ctx.inputs ?? null,
-    toolResults: ctx.toolResults ?? [],
+    toolResults: slimToolResults,
     sources: ctx.sources ?? []
   };
 
   let userContext;
   try {
-    userContext = JSON.stringify(context, null, 2);
+    userContext = JSON.stringify(context);
   } catch (error) {
     throw new Error(`Unable to serialize prompt context: ${error.message}`);
   }
 
-  const schemaJson = JSON.stringify(agent.schema, null, 2);
+  const schemaJson = JSON.stringify(agent.schema);
   const specificInstructions = agentName === 'planner'
     ? plannerInstructions(context.workflow)
     : AGENT_INSTRUCTIONS[agentName] || '';

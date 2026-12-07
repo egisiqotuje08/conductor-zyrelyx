@@ -5,7 +5,12 @@ const net = require('node:net');
 const { URL } = require('node:url');
 const { TextDecoder } = require('node:util');
 
-const TIMEOUT_MS = 8_000;
+// R6.2: 20s total deadline (DNS + redirects + body). The old 8s
+// budget zeroed whole sources when a vendor CDN answered slowly
+// (snowflake smoke: 3/3 fetches ETIMEDOUT at ~9s), which reads as
+// "no claims" downstream. One retry on transient network errors.
+const TIMEOUT_MS = 20_000;
+const TRANSIENT_CODES = new Set(['ETIMEDOUT', 'ECONNRESET', 'EAI_AGAIN', 'ECONNREFUSED']);
 const MAX_REDIRECTS = 3;
 const MAX_BODY_BYTES = 200 * 1024;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
@@ -458,6 +463,16 @@ function extractPage(html) {
 }
 
 async function fetchUrl(input) {
+  try {
+    return await fetchUrlOnce(input);
+  } catch (error) {
+    if (!error || !TRANSIENT_CODES.has(error.code)) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return fetchUrlOnce(input);
+  }
+}
+
+async function fetchUrlOnce(input) {
   const originalUrl = inputToString(input);
   const deadline = Date.now() + TIMEOUT_MS;
   let current = await assertPublicUrlUntil(originalUrl, deadline);
@@ -507,13 +522,28 @@ async function fetchUrl(input) {
         ? page.text.slice(0, MAX_TEXT_CHARS)
         : page.text;
 
+      // Snapshot metadata: capture time + archive hash of the exact
+      // extracted text, so evidence freshness is auditable downstream
+      // ("supported" = literal entailment, not current truth).
+      const { snapshotMeta } = require('../engine/freshness');
+      const meta = snapshotMeta(text, {
+        url: originalUrl,
+        finalUrl: current.href,
+        status: response.status,
+        title: page.title,
+      });
       return {
         url: originalUrl,
         finalUrl: current.href,
         status: response.status,
         title: page.title,
         text,
-        truncated: page.text.length > MAX_TEXT_CHARS
+        truncated: page.text.length > MAX_TEXT_CHARS,
+        capturedAt: meta.capturedAt,
+        sha256: meta.sha256,
+        sha256Short: meta.sha256Short,
+        freshness: meta.freshness,
+        snapshot: meta,
       };
     } catch (error) {
       if (request.timedOut()) {

@@ -41,12 +41,12 @@ function resolveApiHandler(mod) {
 
   if (typeof mod.createApi === 'function') {
     try {
-      const { SqliteRunStore } = require('../store/sqlite');
+      const { createStore } = require('../store');
       const { EventBus } = require('../engine/events');
       const { Scheduler } = require('../engine/scheduler');
       const runnerModule = require('../engine/runner');
       const { Router } = require('../llm/router');
-      const store = new SqliteRunStore();
+      const store = createStore();
       const events = new EventBus({ store });
       const runner = {
         executeStep: (run, step) =>

@@ -226,12 +226,21 @@ async function performRequest(fetchImpl, endpoint, requestOptions, signal) {
     throw protocolError('LLM API response did not include message content', status);
   }
 
+  // R6.2: surface finish_reason so the structured router can tell a
+  // completion-cap truncation ('length') from a merely misshapen
+  // response and escalate the cap instead of burning repair calls.
+  const finishReason = payload && Array.isArray(payload.choices) &&
+    payload.choices[0] && typeof payload.choices[0].finish_reason === 'string'
+    ? payload.choices[0].finish_reason
+    : null;
+
   const rawUsage = payload && payload.usage && typeof payload.usage === 'object'
     ? payload.usage
     : {};
 
   return {
     content,
+    finishReason,
     usage: {
       promptTokens: tokenCount(
         rawUsage.prompt_tokens ?? rawUsage.promptTokens ?? rawUsage.input_tokens
@@ -323,9 +332,18 @@ async function chat(options = {}) {
     requestedTimeout === undefined ? DEFAULT_TIMEOUT_MS : requestedTimeout
   );
 
+  // Lane-B2 completion cap: maxTokens bounds reasoning + output
+  // tokens per call (the dominant token cost in the BEFORE profile).
+  // Only sent when the caller sets a finite positive cap.
+  const payload = { model: model.trim(), messages };
+  const maxTokens = Number(options.maxTokens);
+  if (Number.isFinite(maxTokens) && maxTokens > 0) {
+    payload.max_tokens = Math.floor(maxTokens);
+  }
+
   let body;
   try {
-    body = JSON.stringify({ model: model.trim(), messages });
+    body = JSON.stringify(payload);
   } catch (cause) {
     throw inputError('messages could not be serialized as JSON', cause);
   }

@@ -1,0 +1,2432 @@
+{
+  "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+  "wallMs": 370304,
+  "run": {
+    "id": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+    "workflow": "vendor_diligence",
+    "goal": "Audit Datadog as a vendor: extract pricing, SLA/uptime, security/compliance, and data-handling claims from its public pages, flag contradictions and unsupported claims, and produce a diligence briefing.",
+    "sources": [
+      "https://www.datadoghq.com/pricing/",
+      "https://www.datadoghq.com/security/",
+      "https://status.datadoghq.com/"
+    ],
+    "autoApprove": true,
+    "status": "completed",
+    "createdAt": "2026-12-06T10:07:55.023Z",
+    "plan": {
+      "steps": [
+        {
+          "id": "r1",
+          "agent": "researcher",
+          "title": "Research https://www.datadoghq.com/pricing/",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.datadoghq.com/pricing/",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "r2",
+          "agent": "researcher",
+          "title": "Research https://www.datadoghq.com/security/",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://www.datadoghq.com/security/",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "r3",
+          "agent": "researcher",
+          "title": "Research https://status.datadoghq.com/",
+          "dependsOn": [],
+          "input": {
+            "sourceUrl": "https://status.datadoghq.com/",
+            "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+          }
+        },
+        {
+          "id": "a1",
+          "agent": "analyst",
+          "title": "Analyze findings",
+          "dependsOn": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "input": {}
+        },
+        {
+          "id": "c1",
+          "agent": "critic",
+          "title": "Blind-check claims",
+          "dependsOn": [
+            "a1"
+          ],
+          "input": {}
+        },
+        {
+          "id": "w1",
+          "agent": "writer",
+          "title": "Write briefing",
+          "dependsOn": [
+            "a1",
+            "c1"
+          ],
+          "input": {}
+        },
+        {
+          "id": "f1",
+          "agent": "formatter",
+          "title": "Format briefing",
+          "dependsOn": [
+            "w1"
+          ],
+          "input": {}
+        }
+      ]
+    },
+    "steps": {
+      "plan": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:07:55.028Z",
+        "finishedAt": "2026-12-06T10:07:55.034Z",
+        "abandoned": false,
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research https://www.datadoghq.com/pricing/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/pricing/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research https://www.datadoghq.com/security/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/security/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research https://status.datadoghq.com/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.datadoghq.com/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Analyze findings",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {}
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Blind-check claims",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Write briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {}
+            }
+          ]
+        }
+      },
+      "r1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:07:55.045Z",
+        "finishedAt": "2026-12-06T10:09:08.871Z",
+        "abandoned": false,
+        "output": {
+          "claim": "Datadog advertises a free trial.",
+          "sourceUrl": "https://www.datadoghq.com/pricing/",
+          "evidence": "GET STARTED FREE Free Trial",
+          "findings": []
+        }
+      },
+      "r2": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:07:55.048Z",
+        "finishedAt": "2026-12-06T10:08:53.369Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog's Trust Center provides security and compliance posture details and documentation access requests",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Use the Trust Center to learn about our security and compliance posture and request access to our documentation.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog provides security alerts and best practices dynamically in your organization in the Safety Center",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.692,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog supports SAML-based single sign-on for customer authentication through their identity provider",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.818,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog supports multi-factor authentication for user accounts",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports multi-factor authentication for user accounts.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog provides default roles Admin, Standard, and Read-Only plus custom roles",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        }
+      },
+      "r3": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:07:55.050Z",
+        "finishedAt": "2026-12-06T10:07:59.722Z",
+        "abandoned": false,
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page title is \"Datadog US1 Status\", identifying a US1 region status view.",
+              "sourceUrl": "https://status.datadoghq.com/",
+              "evidence": "Datadog US1 Status",
+              "evidenceVerified": false,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            }
+          ]
+        }
+      },
+      "a1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:09:08.877Z",
+        "finishedAt": "2026-12-06T10:13:41.027Z",
+        "abandoned": false,
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Datadog's Trust Center provides security and compliance posture details and documentation access requests.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view.",
+              "support": [
+                "https://status.datadoghq.com/"
+              ]
+            },
+            {
+              "point": "Datadog offers Bring Your Own Cloud Log Management.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog offers a free trial.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing details are absent from the supplied findings.",
+            "SLA terms and uptime commitments or measurements are absent from the supplied findings.",
+            "Data retention, storage, residency, deletion, and customer-data handling details are absent from the supplied findings.",
+            "Named compliance certifications, audit scope, and control details are absent from the supplied findings.",
+            "Support coverage, support response times, and usage limits are absent from the supplied findings.",
+            "Incident history, maintenance windows, operational status beyond the US1 page title, and integrations or products are absent from the supplied findings.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Security / compliance."
+          ],
+          "coverage": {
+            "findingsTotal": 11,
+            "represented": 11,
+            "autoAdded": 2,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance"
+                  ]
+                },
+                {
+                  "url": "https://www.datadoghq.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance"
+                  ]
+                }
+              ],
+              "newFindings": 2,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "security_compliance"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "integrations": {
+                "points": 6,
+                "findings": 6,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "security_compliance"
+            ]
+          }
+        }
+      },
+      "c1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:13:41.039Z",
+        "finishedAt": "2026-12-06T10:13:48.386Z",
+        "abandoned": false,
+        "output": {
+          "verdicts": [
+            {
+              "point": "Datadog's Trust Center provides security and compliance posture details and documentation access requests.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "Use the Trust Center to learn about our security and compliance posture and request access to our documentation.",
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A",
+                "Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center ."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.818,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.545,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states the dedicated privacy team. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.78 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.65,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.778,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence directly describes Safety Center's dynamic security guidance. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center .",
+                "' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring.",
+                "Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Detection is stated; email notifications are not. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it. Supported gate failed (batch-blind label is partially_entailed, not entailed; claim-evidence overlap 0.69 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "batch-blind label is partially_entailed, not entailed",
+                "claim-evidence overlap 0.69 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.692,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Database is confirmed; checking and NIST are absent. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it. Supported gate failed (batch-blind label is partially_entailed, not entailed; claim-evidence overlap 0.50 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "batch-blind label is partially_entailed, not entailed",
+                "claim-evidence overlap 0.50 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.98,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.5,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states SAML SSO support. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.82 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.82 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.65,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.818,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states user-account MFA support. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states all three roles and custom-role support.]",
+              "evidenceSpans": [
+                "Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.9,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view.",
+              "status": "unsupported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Claim numbers missing from evidence: 1, 1. Blind entailment: No US1 title or regional view is given. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it.]",
+              "evidenceSpans": [
+                "Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources.",
+                "Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page ."
+              ],
+              "support": [
+                "https://status.datadoghq.com/"
+              ],
+              "confidenceBand": "unsupported",
+              "gateFailures": [
+                "batch-blind label is not_entailed, not entailed",
+                "numeric consistency failed",
+                "claim-evidence overlap 0.50 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.3,
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.5,
+              "falsifications": [],
+              "sourceFreshness": []
+            },
+            {
+              "point": "Datadog offers Bring Your Own Cloud Log Management.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "\"> The integrated platform for monitoring & security Observability Security Digital Experience Software Delivery Service Management AI Platform Capabilities View pricing Observability End-to-end, simplified visibility into your stack’s health & performance Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner ) 0%, %!s( ) 100%)\"> Infrastructure ) 0%, %!s( ) 100%)\"> Applications ) 0%, %!s( ) 100%)\"> Data ) 0%, %!s( ) 100%)\"> Logs Security Outpace AI-powered attacks with unified security and observability Code Security Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection SIEM Cloud SIEM Bits Security Analyst AI & Data Security AI Guard Sensitive Data Scanner Digital Experience Unify product and engineering insights around the journeys that matter most Digital Experience Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Build, test, secure and ship quality code faster Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Integrated, streamlined workflows for faster time-to-resolution Incident Response Incident Management Work Management Service Level Objectives Actions Workflow Automation Datadog Apps Event Management Context Graph Internal Developer Portal (IDP) Software Catalog AI Monitor and improve model performance.",
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A",
+                "Pinpoint root causes and detect anomalies AI for Datadog Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Datadog for AI Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Built-in features & integrations that power the Datadog platform Built-in Features Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams Extensibility OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log Analysis & Correlation CNAPP Database Visibility Docs ' width=\"24px\" height=\"24px\" viewBox=\"0 0 27 14\" version=\"1.1\" xml:space=\"preserve\" x=\"0px\" y=\"0px\"> Looking for Datadog logos?"
+              ],
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "capturedAt": "2026-12-06T10:07:55.615Z",
+                  "sha256Short": "3accbc809ca2",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog offers a free trial.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A"
+              ],
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "capturedAt": "2026-12-06T10:07:55.615Z",
+                  "sha256Short": "3accbc809ca2",
+                  "freshness": "fresh"
+                }
+              ]
+            }
+          ],
+          "entailment": {
+            "batchPairs": 11,
+            "confirmPairs": 1,
+            "fastPathPairs": 2,
+            "skippedConfirmPairs": 8,
+            "blindCalls": 2,
+            "cache": {
+              "hits": 0,
+              "misses": 12,
+              "stores": 12,
+              "entries": 255,
+              "persistent": true
+            },
+            "supported": 3,
+            "candidates": 11
+          },
+          "gateAdaptation": {
+            "triggered": false,
+            "supported": 3,
+            "candidates": 11
+          }
+        }
+      },
+      "w1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:13:48.412Z",
+        "finishedAt": "2026-12-06T10:14:04.772Z",
+        "abandoned": false,
+        "output": {
+          "heading": "Pricing and Commercial Terms",
+          "body": "The supplied findings contain no verified prices, unit rates, overage mechanics, plan caps, support terms, or usage limits. Two proposed pricing-page claims—free trial availability and Bring Your Own Cloud Log Management—were marked contradicted, so they should not be included as vendor capabilities without direct confirmation. The research therefore does not support a reliable commercial comparison.",
+          "citations": [
+            "https://www.datadoghq.com/pricing/"
+          ],
+          "title": "",
+          "summary": "",
+          "sections": [],
+          "openQuestions": []
+        }
+      },
+      "f1": {
+        "status": "completed",
+        "error": null,
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:14:04.781Z",
+        "finishedAt": "2026-12-06T10:14:04.789Z",
+        "abandoned": false,
+        "output": {
+          "markdown": "# Briefing\n\n## Claim confidence ledger\n\nSupported by cited evidence: 3/11 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Datadog's Trust Center provides security and compliance posture details and documentation access requests. | contradicted | contradicted | 0.82 |\n| Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy. | partially_supported | partially_supported:high | 0.78 |\n| Datadog's Safety Center provides security alerts and best practices dynamically within the organization. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications. | partially_supported | partially_supported:low | 0.69 |\n| Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines. | partially_supported | partially_supported:low | 0.50 |\n| Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider. | partially_supported | partially_supported:high | 0.82 |\n| Datadog supports multi-factor authentication for user accounts. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles. | supported_by_cited_evidence | supported | 0.90 |\n| Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view. | unsupported | unsupported | 0.50 |\n| Datadog offers Bring Your Own Cloud Log Management. | contradicted | contradicted | 0.86 |\n| Datadog offers a free trial. | contradicted | contradicted | 0.75 |\n"
+        }
+      },
+      "gr1": {
+        "status": "completed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:10:18.904Z",
+        "finishedAt": "2026-12-06T10:12:25.356Z",
+        "error": null,
+        "gapPass": true,
+        "fetchedAt": "2026-12-06T10:12:25.356Z",
+        "corpusReused": true,
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog offers Bring Your Own Cloud Log Management.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Bring Your Own Cloud Log Management",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog offers a free trial.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Free Trial",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "security_compliance"
+          ],
+          "sourceUrl": "https://www.datadoghq.com/pricing/"
+        }
+      },
+      "gr2": {
+        "status": "failed",
+        "attempts": 1,
+        "startedAt": "2026-12-06T10:10:18.909Z",
+        "finishedAt": "2026-12-06T10:13:41.004Z",
+        "error": "Structured completion failed: fast: Model mmg/MiniMax-M3.1-Flash returned invalid structured output after 2 repair attempt(s); strong: Model mmg/MiniMax-M3 returned invalid structured output after 2 repair attempt(s)",
+        "gapPass": true
+      }
+    },
+    "usage": {
+      "promptTokens": 68973,
+      "completionTokens": 38889,
+      "costUsd": 0.34211685000000003,
+      "byStage": {
+        "researcher": {
+          "promptTokens": 36515,
+          "completionTokens": 20127,
+          "calls": 3
+        },
+        "analyst": {
+          "promptTokens": 14937,
+          "completionTokens": 11149,
+          "calls": 1
+        },
+        "gap_research": {
+          "promptTokens": 6025,
+          "completionTokens": 4526,
+          "calls": 1
+        },
+        "blind_fast": {
+          "promptTokens": 5405,
+          "completionTokens": 1053,
+          "calls": 1
+        },
+        "blind_strong": {
+          "promptTokens": 2435,
+          "completionTokens": 34,
+          "calls": 1
+        },
+        "writer": {
+          "promptTokens": 3656,
+          "completionTokens": 2000,
+          "calls": 1
+        }
+      }
+    },
+    "result": {
+      "heading": "Pricing and Commercial Terms",
+      "body": "The supplied findings contain no verified prices, unit rates, overage mechanics, plan caps, support terms, or usage limits. Two proposed pricing-page claims—free trial availability and Bring Your Own Cloud Log Management—were marked contradicted, so they should not be included as vendor capabilities without direct confirmation. The research therefore does not support a reliable commercial comparison.",
+      "citations": [
+        "https://www.datadoghq.com/pricing/"
+      ],
+      "title": "",
+      "summary": "",
+      "sections": [],
+      "openQuestions": [],
+      "markdown": "# Briefing\n\n## Claim confidence ledger\n\nSupported by cited evidence: 3/11 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Datadog's Trust Center provides security and compliance posture details and documentation access requests. | contradicted | contradicted | 0.82 |\n| Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy. | partially_supported | partially_supported:high | 0.78 |\n| Datadog's Safety Center provides security alerts and best practices dynamically within the organization. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications. | partially_supported | partially_supported:low | 0.69 |\n| Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines. | partially_supported | partially_supported:low | 0.50 |\n| Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider. | partially_supported | partially_supported:high | 0.82 |\n| Datadog supports multi-factor authentication for user accounts. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles. | supported_by_cited_evidence | supported | 0.90 |\n| Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view. | unsupported | unsupported | 0.50 |\n| Datadog offers Bring Your Own Cloud Log Management. | contradicted | contradicted | 0.86 |\n| Datadog offers a free trial. | contradicted | contradicted | 0.75 |\n",
+      "sourcesFreshness": [
+        {
+          "url": "https://www.datadoghq.com/security/",
+          "capturedAt": "2026-12-06T10:07:55.672Z",
+          "sha256Short": "d8756c243107",
+          "freshness": "fresh"
+        },
+        {
+          "url": "https://www.datadoghq.com/pricing/",
+          "capturedAt": "2026-12-06T10:07:55.615Z",
+          "sha256Short": "3accbc809ca2",
+          "freshness": "fresh"
+        }
+      ]
+    },
+    "checkpointResolved": false,
+    "events": [
+      {
+        "ts": "2026-12-06T10:07:55.028Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.031Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "plan",
+        "agent": "planner",
+        "title": "Create execution plan",
+        "output": {
+          "steps": [
+            {
+              "id": "r1",
+              "agent": "researcher",
+              "title": "Research https://www.datadoghq.com/pricing/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/pricing/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r2",
+              "agent": "researcher",
+              "title": "Research https://www.datadoghq.com/security/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://www.datadoghq.com/security/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "r3",
+              "agent": "researcher",
+              "title": "Research https://status.datadoghq.com/",
+              "dependsOn": [],
+              "input": {
+                "sourceUrl": "https://status.datadoghq.com/",
+                "task": "Extract atomic, page-supported claims with verbatim evidence (coverage checklist: pricing, SLA/uptime, security/compliance, data handling, support, limits, status/incidents/maintenance, integrations/products)."
+              }
+            },
+            {
+              "id": "a1",
+              "agent": "analyst",
+              "title": "Analyze findings",
+              "dependsOn": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "input": {}
+            },
+            {
+              "id": "c1",
+              "agent": "critic",
+              "title": "Blind-check claims",
+              "dependsOn": [
+                "a1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "w1",
+              "agent": "writer",
+              "title": "Write briefing",
+              "dependsOn": [
+                "a1",
+                "c1"
+              ],
+              "input": {}
+            },
+            {
+              "id": "f1",
+              "agent": "formatter",
+              "title": "Format briefing",
+              "dependsOn": [
+                "w1"
+              ],
+              "input": {}
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.045Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/pricing/",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.048Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/security/",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.050Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research https://status.datadoghq.com/",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.054Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_called",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/pricing/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/pricing/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.056Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_called",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/security/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/security/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.059Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_called",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research https://status.datadoghq.com/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.datadoghq.com/"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.461Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_result",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research https://status.datadoghq.com/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://status.datadoghq.com/"
+        },
+        "result": {
+          "url": "https://status.datadoghq.com/",
+          "finalUrl": "https://status.datadoghq.com/",
+          "status": 200,
+          "title": "Datadog US1 Status",
+          "textLength": 0,
+          "capturedAt": "2026-12-06T10:07:55.461Z",
+          "sha256Short": "e3b0c44298fc",
+          "freshness": "fresh"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.615Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_result",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/pricing/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/pricing/"
+        },
+        "result": {
+          "url": "https://www.datadoghq.com/pricing/",
+          "finalUrl": "https://www.datadoghq.com/pricing/",
+          "status": 200,
+          "title": "Pricing | Datadog",
+          "textLength": 8000,
+          "capturedAt": "2026-12-06T10:07:55.615Z",
+          "sha256Short": "3accbc809ca2",
+          "freshness": "fresh",
+          "textPreview": "\" lang=en itemscope itemtype=http://schema.org/Article> Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Product { this.openCategory = category; const productMenu = document.querySelector('.product-menu'); window.DD_RUM.onReady(function() { if (productMenu.classList.contains('show')) { window.DD_RUM.addAction(`Product Category ${category} Hover`) } }) }, 160); },"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:55.673Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "tool_result",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/security/",
+        "tool": "fetch_url",
+        "input": {
+          "url": "https://www.datadoghq.com/security/"
+        },
+        "result": {
+          "url": "https://www.datadoghq.com/security/",
+          "finalUrl": "https://www.datadoghq.com/trust/",
+          "status": 200,
+          "title": "Trust Hub | Datadog",
+          "textLength": 8000,
+          "capturedAt": "2026-12-06T10:07:55.672Z",
+          "sha256Short": "d8756c243107",
+          "freshness": "fresh",
+          "textPreview": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuri"
+        },
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:07:59.719Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "r3",
+        "agent": "researcher",
+        "title": "Research https://status.datadoghq.com/",
+        "output": {
+          "findings": [
+            {
+              "claim": "The status page title is \"Datadog US1 Status\", identifying a US1 region status view.",
+              "sourceUrl": "https://status.datadoghq.com/",
+              "evidence": "Datadog US1 Status",
+              "evidenceVerified": false,
+              "entailmentScore": 0.375,
+              "numericOk": true
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 2255,
+          "completionTokens": 430
+        },
+        "costUsd": 0.0099375,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:08:53.365Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "r2",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/security/",
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog's Trust Center provides security and compliance posture details and documentation access requests",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Use the Trust Center to learn about our security and compliance posture and request access to our documentation.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.636,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals",
+              "evidenceVerified": true,
+              "entailmentScore": 0.667,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog provides security alerts and best practices dynamically in your organization in the Safety Center",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.692,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog supports SAML-based single sign-on for customer authentication through their identity provider",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider.",
+              "evidenceVerified": true,
+              "entailmentScore": 0.818,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog supports multi-factor authentication for user accounts",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog supports multi-factor authentication for user accounts.",
+              "evidenceVerified": true,
+              "entailmentScore": 1,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            },
+            {
+              "claim": "Datadog provides default roles Admin, Standard, and Read-Only plus custom roles",
+              "sourceUrl": "https://www.datadoghq.com/trust/",
+              "evidence": "Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles",
+              "evidenceVerified": true,
+              "entailmentScore": 0.8,
+              "numericOk": true,
+              "sourceCapturedAt": "2026-12-06T10:07:55.672Z",
+              "sourceSha256Short": "d8756c243107",
+              "sourceFreshness": "fresh"
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 19782,
+          "completionTokens": 10097
+        },
+        "costUsd": 0.150425,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:09:08.868Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "r1",
+        "agent": "researcher",
+        "title": "Research https://www.datadoghq.com/pricing/",
+        "output": {
+          "claim": "Datadog advertises a free trial.",
+          "sourceUrl": "https://www.datadoghq.com/pricing/",
+          "evidence": "GET STARTED FREE Free Trial",
+          "findings": []
+        },
+        "usage": {
+          "promptTokens": 14478,
+          "completionTokens": 9600
+        },
+        "costUsd": 0.132195,
+        "modelUsed": "mmg/MiniMax-M3.1-Flash",
+        "repaired": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:09:08.877Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:10:18.898Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "targets": [
+          {
+            "url": "https://www.datadoghq.com/pricing/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance"
+            ]
+          },
+          {
+            "url": "https://www.datadoghq.com/security/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "security_compliance"
+        ]
+      },
+      {
+        "ts": "2026-12-06T10:10:18.904Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/pricing/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T10:10:18.909Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T10:11:58.217Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "gap_research_batch_fallback",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "error": "Structured completion failed: fast: Model mmg/MiniMax-M3.1-Flash returned invalid structured output after 2 repair attempt(s); strong: Model mmg/MiniMax-M3 returned invalid structured output after 2 repair attempt(s)",
+        "targets": [
+          "https://www.datadoghq.com/pricing/",
+          "https://www.datadoghq.com/security/"
+        ]
+      },
+      {
+        "ts": "2026-12-06T10:12:25.356Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/pricing/",
+        "output": {
+          "findings": [
+            {
+              "claim": "Datadog offers Bring Your Own Cloud Log Management.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Bring Your Own Cloud Log Management",
+              "evidenceVerified": true,
+              "entailmentScore": 0.714,
+              "numericOk": true
+            },
+            {
+              "claim": "Datadog offers a free trial.",
+              "sourceUrl": "https://www.datadoghq.com/pricing/",
+              "evidence": "Free Trial",
+              "evidenceVerified": true,
+              "entailmentScore": 0.5,
+              "numericOk": true
+            }
+          ],
+          "gapTopics": [
+            "pricing",
+            "sla_uptime",
+            "security_compliance"
+          ],
+          "sourceUrl": "https://www.datadoghq.com/pricing/"
+        },
+        "gapPass": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:12:25.361Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "gap_research_completed",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/pricing/",
+        "url": "https://www.datadoghq.com/pricing/",
+        "newFindings": 2
+      },
+      {
+        "ts": "2026-12-06T10:13:22.032Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:13:41.004Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "gap_research_failed",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "url": "https://www.datadoghq.com/security/",
+        "error": "Structured completion failed: fast: Model mmg/MiniMax-M3.1-Flash returned invalid structured output after 2 repair attempt(s); strong: Model mmg/MiniMax-M3 returned invalid structured output after 2 repair attempt(s)"
+      },
+      {
+        "ts": "2026-12-06T10:13:41.019Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "output": {
+          "keyPoints": [
+            {
+              "point": "Datadog's Trust Center provides security and compliance posture details and documentation access requests.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles.",
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ]
+            },
+            {
+              "point": "Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view.",
+              "support": [
+                "https://status.datadoghq.com/"
+              ]
+            },
+            {
+              "point": "Datadog offers Bring Your Own Cloud Log Management.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "auto": true
+            },
+            {
+              "point": "Datadog offers a free trial.",
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "auto": true
+            }
+          ],
+          "tensions": [],
+          "gaps": [
+            "Pricing details are absent from the supplied findings.",
+            "SLA terms and uptime commitments or measurements are absent from the supplied findings.",
+            "Data retention, storage, residency, deletion, and customer-data handling details are absent from the supplied findings.",
+            "Named compliance certifications, audit scope, and control details are absent from the supplied findings.",
+            "Support coverage, support response times, and usage limits are absent from the supplied findings.",
+            "Incident history, maintenance windows, operational status beyond the US1 page title, and integrations or products are absent from the supplied findings.",
+            "No represented claim for topic: SLA / uptime.",
+            "No represented claim for topic: Security / compliance."
+          ],
+          "coverage": {
+            "findingsTotal": 11,
+            "represented": 11,
+            "autoAdded": 2,
+            "gapResearch": {
+              "ran": true,
+              "targets": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance"
+                  ]
+                },
+                {
+                  "url": "https://www.datadoghq.com/security/",
+                  "reason": "no findings from this source",
+                  "topics": [
+                    "pricing",
+                    "sla_uptime",
+                    "security_compliance"
+                  ]
+                }
+              ],
+              "newFindings": 2,
+              "thinTopicsBefore": [
+                "pricing",
+                "sla_uptime",
+                "security_compliance"
+              ]
+            },
+            "topics": {
+              "pricing": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "sla_uptime": {
+                "points": 0,
+                "findings": 0,
+                "substance": false
+              },
+              "security_compliance": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "data_handling": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "support": {
+                "points": 1,
+                "findings": 1,
+                "substance": false
+              },
+              "limits": {
+                "points": 2,
+                "findings": 2,
+                "substance": false
+              },
+              "status_incidents": {
+                "points": 1,
+                "findings": 1,
+                "substance": true
+              },
+              "integrations": {
+                "points": 6,
+                "findings": 6,
+                "substance": false
+              }
+            },
+            "thinTopics": [
+              "sla_uptime",
+              "security_compliance"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokens": 14937,
+          "completionTokens": 11149
+        },
+        "costUsd": 0.008929949999999999,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:13:41.039Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Blind-check claims",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:13:47.851Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "gap_research_started",
+        "stepId": "a1",
+        "agent": "analyst",
+        "title": "Analyze findings",
+        "targets": [
+          {
+            "url": "https://www.datadoghq.com/pricing/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "status_incidents"
+            ]
+          },
+          {
+            "url": "https://www.datadoghq.com/security/",
+            "reason": "no findings from this source",
+            "topics": [
+              "pricing",
+              "sla_uptime",
+              "security_compliance",
+              "status_incidents"
+            ]
+          }
+        ],
+        "thinTopics": [
+          "pricing",
+          "sla_uptime",
+          "security_compliance",
+          "status_incidents"
+        ]
+      },
+      {
+        "ts": "2026-12-06T10:13:47.869Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "gr1",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/pricing/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T10:13:47.902Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "gr2",
+        "agent": "researcher",
+        "title": "Gap research: https://www.datadoghq.com/security/",
+        "attempt": 1,
+        "gapPass": true
+      },
+      {
+        "ts": "2026-12-06T10:13:48.374Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "c1",
+        "agent": "critic",
+        "title": "Blind-check claims",
+        "output": {
+          "verdicts": [
+            {
+              "point": "Datadog's Trust Center provides security and compliance posture details and documentation access requests.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "Use the Trust Center to learn about our security and compliance posture and request access to our documentation.",
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A",
+                "Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center ."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.818,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.545,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states the dedicated privacy team. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.78 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.78 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.65,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.778,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog's Safety Center provides security alerts and best practices dynamically within the organization.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence directly describes Safety Center's dynamic security guidance. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center .",
+                "' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring.",
+                "Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Detection is stated; email notifications are not. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it. Supported gate failed (batch-blind label is partially_entailed, not entailed; claim-evidence overlap 0.69 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "batch-blind label is partially_entailed, not entailed",
+                "claim-evidence overlap 0.69 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.648,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.692,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Database is confirmed; checking and NIST are absent. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it. Supported gate failed (batch-blind label is partially_entailed, not entailed; claim-evidence overlap 0.50 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:low",
+              "gateFailures": [
+                "batch-blind label is partially_entailed, not entailed",
+                "claim-evidence overlap 0.50 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.646,
+              "spanMatch": true,
+              "blindLabel": "partially_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.98,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.5,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider.",
+              "status": "partially_supported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states SAML SSO support. Confirm-blind skipped (deterministic_gate_failed); supported gate already decided without it. Supported gate failed (claim-evidence overlap 0.82 < 0.85); downgraded to partially_supported.]",
+              "evidenceSpans": [
+                "SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "partially_supported:high",
+              "gateFailures": [
+                "claim-evidence overlap 0.82 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "deterministic_gate_failed",
+              "entailmentScore": 0.65,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.818,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog supports multi-factor authentication for user accounts.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence explicitly states user-account MFA support. Confirm-blind skipped via high-overlap fast path (overlap >= 0.92, verbatim span, numeric ok, batch confidence > 0.90).]",
+              "evidenceSpans": [
+                "Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "fast_path_high_overlap",
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 1,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles.",
+              "status": "supported_by_cited_evidence",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Blind entailment: Evidence states all three roles and custom-role support.]",
+              "evidenceSpans": [
+                "Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management."
+              ],
+              "support": [
+                "https://www.datadoghq.com/trust/"
+              ],
+              "confidenceBand": "supported",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": null,
+              "entailmentScore": 1,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": "entailed",
+              "blindConfidence": 1,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.9,
+              "falsifications": [],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/trust/",
+                  "capturedAt": "2026-12-06T10:07:55.672Z",
+                  "sha256Short": "d8756c243107",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view.",
+              "status": "unsupported",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Claim numbers missing from evidence: 1, 1. Blind entailment: No US1 title or regional view is given. Confirm-blind skipped (batch_not_entailed); supported gate already decided without it.]",
+              "evidenceSpans": [
+                "Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources.",
+                "Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page ."
+              ],
+              "support": [
+                "https://status.datadoghq.com/"
+              ],
+              "confidenceBand": "unsupported",
+              "gateFailures": [
+                "batch-blind label is not_entailed, not entailed",
+                "numeric consistency failed",
+                "claim-evidence overlap 0.50 < 0.85"
+              ],
+              "overlapThreshold": 0.85,
+              "claimType": "numeric",
+              "confirmSkipped": "batch_not_entailed",
+              "entailmentScore": 0.3,
+              "spanMatch": true,
+              "blindLabel": "not_entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.5,
+              "falsifications": [],
+              "sourceFreshness": []
+            },
+            {
+              "point": "Datadog offers Bring Your Own Cloud Log Management.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "\"> The integrated platform for monitoring & security Observability Security Digital Experience Software Delivery Service Management AI Platform Capabilities View pricing Observability End-to-end, simplified visibility into your stack’s health & performance Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner ) 0%, %!s( ) 100%)\"> Infrastructure ) 0%, %!s( ) 100%)\"> Applications ) 0%, %!s( ) 100%)\"> Data ) 0%, %!s( ) 100%)\"> Logs Security Outpace AI-powered attacks with unified security and observability Code Security Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection SIEM Cloud SIEM Bits Security Analyst AI & Data Security AI Guard Sensitive Data Scanner Digital Experience Unify product and engineering insights around the journeys that matter most Digital Experience Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Build, test, secure and ship quality code faster Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Integrated, streamlined workflows for faster time-to-resolution Incident Response Incident Management Work Management Service Level Objectives Actions Workflow Automation Datadog Apps Event Management Context Graph Internal Developer Portal (IDP) Software Catalog AI Monitor and improve model performance.",
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A",
+                "Pinpoint root causes and detect anomalies AI for Datadog Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Datadog for AI Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Built-in features & integrations that power the Datadog platform Built-in Features Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams Extensibility OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log Analysis & Correlation CNAPP Database Visibility Docs ' width=\"24px\" height=\"24px\" viewBox=\"0 0 27 14\" version=\"1.1\" xml:space=\"preserve\" x=\"0px\" y=\"0px\"> Looking for Datadog logos?"
+              ],
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.857,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.857,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "capturedAt": "2026-12-06T10:07:55.615Z",
+                  "sha256Short": "3accbc809ca2",
+                  "freshness": "fresh"
+                }
+              ]
+            },
+            {
+              "point": "Datadog offers a free trial.",
+              "status": "contradicted",
+              "reason": "Deterministic critic skeleton; CLBE-SF blind audit assigns the final status. [CLBE-SF: Falsification hop found contradicting span (negation flip).]",
+              "evidenceSpans": [
+                "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A"
+              ],
+              "support": [
+                "https://www.datadoghq.com/pricing/"
+              ],
+              "confidenceBand": "contradicted",
+              "gateFailures": [],
+              "overlapThreshold": 0.85,
+              "claimType": "prose",
+              "confirmSkipped": "falsified",
+              "entailmentScore": 0.05,
+              "spanMatch": true,
+              "blindLabel": "entailed",
+              "blindConfirm": null,
+              "blindConfidence": 0.99,
+              "batchCacheHit": false,
+              "confirmCacheHit": false,
+              "lexicalOverlap": 0.75,
+              "falsifications": [
+                {
+                  "sentence": "Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill",
+                  "coverage": 0.75,
+                  "reason": "negation flip"
+                }
+              ],
+              "sourceFreshness": [
+                {
+                  "url": "https://www.datadoghq.com/pricing/",
+                  "capturedAt": "2026-12-06T10:07:55.615Z",
+                  "sha256Short": "3accbc809ca2",
+                  "freshness": "fresh"
+                }
+              ]
+            }
+          ],
+          "entailment": {
+            "batchPairs": 11,
+            "confirmPairs": 1,
+            "fastPathPairs": 2,
+            "skippedConfirmPairs": 8,
+            "blindCalls": 2,
+            "cache": {
+              "hits": 0,
+              "misses": 12,
+              "stores": 12,
+              "entries": 255,
+              "persistent": true
+            },
+            "supported": 3,
+            "candidates": 11
+          },
+          "gateAdaptation": {
+            "triggered": false,
+            "supported": 3,
+            "candidates": 11
+          }
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:13:48.412Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Write briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:14:04.760Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "w1",
+        "agent": "writer",
+        "title": "Write briefing",
+        "output": {
+          "heading": "Pricing and Commercial Terms",
+          "body": "The supplied findings contain no verified prices, unit rates, overage mechanics, plan caps, support terms, or usage limits. Two proposed pricing-page claims—free trial availability and Bring Your Own Cloud Log Management—were marked contradicted, so they should not be included as vendor capabilities without direct confirmation. The research therefore does not support a reliable commercial comparison.",
+          "citations": [
+            "https://www.datadoghq.com/pricing/"
+          ],
+          "title": "",
+          "summary": "",
+          "sections": [],
+          "openQuestions": []
+        },
+        "usage": {
+          "promptTokens": 3656,
+          "completionTokens": 2000
+        },
+        "costUsd": 0.02914,
+        "modelUsed": "mmg/MiniMax-M3",
+        "repaired": true,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:14:04.781Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_started",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format briefing",
+        "attempt": 1
+      },
+      {
+        "ts": "2026-12-06T10:14:04.785Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "step_completed",
+        "stepId": "f1",
+        "agent": "formatter",
+        "title": "Format briefing",
+        "output": {
+          "markdown": "# Briefing\n\n## Claim confidence ledger\n\nSupported by cited evidence: 3/11 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Datadog's Trust Center provides security and compliance posture details and documentation access requests. | contradicted | contradicted | 0.82 |\n| Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy. | partially_supported | partially_supported:high | 0.78 |\n| Datadog's Safety Center provides security alerts and best practices dynamically within the organization. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications. | partially_supported | partially_supported:low | 0.69 |\n| Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines. | partially_supported | partially_supported:low | 0.50 |\n| Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider. | partially_supported | partially_supported:high | 0.82 |\n| Datadog supports multi-factor authentication for user accounts. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles. | supported_by_cited_evidence | supported | 0.90 |\n| Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view. | unsupported | unsupported | 0.50 |\n| Datadog offers Bring Your Own Cloud Log Management. | contradicted | contradicted | 0.86 |\n| Datadog offers a free trial. | contradicted | contradicted | 0.75 |\n"
+        },
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0
+        },
+        "costUsd": 0,
+        "modelUsed": "deterministic",
+        "repaired": false,
+        "attempts": 1
+      },
+      {
+        "ts": "2026-12-06T10:14:04.797Z",
+        "runId": "3b6ab528-1928-41de-b396-43bb7688ab0c",
+        "type": "run_completed",
+        "result": {
+          "heading": "Pricing and Commercial Terms",
+          "body": "The supplied findings contain no verified prices, unit rates, overage mechanics, plan caps, support terms, or usage limits. Two proposed pricing-page claims—free trial availability and Bring Your Own Cloud Log Management—were marked contradicted, so they should not be included as vendor capabilities without direct confirmation. The research therefore does not support a reliable commercial comparison.",
+          "citations": [
+            "https://www.datadoghq.com/pricing/"
+          ],
+          "title": "",
+          "summary": "",
+          "sections": [],
+          "openQuestions": [],
+          "markdown": "# Briefing\n\n## Claim confidence ledger\n\nSupported by cited evidence: 3/11 claims. Bands: supported = entailed by cited span under the fail-closed gate; partially_supported:high = near-miss (verbatim span, numeric ok, entailed signal); partially_supported:low = weak or unconfirmed.\n\n| Claim | Status | Confidence band | Overlap |\n|---|---|---|---|\n| Datadog's Trust Center provides security and compliance posture details and documentation access requests. | contradicted | contradicted | 0.82 |\n| Datadog has a team dedicated to meeting global privacy requirements and protecting individuals' privacy. | partially_supported | partially_supported:high | 0.78 |\n| Datadog's Safety Center provides security alerts and best practices dynamically within the organization. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog detects private API or application keys uploaded to public GitHub repositories and sends email notifications. | partially_supported | partially_supported:low | 0.69 |\n| Datadog checks sign-in passwords against a hashed database of third-party breach passwords per NIST guidelines. | partially_supported | partially_supported:low | 0.50 |\n| Datadog supports SAML-based single sign-on for customer authentication through the customer's identity provider. | partially_supported | partially_supported:high | 0.82 |\n| Datadog supports multi-factor authentication for user accounts. | supported_by_cited_evidence | supported | 1.00 |\n| Datadog provides default Admin, Standard, and Read-Only roles and supports custom roles. | supported_by_cited_evidence | supported | 0.90 |\n| Datadog's status page is titled \"Datadog US1 Status,\" identifying a US1 region status view. | unsupported | unsupported | 0.50 |\n| Datadog offers Bring Your Own Cloud Log Management. | contradicted | contradicted | 0.86 |\n| Datadog offers a free trial. | contradicted | contradicted | 0.75 |\n",
+          "sourcesFreshness": [
+            {
+              "url": "https://www.datadoghq.com/security/",
+              "capturedAt": "2026-12-06T10:07:55.672Z",
+              "sha256Short": "d8756c243107",
+              "freshness": "fresh"
+            },
+            {
+              "url": "https://www.datadoghq.com/pricing/",
+              "capturedAt": "2026-12-06T10:07:55.615Z",
+              "sha256Short": "3accbc809ca2",
+              "freshness": "fresh"
+            }
+          ]
+        },
+        "usage": {
+          "promptTokens": 68973,
+          "completionTokens": 38889,
+          "costUsd": 0.34211685000000003,
+          "byStage": {
+            "researcher": {
+              "promptTokens": 36515,
+              "completionTokens": 20127,
+              "calls": 3
+            },
+            "analyst": {
+              "promptTokens": 14937,
+              "completionTokens": 11149,
+              "calls": 1
+            },
+            "gap_research": {
+              "promptTokens": 6025,
+              "completionTokens": 4526,
+              "calls": 1
+            },
+            "blind_fast": {
+              "promptTokens": 5405,
+              "completionTokens": 1053,
+              "calls": 1
+            },
+            "blind_strong": {
+              "promptTokens": 2435,
+              "completionTokens": 34,
+              "calls": 1
+            },
+            "writer": {
+              "promptTokens": 3656,
+              "completionTokens": 2000,
+              "calls": 1
+            }
+          }
+        }
+      }
+    ],
+    "corpus": {
+      "https://www.datadoghq.com/security/": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals. READ MORE Legal Datadog understands the importance of creating transparency for our customers, when it comes to legal matters. Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources. READ MORE Platform Safety Platform Security Bug Bounty Report Issues { dropdownWidth = $refs.dropdownBtn.offsetWidth; })\"> 0 ? 'min-width: ' + dropdownWidth + 'px' : ''\"> 0 ? ' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring. Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center . Admins of an organization can visit this page to review recommendations and take action on high priority security warnings and alerts. The Safety Center can be found in Organization Settings. Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly. Upon detecting security issues, like publicly exposed Datadog keys needing rotation (see Token Safety below), your assigned Security Contact will be notified. This proactive approach lets you quickly address and mitigate potential security risks. To configure Security Contacts for your organization you must have organization management permissions. Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository. If a valid key is detected, you’ll receive an email notification with instructions on how to secure your account. In the event of a confirmed key leak, Datadog immediately sends an email notification to the key creator/owner. By default, the key creator/owner receives the email notification. If the key creator is no longer part of your organization, then the administrators of your organization will be notified. To notify additional contacts about a key leak, configure Security Contacts. If you receive a leaked key notification, follow these the remediation steps outlined in the email as soon as possible to ensure the security of your account. Password Safety To protect your account from brute force and password-spraying attacks, Datadog automatically restricts the use of unsafe passwords, e.g. passwords that appear in third-party, non-Datadog data breaches. Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches. When you sign in, a hashed version of your password is checked against this list. This check follows guidelines established by the National Institute of Standards and Technology. Content Safety Many of Datadog’s products combine live data, rich Markdown text, and collaborative features that enable users to create meaningful content. As a proactive safety measure, Datadog protects you against potentially harmful links that may be found in user-generated content. If you try to access a potentially unsafe link, Datadog displays a warning that shows the full URL and gives you the option of continuing to that site or returning to the previous page. Platform Security Platform Security Datadog provides platform security controls that help customers manage access, protect accounts, apply least-privilege permissions, and monitor activity within their Datadog organizations. SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider. Customers can learn more about SAML configurations in Datadog’s SAML documentation . Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts. Customers can configure authentication methods and MFA settings within their Datadog organization to align with their internal access control requirements. Additional information is available in Datadog’s MFA documentation . Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management. Customers can use role-based access control to grant users only the permissions they need. Learn more about permissions and role configurations in Datadog’s RBAC documentation . Session Management Organization administrators can configure session controls for web access, including maximum session duration and idle session timeout. These settings help limit the lifespan of authenticated sessions and automatically sign users out after a defined period of inactivity. Additional details are available in Datadog’s organization settings documentation . Audit Trail Datadog Audit Trail helps customers monitor user and system activity within their organization, including who performed an action, what action was taken, and relevant context about the activity. Learn more about Datadog Audit Trail . API & Application Key Management Customers can manage API keys and application keys using controls designed to support scoped access, key lifecycle management, and least-privilege practices. Additional details are available in Datadog’s API and application key management documentation . Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page . Bug Bounty Program Datadog hosts its private Bug Bounty Program with HackerOne. If you’re an independent security expert or researcher and believe you’ve discovered a security-related issue on our platform, we appreciate you disclosing the issue to us responsibly and thank you for your time and expertise. ",
+      "https://www.datadoghq.com/trust/": "Trust Hub Datadog Trust Hub Our mission is to build and preserve our customer’s trust in the Datadog platform by prioritizing safety and transparency. Security and Compliance Our commitment to security and compliance is embedded in every part of our business. Use the Trust Center to learn about our security and compliance posture and request access to our documentation. READ MORE Privacy Datadog takes great pride in our respect for customer and employee privacy and has a team dedicated to ensuring that the company meets its global privacy requirements and protects the privacy of individuals. READ MORE Legal Datadog understands the importance of creating transparency for our customers, when it comes to legal matters. Use Datadog's Legal page to view sample agreements, legal-focused policies and other helpful resources. READ MORE Platform Safety Platform Security Bug Bounty Report Issues { dropdownWidth = $refs.dropdownBtn.offsetWidth; })\"> 0 ? 'min-width: ' + dropdownWidth + 'px' : ''\"> 0 ? ' width: ' + dropdownWidth + 'px;' : '')\"> Platform Safety Platform Security Bug Bounty Report Issues Table of Contents a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety and Security a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Safety Center a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Security Contacts a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Token Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Password Safety a]:tw-font-normal [&>a]:tw-text-grey-700 [&>a]:hover:tw-text-purple-95 [&>a.active]:tw-font-bold [&>a.active]:tw-text-purple-90 [&>a.active]:hover:tw-text-purple-95 [&.active]:tw-border-purple-90 [&.active:hover]:tw-border-purple-95\"> Content Safety Platform Safety Safety and Security To ensure a safe and trustworthy user experience, Datadog builds security into our platform through safe design and proactive monitoring. Safety Center Datadog provides security alerts and best practices dynamically in your organization in the Safety Center . Admins of an organization can visit this page to review recommendations and take action on high priority security warnings and alerts. The Safety Center can be found in Organization Settings. Security Contacts You can set primary and secondary email addresses to receive security notifications for your Datadog organization, keeping you informed about important account safety events and notifying the appropriate individuals promptly. Upon detecting security issues, like publicly exposed Datadog keys needing rotation (see Token Safety below), your assigned Security Contact will be notified. This proactive approach lets you quickly address and mitigate potential security risks. To configure Security Contacts for your organization you must have organization management permissions. Token Safety Datadog proactively and automatically detects if one of your private Datadog API or application keys is accidentally uploaded to a public GitHub repository. If a valid key is detected, you’ll receive an email notification with instructions on how to secure your account. In the event of a confirmed key leak, Datadog immediately sends an email notification to the key creator/owner. By default, the key creator/owner receives the email notification. If the key creator is no longer part of your organization, then the administrators of your organization will be notified. To notify additional contacts about a key leak, configure Security Contacts. If you receive a leaked key notification, follow these the remediation steps outlined in the email as soon as possible to ensure the security of your account. Password Safety To protect your account from brute force and password-spraying attacks, Datadog automatically restricts the use of unsafe passwords, e.g. passwords that appear in third-party, non-Datadog data breaches. Datadog maintains a database of hashed passwords obtained from third-party, non-Datadog data breaches. When you sign in, a hashed version of your password is checked against this list. This check follows guidelines established by the National Institute of Standards and Technology. Content Safety Many of Datadog’s products combine live data, rich Markdown text, and collaborative features that enable users to create meaningful content. As a proactive safety measure, Datadog protects you against potentially harmful links that may be found in user-generated content. If you try to access a potentially unsafe link, Datadog displays a warning that shows the full URL and gives you the option of continuing to that site or returning to the previous page. Platform Security Platform Security Datadog provides platform security controls that help customers manage access, protect accounts, apply least-privilege permissions, and monitor activity within their Datadog organizations. SAML Datadog supports SAML-based single sign-on, enabling customers to authenticate users through their identity provider. Customers can learn more about SAML configurations in Datadog’s SAML documentation . Multi-factor Authentication (MFA) Datadog supports multi-factor authentication for user accounts. Customers can configure authentication methods and MFA settings within their Datadog organization to align with their internal access control requirements. Additional information is available in Datadog’s MFA documentation . Role Based Access Control (RBAC) Datadog includes default roles, including Admin, Standard, and Read-Only, and supports custom roles for more granular access management. Customers can use role-based access control to grant users only the permissions they need. Learn more about permissions and role configurations in Datadog’s RBAC documentation . Session Management Organization administrators can configure session controls for web access, including maximum session duration and idle session timeout. These settings help limit the lifespan of authenticated sessions and automatically sign users out after a defined period of inactivity. Additional details are available in Datadog’s organization settings documentation . Audit Trail Datadog Audit Trail helps customers monitor user and system activity within their organization, including who performed an action, what action was taken, and relevant context about the activity. Learn more about Datadog Audit Trail . API & Application Key Management Customers can manage API keys and application keys using controls designed to support scoped access, key lifecycle management, and least-privilege practices. Additional details are available in Datadog’s API and application key management documentation . Services Status Current and historical uptime figures, along with corresponding incident and resolution notes for our services, are available on the Datadog status page . Bug Bounty Program Datadog hosts its private Bug Bounty Program with HackerOne. If you’re an independent security expert or researcher and believe you’ve discovered a security-related issue on our platform, we appreciate you disclosing the issue to us responsibly and thank you for your time and expertise. ",
+      "https://www.datadoghq.com/pricing/": "\" lang=en itemscope itemtype=http://schema.org/Article> Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools Product { this.openCategory = category; const productMenu = document.querySelector('.product-menu'); window.DD_RUM.onReady(function() { if (productMenu.classList.contains('show')) { window.DD_RUM.addAction(`Product Category ${category} Hover`) } }) }, 160); }, clearCategory() { clearTimeout(this.timeoutID); } }\" x-init=\" const menu = document.querySelector('.product-menu'); var observer = new MutationObserver(function(mutations) { mutations.forEach(function(mutation) { if (mutation.attributeName === 'class' && !mutation.target.classList.contains('show')) { openCategory = 'observability'; } }); }); observer.observe(menu, { attributes: true }); \"> The integrated platform for monitoring & security Observability Security Digital Experience Software Delivery Service Management AI Platform Capabilities View pricing Observability End-to-end, simplified visibility into your stack’s health & performance Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner ) 0%, %!s( ) 100%)\"> Infrastructure ) 0%, %!s( ) 100%)\"> Applications ) 0%, %!s( ) 100%)\"> Data ) 0%, %!s( ) 100%)\"> Logs Security Outpace AI-powered attacks with unified security and observability Code Security Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection SIEM Cloud SIEM Bits Security Analyst AI & Data Security AI Guard Sensitive Data Scanner Digital Experience Unify product and engineering insights around the journeys that matter most Digital Experience Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Build, test, secure and ship quality code faster Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Integrated, streamlined workflows for faster time-to-resolution Incident Response Incident Management Work Management Service Level Objectives Actions Workflow Automation Datadog Apps Event Management Context Graph Internal Developer Portal (IDP) Software Catalog AI Monitor and improve model performance. Pinpoint root causes and detect anomalies AI for Datadog Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Datadog for AI Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Built-in features & integrations that power the Datadog platform Built-in Features Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams Extensibility OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log Analysis & Correlation CNAPP Database Visibility Docs ' width=\"24px\" height=\"24px\" viewBox=\"0 0 27 14\" version=\"1.1\" xml:space=\"preserve\" x=\"0px\" y=\"0px\"> Looking for Datadog logos? You can find the logo assets on our press page. Download Media Assets About Contact Partners Newsroom Events & Webinars Leadership Careers Analyst Reports Investor Relations ESG Report Trust Hub Blog The Monitor Engineering AI Security Labs Login ' width=\"21px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(21px + 2px)\"> GET STARTED FREE Free Trial Toggle navigation ' width=\"18px\" viewBox=\"0 0 25 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"height: calc(18px + 2px)\"> Product Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications Application Performance Monitoring Universal Service Monitoring Continuous Profiler Dynamic Instrumentation Agent Observability Data Database Monitoring Data Observability Data Streams Monitoring Logs Log Management Audit Trail Observability Pipelines Error Tracking Bring Your Own Cloud Log Management Sensitive Data Scanner Security Overview Code Security Software Composition Analysis Static Code Analysis Runtime Code Analysis IaC Security Secret Scanning Cloud Security Cloud Security Posture Management Cloud Infrastructure Entitlement Management Vulnerability Management Compliance Cloud Workload Protection App & API Protection Cloud SIEM Bits Security Analyst AI Guard Sensitive Data Scanner Digital Experience Overview Product Analytics Experiments Real User Monitoring Session Replay Synthetic Monitoring Mobile App Testing Continuous Testing Error Tracking Dashboards Software Delivery Continuous Testing Internal Developer Portal (IDP) CI Visibility Test Optimization Feature Flags Code Coverage Software Composition Analysis DORA Metrics + AI Impact Service Management Incident Management Work Management Service Level Objectives Workflow Automation Datadog Apps Event Management Internal Developer Portal (IDP) Software Catalog AI Bits Investigation Bits AI Bits Chat Bits Agent Builder Bits Code Bits Security Analyst Agent Observability AI Guard MCP Server Pup CLI GPU Monitoring Platform Capabilities Bits AI Bits Chat Bits Agent Builder Alerts Custom Metrics Dashboards Notebooks Mobile App Fleet Automation Access Control Governance Console DORA Metrics + AI Impact Incident Management Work Management Workflow Automation Teams OpenTelemetry Integrations IDE Plugins MCP Server Agent Directory Datadog Apps API Marketplace Pup CLI Software Catalog Service Level Objectives Customers Pricing Solutions Industry Financial Services Manufacturing & Logistics Healthcare/Life Sciences Retail/E-Commerce Government Education Media & Entertainment Technology Gaming Technology Amazon Web Services Monitoring Azure Monitoring Google Cloud Monitoring Oracle Cloud Monitoring Kubernetes Monitoring Red Hat OpenShift Pivotal Platform OpenAI SAP Monitoring OpenTelemetry Use Case Application Security Cloud Migration Monitoring Consolidation Unified Commerce Monitoring SOAR DevOps FinOps Shift-Left Testing Digital Experience Monitoring Security Analytics Compliance for CIS Benchmarks Hybrid Cloud Monitoring Edge Device Monitoring Real-Time BI On-Premises Monitoring Log A"
+    },
+    "finishedAt": "2026-12-06T10:14:04.794Z",
+    "corpusMeta": {
+      "https://www.datadoghq.com/security/": {
+        "url": "https://www.datadoghq.com/security/",
+        "finalUrl": "https://www.datadoghq.com/trust/",
+        "status": 200,
+        "title": "Trust Hub | Datadog",
+        "capturedAt": "2026-12-06T10:07:55.672Z",
+        "sha256": "d8756c2431070f21dd181a3b84b1db86eb68e04197cef4122c80690c48d813fe",
+        "sha256Short": "d8756c243107",
+        "textBytes": 8020,
+        "freshness": "fresh"
+      },
+      "https://www.datadoghq.com/trust/": {
+        "url": "https://www.datadoghq.com/security/",
+        "finalUrl": "https://www.datadoghq.com/trust/",
+        "status": 200,
+        "title": "Trust Hub | Datadog",
+        "capturedAt": "2026-12-06T10:07:55.672Z",
+        "sha256": "d8756c2431070f21dd181a3b84b1db86eb68e04197cef4122c80690c48d813fe",
+        "sha256Short": "d8756c243107",
+        "textBytes": 8020,
+        "freshness": "fresh"
+      },
+      "https://www.datadoghq.com/pricing/": {
+        "url": "https://www.datadoghq.com/pricing/",
+        "finalUrl": "https://www.datadoghq.com/pricing/",
+        "status": 200,
+        "title": "Pricing | Datadog",
+        "capturedAt": "2026-12-06T10:07:55.615Z",
+        "sha256": "3accbc809ca25f80bd09ccf8024b44dece1f9c7e127158aff1552bdc70efc24f",
+        "sha256Short": "3accbc809ca2",
+        "textBytes": 8008,
+        "freshness": "fresh"
+      }
+    }
+  }
+}
